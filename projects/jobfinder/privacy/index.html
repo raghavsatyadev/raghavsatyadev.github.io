@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobFinder privacy policy · Raghav Satyadev</title>
+  <meta name="description" content="Privacy policy for JobFinder: the Windows app, the Android app and the JobFinder Helper browser extension. No account, no telemetry, no server; your data stays on your computer.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/jobfinder/privacy/">
+  <meta name="theme-color" content="#65558f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="JobFinder privacy policy">
+  <meta property="og:description" content="No account, no telemetry, no server. Your searches, jobs, resume and notes stay on your computer.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/jobfinder/privacy/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,400..1000&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder" aria-current="page">JobFinder</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <span class="eyebrow">JobFinder · Privacy</span>
+    <h1>JobFinder privacy policy</h1>
+    <p class="lede">Effective 27 November 2026. This policy covers the JobFinder app for Windows (from the Microsoft Store or GitHub), the JobFinder app for Android, and the JobFinder Helper extension for Chrome and Edge. They are made by Raghav Satyadev (published as DreamWorldApps), called "we" below.</p>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>In short: there is no account, no sign-up, no ads, no analytics and no server of ours. We never receive, sell or share your data. Everything JobFinder keeps stays on your own computer and phone.</p></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="keeps-title">
+    <div class="section-head"><div><span class="kicker">On your devices</span><h2 id="keeps-title">What JobFinder keeps, and where</h2></div></div>
+    <p>The Windows app stores its data in one folder on your computer (<code>%LOCALAPPDATA%\jobfinder-data</code>). That data is:</p>
+    <ul>
+      <li>the job searches you add, the jobs they find, your notes, labels and stars;</li>
+      <li>your resume and, if you add it, your LinkedIn data export, used for ATS reviews, resume edits and resume PDFs;</li>
+      <li>the AI filters, AI instructions and settings you choose;</li>
+      <li>answers you typed in job application forms, if you use the browser extension (see below);</li>
+      <li>the app's own built-in browser profile, which holds your job board sign-ins (cookies) so searches run as you;</li>
+      <li>any free AI keys you add, locked with Windows data protection; they never go into logs, the database or the phone;</li>
+      <li>backups you make, and a daily backup, each locked with your password or with this computer's own key.</li>
+    </ul>
+    <p>The Android app keeps a copy of the jobs it last received from your computer, its pairing key and your app settings on the phone. Uninstalling the Android app deletes its data. On Windows the data folder is kept when you uninstall, so a reinstall or update finds your jobs again; delete the folder yourself to remove everything.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="sends-title">
+    <div class="section-head"><div><span class="kicker">Network</span><h2 id="sends-title">What leaves your computer</h2></div></div>
+    <ul>
+      <li><strong>Job boards and company pages.</strong> The app opens the search pages you add (LinkedIn, Indeed, Glassdoor and others) and public company rating and pay pages, using your own sign-ins, the same way your browser does when you search yourself. Those sites' own privacy policies apply to those visits.</li>
+      <li><strong>AI.</strong> By default the AI runs on your computer with Ollama; nothing sent to it leaves the computer. The setup downloads Ollama and its model from ollama.com. If you add a key for an online AI service (NVIDIA, Groq, OpenRouter, Hugging Face or Google Gemini) or turn on the OpenCode or Antigravity tools, the job text for the work you assign to them is sent to that service under its own privacy policy. Work that reads your resume stays on your computer unless you choose otherwise. Online AI is off until you add a key, and the app shows which service handles each kind of work.</li>
+      <li><strong>Your phone.</strong> The Android app talks to the Windows app only on your local network, only after you click Allow on the computer, and with a key made when you paired. Nothing between them goes through the internet or through us. To pair by QR code, the Android app uses Google's code scanner from Google Play services, which reads the code on the phone; Google's privacy policy applies to that component.</li>
+      <li><strong>AI agents on your computer.</strong> If you connect an AI agent (for example Claude Code or Gemini CLI) under Settings → AI agents (MCP), that agent can read and change JobFinder's settings and searches through a local connection on your computer. What the agent does with that data is governed by that agent's provider.</li>
+    </ul>
+    <p>The apps send no analytics, crash reports or usage data to us or anyone else.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="ext-title">
+    <div class="section-head"><div><span class="kicker">Chrome and Edge</span><h2 id="ext-title">The JobFinder Helper extension</h2></div></div>
+    <p>JobFinder Helper is optional. It sends data only to the JobFinder app on the same computer, through the browser's native messaging. It has no server, opens no network ports and makes no network requests of its own. Every feature that reads data is off until you turn it on, and the browser asks you for permission per site.</p>
+    <ul>
+      <li><strong>Saved jobs.</strong> On job sites you turned on, it sends the address (URL) of the open page to the app, to show the saved job and its ATS score on the toolbar.</li>
+      <li><strong>Form answers.</strong> With "Save my answers" on, on sites you turned on, it sends what you type into job application forms (for example name, email, phone and answers to questions) to the app when you send a form, so Autofill can fill the same answers next time. You can see, edit and delete them in the app (Settings → Form answers). It never saves or fills passwords, card or bank details, or ID numbers (such as passport, Aadhaar, PAN or social security numbers), and never sends a form for you.</li>
+      <li><strong>AI help.</strong> When you press AI help, it sends the form question to the app, which drafts an answer with the AI service you chose in the app (see "AI" above). If that is an online service, the app sends it the question, the job description and your resume. The extension itself never contacts an AI service.</li>
+      <li><strong>Pages the app cannot open.</strong> With the fallback reader on (it asks for access to all sites), when the app asks for a job page it cannot open itself, it opens the page in a background tab and sends the page's text to the app.</li>
+      <li><strong>Sign-ins.</strong> With "Share my job board sign-ins" on, it copies the sign-in cookies of the job sites you turned on to the app, so the app's browser is signed in too. It never reads cookies of other sites.</li>
+      <li>Your extension settings and the connection state are kept in the browser (<code>chrome.storage.local</code>) until you remove the extension. Turning a site off also removes the browser's permission for it, unless the fallback reader is on, since that needs access to all sites.</li>
+    </ul>
+    <p>The use of information received from the extension complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/">Chrome Web Store User Data Policy</a>, including the Limited Use requirements: it is used only to provide the features above, is not used for advertising, is not sold or transferred to anyone except as you direct (an online AI service you choose in the app), and is not read by people.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="rights-title">
+    <div class="section-head"><div><span class="kicker">Your choices</span><h2 id="rights-title">Control, children and changes</h2></div></div>
+    <ul>
+      <li>Because we hold none of your data, there is nothing for us to show, export or delete. You can export, back up and delete all of it in the app, or remove the data folder.</li>
+      <li>JobFinder is a job-search tool for adults and is not directed at children under 13.</li>
+      <li>If this policy changes, the new version is posted on this page with a new effective date.</li>
+      <li>Questions: open an issue at <a href="https://github.com/raghavsatyadev/JobFinder/issues">github.com/raghavsatyadev/JobFinder/issues</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
