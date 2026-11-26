@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An AI filter in plain words · JobFinder · Raghav Satyadev</title>
+  <meta name="description" content="Describe the jobs you don't want, in your own words. The AI sets them aside and tells you why.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/jobfinder/features/ai-filter/">
+  <meta name="theme-color" content="#65558f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="An AI filter in plain words · JobFinder">
+  <meta property="og:description" content="Describe the jobs you don't want, in your own words. The AI sets them aside and tells you why.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/jobfinder/features/ai-filter/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,400..1000&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="stylesheet" href="/assets/css/features.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder" aria-current="page">JobFinder</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <span class="eyebrow">JobFinder · Features</span>
+    <h1>An AI filter in plain words</h1>
+    <p class="lede">Job sites show plenty of jobs that don't fit. Tell JobFinder what you don't want, the way you would tell a friend, and it sets those jobs aside for you.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="s1-title">
+    <div class="section-head"><div><span class="kicker">What it does</span><h2 id="s1-title">It reads every new job for you</h2></div></div>
+    <p>For each new job, the AI reads the title, company, place and description and compares them with what you wrote. Jobs that fit stay in <strong>New</strong>. Jobs that don't go to <strong>Filtered out</strong>, with a short reason, so you can always check its work.</p>
+    <ul>
+      <li>Write it like a note: "no Java, remote only, at least ₹40 LPA".</li>
+      <li>Add companies you never want to see to a skip list; their jobs are set aside at once.</li>
+      <li>When you change your filter, the jobs already in New are checked again. Jobs you moved to New yourself stay there.</li>
+    </ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="s2-title">
+    <div class="section-head"><div><span class="kicker">How to use it</span><h2 id="s2-title">Write your filter</h2></div></div>
+    <ol>
+      <li>Open <strong>AI filters</strong> and write what to filter out, in plain sentences: roles and experience levels, skills that are not yours, the lowest pay you accept, work from home or office, and kinds of company.</li>
+      <li>Say what to keep when it is subtle, for example "Keep Android jobs that also mention Kotlin Multiplatform."</li>
+      <li>Press <strong>Try it on a job</strong> to test your words on the newest job without saving anything.</li>
+    </ol>
+    <p>See a job in New that shouldn't be there? Press <strong>Shouldn't be in New</strong> and add a note. The AI checks again and moves the job when you are right.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="shots-title">
+    <div class="section-head"><div><span class="kicker">Screenshots</span><h2 id="shots-title">See it in the app</h2></div></div>
+    <p>Sample data. The pictures follow this page's light or dark theme.</p>
+    <div class="shots">
+      <figure class="desktop-shot"><div class="desktop"><img class="only-light" src="ai-filters-light.png" alt="The AI filters screen with a plain-words filter typed in" width="1680" height="1050"><img class="only-dark" src="ai-filters-dark.png" alt="The AI filters screen with a plain-words filter typed in" width="1680" height="1050"></div><figcaption>Your filter, in your own words.</figcaption></figure>
+      <figure class="phone-shot"><div class="phone"><img class="only-light" src="phone-ai-filters-light.png" alt="The AI filters screen on the phone app" width="540" height="1200" loading="lazy"><img class="only-dark" src="phone-ai-filters-dark.png" alt="The AI filters screen on the phone app" width="540" height="1200" loading="lazy"></div><figcaption>Edit it from your phone too.</figcaption></figure>
+    </div>
+  </section>
+
+  <nav class="feature-nav" aria-label="Features">
+    <a class="btn btn-outlined" href="../new-jobs/">← New jobs from your saved searches</a>
+    <a class="btn btn-tonal" href="../">All features</a>
+    <a class="btn btn-outlined" href="../resume/">Resume score, resume edits and resume PDFs →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

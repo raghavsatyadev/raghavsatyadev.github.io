@@ -1,0 +1,25 @@
+/* JobFinder feature pages (/projects/jobfinder/features/): sections, light/dark screenshots, page nav. */
+.case-section { padding: clamp(2rem, 5vw, 3.5rem) 0 0; }
+.case-section > p, .case-section > ul, .case-section > ol { max-width: 68ch; }
+.case-section li { margin-bottom: 0.4rem; }
+.case-section .note { max-width: 68ch; margin-top: 1rem; }
+
+/* Each screenshot comes in a light and a dark version; show the one that matches the site theme. */
+.only-dark { display: none; }
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+}
+.desktop img, .phone img { width: 100%; height: auto; }
+
+.shots { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.shots .desktop-shot { max-width: 960px; }
+.shots .phone-shot .phone { width: min(100%, 260px); }
+
+.feature-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.feature-nav .btn { flex: 0 1 auto; }

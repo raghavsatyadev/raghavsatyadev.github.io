@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New jobs from your saved searches · JobFinder · Raghav Satyadev</title>
+  <meta name="description" content="Paste a search from any job site. JobFinder checks it for you and shows only the jobs you haven't seen.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/jobfinder/features/new-jobs/">
+  <meta name="theme-color" content="#65558f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="New jobs from your saved searches · JobFinder">
+  <meta property="og:description" content="Paste a search from any job site. JobFinder checks it for you and shows only the jobs you haven't seen.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/jobfinder/features/new-jobs/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,400..1000&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="stylesheet" href="/assets/css/features.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder" aria-current="page">JobFinder</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <span class="eyebrow">JobFinder · Features</span>
+    <h1>New jobs from your saved searches</h1>
+    <p class="lede">Stop refreshing job sites. Paste the searches you already use, and JobFinder checks them for you and shows only the jobs that are new.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="s1-title">
+    <div class="section-head"><div><span class="kicker">What it does</span><h2 id="s1-title">Your searches, checked for you</h2></div></div>
+    <p>A "search" is simply the page of results you see on a job site after you type a role and pick your filters. JobFinder opens that page on a schedule, reads the list of jobs and keeps the ones it has not seen before. New jobs show up in a list called <strong>New</strong>, so you can be among the first to apply.</p>
+    <ul>
+      <li>It works with LinkedIn, Indeed, Glassdoor, Naukri, Dice, ZipRecruiter, Wellfound, Built In, Hiring Cafe, Remote OK, Remotive, We Work Remotely, USA Jobs and more.</li>
+      <li>Other job sites work too. The AI reads their pages for you; that is slower.</li>
+      <li>It searches while you are signed in to the job sites as yourself, so you see the same jobs you would see when you search.</li>
+      <li>You choose how often it checks, from every hour to once a day. Every 12 hours is the default.</li>
+    </ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="s2-title">
+    <div class="section-head"><div><span class="kicker">How to use it</span><h2 id="s2-title">Add a search in three steps</h2></div></div>
+    <ol>
+      <li>Search on the job site as you normally do, with its filters (role, city, remote, experience level).</li>
+      <li>Sort the results by newest, and limit them to recent jobs (last 24 hours or last week).</li>
+      <li>Copy the web address of that results page and paste it in <strong>Searches</strong>. JobFinder checks that the page shows jobs and tells you how many it found.</li>
+    </ol>
+    <p>Not sure which searches to add? During setup, JobFinder can copy a ready-made question for an AI chat you already use (Claude, Gemini, ChatGPT). It suggests searches for your skills; paste its answer back to add them all.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="s3-title">
+    <div class="section-head"><div><span class="kicker">Tips</span><h2 id="s3-title">Good searches</h2></div></div>
+    <ul>
+      <li>One search per role and place: "Senior Android, Remote" and "Senior Android, Bengaluru" are two searches.</li>
+      <li>10 to 15 searches is plenty. More searches take longer, and some sites block too many visits.</li>
+      <li>If a search fails three times in a row, it is marked as not working. Usually your sign-in to that site has expired: sign in again from Setup.</li>
+    </ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="shots-title">
+    <div class="section-head"><div><span class="kicker">Screenshots</span><h2 id="shots-title">See it in the app</h2></div></div>
+    <p>Sample data. The pictures follow this page's light or dark theme.</p>
+    <div class="shots">
+      <figure class="desktop-shot"><div class="desktop"><img class="only-light" src="searches-light.png" alt="The Searches screen with saved searches from LinkedIn, Indeed and Remote OK" width="1680" height="1050"><img class="only-dark" src="searches-dark.png" alt="The Searches screen with saved searches from LinkedIn, Indeed and Remote OK" width="1680" height="1050"></div><figcaption>Your saved searches, and one that stopped working.</figcaption></figure>
+      <figure class="desktop-shot"><div class="desktop"><img class="only-light" src="jobs-light.png" alt="The jobs list with new jobs and their match scores" width="1680" height="1050" loading="lazy"><img class="only-dark" src="jobs-dark.png" alt="The jobs list with new jobs and their match scores" width="1680" height="1050" loading="lazy"></div><figcaption>New jobs, newest first.</figcaption></figure>
+      <figure class="desktop-shot"><div class="desktop"><img class="only-light" src="filters-light.png" alt="The Filter jobs panel: job sites, labels, work mode and how you apply" width="1680" height="1050" loading="lazy"><img class="only-dark" src="filters-dark.png" alt="The Filter jobs panel: job sites, labels, work mode and how you apply" width="1680" height="1050" loading="lazy"></div><figcaption>Narrow the list by site, label, work mode or how you apply.</figcaption></figure>
+      <figure class="phone-shot"><div class="phone"><img class="only-light" src="phone-jobs-light.png" alt="The phone app showing the list of new jobs" width="540" height="1200" loading="lazy"><img class="only-dark" src="phone-jobs-dark.png" alt="The phone app showing the list of new jobs" width="540" height="1200" loading="lazy"></div><figcaption>The same jobs on the Android app.</figcaption></figure>
+    </div>
+  </section>
+
+  <nav class="feature-nav" aria-label="Features">
+    <span></span>
+    <a class="btn btn-tonal" href="../">All features</a>
+    <a class="btn btn-outlined" href="../ai-filter/">An AI filter in plain words →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
