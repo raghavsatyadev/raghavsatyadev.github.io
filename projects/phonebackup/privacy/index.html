@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhoneBackup privacy policy · Raghav Satyadev</title>
+  <meta name="description" content="Privacy policy for PhoneBackup: the Android app and the Windows app. Photos go only to the PC you pair, over your own network. No account, no analytics, no server.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/phonebackup/privacy/">
+  <meta name="theme-color" content="#65558f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="PhoneBackup privacy policy">
+  <meta property="og:description" content="Photos go only to the PC you pair, over your own network. No account, no analytics, no server of ours.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/phonebackup/privacy/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,400..1000&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <span class="eyebrow">PhoneBackup · Privacy</span>
+    <h1>PhoneBackup privacy policy</h1>
+    <p class="lede">Effective 27 November 2026. This policy covers the PhoneBackup app for Android and the PhoneBackup app for Windows that receives its photos. Both are made by Raghav Satyadev (published as DreamWorldApps), called "we" below.</p>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>In short: there is no account, no sign-up, no ads, no analytics and no server of ours. Your photos go only to the PC you paired, over your own network. We never receive, sell or share your data.</p></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="sends-title">
+    <div class="section-head"><div><span class="kicker">Android app</span><h2 id="sends-title">What the phone sends, and where</h2></div></div>
+    <p>The Android app sends data only to the PCs you pair it with, on your local network. Nothing goes through the internet or through us. It sends:</p>
+    <ul>
+      <li><strong>The photos you choose.</strong> Only photos you share to PhoneBackup or pick in it, never your whole gallery. The app has no permission to read your photos on its own. Each photo goes with its file name and the date it was taken, which the app reads from the photo (EXIF) or from its file name.</li>
+      <li><strong>The album name and tags</strong> you type for a batch of photos.</li>
+      <li><strong>Your phone's name</strong> (the name set in Android settings, or the model name). The app sends it once, when you pair, so the PC can ask "Allow this phone to connect?".</li>
+    </ul>
+    <p>A PC receives photos only after you click Allow on that PC; the phone then keeps a key for it. The phone and the PC use plain HTTP on your local network, because a home PC has no web certificate. The app refuses plain HTTP to any address outside private local networks. While it is open, the app looks for PCs on your Wi-Fi (mDNS); Android 17 and later ask you to allow this.</p>
+    <p>The app sends no analytics, crash reports, advertising IDs or usage data to us or anyone else. It contains no advertising or tracking code.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="keeps-title">
+    <div class="section-head"><div><span class="kicker">On your devices</span><h2 id="keeps-title">What PhoneBackup keeps</h2></div></div>
+    <ul>
+      <li><strong>On the phone:</strong> the list of PCs you paired and their keys, your settings, and the album and tags you were typing. Photos waiting to be sent are copied into the app's private storage and deleted once they reach the PC. Uninstalling the app deletes all of it.</li>
+      <li><strong>On the PC:</strong> the photos, in the folder you choose and sorted by album, plus a small database of their albums, tags and dates. If you turn on photo tagging, an AI model that runs on that PC (Ollama) describes the photos; they are not sent to an online service. The PC app can also back up phone folders you choose, over USB or wireless debugging, into a folder you choose.</li>
+    </ul>
+    <p><strong>Sample mode</strong> ("Try with sample data") uses a made-up PC inside the app and sends nothing anywhere.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="rights-title">
+    <div class="section-head"><div><span class="kicker">Your choices</span><h2 id="rights-title">Control, children and changes</h2></div></div>
+    <ul>
+      <li>We hold none of your data, so there is nothing for us to show, export or delete. Your photos are files on your own PC; delete them there. To make the phone forget a PC's key, remove that PC from the phone's list.</li>
+      <li>PhoneBackup is not directed at children under 13.</li>
+      <li>If this policy changes, the new version is posted on this page with a new effective date.</li>
+      <li>Questions: open an issue at <a href="https://github.com/raghavsatyadev/PhoneBackup/issues">github.com/raghavsatyadev/PhoneBackup/issues</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
