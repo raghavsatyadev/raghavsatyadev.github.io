@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AndroidWorld privacy policy · Raghav Satyadev</title>
+  <meta name="description" content="Privacy policy for AndroidWorld, the Windows app for Android devices and emulators. No account, no telemetry, no server; your settings and device data stay on your computer.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/androidworld/privacy/">
+  <meta name="theme-color" content="#65558f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="AndroidWorld privacy policy">
+  <meta property="og:description" content="No account, no telemetry, no server. Your settings, screenshots and device data stay on your computer.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/androidworld/privacy/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,400..1000&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <span class="eyebrow"><a href="/projects/androidworld/">AndroidWorld</a> · Privacy</span>
+    <h1>AndroidWorld privacy policy</h1>
+    <p class="lede">Effective 27 November 2026. This policy covers the AndroidWorld app for Windows (from the Microsoft Store or GitHub). It is made by Raghav Satyadev (published as DreamWorldApps), called "we" below.</p>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>In short: there is no account, no sign-up, no ads, no analytics and no server of ours. We never receive, sell or share your data. AndroidWorld works with the Android devices and emulators you connect, and what it keeps stays on your own computer.</p></div>
+  </section>
+
+  <section class="case-section" aria-labelledby="keeps-title">
+    <div class="section-head"><div><span class="kicker">On your computer</span><h2 id="keeps-title">What AndroidWorld keeps, and where</h2></div></div>
+    <p>AndroidWorld stores its settings in one folder in your user profile (<code>%USERPROFILE%\.androidworld</code>). That data is:</p>
+    <ul>
+      <li>your settings: tool paths, theme, screen share quality, the device and app you last selected, pinned apps, recent proxy addresses and deep links you tried;</li>
+      <li>the port and access key of the local MCP server, if you turn it on (see below).</li>
+    </ul>
+    <p>Screenshots, screen recordings and files you pull from a device are saved where you choose (by default your Desktop). App databases and preference files you open from a device are copied to a temporary folder on your computer while you view or edit them. Uninstalling the app keeps the settings folder; delete it yourself to remove everything.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="device-title">
+    <div class="section-head"><div><span class="kicker">Your devices</span><h2 id="device-title">What AndroidWorld reads from your devices</h2></div></div>
+    <p>AndroidWorld talks to Android phones and emulators only through Android's own tools on your computer (<code>adb</code>, the emulator, the <code>android</code> command-line tool and, for screen share, <code>scrcpy</code>), and only to devices you connected and allowed for USB or wireless debugging. Depending on what you open, it reads the device's screen, logs (logcat), installed apps, app data of debuggable apps, files and settings, and it can change settings, install or remove apps and send taps and text when you ask it to. This data is shown to you in the app and is not sent anywhere else, except to an AI agent you connect yourself (see below).</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="sends-title">
+    <div class="section-head"><div><span class="kicker">Network</span><h2 id="sends-title">What leaves your computer</h2></div></div>
+    <ul>
+      <li><strong>scrcpy update check.</strong> When you use screen share, the app asks GitHub once per run for the latest scrcpy version number, to warn you if yours is out of date. GitHub sees your IP address, as with any visit; GitHub's privacy policy applies.</li>
+      <li><strong>Deep link checks.</strong> When you check an app's links, the app downloads the public <code>/.well-known/assetlinks.json</code> file from the web sites those links name, to see whether the links are verified. Those sites see your IP address.</li>
+      <li><strong>Links you open.</strong> Install guides, the source code and this page open in your own browser.</li>
+      <li><strong>AI agents on your computer.</strong> AndroidWorld can run an MCP server so coding agents (for example Claude Code) can see and drive the selected device. It is off until you turn it on under Settings → AI agents, listens only on this computer (127.0.0.1), and needs the access key the app makes. A connected agent can take screenshots, read the screen's UI tree, logs, apps and app data, and tap and type on the device. What the agent does with that data, including sending it to its AI provider, is governed by that agent's provider.</li>
+      <li><strong>Proxy and wireless debugging.</strong> If you set a device's proxy or pair a device over Wi-Fi, the device and your computer talk over your local network; nothing goes through us.</li>
+    </ul>
+    <p>The app sends no analytics, crash reports or usage data to us or anyone else.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="rights-title">
+    <div class="section-head"><div><span class="kicker">Your choices</span><h2 id="rights-title">Control, children and changes</h2></div></div>
+    <ul>
+      <li>Because we hold none of your data, there is nothing for us to show, export or delete. You can change or delete your settings in the app or by removing the settings folder.</li>
+      <li>AndroidWorld is a developer tool for adults and is not directed at children under 13.</li>
+      <li>If this policy changes, the new version is posted on this page with a new effective date.</li>
+      <li>Questions: open an issue at <a href="https://github.com/raghavsatyadev/AndroidWorld/issues">github.com/raghavsatyadev/AndroidWorld/issues</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
