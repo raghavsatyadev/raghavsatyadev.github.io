@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support my work · Raghav Satyadev</title>
+  <meta name="description" content="Support Raghav Satyadev's free apps with a UPI payment.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/donate/">
+  <meta name="theme-color" content="#65558f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="Support my work">
+  <meta property="og:description" content="Support my free apps with UPI.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/donate/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,400..1000&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="stylesheet" href="/assets/css/features.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <span class="eyebrow">Support</span>
+    <h1>Support my work</h1>
+    <p class="lede">My apps are free. If one of them helps you, you can chip in. Nothing is locked behind a payment.</p>
+  </section>
+
+  <section class="case-section" aria-labelledby="upi-title">
+    <div class="section-head"><div><span class="kicker">India</span><h2 id="upi-title">UPI</h2></div></div>
+    <p>On a phone, tap the button to pick your UPI app. On a computer, scan the code with it.</p>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="upi://pay?pa=satyadev@goaxb&amp;pn=Raghav%20Satyadev&amp;cu=INR">Pay with any UPI app</a>
+    </div>
+    <p style="margin-top: 1.5rem"><img src="/donate/upi-qr.png" width="260" height="260" alt="UPI QR code to pay Raghav Satyadev at satyadev@goaxb"></p>
+    <p>UPI ID: <code id="upi-id">satyadev@goaxb</code></p>
+    <div class="btn-row">
+      <button class="btn btn-tonal" type="button" id="copy-upi">Copy UPI ID</button>
+      <span id="copy-status" role="status"></span>
+    </div>
+  </section>
+
+  <!-- Add when the GitHub Sponsors profile is live:
+  <section class="case-section" aria-labelledby="sponsors-title">
+    <div class="section-head"><div><span class="kicker">Anywhere</span><h2 id="sponsors-title">GitHub Sponsors</h2></div></div>
+    <p>Outside India, sponsor me once or monthly through GitHub.</p>
+    <div class="btn-row">
+      <a class="btn btn-outlined" href="https://github.com/sponsors/raghavsatyadev">Sponsor on GitHub</a>
+    </div>
+  </section>
+  -->
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  document.getElementById('copy-upi').addEventListener('click', function () {
+    var id = document.getElementById('upi-id');
+    var status = document.getElementById('copy-status');
+    navigator.clipboard.writeText(id.textContent).then(
+      function () { status.textContent = 'Copied'; },
+      function () {
+        getSelection().selectAllChildren(id);
+        status.textContent = 'Press Ctrl+C to copy';
+      });
+  });
+</script>
+</body>
+</html>
