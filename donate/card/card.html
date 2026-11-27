@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Source of ../card-light.png and ../card-dark.png (shown in project READMEs). Rebuild: render.sh -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>README support card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,400..1000&family=Roboto+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<script>document.documentElement.dataset.theme = location.hash.slice(1) || 'light';</script>
+<style>
+  html, body { margin: 0; background: transparent; }
+  .card {
+    position: relative; overflow: hidden; box-sizing: border-box; width: 840px; height: 336px;
+    display: flex; align-items: center; justify-content: space-between; padding: 40px 44px;
+    border-radius: var(--shape-xl); background: var(--md-surface); color: var(--md-on-surface);
+    border: 1px solid var(--md-outline-variant); font-family: var(--font-brand);
+  }
+  .shape { position: absolute; }
+  .a { width: 360px; height: 360px; right: -80px; top: -90px; background: var(--md-primary-container); border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+  .b { width: 150px; height: 150px; right: 250px; bottom: -70px; background: var(--md-tertiary-container); border-radius: 70% 30% 46% 54% / 30% 39% 61% 70%; }
+  .c { width: 64px; height: 64px; right: 300px; top: 34px; background: var(--md-secondary-container); border-radius: 30% 70% 30% 70% / 60% 30% 70% 40%; }
+  .copy, .qr { position: relative; }
+  .eyebrow {
+    display: inline-block; padding: 6px 16px; border-radius: var(--shape-full);
+    background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-weight: 700; font-size: 17px;
+  }
+  h1 { margin: 16px 0 8px; font-size: 52px; line-height: 1.05; font-weight: 850; letter-spacing: -0.015em; }
+  p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--md-on-surface-variant); }
+  .btn {
+    display: inline-flex; align-items: center; height: 56px; margin-top: 24px; padding: 0 30px;
+    border-radius: 28px; background: var(--md-primary); color: var(--md-on-primary); font-weight: 700; font-size: 20px;
+  }
+  .qr { width: 232px; padding: 14px 14px 10px; border-radius: var(--shape-lg); background: #fff; text-align: center; box-shadow: var(--elev-3); }
+  .qr img { display: block; width: 232px; height: 232px; }
+  .qr span { display: block; margin-top: 4px; font: 500 16px var(--font-mono); color: #1d1b20; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="shape a"></span><span class="shape b"></span><span class="shape c"></span>
+  <div class="copy">
+    <span class="eyebrow">✦ Support</span>
+    <h1>Support my work</h1>
+    <p>My apps and code are free. If one<br>helps you, you can chip in.</p>
+    <span class="btn">Pay with UPI →</span>
+  </div>
+  <div class="qr"><img src="../upi-qr.png" alt=""><span>satyadev@goaxb</span></div>
+</div>
+</body>
+</html>
