@@ -22,6 +22,24 @@
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/project.css">
   <link rel="stylesheet" href="/assets/css/features.css">
+  <style>
+    .donate-hero { padding: clamp(1.5rem, 5vw, 3.5rem) 0 0; display: flex; justify-content: center; }
+    .donate-card {
+      position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; width: min(100%, 560px);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;
+      padding: clamp(1.5rem, 6vw, 3rem) 1.25rem; border-radius: var(--shape-xxl);
+      background: var(--md-surface-container-low); border: 1px solid var(--md-outline-variant);
+    }
+    .donate-card h1, .donate-card p { margin: 0; }
+    .donate-card h1 { font-size: clamp(2rem, 7vw, 3rem); }
+    .donate-blob { position: absolute; z-index: -1; }
+    .donate-blob.a { width: 260px; height: 260px; right: -110px; top: -110px; background: var(--md-primary-container); border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+    .donate-blob.b { width: 170px; height: 170px; left: -80px; bottom: -80px; background: var(--md-tertiary-container); border-radius: 70% 30% 46% 54% / 30% 39% 61% 70%; }
+    .donate-qr { padding: 14px; border-radius: var(--shape-lg); background: #fff; box-shadow: var(--elev-3); line-height: 0; }
+    .donate-qr img { width: min(260px, 60vw); height: auto; }
+    .donate-card .btn-row { justify-content: center; margin: 0; }
+    .donate-note { font-size: 0.9rem; color: var(--md-on-surface-variant); }
+  </style>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -40,22 +58,20 @@
 </header>
 
 <main id="main" class="page">
-  <section class="hero case-hero">
-    <span class="eyebrow">Support</span>
-    <h1>Support my work</h1>
-    <p class="lede">My apps are free. If one of them helps you, you can chip in. Nothing is locked behind a payment.</p>
-  </section>
-
-  <section class="case-section" aria-labelledby="upi-title">
-    <div class="section-head"><div><span class="kicker">India</span><h2 id="upi-title">UPI</h2></div></div>
-    <p>On a phone, copy the UPI ID and paste it into your UPI app. On a computer, scan the code with it. Outside India, use GitHub Sponsors.</p>
-    <p>UPI ID: <code id="upi-id">satyadev@goaxb</code></p>
-    <div class="btn-row">
-      <button class="btn btn-filled" type="button" id="copy-upi">Copy UPI ID</button>
-      <a class="btn btn-outlined" href="https://github.com/sponsors/raghavsatyadev">Sponsor on GitHub</a>
+  <section class="donate-hero" aria-labelledby="donate-title">
+    <div class="donate-card">
+      <span class="donate-blob a" aria-hidden="true"></span><span class="donate-blob b" aria-hidden="true"></span>
+      <h1 id="donate-title">Support my work</h1>
+      <p>My apps are free. If one of them helps you, you can chip in.</p>
+      <div class="donate-qr"><img src="/donate/upi-qr.png" width="260" height="260" alt="UPI QR code to pay Raghav Satyadev at satyadev@goaxb"></div>
+      <p>Scan with any UPI app, or copy the ID<br><code id="upi-id">satyadev@goaxb</code></p>
+      <div class="btn-row">
+        <button class="btn btn-filled" type="button" id="copy-upi">Copy UPI ID</button>
+        <a class="btn btn-outlined" href="https://github.com/sponsors/raghavsatyadev">Sponsor on GitHub</a>
+      </div>
       <span id="copy-status" role="status"></span>
+      <p class="donate-note">UPI works in India. Outside India, use GitHub Sponsors.</p>
     </div>
-    <p style="margin-top: 1.5rem"><img src="/donate/upi-qr.png" width="260" height="260" alt="UPI QR code to pay Raghav Satyadev at satyadev@goaxb"></p>
   </section>
 
 </main>
