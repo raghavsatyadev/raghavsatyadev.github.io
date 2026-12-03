@@ -1,31 +1,50 @@
-/* Material 3 Expressive design tokens: color roles, shape, type, motion. */
+/* Material 3 Expressive design tokens: Botanical Forest & Terracotta OKLCH palette, shapes, Google Sans Flex axes, motion. */
 :root {
   color-scheme: light;
-  --md-primary: #65558f;
+  --md-primary: #1b6b46;
   --md-on-primary: #ffffff;
-  --md-primary-container: #e9ddff;
-  --md-on-primary-container: #21182b;
-  --md-secondary: #625b71;
-  --md-secondary-container: #e8def8;
-  --md-on-secondary-container: #1e192b;
-  --md-tertiary: #7e5260;
-  --md-tertiary-container: #ffd9e3;
-  --md-on-tertiary-container: #31101d;
-  --md-surface: #fef7ff;
-  --md-surface-dim: #ded8e0;
-  --md-surface-container-lowest: #ffffff;
-  --md-surface-container-low: #f8f1fa;
-  --md-surface-container: #f2ecf4;
-  --md-surface-container-high: #ece6ee;
-  --md-surface-container-highest: #e6e0e9;
-  --md-on-surface: #1d1b20;
-  --md-on-surface-variant: #49454f;
-  --md-outline: #7a757f;
-  --md-outline-variant: #cac4cf;
-  --md-inverse-surface: #322f35;
-  --md-inverse-on-surface: #f5eff7;
+  --md-primary-container: #ceead9;
+  --md-on-primary-container: #092919;
+  --md-secondary: #566253;
+  --md-secondary-container: #dae6d5;
+  --md-on-secondary-container: #141f13;
+  --md-tertiary: #9c4422;
+  --md-tertiary-container: #ffdbcf;
+  --md-on-tertiary-container: #370e00;
 
-  /* Shape scale (expressive: generous, sometimes asymmetric) */
+  /* Calm warm alabaster chassis (OKLCH L ~0.98, C <= 0.012) — never stock purple or neon mint */
+  --md-surface: #f9f8f3;
+  --md-surface-dim: #dedcd4;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f3f2ec;
+  --md-surface-container: #ecebe4;
+  --md-surface-container-high: #e5e4dc;
+  --md-surface-container-highest: #dfddd5;
+  --md-on-surface: #191c19;
+  --md-on-surface-variant: #424842;
+  --md-outline: #727971;
+  --md-outline-variant: #c3c8c0;
+  --md-inverse-surface: #1d231f;
+  --md-inverse-on-surface: #f0f2ec;
+
+  /* 4 harmonized semantic Bento container worlds (equal perceived lightness, hue-tinted ink >= 4.5:1) */
+  --bento-1-bg: #d8efe1;
+  --bento-1-fg: #0d3320;
+  --bento-1-accent: #186843;
+  --bento-2-bg: #fae4c4;
+  --bento-2-fg: #3b2300;
+  --bento-2-accent: #855300;
+  --bento-3-bg: #fadbd0;
+  --bento-3-fg: #3b1103;
+  --bento-3-accent: #9c4422;
+  --bento-4-bg: #e3e0fa;
+  --bento-4-fg: #1f1b42;
+  --bento-4-accent: #4b4393;
+
+  /* Optical grade compensation (0 in light, -25 in dark to prevent light-on-dark halation) */
+  --font-grad: 0;
+
+  /* Shape scale + mathematical M3 Expressive polygons (Cookie9Sided, Clover4Leaf, SoftBurst12) */
   --shape-xs: 4px;
   --shape-sm: 8px;
   --shape-md: 16px;
@@ -33,11 +52,14 @@
   --shape-xl: 32px;
   --shape-xxl: 48px;
   --shape-full: 999px;
+  --poly-cookie9: polygon(99.0% 50.0%,97.7% 54.2%,94.5% 57.8%,91.0% 61.0%,88.8% 64.1%,88.5% 67.9%,89.1% 72.6%,89.2% 77.5%,87.5% 81.5%,83.9% 83.9%,79.0% 84.6%,74.3% 84.8%,70.7% 85.8%,67.9% 88.5%,65.4% 92.4%,62.4% 96.2%,58.5% 98.3%,54.2% 97.7%,50.0% 95.2%,46.3% 92.3%,42.8% 90.7%,39.0% 91.0%,34.6% 92.4%,29.8% 93.4%,25.5% 92.4%,22.5% 89.2%,21.0% 84.6%,20.0% 80.0%,18.3% 76.6%,15.2% 74.3%,10.9% 72.6%,6.6% 70.2%,4.0% 66.8%,3.8% 62.4%,5.5% 57.8%,7.7% 53.7%,8.7% 50.0%,7.7% 46.3%,5.5% 42.2%,3.8% 37.6%,4.0% 33.2%,6.6% 29.8%,10.9% 27.4%,15.2% 25.7%,18.3% 23.4%,20.0% 20.0%,21.0% 15.4%,22.5% 10.8%,25.5% 7.6%,29.8% 6.6%,34.6% 7.6%,39.0% 9.0%,42.8% 9.3%,46.3% 7.7%,50.0% 4.8%,54.2% 2.3%,58.5% 1.7%,62.4% 3.8%,65.4% 7.6%,67.9% 11.5%,70.7% 14.2%,74.3% 15.2%,79.0% 15.4%,83.9% 16.1%,87.5% 18.5%,89.2% 22.5%,89.1% 27.4%,88.5% 32.1%,88.8% 35.9%,91.0% 39.0%,94.5% 42.2%,97.7% 45.8%);
+  --poly-clover4: polygon(99.0% 50.0%,98.5% 54.8%,97.1% 59.4%,94.8% 63.6%,91.9% 67.3%,88.5% 70.6%,85.0% 73.4%,81.5% 75.8%,78.2% 78.2%,75.8% 81.5%,73.4% 85.0%,70.6% 88.5%,67.3% 91.9%,63.6% 94.8%,59.4% 97.1%,54.8% 98.5%,50.0% 99.0%,45.2% 98.5%,40.6% 97.1%,36.4% 94.8%,32.7% 91.9%,29.4% 88.5%,26.6% 85.0%,24.2% 81.5%,21.8% 78.2%,18.5% 75.8%,15.0% 73.4%,11.5% 70.6%,8.1% 67.3%,5.2% 63.6%,2.9% 59.4%,1.5% 54.8%,1.0% 50.0%,1.5% 45.2%,2.9% 40.6%,5.2% 36.4%,8.1% 32.7%,11.5% 29.4%,15.0% 26.6%,18.5% 24.2%,21.8% 21.8%,24.2% 18.5%,26.6% 15.0%,29.4% 11.5%,32.7% 8.1%,36.4% 5.2%,40.6% 2.9%,45.2% 1.5%,50.0% 1.0%,54.8% 1.5%,59.4% 2.9%,63.6% 5.2%,67.3% 8.1%,70.6% 11.5%,73.4% 15.0%,75.8% 18.5%,78.2% 21.8%,81.5% 24.2%,85.0% 26.6%,88.5% 29.4%,91.9% 32.7%,94.8% 36.4%,97.1% 40.6%,98.5% 45.2%);
+  --poly-burst12: polygon(99.0% 50.0%,97.3% 54.1%,93.8% 57.7%,91.6% 61.1%,91.8% 65.2%,93.1% 70.1%,92.4% 74.5%,88.9% 77.2%,84.1% 78.6%,80.4% 80.4%,78.6% 84.1%,77.2% 88.9%,74.5% 92.4%,70.1% 93.1%,65.2% 91.8%,61.1% 91.6%,57.7% 93.8%,54.1% 97.3%,50.0% 99.0%,45.9% 97.3%,42.3% 93.8%,38.9% 91.6%,34.8% 91.8%,29.9% 93.1%,25.5% 92.4%,22.8% 88.9%,21.4% 84.1%,19.6% 80.4%,15.9% 78.6%,11.1% 77.2%,7.6% 74.5%,6.9% 70.1%,8.2% 65.2%,8.4% 61.1%,6.2% 57.7%,2.7% 54.1%,1.0% 50.0%,2.7% 45.9%,6.2% 42.3%,8.4% 38.9%,8.2% 34.8%,6.9% 29.9%,7.6% 25.5%,11.1% 22.8%,15.9% 21.4%,19.6% 19.6%,21.4% 15.9%,22.8% 11.1%,25.5% 7.6%,29.9% 6.9%,34.8% 8.2%,38.9% 8.4%,42.3% 6.2%,45.9% 2.7%,50.0% 1.0%,54.1% 2.7%,57.7% 6.2%,61.1% 8.4%,65.2% 8.2%,70.1% 6.9%,74.5% 7.6%,77.2% 11.1%,78.6% 15.9%,80.4% 19.6%,84.1% 21.4%,88.9% 22.8%,92.4% 25.5%,93.1% 29.9%,91.8% 34.8%,91.6% 38.9%,93.8% 42.3%,97.3% 45.9%);
 
-  /* Type */
-  --font-brand: "Roboto Flex", "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-plain: "Roboto Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  /* Typography: Google Sans Flex everywhere + Google Sans Code for literal code */
+  --font-brand: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-plain: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, "Cascadia Code", Consolas, monospace;
 
   /* Motion: expressive spring approximations */
   --ease-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
@@ -47,9 +69,9 @@
   --dur-medium: 400ms;
   --dur-long: 600ms;
 
-  --elev-1: 0 1px 2px rgb(0 0 0 / 0.12), 0 1px 3px 1px rgb(0 0 0 / 0.08);
-  --elev-2: 0 1px 2px rgb(0 0 0 / 0.14), 0 2px 6px 2px rgb(0 0 0 / 0.1);
-  --elev-3: 0 4px 8px 3px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.18);
+  --elev-1: 0 1px 2px rgb(0 0 0 / 0.1), 0 1px 3px 1px rgb(0 0 0 / 0.06);
+  --elev-2: 0 2px 6px 2px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.08);
+  --elev-3: 0 8px 20px -4px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.12);
 
   --content-width: 72ch;
   --page-width: 1180px;
@@ -58,55 +80,83 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --md-primary: #d0bcfe;
-    --md-on-primary: #381e72;
-    --md-primary-container: #4f378b;
-    --md-on-primary-container: #eaddff;
-    --md-secondary: #ccc2dc;
-    --md-secondary-container: #4a4458;
-    --md-on-secondary-container: #e8def8;
-    --md-tertiary: #efb8c8;
-    --md-tertiary-container: #633b48;
-    --md-on-tertiary-container: #ffd8e4;
-    --md-surface: #141218;
-    --md-surface-dim: #141218;
-    --md-surface-container-lowest: #0f0d13;
-    --md-surface-container-low: #1d1b20;
-    --md-surface-container: #211f26;
-    --md-surface-container-high: #2b2930;
-    --md-surface-container-highest: #36343b;
-    --md-on-surface: #e6e0e9;
-    --md-on-surface-variant: #cac4d0;
-    --md-outline: #938f99;
-    --md-outline-variant: #49454f;
-    --md-inverse-surface: #e6e0e9;
-    --md-inverse-on-surface: #322f35;
+    --md-primary: #8ce0ad;
+    --md-on-primary: #003820;
+    --md-primary-container: #1c3d2b;
+    --md-on-primary-container: #b8f1cd;
+    --md-secondary: #bccbb8;
+    --md-secondary-container: #2c392b;
+    --md-on-secondary-container: #d8e7d3;
+    --md-tertiary: #ffb599;
+    --md-tertiary-container: #5c2711;
+    --md-on-tertiary-container: #ffdbcf;
+    --md-surface: #121614;
+    --md-surface-dim: #121614;
+    --md-surface-container-lowest: #0d100e;
+    --md-surface-container-low: #181d1a;
+    --md-surface-container: #1d231f;
+    --md-surface-container-high: #262d29;
+    --md-surface-container-highest: #313934;
+    --md-on-surface: #e4eae5;
+    --md-on-surface-variant: #bfc9c0;
+    --md-outline: #89938b;
+    --md-outline-variant: #3f4841;
+    --md-inverse-surface: #e4eae5;
+    --md-inverse-on-surface: #1d231f;
+
+    --bento-1-bg: #173324;
+    --bento-1-fg: #d5f5e1;
+    --bento-1-accent: #8ce0ad;
+    --bento-2-bg: #362912;
+    --bento-2-fg: #fce9c5;
+    --bento-2-accent: #ffd07b;
+    --bento-3-bg: #3b1e15;
+    --bento-3-fg: #fde2d8;
+    --bento-3-accent: #ffb599;
+    --bento-4-bg: #26213d;
+    --bento-4-fg: #ebe6ff;
+    --bento-4-accent: #c7bcff;
+    --font-grad: -25;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --md-primary: #d0bcfe;
-  --md-on-primary: #381e72;
-  --md-primary-container: #4f378b;
-  --md-on-primary-container: #eaddff;
-  --md-secondary: #ccc2dc;
-  --md-secondary-container: #4a4458;
-  --md-on-secondary-container: #e8def8;
-  --md-tertiary: #efb8c8;
-  --md-tertiary-container: #633b48;
-  --md-on-tertiary-container: #ffd8e4;
-  --md-surface: #141218;
-  --md-surface-dim: #141218;
-  --md-surface-container-lowest: #0f0d13;
-  --md-surface-container-low: #1d1b20;
-  --md-surface-container: #211f26;
-  --md-surface-container-high: #2b2930;
-  --md-surface-container-highest: #36343b;
-  --md-on-surface: #e6e0e9;
-  --md-on-surface-variant: #cac4d0;
-  --md-outline: #938f99;
-  --md-outline-variant: #49454f;
-  --md-inverse-surface: #e6e0e9;
-  --md-inverse-on-surface: #322f35;
+  --md-primary: #8ce0ad;
+  --md-on-primary: #003820;
+  --md-primary-container: #1c3d2b;
+  --md-on-primary-container: #b8f1cd;
+  --md-secondary: #bccbb8;
+  --md-secondary-container: #2c392b;
+  --md-on-secondary-container: #d8e7d3;
+  --md-tertiary: #ffb599;
+  --md-tertiary-container: #5c2711;
+  --md-on-tertiary-container: #ffdbcf;
+  --md-surface: #121614;
+  --md-surface-dim: #121614;
+  --md-surface-container-lowest: #0d100e;
+  --md-surface-container-low: #181d1a;
+  --md-surface-container: #1d231f;
+  --md-surface-container-high: #262d29;
+  --md-surface-container-highest: #313934;
+  --md-on-surface: #e4eae5;
+  --md-on-surface-variant: #bfc9c0;
+  --md-outline: #89938b;
+  --md-outline-variant: #3f4841;
+  --md-inverse-surface: #e4eae5;
+  --md-inverse-on-surface: #1d231f;
+
+  --bento-1-bg: #173324;
+  --bento-1-fg: #d5f5e1;
+  --bento-1-accent: #8ce0ad;
+  --bento-2-bg: #362912;
+  --bento-2-fg: #fce9c5;
+  --bento-2-accent: #ffd07b;
+  --bento-3-bg: #3b1e15;
+  --bento-3-fg: #fde2d8;
+  --bento-3-accent: #ffb599;
+  --bento-4-bg: #26213d;
+  --bento-4-fg: #ebe6ff;
+  --bento-4-accent: #c7bcff;
+  --font-grad: -25;
 }

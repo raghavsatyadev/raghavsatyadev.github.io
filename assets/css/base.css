@@ -10,7 +10,7 @@ body {
   font-family: var(--font-plain);
   font-size: 1.0625rem;
   line-height: 1.65;
-  font-variation-settings: "wdth" 100;
+  font-variation-settings: "opsz" 16, "wdth" 100, "ROND" 15, "GRAD" var(--font-grad);
   transition: background var(--dur-medium) var(--ease-effects), color var(--dur-medium) var(--ease-effects);
 }
 
@@ -27,9 +27,9 @@ h1, h2, h3, h4 {
   margin: 0 0 0.5em;
   letter-spacing: -0.01em;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 800; font-variation-settings: "wdth" 115; letter-spacing: -0.03em; }
-h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 750; font-variation-settings: "wdth" 110; }
-h3 { font-size: 1.35rem; font-weight: 700; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 750; font-variation-settings: "opsz" 120, "wdth" 110, "ROND" 70, "GRAD" var(--font-grad); letter-spacing: -0.028em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; font-variation-settings: "opsz" 72, "wdth" 106, "ROND" 60, "GRAD" var(--font-grad); letter-spacing: -0.02em; }
+h3 { font-size: 1.35rem; font-weight: 650; font-variation-settings: "opsz" 32, "wdth" 102, "ROND" 45, "GRAD" var(--font-grad); }
 p { margin: 0 0 1em; }
 
 code {
@@ -63,13 +63,14 @@ code {
   color: var(--md-on-surface); text-decoration: none;
 }
 .brand-mark {
-  width: 36px; height: 36px; display: grid; place-items: center;
+  width: 38px; height: 38px; display: grid; place-items: center;
   background: var(--md-primary); color: var(--md-on-primary);
-  border-radius: 12px 18px 12px 18px;
-  font-size: 0.95rem;
-  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial);
+  clip-path: var(--poly-cookie9);
+  font-size: 0.9rem; letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 24, "wdth" 105, "ROND" 80;
+  transition: transform var(--dur-medium) var(--ease-spatial);
 }
-.brand:hover .brand-mark { border-radius: 50%; transform: rotate(-12deg); }
+.brand:hover .brand-mark { transform: rotate(20deg) scale(1.06); }
 .nav { margin-left: auto; display: flex; gap: 0.25rem; align-items: center; min-width: 0; }
 .nav a { white-space: nowrap; }
 .nav .icon-btn { flex-shrink: 0; }

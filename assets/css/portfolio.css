@@ -1,7 +1,10 @@
 /* Portfolio-only layout: phone card media, experience grid, blog teaser, contact. */
-.card-media.phone-media { aspect-ratio: 4 / 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 1.25rem; background: var(--md-secondary-container); }
+.card-media.phone-media { aspect-ratio: 4 / 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 1.25rem; background: var(--bento-1-bg); }
+.card:nth-child(4n+2) .card-media.phone-media, .card:nth-child(4n+2) .card-media.watch-media { background: var(--bento-2-bg); }
+.card:nth-child(4n+3) .card-media.phone-media, .card:nth-child(4n+3) .card-media.watch-media { background: var(--bento-3-bg); }
+.card:nth-child(4n+4) .card-media.phone-media, .card:nth-child(4n+4) .card-media.watch-media { background: var(--bento-4-bg); }
 .card-media.phone-media img { width: 52%; height: auto; border-radius: 18px 18px 0 0; box-shadow: var(--elev-3); }
-.card-media.watch-media { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--md-secondary-container); }
+.card-media.watch-media { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--bento-3-bg); }
 .card-media.watch-media img { width: 52%; height: auto; border-radius: 50%; box-shadow: var(--elev-3); }
 .grid + .grid, .spotlight + .grid { margin-top: 1.25rem; }
 
@@ -23,9 +26,9 @@
   position: relative; overflow: hidden;
 }
 .contact-card::after {
-  content: ""; position: absolute; width: 260px; height: 260px; right: -70px; bottom: -90px;
-  background: var(--md-primary); opacity: 0.35; border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-  animation: morph 14s var(--ease-effects) infinite alternate;
+  content: ""; position: absolute; width: 280px; height: 280px; right: -70px; bottom: -90px;
+  background: var(--md-primary); opacity: 0.25; clip-path: var(--poly-cookie9);
+  animation: drift 60s linear infinite;
 }
 .contact-card h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
 .contact-card .btn-row { justify-content: center; position: relative; z-index: 1; }
