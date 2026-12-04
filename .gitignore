@@ -79,3 +79,9 @@ fabric.properties
 
 # Disposable reports, screenshots and scratch files
 /tmp/
+
+# Private agent rules and notes: never commit
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/.agents/
