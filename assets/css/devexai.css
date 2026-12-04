@@ -51,7 +51,7 @@
   content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
   background: var(--md-primary); color: var(--md-on-primary); font-size: 0.8rem; font-weight: 800;
 }
-.pipeline li.human::before { background: var(--md-tertiary); color: var(--md-on-primary); }
+.pipeline li.human::before { background: var(--md-tertiary); color: var(--md-on-tertiary); }
 .flagship .pipeline li { background: color-mix(in srgb, var(--md-surface) 60%, transparent); }
 
 /* Case study page */
@@ -62,7 +62,6 @@
 .stage-list li {
   counter-increment: stage; position: relative; background: var(--md-surface-container-low);
   border-radius: var(--shape-xl); padding: 1.25rem 1.25rem 1.25rem 4rem;
-  box-shadow: inset 0 0 0 1px var(--md-outline-variant);
   transition: border-radius var(--dur-medium) var(--ease-spatial), background var(--dur-short);
 }
 .stage-list li:hover { border-radius: var(--shape-lg) var(--shape-xxl); background: var(--md-surface-container); }

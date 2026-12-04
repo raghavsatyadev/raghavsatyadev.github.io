@@ -9,6 +9,7 @@
   --md-secondary-container: #dae6d5;
   --md-on-secondary-container: #141f13;
   --md-tertiary: #9c4422;
+  --md-on-tertiary: #ffffff;
   --md-tertiary-container: #ffdbcf;
   --md-on-tertiary-container: #370e00;
 
@@ -88,6 +89,7 @@
     --md-secondary-container: #2c392b;
     --md-on-secondary-container: #d8e7d3;
     --md-tertiary: #ffb599;
+    --md-on-tertiary: #5c1900;
     --md-tertiary-container: #5c2711;
     --md-on-tertiary-container: #ffdbcf;
     --md-surface: #121614;
@@ -130,6 +132,7 @@
   --md-secondary-container: #2c392b;
   --md-on-secondary-container: #d8e7d3;
   --md-tertiary: #ffb599;
+  --md-on-tertiary: #5c1900;
   --md-tertiary-container: #5c2711;
   --md-on-tertiary-container: #ffdbcf;
   --md-surface: #121614;
