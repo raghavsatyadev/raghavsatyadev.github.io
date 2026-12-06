@@ -3,6 +3,16 @@
   const root = document.documentElement;
   root.classList.add("js");
 
+  // Only links to other websites open in a new tab; page, #anchor, mailto: and tel: links stay put.
+  document.querySelectorAll("a[href]").forEach((a) => {
+    let url;
+    try { url = new URL(a.getAttribute("href").trim(), location.href); } catch (e) { return; }
+    if ((url.protocol === "http:" || url.protocol === "https:") && url.hostname !== location.hostname) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+  });
+
   const saved = localStorage.getItem("theme");
   if (saved === "light" || saved === "dark") root.dataset.theme = saved;
 
@@ -27,30 +37,42 @@
     if (!deferMeta) syncThemeMeta();
   };
 
-  // The new theme is uncovered by a circle that grows from the toggle (the same reveal as SCUS).
+  // The new theme is uncovered by a circle that grows from the toggle (the same reveal as SCUS); the
+  // circle itself is a CSS animation on ::view-transition-new(root) driven by --vt-x/--vt-y/--vt-r.
   // Browsers without View Transitions, and reduced motion, swap at once.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let activeVt = null;
-  let activeAnim = null;
   let fallbackTimer = 0;
+
+  const endSwitch = () => {
+    activeVt = null;
+    clearTimeout(fallbackTimer);
+    root.classList.remove("theme-switching");
+    ["--vt-x", "--vt-y", "--vt-r"].forEach((v) => root.style.removeProperty(v));
+    syncThemeMeta();
+  };
 
   const switchTheme = (next, x, y) => {
     clearTimeout(fallbackTimer);
-    if (activeAnim) {
-      try { activeAnim.cancel(); } catch (e) {}
-      activeAnim = null;
-    }
     if (activeVt) {
       try { activeVt.skipTransition(); } catch (e) {}
       activeVt = null;
     }
 
-    if (!document.startViewTransition) {
+    if (!document.startViewTransition || reducedMotion.matches) {
       root.classList.remove("theme-switching");
       applyTheme(next, false);
       return;
     }
 
+    const viewH = Math.max(innerHeight, document.documentElement.clientHeight);
+    const viewW = Math.max(innerWidth, document.documentElement.clientWidth);
+    const radius = Math.hypot(Math.max(x, viewW - x), Math.max(y, viewH - y));
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-r", `${Math.ceil(radius)}px`);
     root.classList.add("theme-switching");
+
     // A transition that never starts (hidden tab) must not leave the toggle dead.
     let applied = false;
     const apply = () => {
@@ -64,35 +86,14 @@
     fallbackTimer = setTimeout(() => {
       if (!applied && activeVt === vt) {
         apply();
-        syncThemeMeta();
-        root.classList.remove("theme-switching");
-        activeVt = null;
+        endSwitch();
       }
     }, 1000);
 
-    const viewH = Math.max(innerHeight, document.documentElement.clientHeight, screen.height || 0);
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, viewH - y));
-    vt.ready
-      .then(() => {
-        if (activeVt !== vt) return;
-        activeAnim = root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 520, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" },
-        );
-        return activeAnim.finished;
-      })
-      .catch(() => {});
-
-    vt.finished
-      .catch(() => {})
-      .then(() => {
-        if (activeVt !== vt) return;
-        activeVt = null;
-        activeAnim = null;
-        clearTimeout(fallbackTimer);
-        root.classList.remove("theme-switching");
-        syncThemeMeta();
-      });
+    vt.finished.catch(() => {}).then(() => {
+      // A newer switch owns the class and variables now.
+      if (activeVt === vt) endSwitch();
+    });
   };
 
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
@@ -108,7 +109,7 @@
     });
   });
 
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = reducedMotion.matches;
   if (!("IntersectionObserver" in window)) {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     return;
@@ -129,14 +130,6 @@
     });
   }, { threshold: 0.25 });
   document.querySelectorAll("video[data-autoplay]").forEach((v) => player.observe(v));
-
-  // Open all page and external links in a new tab (keep same-page #anchors and mailto: in place).
-  document.querySelectorAll("a[href]").forEach((a) => {
-    const href = (a.getAttribute("href") || "").trim();
-    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-  });
 })();
 
 // Download buttons marked data-release="owner/repo" follow the newest GitHub release: the label
