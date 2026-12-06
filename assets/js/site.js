@@ -19,17 +19,47 @@
   };
   syncThemeMeta();
 
+  const syncs = [];
+  const applyTheme = (next) => {
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    syncs.forEach((sync) => sync());
+  };
+
+  // The new theme is uncovered by a circle that grows from the toggle (the same reveal as SCUS).
+  // Browsers without View Transitions, and reduced motion, swap at once.
+  const switchTheme = (next, x, y) => {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme(next);
+      return;
+    }
+    root.classList.add("theme-switching");
+    // A transition that never starts (hidden tab) must not leave the toggle dead.
+    let applied = false;
+    const apply = () => { applied = true; applyTheme(next); };
+    setTimeout(() => { if (!applied) { apply(); root.classList.remove("theme-switching"); } }, 1000);
+    const vt = document.startViewTransition(apply);
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready
+      .then(() => root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 520, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+      ).finished)
+      .catch(() => {})
+      .then(() => root.classList.remove("theme-switching"));
+  };
+
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
     const sync = () => {
       btn.innerHTML = isDark() ? sunSvg : moonSvg;
       btn.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme");
       syncThemeMeta();
     };
+    syncs.push(sync);
     sync();
     btn.addEventListener("click", () => {
-      root.dataset.theme = isDark() ? "light" : "dark";
-      localStorage.setItem("theme", root.dataset.theme);
-      sync();
+      const r = btn.getBoundingClientRect();
+      switchTheme(isDark() ? "light" : "dark", r.left + r.width / 2, r.top + r.height / 2);
     });
   });
 

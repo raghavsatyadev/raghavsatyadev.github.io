@@ -14,6 +14,10 @@ body {
   transition: background var(--dur-medium) var(--ease-effects), color var(--dur-medium) var(--ease-effects);
 }
 
+/* Light/dark switch (site.js): the new theme is the only layer that moves, clipped to a circle. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+
 img, video { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--md-primary); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
