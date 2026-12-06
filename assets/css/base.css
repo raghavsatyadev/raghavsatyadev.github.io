@@ -20,9 +20,12 @@ body {
 
 img, video { max-width: 100%; height: auto; display: block; }
 
+a, button, [role="button"], summary { -webkit-tap-highlight-color: transparent; }
+
 a { color: var(--md-primary); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 a:hover { text-decoration-thickness: 3px; }
 
+:focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 3px solid var(--md-primary); outline-offset: 3px; border-radius: var(--shape-sm); }
 
 h1, h2, h3, h4 {
@@ -91,9 +94,12 @@ code {
   border-radius: 20px;
   background: transparent; color: var(--md-on-surface-variant);
   display: grid; place-items: center; font-size: 1.2rem;
+  -webkit-tap-highlight-color: transparent;
   transition: background var(--dur-short), border-radius var(--dur-medium) var(--ease-spatial);
 }
-.icon-btn:hover { background: var(--md-surface-container-high); border-radius: var(--shape-md); }
+@media (hover: hover) {
+  .icon-btn:hover { background: var(--md-surface-container-high); border-radius: var(--shape-md); }
+}
 
 /* Footer */
 .site-footer {
