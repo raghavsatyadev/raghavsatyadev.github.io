@@ -147,7 +147,7 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }

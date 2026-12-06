@@ -44,7 +44,7 @@
       activeVt = null;
     }
 
-    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!document.startViewTransition) {
       root.classList.remove("theme-switching");
       applyTheme(next, false);
       return;
@@ -129,6 +129,14 @@
     });
   }, { threshold: 0.25 });
   document.querySelectorAll("video[data-autoplay]").forEach((v) => player.observe(v));
+
+  // Open all page and external links in a new tab (keep same-page #anchors and mailto: in place).
+  document.querySelectorAll("a[href]").forEach((a) => {
+    const href = (a.getAttribute("href") || "").trim();
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
 })();
 
 // Download buttons marked data-release="owner/repo" follow the newest GitHub release: the label
