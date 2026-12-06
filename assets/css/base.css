@@ -156,9 +156,9 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  *:not(.shape), *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .flagship::before, .flagship::after { animation: drift 65s linear infinite !important; }
+  .flagship::after { animation-direction: reverse !important; }
   .js .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
-  ::view-transition-group(root), ::view-transition-image-pair(root),
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; clip-path: none; }
 }

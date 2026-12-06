@@ -59,7 +59,7 @@
       activeVt = null;
     }
 
-    if (!document.startViewTransition || reducedMotion.matches) {
+    if (!document.startViewTransition) {
       root.classList.remove("theme-switching");
       applyTheme(next, false);
       return;
