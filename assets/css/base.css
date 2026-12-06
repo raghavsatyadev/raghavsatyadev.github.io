@@ -15,7 +15,18 @@ body {
 }
 
 /* Light/dark switch (site.js): the new theme is the only layer that moves, clipped to a circle. */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(root), ::view-transition-image-pair(root),
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) {
+  mix-blend-mode: normal;
+  height: 100%;
+  width: 100%;
+  object-fit: none;
+  object-position: top left;
+  overflow: clip;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
 .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
 
 img, video { max-width: 100%; height: auto; display: block; }

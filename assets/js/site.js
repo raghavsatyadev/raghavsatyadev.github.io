@@ -20,40 +20,85 @@
   syncThemeMeta();
 
   const syncs = [];
-  const applyTheme = (next) => {
+  const applyTheme = (next, deferMeta) => {
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
     syncs.forEach((sync) => sync());
+    if (!deferMeta) syncThemeMeta();
   };
 
   // The new theme is uncovered by a circle that grows from the toggle (the same reveal as SCUS).
   // Browsers without View Transitions, and reduced motion, swap at once.
+  let activeVt = null;
+  let activeAnim = null;
+  let fallbackTimer = 0;
+
   const switchTheme = (next, x, y) => {
+    clearTimeout(fallbackTimer);
+    if (activeAnim) {
+      try { activeAnim.cancel(); } catch (e) {}
+      activeAnim = null;
+    }
+    if (activeVt) {
+      try { activeVt.skipTransition(); } catch (e) {}
+      activeVt = null;
+    }
+
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      applyTheme(next);
+      root.classList.remove("theme-switching");
+      applyTheme(next, false);
       return;
     }
+
     root.classList.add("theme-switching");
     // A transition that never starts (hidden tab) must not leave the toggle dead.
     let applied = false;
-    const apply = () => { applied = true; applyTheme(next); };
-    setTimeout(() => { if (!applied) { apply(); root.classList.remove("theme-switching"); } }, 1000);
+    const apply = () => {
+      if (applied) return;
+      applied = true;
+      clearTimeout(fallbackTimer);
+      applyTheme(next, true);
+    };
     const vt = document.startViewTransition(apply);
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    activeVt = vt;
+    fallbackTimer = setTimeout(() => {
+      if (!applied && activeVt === vt) {
+        apply();
+        syncThemeMeta();
+        root.classList.remove("theme-switching");
+        activeVt = null;
+      }
+    }, 1000);
+
+    const viewH = Math.max(innerHeight, document.documentElement.clientHeight, screen.height || 0);
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, viewH - y));
     vt.ready
-      .then(() => root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 520, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
-      ).finished)
+      .then(() => {
+        if (activeVt !== vt) return;
+        activeAnim = root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 520, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "both", pseudoElement: "::view-transition-new(root)" },
+        );
+        return activeAnim.finished;
+      })
+      .catch(() => {});
+
+    vt.finished
       .catch(() => {})
-      .then(() => root.classList.remove("theme-switching"));
+      .then(() => {
+        if (activeVt !== vt) return;
+        activeVt = null;
+        activeAnim = null;
+        clearTimeout(fallbackTimer);
+        root.classList.remove("theme-switching");
+        syncThemeMeta();
+      });
   };
 
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
     const sync = () => {
       btn.innerHTML = isDark() ? sunSvg : moonSvg;
       btn.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme");
-      syncThemeMeta();
     };
     syncs.push(sync);
     sync();
