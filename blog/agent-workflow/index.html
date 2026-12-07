@@ -67,18 +67,30 @@
       <div class="post-meta">
         <span>Raghav Satyadev</span><span class="dot"></span>
         <time datetime="2026-12-07">7 December 2026</time><span class="dot"></span>
-        <span>7 min read</span>
+        <span>14 min read</span>
       </div>
     </header>
 
     <div class="post-layout">
       <div class="prose">
         <p>I code with two AI agents: Claude Code and Antigravity, Google's Gemini-based agent. Each has its own folders for skills, rules, hooks and plugins, and each has its own usage limits. <strong><a href="https://github.com/raghavsatyadev/agent-workflow">agent-workflow</a></strong> is the repo I built so they can share one setup, hand work to each other and tell me how much quota is left.</p>
-        <p>This post walks through how the whole thing fits together.</p>
+        <p>This post is a field guide to everything in the repo: the six global skills, the Android and Compose Multiplatform kit, the shared rules, the plugin and hooks, the scripts and the one piece of third-party code.</p>
         <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>This is my personal setup, published as is. The screenshots show my settings, which differ from the shipped defaults in places. Dollar and token figures in the console are estimates.</p></div>
 
         <hr>
         <h2 id="one-repo">One repo, linked everywhere</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Folder</th><th scope="col">What is inside</th><th scope="col">Who gets it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>skills/global/</code></th><td>cross-delegate, local-model, headless-emulator, ui-design-taste, readme-craft, ats</td><td>Every project</td></tr>
+            <tr><th scope="row"><code>skills/android/</code></th><td>Five Android and Compose Multiplatform skills</td><td>Projects I link</td></tr>
+            <tr><th scope="row"><code>config/</code></th><td>Global rules, Claude Code settings, global git ignore</td><td>Every project</td></tr>
+            <tr><th scope="row"><code>rules/android/</code></th><td>Six Android rule files</td><td>Projects I link</td></tr>
+            <tr><th scope="row"><code>plugins/agent-workflow/</code></th><td>plan-keeper, token-saver and quota hooks, slash commands</td><td>Claude Code and Antigravity</td></tr>
+            <tr><th scope="row"><code>scripts/</code></th><td>Project linker, worktree hook, installer helpers</td><td>Run by me or the installer</td></tr>
+            <tr><th scope="row"><code>third-party/</code></th><td>A prompt-cache meter</td><td>Claude Code</td></tr>
+          </tbody>
+        </table></div>
         <p>Copying a skill from one agent's folder to another works once. After the first edit you have two versions, and you only find out when one agent behaves differently. So the repo is the only place I edit.</p>
         <p><code>install.sh</code> runs on Windows, macOS and Linux and links the repo into the places each agent looks:</p>
         <ul>
@@ -119,15 +131,139 @@ bash scripts/link-project.sh &lt;project-dir&gt; --replace  # swap old copies fo
           <li><strong><code>lm-rank</code></strong> picks the few search hits worth opening.</li>
           <li><strong><code>lm-diffcheck</code></strong> runs a project's own rules over a branch before review.</li>
         </ul>
-        <p>The <strong>token-saver</strong> hooks add output compression in Claude Code. Command output over 8 KB is cut to about 6 KB before the agent reads it, and the full text is saved to a file in case it is needed. <code>/tool-savings</code> reports what this saved. The model itself is not stored in the repo, so you pull or build it with Ollama.</p>
+        <p><code>lm-savings</code> prints what the local model saved, and <code>lm-backend</code> can switch the commands to TypeSafe's paid hosted model, Jev. The default is local and free, and the hooks never use the paid one.</p>
+        <h3 id="token-saver">token-saver hooks</h3>
+        <p>Written instructions alone don't stop an agent from dumping a whole log into its context. A refused call does. These hooks ship in the unified plugin:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Hook</th><th scope="col">What it does</th><th scope="col">Runs in</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>lm-on</code> / <code>lm-off</code></th><td>Starts Ollama and warms the model when a session starts; unloads it when a Claude Code session ends. Elsewhere Ollama unloads it after 10 idle minutes.</td><td>Both (<code>lm-off</code> hook: Claude Code)</td></tr>
+            <tr><th scope="row"><code>lm-gate</code></th><td>Cuts command output over 8 KB to about 6 KB. For build and test runs over 200 lines it shows a pass summary or the error lines. The full text is saved to a file.</td><td>Claude Code</td></tr>
+            <tr><th scope="row"><code>lm-loop</code></th><td>After the same command fails the same way three times with nothing changed, it warns and blocks the next identical run once.</td><td>Both</td></tr>
+            <tr><th scope="row"><code>tool-guard</code></th><td>Refuses raw log dumps and names the better command. After repeated text searches it points to <code>jgl</code> or <code>lm-rank</code>.</td><td>Both</td></tr>
+          </tbody>
+        </table></div>
+        <p>Smaller hooks in Claude Code rate how hard a request is, warn when a session gets long and run <code>lm-diffcheck</code> before a code review. <code>/tool-savings</code> reports the totals. The model is not stored in the repo, so you pull or build it with Ollama.</p>
         <figure class="figure">
           <div class="desktop"><a href="/assets/media/agent-workflow/console-settings.png"><img src="/assets/media/agent-workflow/console-settings.png" width="1360" height="900" loading="lazy" alt="Agent Workflow Settings tab with workflow and review switches, quota thresholds and the local decision model set to nimble on Ollama"></a></div>
           <figcaption>The Settings tab: review switches, quota thresholds and the local decision model.</figcaption>
         </figure>
 
+        <hr>
+        <h2 id="headless-emulator">Android emulators without a window</h2>
+        <p>The <code>headless-emulator</code> skill gives agents one script, <code>emu</code>, so an emulator runs with no window, no audio and no boot animation. It needs the SDK's <code>emulator</code> and <code>adb</code> on your PATH, plus Node for the browser view.</p>
+        <pre><code>emu up Pixel_10_Pro            # start or resume, prints the serial
+emu shot emulator-5554 a.png   # screenshot for the agent to read
+emu web emulator-5554 8790     # watch and drive it from a browser tab
+emu adb emulator-5554 shell input keyevent 20
+emu idle 5 30                  # pause after 5 idle minutes, stop after 30
+emu down emulator-5554         # stop and save a snapshot</code></pre>
+        <p>In the browser tab a click is a tap, a drag is a swipe, arrows and Enter act as a D-pad and Esc goes back. After <code>emu down</code>, the next <code>emu up</code> restores the snapshot in about 2 seconds, against about 17 for a cold boot. On my Windows PC with a Google TV API 34 image:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">State</th><th scope="col">CPU</th><th scope="col">RAM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Running, idle</th><td>about 9% of one core</td><td>about 2.8 GB</td></tr>
+            <tr><th scope="row">Paused</th><td>about 0.6% of one core</td><td>about 2.8 GB, still held</td></tr>
+            <tr><th scope="row">Stopped</th><td>0</td><td>0</td></tr>
+          </tbody>
+        </table></div>
+        <p>When the <a href="https://github.com/raghavsatyadev/AndroidWorld">AndroidWorld</a> MCP server is running, agents use it to read the screen and tap, and keep <code>emu</code> for starting and stopping.</p>
+
+        <hr>
+        <h2 id="design-skills">Skills for design, READMEs and resumes</h2>
+        <h3 id="ui-design-taste">ui-design-taste</h3>
+        <p>Rules an agent reads before it styles a mobile, desktop or web screen:</p>
+        <ul>
+          <li>write a five-line design brief first: subject and mood, surfaces, accents, type and one or two signature visuals;</li>
+          <li>colour in OKLCH, about 90% calm background and 10% vivid accent, with contrast of at least 4.5:1 for body text;</li>
+          <li>Google Sans Flex everywhere, with hierarchy from its variable axes, and tabular numbers where figures change;</li>
+          <li>anti-slop bans: stacks of identical cards, cards inside cards, a shadow plus a border, placeholder artwork;</li>
+          <li>a critique of real renders in dark, light, 1.5x font scale and wide layouts before calling it done.</li>
+        </ul>
+        <p>Four reference files cover colour, type and shape; layout, motion and accessibility; AI and conversation design; and design process. I built them, together with the Compose lessons file below, from 233 articles in the <a href="https://design.google/library">Google Design Library</a>, with sources cited beside the rules.</p>
+
+        <h3 id="readme-craft">readme-craft</h3>
+        <ul>
+          <li>plain-English structure, with one template for consumer apps and one for developer tools;</li>
+          <li>a list of banned AI words and punctuation, checked with a short Python script;</li>
+          <li>screenshot grid math: in a mixed row, each image's width is proportional to its width divided by its height, so they render equally tall; size with <code>width</code> only;</li>
+          <li>a visual gate: check the real pixel size of every image and look at the rendered page.</li>
+        </ul>
+
+        <h3 id="ats">ats</h3>
+        <p>A Python script scores a resume from 0 to 100, so the same file and job description give the same number: parseability 20, keyword match 45, content quality 20 and format 15. It lists missing keywords and ranks fixes by points gained.</p>
+        <p>Ask for a recruiter review and it adds a 6-second screen, a SHORTLISTED or NOT SHORTLISTED verdict and exact before and after rewrites. It is told never to invent metrics, and my resume path and preferences stay in a private file outside the repo. Without a job description it falls back to a Senior Android keyword list, which is less reliable.</p>
+
+        <hr>
+        <h2 id="android-kit">The Android and Compose Multiplatform kit</h2>
+        <p>Five skills that are linked only into Android and CMP projects. Each project keeps its package name, module and build variant in an <code>agent-kit.env</code> file, so the skills stay generic.</p>
+        <h3 id="cmp-best-practices">cmp-best-practices</h3>
+        <ul>
+          <li><strong>Libraries:</strong> search <a href="https://klibs.io/">klibs.io</a> first, pick one that supports every target, and ask before adding it.</li>
+          <li><strong>Navigation 3 back:</strong> give <code>NavDisplay</code> the same single <code>backEventState</code> that <code>NavigationBackHandler</code> uses, and one transform for pop and predictive pop. Then edge swipe, back key and in-app back animate alike.</li>
+          <li><strong>Side-by-side builds:</strong> <code>DevDebug</code> gets a <code>.debug</code> ID and a <code>[D]</code> name suffix, so it installs next to <code>ProdRelease</code>. Desktop builds split the same way.</li>
+          <li><strong>Previews:</strong> every screen has a stateless composable with <code>@Preview</code> functions directly below it, in the same file.</li>
+        </ul>
+        <h3 id="material3-expressive">material3-expressive</h3>
+        <p>The Material 3 Expressive system for shape, motion and colour: <code>MotionScheme.expressive()</code>, springs that may bounce for containers but never overshoot a data value, 24 dp cards and a calm surface palette. The cited <code>material-library-lessons.md</code> reference covers theming, dark theme, components and haptics.</p>
+        <h3 id="android-device-test">android-device-test</h3>
+        <p>Testing on a phone with AndroidWorld, Maestro or Mobly flows, ARTEMIS or plain ADB. The scripts that earn their keep:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Script</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>miui-install.sh</code></th><td>Taps Install on the MIUI USB install prompt. It updates in place, never uninstalls, never retries and stops if the phone is locked.</td></tr>
+            <tr><th scope="row"><code>release-smoke.sh</code></th><td>The first-screen gate: installs an APK, launches it, scrolls once and fails on a crash or a dead process. After dependency or plugin changes it is run on both debug and release builds.</td></tr>
+            <tr><th scope="row"><code>uiquery.py</code></th><td>Finds elements in a UI dump by text, ID or description and returns their centre points.</td></tr>
+            <tr><th scope="row"><code>ui_agent.py</code></th><td>Faster UI dumps and Unicode typing through the AndroidWorld helper, when it is available.</td></tr>
+            <tr><th scope="row"><code>dev.sh</code></th><td>Install, launch, screenshot, tap, logcat and app files in one command line tool.</td></tr>
+          </tbody>
+        </table></div>
+        <h3 id="compose-screenshot-test">compose-screenshot-test</h3>
+        <p>Renders one <code>@Preview</code> to a PNG with the Android CLI (Android Studio must be open), or runs Compose Preview Screenshot Testing. <code>update&lt;Variant&gt;ScreenshotTest</code> records goldens and <code>validate&lt;Variant&gt;ScreenshotTest</code> compares against them. Goldens are committed with the code.</p>
+        <h3 id="hotswan">hotswan</h3>
+        <p><a href="https://github.com/skydoves/compose-hotswan">Compose HotSwan</a> pushes Kotlin edits into a running debug app with <code>hotswan reload --json</code>. Back stack, scroll position and <code>remember</code> state survive, and the reply includes before and after images. It never runs on release builds, so the smoke test still applies.</p>
+
+        <hr>
+        <h2 id="rules">Shared rules and guardrails</h2>
+        <p><code>config/global-rules.md</code> applies to both agents in every project. The ones that change behaviour most:</p>
+        <ul>
+          <li>source files stay at or under 500 lines;</li>
+          <li>no new unit tests unless I ask; verify with screenshot tests and end-to-end runs;</li>
+          <li>reports, screenshots and scratch scripts go in a gitignored <code>tmp/</code> folder;</li>
+          <li>plans, decisions and project rules live in <code>.agents/</code>, where every agent can see them;</li>
+          <li>check open-source projects before building something new, and klibs.io first for Kotlin Multiplatform libraries;</li>
+          <li>keep builds quiet, read line ranges instead of whole files, and never extract OAuth tokens.</li>
+        </ul>
+        <p>One Gradle build at a time is not in that file: the <code>hotswan</code> skill says it, and the parallel-agents rule below caps memory when several builds must run. The Android rules are linked per project:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Rule</th><th scope="col">When it applies</th><th scope="col">What it says</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>build-and-format.md</code></th><td>Always</td><td>Format edited Kotlin and compile before calling the task done.</td></tr>
+            <tr><th scope="row"><code>branch-pr-policy.md</code></th><td>Always</td><td>Follow the project's <code>GIT_FLOW</code> (direct, PR or local). No force-push, no merging PRs.</td></tr>
+            <tr><th scope="row"><code>android-ui-automation.md</code></th><td>Device work</td><td>Use AndroidWorld MCP instead of raw ADB when it is available.</td></tr>
+            <tr><th scope="row"><code>android-cli-skills.md</code></th><td>Specialist tasks</td><td>A catalog of official Android skills, read only when a task needs one.</td></tr>
+            <tr><th scope="row"><code>artemis-mobile-testing.md</code></th><td>ARTEMIS runs</td><td>Keep ARTEMIS for dynamic flows; save stable paths as Maestro flows.</td></tr>
+            <tr><th scope="row"><code>parallel-agents.md</code></th><td>When I ask</td><td>Pin the base commit, cap Gradle memory, one device per agent.</td></tr>
+          </tbody>
+        </table></div>
+
+        <hr>
+        <h2 id="plugin">One plugin, shared hooks</h2>
+        <p><code>plugins/agent-workflow/</code> is a single plugin for both agents. It bundles the settings console command, the token-saver hooks above and plan-keeper.</p>
         <h3 id="plan-keeper">plan-keeper: write it down before quota runs out</h3>
-        <p><strong>plan-keeper</strong> keeps the state of the work in <code>.agents/PLAN.md</code>, with open questions in <code>DECISIONS.md</code> and finished items in <code>HISTORY.md</code>. Both agents read the same files, and the plan is loaded again when a new session starts.</p>
-        <p>It also watches Claude's 5-hour limit. At 90% used it tells the session to write a handoff into the plan and wind down. At 95% it tells it to update that handoff and stop. A new session, from either agent, can pick up from there.</p>
+        <p><strong>plan-keeper</strong> keeps the state of the work in <code>.agents/PLAN.md</code>, with open questions in <code>DECISIONS.md</code> and finished items in <code>HISTORY.md</code>. Both agents read the same files.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">When</th><th scope="col">Hook</th><th scope="col">What happens</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Session starts</th><td><code>SessionStart</code></td><td>Loads the plan and any unanswered decisions.</td></tr>
+            <tr><th scope="row">You send a prompt</th><td><code>UserPromptSubmit</code> (Claude Code), <code>PreInvocation</code> (Antigravity)</td><td>Reminds the agent to plan multi-step work and notes the state of git.</td></tr>
+            <tr><th scope="row">After a tool call</th><td><code>PostToolUse</code> (Claude Code)</td><td>Checks the 5-hour quota.</td></tr>
+            <tr><th scope="row">The agent stops</th><td><code>Stop</code></td><td>If files changed and the plan did not, asks once for an update. In Claude Code it also saves unanswered questions.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Slash commands show or update the plan, compact it, import old TODO files and walk through pending decisions.</p>
+        <p>The quota hook watches Claude's 5-hour limit. At 90% used it tells the session to write a handoff into the plan and wind down. At 95% it tells it to update that handoff and stop. A new session, from either agent, can pick up from there.</p>
+        <p>The numbers come from <code>quota-statusline.ps1</code> or <code>.sh</code>. In a desktop session with no status line, the hook asks the session to call the app's own usage tool. There is no OAuth fallback: an earlier version could read the Claude OAuth token from the credentials file, and I removed it. The quota scripts extract no tokens.</p>
 
         <hr>
         <h2 id="quota">Quota pacing and savings</h2>
@@ -153,6 +289,19 @@ bash scripts/link-project.sh &lt;project-dir&gt; --replace  # swap old copies fo
         <pre><code>node ~/.agent-workflow/server.mjs --open</code></pre>
         <p>It listens on <code>0.0.0.0:47831</code> and has a mobile layout, so I can check quota from my phone. It rejects clients outside this PC and private network ranges (RFC1918 and link-local), and checks the Host header to block DNS rebinding.</p>
         <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>There is no password. Anyone on the same network can open the console and change settings. On a network you don't trust, set <code>CROSS_DELEGATE_HOST=127.0.0.1</code> to keep it to your PC.</p></div>
+
+        <hr>
+        <h2 id="scripts">Scripts and third-party code</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Piece</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>install.sh</code></th><td>Links global skills, rules and the plugin with native symlinks. <code>--no-tools</code> skips the tool launchers and the agent-workflow plugin install; <code>--config</code> also replaces differing global instruction files, keeping a backup.</td></tr>
+            <tr><th scope="row"><code>scripts/link-project.sh</code></th><td>Links the Android kit into one project, prunes dead links, keeps a gitignore block and can check without changing anything.</td></tr>
+            <tr><th scope="row"><code>scripts/install-worktree-hook.sh</code></th><td>Adds a <code>post-checkout</code> hook, so a new git worktree gets symlinks to the private rules and agent folders. <code>PLAN.md</code> and the plan archive are left out.</td></tr>
+            <tr><th scope="row"><code>scripts/lib.sh</code>, <code>shim.sh</code></th><td>Installer helpers: links, backups, settings merge and one-line launchers.</td></tr>
+            <tr><th scope="row"><code>third-party/prompt-cache-control</code></th><td>A Claude Code prompt-cache meter from <a href="https://github.com/davila7/claude-code-templates">davila7/claude-code-templates</a> (MIT). It counts down to cache expiry and suggests <code>/compact</code> or <code>/clear</code>.</td></tr>
+          </tbody>
+        </table></div>
 
         <hr>
         <h2 id="install">Install it after a security review</h2>
@@ -208,9 +357,15 @@ bash install.sh</code></pre>
           <li><a href="#one-repo">One repo, linked</a></li>
           <li><a href="#cross-delegate">Plan, implement, review</a></li>
           <li><a href="#local-model">Local model</a></li>
-          <li><a href="#plan-keeper">plan-keeper</a></li>
+          <li><a href="#token-saver">token-saver hooks</a></li>
+          <li><a href="#headless-emulator">Headless emulators</a></li>
+          <li><a href="#design-skills">Design, README, resume</a></li>
+          <li><a href="#android-kit">Android and CMP kit</a></li>
+          <li><a href="#rules">Rules and guardrails</a></li>
+          <li><a href="#plugin">Plugin and plan-keeper</a></li>
           <li><a href="#quota">Quota and savings</a></li>
           <li><a href="#lan">Phone access</a></li>
+          <li><a href="#scripts">Scripts, third-party</a></li>
           <li><a href="#install">Safe install</a></li>
         </ol>
       </aside>
