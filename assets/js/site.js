@@ -48,7 +48,8 @@
     activeVt = null;
     clearTimeout(fallbackTimer);
     root.classList.remove("theme-switching");
-    ["--vt-x", "--vt-y", "--vt-r"].forEach((v) => root.style.removeProperty(v));
+    const st = document.getElementById("vt-origin");
+    if (st) st.remove();
     syncThemeMeta();
   };
 
@@ -67,10 +68,16 @@
 
     const viewH = Math.max(innerHeight, document.documentElement.clientHeight);
     const viewW = Math.max(innerWidth, document.documentElement.clientWidth);
-    const radius = Math.hypot(Math.max(x, viewW - x), Math.max(y, viewH - y));
-    root.style.setProperty("--vt-x", `${x}px`);
-    root.style.setProperty("--vt-y", `${y}px`);
-    root.style.setProperty("--vt-r", `${Math.ceil(radius)}px`);
+    const radius = Math.ceil(Math.hypot(Math.max(x, viewW - x), Math.max(y, viewH - y)));
+    const cx = Math.round(x);
+    const cy = Math.round(y);
+    let st = document.getElementById("vt-origin");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "vt-origin";
+      document.head.appendChild(st);
+    }
+    st.textContent = `@keyframes theme-reveal{from{clip-path:circle(0px at ${cx}px ${cy}px)}to{clip-path:circle(${radius}px at ${cx}px ${cy}px)}}::view-transition-new(root){clip-path:circle(0px at ${cx}px ${cy}px);animation:theme-reveal 520ms cubic-bezier(0.4,0,0.2,1) both}`;
     root.classList.add("theme-switching");
 
     // A transition that never starts (hidden tab) must not leave the toggle dead.
