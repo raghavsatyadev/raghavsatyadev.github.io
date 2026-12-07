@@ -5,11 +5,22 @@
   <link href="https://raghavsatyadev.github.io/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://raghavsatyadev.github.io/blog/" rel="alternate" type="text/html"/>
   <id>https://raghavsatyadev.github.io/blog/</id>
-  <updated>2026-10-22T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <author>
     <name>Raghav Satyadev</name>
     <uri>https://raghavsatyadev.github.io/</uri>
   </author>
+  <entry>
+    <title>Agent Workflow: One Setup for Claude Code and Antigravity</title>
+    <link href="https://raghavsatyadev.github.io/blog/agent-workflow/" rel="alternate" type="text/html"/>
+    <id>https://raghavsatyadev.github.io/blog/agent-workflow/</id>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>How agent-workflow shares one setup across Claude Code and Antigravity, delegates work between them, uses a local model to save quota and tracks what is left.</summary>
+    <category term="Claude Code"/>
+    <category term="Antigravity"/>
+    <category term="Developer tools"/>
+  </entry>
   <entry>
     <title>Two Months, 11 Projects, ~320 Commits: What I Built with Claude Code</title>
     <link href="https://raghavsatyadev.github.io/blog/two-months-with-claude-code/" rel="alternate" type="text/html"/>
