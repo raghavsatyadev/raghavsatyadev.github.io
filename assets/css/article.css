@@ -1,7 +1,7 @@
 /* Long-form blog article layout and prose styles. */
 .post-hero { padding: clamp(2.5rem, 7vw, 5rem) 0 1.5rem; position: relative; overflow: clip; }
 .post-hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.8rem); max-width: 20ch; }
-.post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; color: var(--md-on-surface-variant); font-size: 0.95rem; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; color: var(--md-on-surface-variant); font-size: 0.95rem; font-variant-numeric: lining-nums tabular-nums; }
 .post-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--md-outline); }
 .breadcrumb { font-size: 0.9rem; margin-bottom: 1.5rem; }
 .breadcrumb a { text-decoration: none; font-weight: 600; }
@@ -28,6 +28,7 @@
 .prose h3 .count {
   font: 700 0.8rem var(--font-plain); padding: 0.2rem 0.6rem; border-radius: var(--shape-full);
   background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .prose ul { padding-left: 1.3rem; }
 .prose pre { background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); border-radius: var(--shape-md, 12px); padding: 1rem 1.2rem; overflow-x: auto; margin: 0 0 1.2em; font: 0.85rem/1.6 var(--font-mono); }

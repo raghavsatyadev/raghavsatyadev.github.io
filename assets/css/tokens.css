@@ -163,3 +163,13 @@
   --bento-4-accent: #c7bcff;
   --font-grad: -25;
 }
+
+/* More contrast (OS setting), both themes: secondary ink and borders move up to full ink.
+   :root:root ties the theme selectors above and wins by order. */
+@media (prefers-contrast: more) {
+  :root:root {
+    --md-on-surface-variant: var(--md-on-surface);
+    --md-outline: var(--md-on-surface);
+    --md-outline-variant: color-mix(in srgb, var(--md-on-surface) 70%, var(--md-surface));
+  }
+}

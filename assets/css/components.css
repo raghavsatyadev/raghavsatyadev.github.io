@@ -69,8 +69,8 @@
 .stat:hover { border-radius: var(--shape-xl); transform: translateY(-2px); }
 .stat b {
   display: block; font: 750 2.3rem/1.08 var(--font-brand); color: var(--bento-1-accent);
-  font-variant-numeric: tabular-nums;
-  font-variation-settings: "opsz" 96, "wdth" 108, "ROND" 75, "GRAD" var(--font-grad);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-variation-settings: "wdth" 108, "ROND" 75, "GRAD" var(--font-grad);
 }
 .stat:nth-child(2) b { color: var(--bento-2-accent); }
 .stat:nth-child(3) b { color: var(--bento-3-accent); }
@@ -91,7 +91,7 @@ a.card:hover, .card.interactive:hover {
 }
 .card h3 { margin-bottom: 0.35rem; }
 .card p { color: var(--md-on-surface-variant); margin-bottom: 0.5rem; }
-.card .meta { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top: auto; padding-top: 0.75rem; }
+.card .meta { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top: auto; padding-top: 0.75rem; font-variant-numeric: lining-nums tabular-nums; }
 .card.featured { background: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: none; }
 .card.featured p, .card.featured .meta, .card.featured .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
 .card-media { margin: -1.5rem -1.5rem 1.25rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--md-surface-container-highest); }
@@ -180,3 +180,35 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
 .spotlight h3 a.stretched { color: inherit; text-decoration: none; }
 .spotlight h3 a.stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
 .spotlight:has(a.stretched:hover) { transform: translateY(-3px); background: var(--md-surface-container-high); border-radius: var(--shape-xl) var(--shape-xxl); }
+
+/* Keyboard focus: dark inverse panels need a light ring, and the scrolling phone nav would clip an outer one. */
+.contact-card :focus-visible, .get-card :focus-visible, .code-card:focus-visible { outline-color: var(--md-inverse-on-surface); }
+.nav a:focus-visible { outline-offset: -3px; }
+.spotlight:has(a.stretched:focus-visible) { outline: 3px solid var(--md-primary); outline-offset: 3px; }
+
+/* Touch screens and phones: every standalone control is at least 44px (links inside sentences stay inline). */
+@media (max-width: 640px), (pointer: coarse) {
+  .icon-btn { width: 44px; height: 44px; border-radius: 22px; }
+  .brand, .nav a, .site-footer nav a, .breadcrumb a, .toc a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .nav a { justify-content: center; }
+  .eyebrow a { padding-block: 11px; margin-block: -11px; }
+  .toc a { display: flex; }
+  .prose h2, .prose h3 { scroll-margin-top: 112px; }
+}
+
+/* More contrast (OS setting): outlined buttons and containers, solid text. Colours are in tokens.css. */
+@media (prefers-contrast: more) {
+  :root .btn, :root .icon-btn, :root .nav a[aria-current="page"] { border: 2px solid currentColor; }
+  :root .card, :root .spotlight, :root .stat, :root .takeaway, :root .toc, :root .note, :root .skills-panel,
+  :root .flagship, :root .flagship-points li, :root .mini-stats div, :root .stage-list li, :root .rules li,
+  :root .pipeline li, :root .donate-card { border: 1px solid var(--md-outline); }
+  :root .btn.btn-outlined { box-shadow: none; }
+  :root .btn.btn-filled { border-color: var(--md-on-surface); }
+  :root .contact-card .btn.btn-filled { border-color: var(--md-inverse-on-surface); }
+  :root .chip { border: 1px solid currentColor; }
+  :root .app-bar { background: var(--md-surface); border-bottom-color: var(--md-outline); }
+  :root .stat span, :root .mini-stats span, :root .flagship .kicker, :root .code-card .c,
+  :root .card.featured p, :root .card.featured .meta, :root .card.featured .kicker { opacity: 1; }
+  :root a:not(.btn, .card, .brand, .nav a) { text-decoration-thickness: 2px; }
+  :root :focus-visible { outline-width: 4px; }
+}

@@ -56,6 +56,12 @@
             border-radius: 4px;
             width: 100%;
             box-sizing: border-box;
+            min-height: 44px;
+        }
+
+        input:focus-visible, textarea:focus-visible {
+            outline: 3px solid #8F4C38;
+            outline-offset: 2px;
         }
 
         input[type="submit"] {
@@ -81,7 +87,7 @@
 </head>
 <body>
 <div class="container">
-    <img alt="Logo" class="logo" src="logo.png">
+    <img alt="Simple Cricket Umpire Scorer" class="logo" src="logo.png">
     <h2>Request to Delete Account from SCUS App</h2>
     <form id="deleteAccountForm">
         <label for="name">Name:</label>
