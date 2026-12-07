@@ -74,14 +74,12 @@ fabric.properties
 .idea/caches/build_file_checksums.ser
 
 
-# Claude Code local config
-.claude/
-
-# Disposable reports, screenshots and scratch files
-/tmp/
-
-# Private agent rules and notes: never commit
+# >>> agent-workflow project kit (scripts/link-project.sh) >>>
 /AGENTS.md
 /CLAUDE.md
 /GEMINI.md
 /.agents/
+/.claude/
+/.gemini/
+/tmp/
+# <<< agent-workflow project kit <<<
