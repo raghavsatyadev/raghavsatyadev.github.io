@@ -2,18 +2,18 @@
 
 /* Feature panel on the homepage */
 .flagship {
-  position: relative; overflow: hidden; isolation: isolate;
+  position: relative; overflow: hidden; isolation: isolate; width: 100%; max-width: 100%;
   background-color: var(--md-primary-container); color: var(--md-on-primary-container);
   border-radius: var(--shape-xxl) var(--shape-xxl) var(--shape-xxl) var(--shape-md);
   transition: --spot var(--dur-medium) var(--ease-effects);
-  padding: clamp(1.75rem, 5vw, 3.5rem);
+  padding: clamp(1.25rem, 5vw, 3.5rem);
 }
 .flagship::before, .flagship::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; z-index: -1; pointer-events: none; aspect-ratio: 1;
   animation: drift 65s linear infinite;
 }
-.flagship::before { width: 420px; height: 420px; right: -140px; top: -160px; background: var(--md-tertiary-container); opacity: 0.55; -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat; }
-.flagship::after { width: 220px; height: 220px; left: -90px; bottom: -110px; background: var(--md-secondary-container); opacity: 0.65; -webkit-mask: var(--mask-clover4) center / 100% 100% no-repeat; mask: var(--mask-clover4) center / 100% 100% no-repeat; animation-direction: reverse; }
+.flagship::before { width: clamp(160px, 40%, 420px); right: -12%; top: -12%; background: var(--md-tertiary-container); opacity: 0.55; -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat; }
+.flagship::after { width: clamp(110px, 24%, 220px); left: -8%; bottom: -10%; background: var(--md-secondary-container); opacity: 0.65; -webkit-mask: var(--mask-clover4) center / 100% 100% no-repeat; mask: var(--mask-clover4) center / 100% 100% no-repeat; animation-direction: reverse; }
 .flagship .kicker { color: var(--md-on-primary-container); opacity: 0.8; }
 /* Badge sheen: one soft specular pass across the "Flagship project" label as the panel scrolls in. */
 .js .flagship .kicker {
@@ -30,10 +30,11 @@
 }
 .flagship-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
 .flagship-head img { width: 56px; height: 56px; border-radius: 16px; box-shadow: var(--elev-2); }
-.flagship h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); }
-.flagship .lede { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 60ch; margin: 0.5rem 0 0; }
-.flagship-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: 2rem; }
-@media (max-width: 900px) { .flagship-grid { grid-template-columns: 1fr; } }
+.flagship h2 { margin: 0; font-size: clamp(1.6rem, 6vw, 3.4rem); }
+.flagship .lede { font-size: clamp(1rem, 3vw, 1.25rem); max-width: 60ch; margin: 0.5rem 0 0; }
+.flagship-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: 2rem; width: 100%; }
+.flagship-grid > * { min-width: 0; max-width: 100%; }
+@media (max-width: 900px) { .flagship-grid { grid-template-columns: minmax(0, 1fr); } }
 /* On primary-container a primary-hued glow would vanish, so the demo frame leans on the warm and cool energies. */
 .flagship .desktop { box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), 0 30px 56px -30px var(--shot-ink), -24px 22px 72px -18px var(--halo-b), 26px 30px 80px -20px var(--stage-c); }
 .flagship-grid > figure { position: relative; }
@@ -109,11 +110,12 @@
 .data-table th, .data-table td { text-align: left; padding: 0.8rem 1rem; border-bottom: 1px solid var(--md-outline-variant); vertical-align: top; }
 .data-table th { background: var(--md-surface-container-high); font-weight: 700; }
 .data-table tr:last-child td { border-bottom: 0; }
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; width: 100%; max-width: 100%; }
 
-.code-card { background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); border-radius: var(--shape-lg); padding: 1.1rem 1.25rem; font: 0.9rem/1.7 var(--font-mono); overflow-x: auto; }
+.code-card { background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); border-radius: var(--shape-lg); padding: 1.1rem 1.25rem; font: 0.9rem/1.7 var(--font-mono); overflow-x: auto; width: 100%; max-width: 100%; }
 .code-card .c { opacity: 0.75; }
-.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; align-items: start; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; align-items: start; width: 100%; }
+.two-col > * { min-width: 0; max-width: 100%; }
 .status-done { color: var(--md-primary); font-weight: 700; }
 .grid-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 480px) { .grid-pair { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .grid-pair { grid-template-columns: minmax(0, 1fr); } }

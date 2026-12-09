@@ -1,13 +1,12 @@
 /* Long-form blog article layout and prose styles. */
 .post-hero {
-  padding: clamp(2.5rem, 7vw, 5rem) 1.25rem 1.5rem; margin-inline: -1.25rem;
-  position: relative; overflow: clip;
+  padding: clamp(2rem, 7vw, 4.5rem) 0 1.5rem; margin-inline: 0;
+  position: relative; width: 100%; max-width: 100%;
 }
-@media (min-width: 1320px) { .post-hero { margin-inline: -56px; padding-inline: 56px; } }
 /* The clover's lobes sit on its diagonals, so mid-turn they reach ~22px past its box, and parallax adds up to
    24px more. Anchor it to the hero's bottom with that headroom so the short post hero never cuts it flat. */
 .post-hero .shape-b { top: auto; bottom: 2.25rem; }
-.post-hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.8rem); max-width: 20ch; }
+.post-hero h1 { font-size: clamp(1.65rem, 6.5vw, 3.8rem); max-width: min(100%, 20ch); }
 .post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; color: var(--md-on-surface-variant); font-size: 0.95rem; font-variant-numeric: lining-nums tabular-nums; }
 .post-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--md-outline); }
 .breadcrumb { font-size: 0.9rem; margin-bottom: 1.5rem; }
@@ -28,7 +27,7 @@
 .toc a:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
 @media (max-width: 860px) { .post-layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
 
-.prose { max-width: var(--content-width); }
+.prose { width: 100%; max-width: var(--content-width); min-width: 0; }
 .prose > p:first-of-type { font-size: 1.2rem; color: var(--md-on-surface); }
 .prose h2 { margin-top: 3.5rem; scroll-margin-top: 90px; }
 .prose h3 { margin-top: 2.5rem; scroll-margin-top: 90px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
@@ -38,7 +37,7 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 .prose ul { padding-left: 1.3rem; }
-.prose pre { background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); border-radius: var(--shape-md, 12px); padding: 1rem 1.2rem; overflow-x: auto; margin: 0 0 1.2em; font: 0.85rem/1.6 var(--font-mono); }
+.prose pre { background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); border-radius: var(--shape-md, 12px); padding: 1rem 1.2rem; overflow-x: auto; max-width: 100%; margin: 0 0 1.2em; font: 0.85rem/1.6 var(--font-mono); }
 .prose pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 .prose pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
 .prose :not(pre) > code { overflow-wrap: anywhere; }
@@ -60,8 +59,8 @@
     var(--md-surface-container-low);
 }
 
-.takeaways { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1.5rem 0; }
-.takeaway { background: var(--md-surface-container); border-radius: var(--shape-lg); padding: 1.25rem; }
+.takeaways { display: grid; gap: 0.75rem; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 1.5rem 0; }
+.takeaway { min-width: 0; background: var(--md-surface-container); border-radius: var(--shape-lg); padding: 1.25rem; }
 .takeaway:nth-child(odd) { border-radius: var(--shape-xxl) var(--shape-lg) var(--shape-lg) var(--shape-lg); }
 .takeaway b { display: block; font-family: var(--font-brand); font-size: 1.1rem; margin-bottom: 0.35rem; color: var(--md-primary); }
 .takeaway p { margin: 0; color: var(--md-on-surface-variant); font-size: 0.97rem; }
@@ -73,7 +72,7 @@
 }
 .post-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
 
-.prose .table-wrap { overflow-x: auto; margin: 0 0 1.5em; border: 1px solid var(--md-outline-variant); border-radius: var(--shape-lg); }
+.prose .table-wrap { overflow-x: auto; width: 100%; max-width: 100%; margin: 0 0 1.5em; border: 1px solid var(--md-outline-variant); border-radius: var(--shape-lg); }
 .prose table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; }
 .prose th, .prose td { padding: 0.6rem 0.85rem; text-align: left; vertical-align: top; }
 .prose thead th { background: var(--md-surface-container); font-family: var(--font-brand); }

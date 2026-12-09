@@ -1,10 +1,12 @@
 /* Base layout, typography and the top app bar shared by every page. */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; width: 100%; max-width: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
   background: var(--md-surface);
   color: var(--md-on-surface);
@@ -48,10 +50,12 @@ h1, h2, h3, h4 {
   line-height: 1.15;
   margin: 0 0 0.5em;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 750; font-variation-settings: "wdth" 110, "ROND" 70, "GRAD" var(--font-grad); letter-spacing: -0.028em; }
-h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; font-variation-settings: "wdth" 106, "ROND" 60, "GRAD" var(--font-grad); letter-spacing: -0.02em; }
-h3 { font-size: 1.35rem; font-weight: 650; font-variation-settings: "wdth" 102, "ROND" 45, "GRAD" var(--font-grad); }
+h1 { font-size: clamp(1.75rem, 0.95rem + 4.4vw, 4.5rem); font-weight: 750; font-variation-settings: "wdth" 110, "ROND" 70, "GRAD" var(--font-grad); letter-spacing: -0.028em; }
+h2 { font-size: clamp(1.35rem, 4.8vw, 2.4rem); font-weight: 700; font-variation-settings: "wdth" 106, "ROND" 60, "GRAD" var(--font-grad); letter-spacing: -0.02em; }
+h3 { font-size: clamp(1.1rem, 3.6vw, 1.35rem); font-weight: 650; font-variation-settings: "wdth" 102, "ROND" 45, "GRAD" var(--font-grad); }
+p, li { overflow-wrap: break-word; }
 p { margin: 0 0 1em; }
 
 code {
@@ -69,11 +73,11 @@ code {
 }
 .skip-link:focus { top: 1rem; }
 
-.page { width: min(var(--page-width), 100% - 2.5rem); margin-inline: auto; }
+.page { width: 100%; max-width: var(--page-width); padding-inline: var(--page-pad); margin-inline: auto; }
 
 /* Top app bar */
 .app-bar {
-  position: sticky; top: 0; z-index: 50;
+  position: sticky; top: 0; z-index: 50; width: 100%; max-width: 100%; overflow-x: clip;
   backdrop-filter: blur(16px) saturate(1.4);
   background: color-mix(in srgb, var(--md-surface) 78%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
@@ -124,7 +128,7 @@ code {
 
 /* Footer */
 .site-footer {
-  margin-top: 6rem; padding: 3rem 0;
+  margin-top: 6rem; padding: 3rem 0; width: 100%; max-width: 100%; overflow-x: clip;
   background: var(--md-surface-container-low);
   color: var(--md-on-surface-variant);
   border-radius: var(--shape-xxl) var(--shape-xxl) 0 0;
@@ -153,9 +157,10 @@ code {
 }
 @media (max-width: 440px) {
   .app-bar .page { flex-wrap: wrap; row-gap: 0; padding-block: 0.4rem; }
-  .brand-name { display: inline; }
-  .nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
-  .nav .icon-btn { position: absolute; top: 0.4rem; right: 1.25rem; }
+  .brand { max-width: calc(100% - 52px); min-width: 0; }
+  .brand-name { display: inline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav { order: 3; width: 100%; max-width: 100%; margin-left: 0; justify-content: space-between; }
+  .nav .icon-btn { position: absolute; top: 0.4rem; right: var(--page-pad); }
 }
 
 @media (prefers-reduced-motion: reduce) {

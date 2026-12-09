@@ -13,9 +13,9 @@ body { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
 
 .palette-bar {
   position: fixed; z-index: 50; left: 50%; bottom: 0; translate: -50% 0;
-  width: max-content; max-width: calc(100vw - 16px); box-sizing: border-box;
+  width: max-content; max-width: calc(100% - 12px); box-sizing: border-box;
   margin-bottom: calc(8px + env(safe-area-inset-bottom));
-  padding: 4px 6px 6px;
+  padding: 4px 4px 2px;
   /* Phones: name + "All" on top, the seven chips below. From 560px: one row. */
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name all" "chips chips";
   align-items: center; gap: 0 4px;
@@ -44,10 +44,11 @@ body { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
 .palette-all:hover { text-decoration: none; background: color-mix(in oklch, var(--md-on-secondary-container) 12%, var(--md-secondary-container)); }
 .palette-all:focus-visible { outline: 3px solid var(--md-on-surface); outline-offset: 2px; }
 .palette-name b { color: var(--md-on-surface); font-weight: 750; overflow: hidden; text-overflow: ellipsis; }
-.palette-chips { grid-area: chips; display: flex; gap: 2px; justify-content: center; list-style: none; margin: 0; padding: 0; }
+.palette-chips { grid-area: chips; display: flex; gap: 2px; justify-content: safe center; list-style: none; margin: 0; padding: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.palette-chips::-webkit-scrollbar { display: none; }
 .palette-chips a {
-  position: relative; display: grid; place-items: center;
-  width: 44px; height: 44px; border-radius: 50%;
+  position: relative; display: grid; place-items: center; flex: 0 0 auto;
+  width: clamp(36px, 12.25vw, 44px); height: clamp(36px, 12.25vw, 44px); border-radius: 50%;
   background: var(--sw-a); color: #ffffff; text-decoration: none;
   /* Hairline in the bar's text colour so dark swatches (5) still show their edge on the dark bar. */
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-on-surface) 45%, transparent);
@@ -71,8 +72,8 @@ body { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
 
 @media (min-width: 560px) {
   body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
-  .palette-bar { grid-template-columns: auto auto auto; grid-template-areas: "name chips all"; gap: 4px; padding: 6px; border-radius: var(--shape-full); }
-  .palette-chips { gap: 4px; }
+  .palette-bar { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name chips all"; gap: 4px; padding: 2px 6px; border-radius: var(--shape-full); }
+  .palette-chips { gap: 5px; overflow-x: visible; }
   .palette-name { max-width: 300px; }
 }
 @media (prefers-reduced-motion: reduce) {

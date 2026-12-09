@@ -4,7 +4,7 @@
 .gallery-head h1 { margin: 0.75rem 0 0.75rem; }
 .gallery-head .lede { color: var(--md-on-surface-variant); font-size: clamp(1.05rem, 2vw, 1.2rem); margin: 0; }
 
-.options { display: grid; grid-template-columns: 1fr; gap: 1.25rem; padding-bottom: 3rem; }
+.options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-bottom: 3rem; width: 100%; }
 @media (min-width: 720px) { .options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .options { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -17,7 +17,7 @@
 .option.is-current { border-radius: var(--shape-xl) var(--shape-xxl) var(--shape-xl) var(--shape-md); }
 
 /* Specimen: the palette's own light and dark chassis, each with a card, a button and a chip. */
-.specimen { display: grid; grid-template-columns: 1fr 1fr; }
+.specimen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .spec-half { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 0.9rem 1.1rem; min-width: 0; }
 .spec-l { background: var(--l-s); --font-grad: 0; --s-c: var(--l-c); --s-p: var(--l-p); --s-op: var(--l-op); --s-pc: var(--l-pc); --s-opc: var(--l-opc); --s-t: var(--l-t); --s-tc: var(--l-tc); --s-otc: var(--l-otc); color: var(--l-opc); }
 .spec-d { background: var(--d-s); --font-grad: -25; --s-c: var(--d-c); --s-p: var(--d-p); --s-op: var(--d-op); --s-pc: var(--d-pc); --s-opc: var(--d-opc); --s-t: var(--d-t); --s-tc: var(--d-tc); --s-otc: var(--d-otc); color: var(--d-opc); }

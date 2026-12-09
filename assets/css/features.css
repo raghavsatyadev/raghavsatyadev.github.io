@@ -14,13 +14,13 @@
 }
 .desktop img, .phone img { width: 100%; height: auto; }
 
-.shots { display: grid; gap: 2rem; margin-top: 1.5rem; }
-.shots .desktop-shot { max-width: 960px; }
+.shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; width: 100%; }
+.shots .desktop-shot { width: 100%; max-width: 960px; }
 .shots .phone-shot .phone { width: min(100%, 260px); }
 /* A lone phone shot would float in a 960px row: give it a tonal stage, lined up with the desktop shots,
    with forest + terracotta light pooling around the frame. */
 .shots .phone-shot {
-  max-width: 960px; padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.75rem);
+  width: 100%; max-width: 960px; padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.75rem);
   border-radius: var(--shape-xxl) var(--shape-lg) var(--shape-xxl) var(--shape-lg);
   background:
     radial-gradient(30% 50% at 50% 46%, var(--stage-a), var(--stage-a-soft) 45%, transparent),

@@ -8,13 +8,13 @@
 }
 .watch img, .watch video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; box-shadow: none; }
 .gallery .watch { width: 100%; margin-top: 1rem; }
-.wide-shot { margin-top: 1.5rem; max-width: 960px; }
+.wide-shot { margin-top: 1.5rem; width: 100%; max-width: 960px; }
 .screen-frame {
   width: 100%; border-radius: var(--shape-lg); overflow: hidden; background: #000;
   box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), var(--shot-glow);
 }
 .screen-frame img, .screen-frame video { width: 100%; display: block; border-radius: 0; box-shadow: none; }
-.faq-list { display: grid; gap: 0.75rem; }
+.faq-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; width: 100%; }
 .faq-list details {
   background: var(--md-surface-container-low); border-radius: var(--shape-xl); overflow: hidden;
   transition: background var(--dur-short);
@@ -31,7 +31,7 @@
 .faq-list details p { margin: 0; padding: 0 1.3rem 1.15rem; color: var(--md-on-surface-variant); max-width: 68ch; }
 @media (prefers-contrast: more) { :root .faq-list details { border: 1px solid var(--md-outline); } }
 .get-card {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; width: 100%; max-width: 100%;
   background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); text-align: center;
   padding: clamp(2rem, 6vw, 3.5rem) 1.5rem; border-radius: var(--shape-xxl);
 }

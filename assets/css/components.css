@@ -1,15 +1,14 @@
 /* Shared M3 Expressive components: hero, buttons, chips, cards, media, timeline. */
 
-/* Hero with drifting M3 Expressive shapes. Full-bleed negative margin + matching inline padding lets shapes
-   reach the viewport/gutter edge cleanly on every browser (including mobile Chrome) without overflow-clip-margin
-   widening <main>'s scrollable bounds. */
+/* Hero with drifting M3 Expressive shapes. Stays strictly 100% wide inside .page with zero negative
+   inline margins so <main> never exceeds viewport width at any screen size or font scale. */
 .hero {
-  position: relative; padding: clamp(3rem, 9vw, 7rem) 1.25rem clamp(2rem, 6vw, 4rem);
-  margin-inline: -1.25rem; overflow: clip;
+  position: relative; width: 100%; max-width: 100%;
+  padding: clamp(2.5rem, 8vw, 6.5rem) 0 clamp(2rem, 6vw, 4rem);
+  margin-inline: 0;
 }
-@media (min-width: 1320px) { .hero { margin-inline: -56px; padding-inline: 56px; } }
 :is(.hero, .gallery-head) .eyebrow {
-  position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
+  position: relative; display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%;
   background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
   padding: 0.35rem 0.9rem; border-radius: var(--shape-full);
   font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; margin-bottom: 1.25rem;
@@ -34,8 +33,8 @@
   animation: spark 3.2s var(--ease-effects) infinite alternate;
 }
 @keyframes spark { from { scale: 0.86; rotate: -12deg; } to { scale: 1.14; rotate: 14deg; } }
-.hero h1 { max-width: 16ch; }
-.hero .lede { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--md-on-surface-variant); max-width: 52ch; }
+.hero h1 { max-width: min(100%, 16ch); }
+.hero .lede { font-size: clamp(1rem, 3.2vw, 1.35rem); color: var(--md-on-surface-variant); max-width: min(100%, 52ch); }
 
 /* Shapes are crisp vectors: site.js swaps each span for an inline <svg> (own gradient + clipped rim) sized to its
    box; without JS an SVG mask of the same cubic path cuts the tonal fill. The field is isolated so the planes
@@ -44,16 +43,14 @@
 .shape {
   position: absolute; color: var(--md-primary-container); background: currentColor; mix-blend-mode: var(--shape-blend);
   -webkit-mask: var(--shape-mask) center / 100% 100% no-repeat; mask: var(--shape-mask) center / 100% 100% no-repeat;
+  aspect-ratio: 1;
   /* Pointer parallax (site.js sets --hx/--hy in -1..1) rides on `translate`, so it never fights the rotation. */
   translate: calc(var(--hx, 0) * var(--depth, 0) * 1px) calc(var(--hy, 0) * var(--depth, 0) * 1px);
   animation: drift 60s linear infinite;
 }
-.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; --g0: var(--shape-a-start); --g1: var(--shape-a-end); width: 380px; height: 380px; right: -50px; top: 10px; }
-.shape-b { --shape-mask: var(--mask-clover4); --depth: -24; --g0: var(--shape-b-start); --g1: var(--shape-b-end); width: 210px; height: 210px; right: 236px; top: 236px; color: var(--md-tertiary-container); animation-direction: reverse; animation-duration: 72s; }
-.shape-c { --shape-mask: var(--mask-burst12); --depth: 34; --g0: var(--shape-c-start); --g1: var(--shape-c-end); width: 124px; height: 124px; right: 112px; top: 362px; color: var(--bento-2-bg); animation-duration: 48s; }
-/* Wide screens: once .page caps (1221px+), .hero ends mid-page, so pull the cluster inside it rather than hard-cutting the glow. */
-@media (min-width: 1221px) { .shape-a { right: 20px; } .shape-b { right: 306px; } .shape-c { right: 182px; } }
-@media (min-width: 1320px) { .shape-a { right: 44px; } .shape-b { right: 330px; } .shape-c { right: 206px; } }
+.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; --g0: var(--shape-a-start); --g1: var(--shape-a-end); width: clamp(180px, 32%, 360px); right: 2%; top: 4%; }
+.shape-b { --shape-mask: var(--mask-clover4); --depth: -24; --g0: var(--shape-b-start); --g1: var(--shape-b-end); width: clamp(110px, 18%, 200px); right: 24%; top: 38%; color: var(--md-tertiary-container); animation-direction: reverse; animation-duration: 72s; }
+.shape-c { --shape-mask: var(--mask-burst12); --depth: 34; --g0: var(--shape-c-start); --g1: var(--shape-c-end); width: clamp(72px, 11%, 124px); right: 11%; top: 62%; color: var(--bento-2-bg); animation-duration: 48s; }
 .shape.is-vector { -webkit-mask: none; mask: none; background: none; }
 .shape svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 18px var(--shape-glow)); }
 .shape .shape-fill { fill: currentColor; fill-opacity: var(--shape-fill-opacity); }
@@ -64,10 +61,10 @@
   from { rotate: 0deg; }
   to   { rotate: 360deg; }
 }
-/* Phones keep two overlapping planes in the top-right corner, clear of the text column's start. */
+/* Phones keep two overlapping planes inside the top-right corner, scaled as percentages so nothing clips past 100%. */
 @media (max-width: 760px) {
-  .shape-a { width: 220px; height: 220px; right: -96px; top: -64px; opacity: 0.62; }
-  .shape-b { width: 112px; height: 112px; right: 44px; top: -46px; opacity: 0.7; }
+  .shape-a { width: clamp(110px, 42%, 184px); right: 2%; top: 10px; opacity: 0.62; }
+  .shape-b { width: clamp(68px, 24%, 106px); right: 24%; top: 18px; opacity: 0.7; }
   .shape-c { display: none; }
 }
 
@@ -158,10 +155,10 @@ a.card::after, .card.interactive::after, .spotlight::after {
 }
 
 /* Buttons */
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; max-width: 100%; }
 .btn {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  min-height: 48px; padding: 0 1.5rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; max-width: 100%;
+  min-height: 48px; padding: 0.4rem clamp(1rem, 4vw, 1.5rem); text-align: center;
   /* Half of min-height, not 999px: the spring easing overshoots, and from 999px it dips below 0 (square flash). */
   border-radius: 24px; border: 0; cursor: pointer;
   font: 700 1rem var(--font-brand); text-decoration: none;
@@ -229,14 +226,16 @@ a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-stat
 .chip.accent { background: color-mix(in srgb, var(--md-primary) 14%, transparent); color: var(--md-primary); }
 
 /* Sections */
-.section { padding: clamp(2.5rem, 6vw, 5rem) 0 0; }
+.section { padding: clamp(2.5rem, 6vw, 5rem) 0 0; width: 100%; max-width: 100%; }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+.section-head > * { min-width: 0; max-width: 100%; }
 .section-head p { color: var(--md-on-surface-variant); margin: 0; max-width: 60ch; }
 .kicker { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--md-primary); margin-bottom: 0.5rem; display: block; }
 
 /* Stats: 4 harmonized semantic Bento container worlds with tabular numerals */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.85rem; margin-top: 2.5rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.85rem; margin-top: 2.5rem; width: 100%; }
 .stat {
+  min-width: 0;
   background-color: var(--bento-1-bg); color: var(--bento-1-fg); border-radius: var(--shape-lg); padding: 1.3rem 1.45rem;
   --spot-hue: var(--bento-1-accent);
   transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), --spot var(--dur-medium) var(--ease-effects);
@@ -246,7 +245,7 @@ a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-stat
 .stat:nth-child(4) { --spot-hue: var(--bento-4-accent); background-color: var(--bento-4-bg); color: var(--bento-4-fg); border-radius: var(--shape-lg) var(--shape-xxl) var(--shape-lg) var(--shape-lg); }
 .stat:hover { border-radius: var(--shape-xl); transform: translateY(-2px); }
 .stat b {
-  display: block; font: 750 2.3rem/1.08 var(--font-brand); color: var(--bento-1-accent);
+  display: block; font: 750 clamp(1.6rem, 6vw, 2.3rem)/1.08 var(--font-brand); color: var(--bento-1-accent);
   font-variant-numeric: lining-nums tabular-nums;
   font-variation-settings: "wdth" 108, "ROND" 75, "GRAD" var(--font-grad);
 }
@@ -256,11 +255,12 @@ a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-stat
 .stat span { color: inherit; opacity: 0.86; font-size: 0.92rem; display: block; margin-top: 0.25rem; }
 
 /* Cards: pure tonal containment (no inset 1px border + shadow ghost-card combo) */
-.grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.grid { display: grid; gap: 1.1rem; width: 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.grid > * { min-width: 0; max-width: 100%; }
 .card {
-  position: relative; display: flex; flex-direction: column;
+  position: relative; display: flex; flex-direction: column; min-width: 0; max-width: 100%;
   background-color: var(--md-surface-container-low); color: inherit; text-decoration: none;
-  border-radius: var(--shape-xl); padding: 1.5rem; overflow: hidden;
+  border-radius: var(--shape-xl); padding: clamp(1.15rem, 4vw, 1.5rem); overflow: hidden;
   transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects);
 }
 a.card:hover, .card.interactive:hover {
@@ -272,19 +272,21 @@ a.card:hover, .card.interactive:hover {
 .card .meta { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top: auto; padding-top: 0.75rem; font-variant-numeric: lining-nums tabular-nums; }
 .card.featured { background-color: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: none; }
 .card.featured p, .card.featured .meta, .card.featured .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
-.card-media { margin: -1.5rem -1.5rem 1.25rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--md-surface-container-highest); }
+.card-media { margin: calc(clamp(1.15rem, 4vw, 1.5rem) * -1) calc(clamp(1.15rem, 4vw, 1.5rem) * -1) 1.25rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--md-surface-container-highest); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-long) var(--ease-spatial); }
 a.card:hover .card-media img { transform: scale(1.04); }
 
 /* Project spotlight (text + media side by side) */
 .spotlight {
-  display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
-  background-color: var(--md-surface-container-low); border-radius: var(--shape-xxl); padding: clamp(1.5rem, 4vw, 3rem);
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+  width: 100%; max-width: 100%;
+  background-color: var(--md-surface-container-low); border-radius: var(--shape-xxl); padding: clamp(1.25rem, 4vw, 3rem);
   margin-bottom: 1.25rem; overflow: clip;
   transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects);
 }
+.spotlight > * { min-width: 0; max-width: 100%; }
 .spotlight:nth-of-type(even) {
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   background-color: var(--md-surface-container);
   border-radius: var(--shape-lg) var(--shape-xxl) var(--shape-xxl) var(--shape-lg);
 }
@@ -293,12 +295,13 @@ a.card:hover .card-media img { transform: scale(1.04); }
 .spotlight ul { padding-left: 1.2rem; color: var(--md-on-surface-variant); }
 .spotlight li { margin-bottom: 0.35rem; }
 @media (max-width: 860px) {
-  .spotlight, .spotlight:nth-of-type(even) { grid-template-columns: 1fr; }
+  .spotlight, .spotlight:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
   .spotlight:nth-of-type(even) > .media-row { order: 0; }
 }
 
 /* Media frames */
-.media-row { display: flex; gap: 1rem; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.media-row { display: flex; gap: 1rem; justify-content: center; align-items: flex-start; flex-wrap: wrap; width: 100%; max-width: 100%; }
+.media-row > * { min-width: 0; max-width: 100%; }
 /* Frames carry a hairline rim and a soft tinted halo (box-shadow: ink overflow, so it never adds page scroll). */
 .phone {
   width: min(100%, 240px); margin-inline: auto; border-radius: 28px; overflow: hidden; background: #000;
@@ -334,11 +337,11 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
 
 /* Gallery strip (scroll-snap) */
 .gallery {
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(70%, 220px); gap: 1rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(76%, 220px); gap: 1rem;
+  width: 100%; max-width: 100%;
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
-  /* Extra room so frame halos are not cut flat by the scroller; margins give it back to the layout
-     (the inline bleed stays inside the 1.25rem page gutter). */
-  padding: 1.25rem 1rem 1.75rem; margin: -0.75rem -0.75rem; scroll-padding-inline: 1rem;
+  /* Extra room so frame halos are not cut flat by the scroller, staying strictly within 100% width. */
+  padding: 1.25rem 0.75rem 1.75rem; margin: -0.75rem 0; scroll-padding-inline: 0.75rem;
   /* Ambient stage: three soft pools that stay put while the strip scrolls. */
   background:
     radial-gradient(30% 46% at 24% 50%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
