@@ -17,6 +17,24 @@
 .shots { display: grid; gap: 2rem; margin-top: 1.5rem; }
 .shots .desktop-shot { max-width: 960px; }
 .shots .phone-shot .phone { width: min(100%, 260px); }
+/* A lone phone shot would float in a 960px row: give it a tonal stage, lined up with the desktop shots,
+   with forest + terracotta light pooling around the frame. */
+.shots .phone-shot {
+  max-width: 960px; padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.75rem);
+  border-radius: var(--shape-xxl) var(--shape-lg) var(--shape-xxl) var(--shape-lg);
+  background:
+    radial-gradient(30% 50% at 50% 46%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
+    radial-gradient(22% 34% at 64% 70%, var(--stage-b), var(--stage-b-soft) 45%, transparent),
+    var(--md-surface-container-low);
+}
+@media (max-width: 640px) {
+  .shots .phone-shot {
+    background:
+      radial-gradient(62% 46% at 50% 46%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
+      radial-gradient(44% 28% at 66% 74%, var(--stage-b), var(--stage-b-soft) 45%, transparent),
+      var(--md-surface-container-low);
+  }
+}
 
 .feature-nav {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;

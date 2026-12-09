@@ -1,5 +1,13 @@
 /* Long-form blog article layout and prose styles. */
-.post-hero { padding: clamp(2.5rem, 7vw, 5rem) 0 1.5rem; position: relative; overflow: clip; }
+.post-hero { padding: clamp(2.5rem, 7vw, 5rem) 0 1.5rem; position: relative; overflow: clip;
+  /* Shapes bleed into the side gutter (1.25rem minimum, never past the viewport) instead of being cut flat at the
+   column edge. Fixed lengths: Chrome rejects calc() here. 1320px leaves a 70px gutter beside the 1180px page. */
+  overflow-clip-margin: 1.25rem;
+}
+@media (min-width: 1320px) { .post-hero { overflow-clip-margin: 56px; } }
+/* The clover's lobes sit on its diagonals, so mid-turn they reach ~22px past its box, and parallax adds up to
+   24px more. Anchor it to the hero's bottom with that headroom so the short post hero never cuts it flat. */
+.post-hero .shape-b { top: auto; bottom: 2.25rem; }
 .post-hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.8rem); max-width: 20ch; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; color: var(--md-on-surface-variant); font-size: 0.95rem; font-variant-numeric: lining-nums tabular-nums; }
 .post-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--md-outline); }
@@ -40,6 +48,17 @@
 .prose hr { border: 0; height: 2px; margin: 3.5rem auto; width: 120px; border-radius: 2px; background: var(--md-outline-variant); }
 .prose .figure { margin: 1.75rem 0 2.25rem; max-width: none; }
 .prose .media-row { justify-content: flex-start; }
+/* Mixed phone + desktop rows leave empty room beside the shorter shot: set them on a tonal stage, centred,
+   with forest + terracotta light pooling behind the frames. */
+.prose .figure.media-row {
+  justify-content: center; align-items: center; gap: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 1.5rem);
+  border-radius: var(--shape-xxl) var(--shape-lg) var(--shape-xxl) var(--shape-lg);
+  background:
+    radial-gradient(32% 48% at 34% 46%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
+    radial-gradient(28% 42% at 68% 58%, var(--stage-b), var(--stage-b-soft) 45%, transparent),
+    var(--md-surface-container-low);
+}
 
 .takeaways { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1.5rem 0; }
 .takeaway { background: var(--md-surface-container); border-radius: var(--shape-lg); padding: 1.25rem; }

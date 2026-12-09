@@ -3,24 +3,47 @@
 /* Feature panel on the homepage */
 .flagship {
   position: relative; overflow: hidden; isolation: isolate;
-  background: var(--md-primary-container); color: var(--md-on-primary-container);
+  background-color: var(--md-primary-container); color: var(--md-on-primary-container);
   border-radius: var(--shape-xxl) var(--shape-xxl) var(--shape-xxl) var(--shape-md);
+  transition: --spot var(--dur-medium) var(--ease-effects);
   padding: clamp(1.75rem, 5vw, 3.5rem);
 }
 .flagship::before, .flagship::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   animation: drift 65s linear infinite;
 }
-.flagship::before { width: 420px; height: 420px; right: -140px; top: -160px; background: var(--md-tertiary-container); opacity: 0.55; clip-path: var(--poly-cookie9); }
-.flagship::after { width: 220px; height: 220px; left: -90px; bottom: -110px; background: var(--md-secondary-container); opacity: 0.65; clip-path: var(--poly-clover4); animation-direction: reverse; }
+.flagship::before { width: 420px; height: 420px; right: -140px; top: -160px; background: var(--md-tertiary-container); opacity: 0.55; -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat; }
+.flagship::after { width: 220px; height: 220px; left: -90px; bottom: -110px; background: var(--md-secondary-container); opacity: 0.65; -webkit-mask: var(--mask-clover4) center / 100% 100% no-repeat; mask: var(--mask-clover4) center / 100% 100% no-repeat; animation-direction: reverse; }
 .flagship .kicker { color: var(--md-on-primary-container); opacity: 0.8; }
+/* Badge sheen: one soft specular pass across the "Flagship project" label as the panel scrolls in. */
+.js .flagship .kicker {
+  width: fit-content; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(105deg, var(--md-on-primary-container) 40%, color-mix(in oklch, var(--md-on-primary-container), var(--md-primary-container) 55%) 50%, var(--md-on-primary-container) 60%);
+  background-size: 300% 100%; background-position: 100% 0;
+}
+.js .flagship.is-visible .kicker { animation: badge-sheen 1.6s var(--ease-effects) 0.5s both; }
+@keyframes badge-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* Hover: the cursor light (components.css) plus one wide, soft sweep across the whole panel. */
+.flagship { background-image: var(--spot-light), linear-gradient(105deg, transparent 40%, var(--sheen-soft) 50%, transparent 60%); background-size: 100% 100%, 300% 100%; background-position: 0 0, 100% 0; background-repeat: no-repeat; }
+@media (hover: hover) and (pointer: fine) {
+  .flagship:hover { background-position: 0 0, 0 0; transition: --spot var(--dur-medium) var(--ease-effects), background-position 1.1s var(--ease-effects); }
+}
 .flagship-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
 .flagship-head img { width: 56px; height: 56px; border-radius: 16px; box-shadow: var(--elev-2); }
 .flagship h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); }
 .flagship .lede { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 60ch; margin: 0.5rem 0 0; }
 .flagship-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: 2rem; }
 @media (max-width: 900px) { .flagship-grid { grid-template-columns: 1fr; } }
-.flagship .desktop { box-shadow: var(--elev-3); }
+/* The panel is primary-container, so the demo frame glows terracotta + warm (a forest glow would vanish). */
+.flagship .desktop { box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), 0 18px 64px -18px var(--stage-b); }
+.flagship-grid > figure { position: relative; }
+.flagship-grid > figure::before {
+  content: ""; position: absolute; inset: -1.25rem; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(closest-side at 62% 56%, var(--stage-b), var(--stage-b-soft) 45%, transparent),
+    radial-gradient(34% 40% at 22% 30%, var(--glow-warm), transparent);
+  opacity: calc(0.7 + var(--spot) * 0.3);
+}
 .flagship .btn-filled { background: var(--md-on-primary-container); color: var(--md-primary-container); }
 .flagship .btn-outlined { color: var(--md-on-primary-container); box-shadow: inset 0 0 0 1px currentColor; }
 .flagship figcaption a { color: inherit; }

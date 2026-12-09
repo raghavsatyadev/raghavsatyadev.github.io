@@ -86,12 +86,12 @@ code {
 .brand-mark {
   width: 38px; height: 38px; display: grid; place-items: center;
   background: var(--md-primary); color: var(--md-on-primary);
-  clip-path: var(--poly-cookie9);
+  -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat;
   font-size: 0.9rem; letter-spacing: -0.02em;
   font-variation-settings: "wdth" 105, "ROND" 80;
   transition: transform var(--dur-medium) var(--ease-spatial);
 }
-.brand:hover .brand-mark { transform: rotate(20deg) scale(1.06); }
+.brand:hover .brand-mark { transform: rotate(20deg); }
 .nav { margin-left: auto; display: flex; gap: 0.25rem; align-items: center; min-width: 0; }
 .nav a { white-space: nowrap; }
 .nav .icon-btn { flex-shrink: 0; }
@@ -126,11 +126,13 @@ code {
 .site-footer .page { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
 .site-footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 
-/* Reveal-on-scroll (enabled by site.js) */
-.js .reveal { opacity: 0; transform: translateY(28px) scale(0.98); }
-.js .reveal.is-visible {
-  opacity: 1; transform: none;
-  transition: opacity var(--dur-long) var(--ease-effects), transform var(--dur-long) var(--ease-spatial);
+/* Reveal-on-scroll (enabled by site.js). Uses a one-shot animation at zero specificity so interactive
+   cards/panels keep full ownership of their own `transition`, `transform`, and hero entrance animations. */
+.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(28px) scale(0.98); }
+:where(.js .reveal.is-visible) { animation: reveal-in var(--dur-long) var(--ease-spatial); }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
 }
 
 @media (max-width: 640px) {
@@ -150,9 +152,8 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *:not(.shape), *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
-  .flagship::before, .flagship::after { animation: drift 65s linear infinite !important; }
-  .flagship::after { animation-direction: reverse !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  /* Everything holds still: shape rotation, aura, entrance, shimmer and (in site.js) pointer parallax. */
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }

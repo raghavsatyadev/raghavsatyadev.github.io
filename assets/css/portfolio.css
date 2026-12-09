@@ -1,11 +1,23 @@
 /* Portfolio-only layout: phone card media, experience grid, blog teaser, contact. */
-.card-media.phone-media { aspect-ratio: 4 / 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 1.25rem; background: var(--bento-1-bg); }
-.card:nth-child(4n+2) .card-media.phone-media, .card:nth-child(4n+2) .card-media.watch-media { background: var(--bento-2-bg); }
-.card:nth-child(4n+3) .card-media.phone-media, .card:nth-child(4n+3) .card-media.watch-media { background: var(--bento-3-bg); }
-.card:nth-child(4n+4) .card-media.phone-media, .card:nth-child(4n+4) .card-media.watch-media { background: var(--bento-4-bg); }
-.card-media.phone-media img { width: 52%; height: auto; border-radius: 18px 18px 0 0; box-shadow: var(--elev-3); }
-.card-media.watch-media { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--bento-3-bg); }
-.card-media.watch-media img { width: 52%; height: auto; border-radius: 50%; box-shadow: var(--elev-3); }
+.card-media.phone-media { aspect-ratio: 4 / 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 1.25rem; background: var(--bento-1-bg); --card-glow: var(--bento-1-accent); }
+.card:nth-child(4n+2) .card-media.phone-media, .card:nth-child(4n+2) .card-media.watch-media { background: var(--bento-2-bg); --card-glow: var(--bento-2-accent); }
+.card:nth-child(4n+3) .card-media.phone-media, .card:nth-child(4n+3) .card-media.watch-media { background: var(--bento-3-bg); --card-glow: var(--bento-3-accent); }
+.card:nth-child(4n+4) .card-media.phone-media, .card:nth-child(4n+4) .card-media.watch-media { background: var(--bento-4-bg); --card-glow: var(--bento-4-accent); }
+.card-media.phone-media img { width: 52%; height: auto; border-radius: 18px 18px 0 0; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim); }
+.card-media.watch-media { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--bento-3-bg); --card-glow: var(--bento-3-accent); }
+.card-media.watch-media img { width: 52%; height: auto; border-radius: 50%; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim); }
+/* The shot lights its bento space: a lift toward white in light mode, the card's own accent hue in dark (one
+   hue family per card, so no mud). The card's cursor light carries on under the media (card-media sits at the
+   card's origin, so --mx/--my line up). A pseudo, because the bento rules above use the background shorthand. */
+.card-media.phone-media, .card-media.watch-media { position: relative; isolation: isolate; }
+.card-media.phone-media > img, .card-media.watch-media > img { position: relative; }
+.card-media.phone-media::before, .card-media.watch-media::before {
+  --bloom: color-mix(in oklch, var(--card-glow) var(--bloom-tint-amt), var(--bloom-lift));
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--bloom) calc(var(--spot) * 70%), transparent), transparent 70%),
+    radial-gradient(40% 58% at 50% 62%, var(--bloom), color-mix(in oklch, var(--bloom) 38%, transparent) 45%, transparent);
+}
 .grid + .grid, .spotlight + .grid { margin-top: 1.25rem; }
 
 .exp-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
@@ -15,9 +27,27 @@
 .skills-panel p:last-child { color: var(--md-on-surface-variant); margin: 0.5rem 0 0; }
 @media (max-width: 900px) { .exp-layout { grid-template-columns: 1fr; } .skills-panel { position: static; } }
 
-.blog-teaser { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: 2rem; }
-.blog-teaser img { border-radius: var(--shape-lg); box-shadow: var(--elev-2); }
-@media (max-width: 760px) { .blog-teaser { grid-template-columns: 1fr; } }
+.blog-teaser { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: 2rem; isolation: isolate; }
+/* On the primary container a forest glow would vanish, so the teaser's shot sits in terracotta + warm light. */
+.blog-teaser img {
+  border-radius: var(--shape-lg);
+  box-shadow: var(--elev-2), 0 0 0 1px var(--shot-rim), 0 26px 52px -26px var(--shot-ink), 0 16px 60px -20px var(--stage-b);
+}
+.blog-teaser::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(30% 62% at 76% 54%, var(--stage-b), transparent),
+    radial-gradient(22% 40% at 92% 22%, var(--glow-warm), transparent);
+  opacity: calc(0.75 + var(--spot) * 0.25);
+}
+@media (max-width: 760px) {
+  .blog-teaser { grid-template-columns: 1fr; }
+  .blog-teaser::before {
+    background:
+      radial-gradient(54% 30% at 50% 76%, var(--stage-b), transparent),
+      radial-gradient(34% 22% at 84% 92%, var(--glow-warm), transparent);
+  }
+}
 
 .contact-card {
   text-align: center; padding: clamp(2.5rem, 7vw, 4.5rem) 1.5rem;
@@ -27,7 +57,7 @@
 }
 .contact-card::after {
   content: ""; position: absolute; width: 280px; height: 280px; right: -70px; bottom: -90px;
-  background: var(--md-primary); opacity: 0.25; clip-path: var(--poly-cookie9);
+  background: var(--md-primary); opacity: 0.25; -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat;
   animation: drift 60s linear infinite;
 }
 .contact-card h2 { font-size: clamp(2rem, 5vw, 3.4rem); }

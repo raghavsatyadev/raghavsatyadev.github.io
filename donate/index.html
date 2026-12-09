@@ -33,8 +33,8 @@
     .donate-card h1, .donate-card p { margin: 0; }
     .donate-card h1 { font-size: clamp(2rem, 7vw, 3rem); }
     .donate-blob { position: absolute; z-index: -1; opacity: 0.7; animation: drift 65s linear infinite; }
-    .donate-blob.a { width: 260px; height: 260px; right: -110px; top: -110px; background: var(--md-primary-container); clip-path: var(--poly-cookie9); }
-    .donate-blob.b { width: 170px; height: 170px; left: -80px; bottom: -80px; background: var(--md-tertiary-container); clip-path: var(--poly-clover4); animation-direction: reverse; }
+    .donate-blob.a { width: 260px; height: 260px; right: -110px; top: -110px; background: var(--md-primary-container); -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat; }
+    .donate-blob.b { width: 170px; height: 170px; left: -80px; bottom: -80px; background: var(--md-tertiary-container); -webkit-mask: var(--mask-clover4) center / 100% 100% no-repeat; mask: var(--mask-clover4) center / 100% 100% no-repeat; animation-direction: reverse; }
     .donate-qr { padding: 14px; border-radius: var(--shape-lg); background: #fff; box-shadow: var(--elev-3); line-height: 0; }
     .donate-qr img { width: min(260px, 60vw); height: auto; }
     .donate-card .btn-row { justify-content: center; margin: 0; }
