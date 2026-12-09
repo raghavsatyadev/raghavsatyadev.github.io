@@ -1,4 +1,4 @@
-/* Sample 1 · rAF parallax engine, aperture wipe, pointer depth, theme + reveal */
+/* Sample 1 · rAF parallax engine, aperture wipe, card depth, pointer depth, theme + reveal */
 (function () {
   'use strict';
 
@@ -24,15 +24,28 @@
 
   /* ---------- Layout cache ---------- */
   var vh = window.innerHeight;
-  var items = [];      // scroll-speed layers: { el, speed, wide, top, h }
+  var items = [];      // scroll-speed layers: { el, speed, fx, wide, cover, top, h }
   var depthEls = [];   // pointer-depth layers: { el, depth }
+  var tiles = [];      // gallery device frames: { el, box, top, h }
+  var bentos = [];     // bento screenshots: { img, box, top, h, sc, amp }
   var wipe = null;     // aperture section measurements
 
   function docTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
+  // Layout position that ignores transforms (cards sit inside translated columns).
+  function layoutTop(el) { var t = 0; for (var n = el; n; n = n.offsetParent) t += n.offsetTop; return t; }
 
   function collect() {
-    items = Array.prototype.map.call(document.querySelectorAll('[data-speed]'), function (el) {
-      return { el: el, anchor: el.closest('[data-anchor]') || el.parentElement, speed: parseFloat(el.dataset.speed) || 1, wide: el.hasAttribute('data-wide'), top: 0, h: 0 };
+    items = Array.prototype.map.call(document.querySelectorAll('[data-speed], [data-fx]'), function (el) {
+      var anchor = el.closest('[data-anchor]') || el.parentElement;
+      return { el: el, anchor: anchor, speed: parseFloat(el.dataset.speed) || 1, fx: FX[el.dataset.fx] || null, wide: el.hasAttribute('data-wide'), mclamp: parseFloat(el.dataset.mclamp) || 0, cover: anchor.classList.contains('cover'), top: 0, h: 0 };
+    });
+    tiles = Array.prototype.map.call(document.querySelectorAll('.tile .dev'), function (el) {
+      return { el: el, box: el.closest('.tile'), top: 0, h: 0 };
+    });
+    bentos = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.bx'), function (box) {
+      var wrap = box.querySelector('.shot, .ide-pane'), img = wrap && wrap.querySelector('img');
+      if (img) bentos.push({ img: img, wrap: wrap, box: box, top: 0, h: 0, sc: 1.07, amp: 0 });
     });
     depthEls = Array.prototype.map.call(document.querySelectorAll('.pt[data-depth]'), function (el) {
       return { el: el, depth: parseFloat(el.dataset.depth) || 0 };
@@ -42,6 +55,7 @@
       wipe = {
         sec: sec, top: 0, h: 0,
         stage: sec.querySelector('.stage'),
+        tag: sec.querySelector('.stage-tag'),
         desk: sec.querySelector('[data-wipe="desk"]'),
         phone: sec.querySelector('[data-wipe="phone"]'),
         left: sec.querySelector('.shutter-l'),
@@ -53,8 +67,36 @@
   function measure() {
     vh = window.innerHeight;
     items.forEach(function (it) { it.top = docTop(it.anchor); it.h = it.anchor.offsetHeight; });
-    if (wipe) { wipe.top = docTop(wipe.sec); wipe.h = wipe.sec.offsetHeight; }
+    if (wipe) { wipe.top = docTop(wipe.sec); wipe.h = wipe.sec.offsetHeight; wipeSide = 0; }
+    tiles.forEach(function (c) { c.top = layoutTop(c.box); c.h = c.box.offsetHeight; });
+    bentos.forEach(function (c) {
+      c.top = layoutTop(c.box); c.h = c.box.offsetHeight;
+      // The scale over-scan must cover the travel, or the frame background shows at the clip edge.
+      var ih = c.img.offsetHeight, slack = Math.max(0, (c.wrap.offsetHeight - ih) / 2);
+      c.sc = 1.07; c.amp = 0;
+      if (ih > 0) {
+        if (slack + (c.sc - 1) * ih / 2 < BENTO_AMP + 1) c.sc = Math.min(1.16, 1 + 2 * (BENTO_AMP + 1 - slack) / ih);
+        c.amp = Math.min(BENTO_AMP, Math.max(0, slack + (c.sc - 1) * ih / 2 - 1));
+      }
+    });
   }
+
+  /* ---------- Per-layer 3D extras: q = cover progress (0..1) or card offset (-1..1) ---------- */
+  var BENTO_AMP = 18;
+  function px(n) { return Math.round(n * 100) / 100; }
+  function r4(n) { return n.toFixed(4); }
+  var FX = {
+    mid: function (q) { return ' perspective(1600px) rotateY(' + px(-17 - 12 * q) + 'deg) rotateX(' + px(8 + 8 * q) + 'deg) rotateZ(' + px(1.2 + 3 * q) + 'deg) scale(' + r4(1 - 0.1 * q) + ')'; },
+    copy: function (q, y, it) {
+      var u = clamp(y / (vh * 0.75), 0, 1);
+      it.el.style.opacity = r4(1 - 0.75 * u);
+      return ' scale(' + r4(1 - 0.05 * u) + ')';
+    },
+    phone: function (q) { return ' rotate(' + px(5 + 9 * q) + 'deg)'; },
+    watch: function (q) { return ' rotate(' + px(-9 - 14 * q) + 'deg)'; },
+    pbdesk: function (q) { return ' perspective(1400px) rotateY(' + px(q * -10) + 'deg) rotateX(' + px(q * 5) + 'deg)'; },
+    pbphone: function (q) { return ' perspective(1000px) rotateY(' + px(q * 14) + 'deg) rotateX(' + px(q * -8) + 'deg)'; }
+  };
 
   /* ---------- Motion state ---------- */
   var target = window.scrollY, current = target;
@@ -63,7 +105,6 @@
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-  function px(n) { return Math.round(n * 100) / 100; }
 
   function setChrome(y) {
     var on = y > 120;
@@ -71,18 +112,54 @@
   }
 
   function renderItems(y) {
-    var wide = wideMq.matches;
+    var wide = wideMq.matches, lo = y - vh * 1.4, hi = y + vh * 2.4;
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (it.wide && !wide) { if (it.el.style.transform) it.el.style.transform = ''; continue; }
-      // Offset of the anchor's centre from the viewport centre; (speed - 1) * d gives the visual velocity `speed`.
-      var d = clamp(it.top + it.h / 2 - (y + vh / 2), -vh * 1.2, vh * 1.2);
-      it.el.style.transform = 'translate3d(0,' + px((it.speed - 1) * d) + 'px,0)';
+      if (it.top + it.h < lo || it.top > hi) continue;   // off-screen: skip the work
+      var d, q;
+      if (it.cover) {
+        // Cover layers rest at exactly 0 whatever the cover's height: velocity = speed, offset = (1 - speed) * scrollY.
+        d = -clamp(y, 0, it.h + vh);
+        q = clamp(y / vh, 0, 1);
+      } else {
+        // Offset of the anchor's centre from the viewport centre; (speed - 1) * d gives the visual velocity `speed`.
+        d = clamp(it.top + it.h / 2 - (y + vh / 2), -vh * 1.2, vh * 1.2);
+        q = clamp(-d / vh, -1, 1);
+      }
+      var ty = (it.speed - 1) * d;
+      if (it.mclamp && !wide) ty = clamp(ty, -it.mclamp, it.mclamp);   // below 900px the strong parallax must not climb over the copy
+      it.el.style.transform = 'translate3d(0,' + px(ty) + 'px,0)' + (it.fx ? it.fx(q, y, it) : '');
     }
   }
 
+  // -1 as a card enters at the bottom, 0 centred, +1 as it leaves at the top.
+  function cardOffset(y, c) { return clamp((y + vh / 2 - (c.top + c.h / 2)) / ((vh + c.h) / 2), -1, 1); }
+
+  function renderCards(y) {
+    var wide = wideMq.matches, lo = y - vh * 1.4, hi = y + vh * 2.4, i, c, o;
+    for (i = 0; i < tiles.length; i++) {
+      c = tiles[i];
+      if (c.top + c.h < lo || c.top > hi) continue;
+      o = cardOffset(y, c);
+      c.el.style.transform = wide
+        ? 'perspective(900px) rotateX(' + px(o * -4) + 'deg) scale(' + r4(1 - 0.02 * Math.abs(o)) + ')'
+        : 'translate3d(0,' + px(o * -16) + 'px,0) perspective(900px) rotateX(' + px(o * -10) + 'deg) scale(' + r4(1 - 0.05 * Math.abs(o)) + ')';
+    }
+    for (i = 0; i < bentos.length; i++) {
+      c = bentos[i];
+      if (c.top + c.h < lo || c.top > hi) continue;
+      c.img.style.transform = 'translate3d(0,' + px(cardOffset(y, c) * -c.amp) + 'px,0) scale(' + r4(c.sc) + ')';
+    }
+  }
+
+  var wipeSide = 0;   // 0 = live; -1 / 1 = parked at the above / below boundary state
   function renderWipe(y) {
     if (!wipe || !wipe.left) return;
+    // Far off-screen: write the boundary state once per side, then idle.
+    var side = y + vh < wipe.top - vh * 0.5 ? -1 : y > wipe.top + wipe.h + vh * 0.5 ? 1 : 0;
+    if (side && side === wipeSide) return;
+    wipeSide = side;
     var span = Math.max(1, wipe.h - vh);
     var t = clamp((y - wipe.top) / span, 0, 1);
     // Begin parting as the section rises into view so the seam is visible on arrival.
@@ -90,11 +167,15 @@
     wipe.left.style.transform = 'translate3d(' + px(-p * 101) + '%,0,0)';
     wipe.right.style.transform = 'translate3d(' + px(p * 101) + '%,0,0)';
     wipe.left.style.visibility = wipe.right.style.visibility = p > 0.995 ? 'hidden' : '';
-    wipe.stage.style.transform = 'scale(' + (0.9 + 0.1 * p).toFixed(4) + ')';
-    var drift = (0.5 - t) * vh * 0.1;           // desktop drifts slowly
-    var rise = (1 - p) * vh * 0.18;              // phone rises in as the aperture opens
-    wipe.desk.style.transform = 'translate3d(0,' + px(drift) + 'px,0)';
-    wipe.phone.style.transform = 'translate3d(0,' + px(drift * 1.35 * 2.2 + rise) + 'px,0)';
+    wipe.stage.style.transform = 'scale(' + r4(0.82 + 0.21 * p) + ')';
+    var drift = (0.5 - t) * vh * 0.14;                          // desktop drifts slowly
+    var glide = (0.5 - t) * vh * 0.42 + (1 - p) * vh * 0.28;    // phone glides boldly the other way, rising in as the aperture opens
+    wipe.desk.style.transform = 'translate3d(0,' + px(drift) + 'px,0) perspective(1100px) rotateX(' + px(10 * (1 - p)) + 'deg)';
+    wipe.phone.style.transform = 'translate3d(0,' + px(glide) + 'px,0)';
+    if (wipe.tag) {   // the label rides the desk and fades before it can reach the top edge or the corner chrome
+      wipe.tag.style.transform = 'translate3d(0,' + px(drift) + 'px,0)';
+      wipe.tag.style.opacity = r4(1 - smooth(0.5, 0.85, t));
+    }
   }
 
   function renderPointer() {
@@ -113,6 +194,7 @@
     var ptrBusy = Math.abs(ptr.tx - ptr.x) > 0.001 || Math.abs(ptr.ty - ptr.y) > 0.001;
 
     renderItems(current);
+    renderCards(current);
     renderWipe(current);
     if (current < vh * 1.2) renderPointer();
 
@@ -123,11 +205,14 @@
     if (!raf && !reduced && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
+  function clearEl(el) { el.style.transform = ''; el.style.opacity = ''; el.style.visibility = ''; }
   function clearMotion() {
-    items.forEach(function (it) { it.el.style.transform = ''; });
-    depthEls.forEach(function (d) { d.el.style.transform = ''; });
+    items.forEach(function (it) { clearEl(it.el); });
+    depthEls.forEach(function (d) { clearEl(d.el); });
+    tiles.forEach(function (c) { clearEl(c.el); });
+    bentos.forEach(function (c) { clearEl(c.img); });
     if (wipe && wipe.left) {
-      [wipe.left, wipe.right, wipe.stage, wipe.desk, wipe.phone].forEach(function (el) { el.style.transform = ''; el.style.visibility = ''; });
+      [wipe.left, wipe.right, wipe.stage, wipe.desk, wipe.phone, wipe.tag].forEach(function (el) { if (el) clearEl(el); });
     }
   }
 
@@ -185,7 +270,7 @@
   else if (reduceMq.addListener) reduceMq.addListener(onReduceChange);
   function onWideChange() {
     if (reduced) return;
-    measure(); renderItems(current);
+    measure(); renderItems(current); renderCards(current);
   }
   if (wideMq.addEventListener) wideMq.addEventListener('change', onWideChange);
   else if (wideMq.addListener) wideMq.addListener(onWideChange);
@@ -270,5 +355,5 @@
   setChrome(window.scrollY);
   syncCue();
   if (reduced) clearMotion();
-  else { current = target = window.scrollY; renderItems(current); renderWipe(current); }
+  else { current = target = window.scrollY; renderItems(current); renderCards(current); renderWipe(current); }
 })();

@@ -22,6 +22,10 @@
     frames.push(f);
     return f;
   }
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+  const put = (el, vars) => { for (const k in vars) el.style.setProperty(k, vars[k]); };
+  const unset = (el, keys) => keys.forEach((k) => el.style.removeProperty(k));
+  const motionOk = () => !reduced.matches && !document.hidden;
   function observeVisible(el, cb) {
     if (!el || !("IntersectionObserver" in window)) { cb(true); return; }
     new IntersectionObserver((es) => cb(es[es.length - 1].isIntersecting)).observe(el);
@@ -44,16 +48,20 @@
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   if (isMac) $$("[data-mod]").forEach((k) => { k.textContent = "⌘K"; });
 
-  /* ---------- Hero deck depth ---------- */
+  /* ---------- Hero deck depth (pointer tilt + scroll-driven layer parallax) ---------- */
   const deckInner = $("[data-deck] .deck-inner");
   if (deckInner) {
+    const DECK_VARS = ["--rx", "--ry", "--sy", "--srx", "--sry", "--d-desk", "--d-phone", "--d-wallet", "--d-fan"];
     let tx = 0, ty = 0, deckVisible = false;
     const paint = frame(() => {
-      deckInner.style.setProperty("--rx", `${tx * 7}deg`);
-      deckInner.style.setProperty("--ry", `${-ty * 5}deg`);
-      deckInner.style.setProperty("--sy", `${Math.min(window.scrollY * 0.06, 36)}px`);
+      const p = clamp(window.scrollY / Math.max(innerHeight * 0.9, 1), 0, 1);
+      put(deckInner, {
+        "--rx": `${tx * 9}deg`, "--ry": `${-ty * 6}deg`,
+        "--srx": `${p * 14}deg`, "--sry": `${p * -10}deg`, "--sy": `${p * 64}px`,
+        "--d-desk": `${p * 38}px`, "--d-phone": `${p * -58}px`, "--d-wallet": `${p * -88}px`, "--d-fan": `${p * 6}deg`
+      });
     });
-    const queue = () => { if (deckVisible && !reduced.matches && !document.hidden) paint.queue(); };
+    const queue = () => { if (deckVisible && motionOk()) paint.queue(); };
     observeVisible($("[data-deck]"), (v) => { deckVisible = v; if (v) queue(); else paint.cancel(); });
     window.addEventListener("pointermove", (e) => {
       if (!finePointer.matches) return;
@@ -62,7 +70,8 @@
       queue();
     }, { passive: true });
     window.addEventListener("scroll", queue, { passive: true });
-    clearFx.push(() => ["--rx", "--ry", "--sy"].forEach((k) => deckInner.style.removeProperty(k)));
+    window.addEventListener("resize", queue);
+    clearFx.push(() => unset(deckInner, DECK_VARS));
   }
 
   /* ---------- Theater: views, placement, active chapter ---------- */
@@ -128,13 +137,42 @@
     if (statusEl) statusEl.textContent = `Flagship ${i + 1} of ${chapters.length}: ${$(".ch-num span", chapters[i]).textContent}`;
     syncVideos();
   }
+
+  // Stage parallax. Desktop: pinned host drifts (+-36px) and inner layers (grid / frames / watch) slide at distinct speeds.
+  // Mobile: each visible panel pitches in 3D and its grid, device frames and (ch. 04) phone vs watch glide independently.
+  const PX_VARS = ["--par", "--bg-y", "--fg-y", "--watch-y", "--px-rx"];
+  const parallax = frame(() => {
+    if (wide.matches) {
+      const r = theater.getBoundingClientRect();
+      const t = 0.5 - clamp(-r.top / Math.max(r.height - innerHeight, 1), 0, 1);
+      put(host, { "--par": `${t * 72}px`, "--bg-y": `${t * -56}px`, "--fg-y": `${t * 44}px`, "--watch-y": `${t * -64}px` });
+      return;
+    }
+    // Read pass (rects of the unrotated slots, so the pitch never feeds back), then write pass: no interleaving.
+    const h = innerHeight;
+    const reads = Array.from(visiblePanels, (p) => {
+      const r = (p.parentElement || p).getBoundingClientRect();
+      return { p, n: clamp((r.top + r.height / 2 - h * 0.5) / (h * 0.6), -1, 1) };
+    });
+    reads.forEach(({ p, n }) => {
+      const duo = p.classList.contains("stage-duo");
+      put(p, { // +-14px max so devices never clip the chrome bar or cover the view pills
+        "--px-rx": `${n > 0 ? -7 * n : -5 * n}deg`, "--bg-y": `${n * -30}px`,
+        "--fg-y": `${n * (duo ? -14 : 14)}px`, "--watch-y": `${duo ? n * 14 : 0}px`
+      });
+    });
+  });
+  const queuePx = () => { if (host && motionOk() && (wide.matches ? theaterVisible : visiblePanels.size)) parallax.queue(); };
+  const clearPx = () => { if (host) unset(host, PX_VARS); panels.forEach((p) => unset(p, PX_VARS)); };
   function place() {
+    clearPx();
     panels.forEach((p, i) => {
       const slot = $(".ch-slot", chapters[i]);
       if (wide.matches && host) { if (p.parentElement !== host) host.insertBefore(p, host.firstChild); }
       else if (p.parentElement !== slot) slot.appendChild(p);
     });
     setActive(active);
+    queuePx();
   }
   onChange(wide, place);
   place();
@@ -147,50 +185,98 @@
     const panelIO = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) visiblePanels.add(e.target); else visiblePanels.delete(e.target); });
       syncVideos();
+      queuePx();
     }, { threshold: 0.35 });
     panels.forEach((p) => panelIO.observe(p));
   }
 
-  // Subtle parallax on the pinned stage.
-  const parallax = frame(() => {
-    const r = theater.getBoundingClientRect();
-    const prog = Math.min(Math.max(-r.top / Math.max(r.height - innerHeight, 1), 0), 1);
-    host.style.setProperty("--par", `${(0.5 - prog) * 18}px`);
-  });
-  window.addEventListener("scroll", () => {
-    if (!theaterVisible || reduced.matches || !wide.matches || !host || document.hidden) return;
-    parallax.queue();
-  }, { passive: true });
-  clearFx.push(() => { if (host) host.style.removeProperty("--par"); });
-  observeVisible(theater, (v) => { theaterVisible = v; if (!v) parallax.cancel(); syncVideos(); });
+  window.addEventListener("scroll", queuePx, { passive: true });
+  window.addEventListener("resize", queuePx);
+  clearFx.push(clearPx);
+  observeVisible(theater, (v) => { theaterVisible = v; if (v) queuePx(); else parallax.cancel(); syncVideos(); });
 
-  /* ---------- Card spotlight + tilt ---------- */
+  /* ---------- Matrix: 3D scroll wave + hover / touch tilt ---------- */
+  const matrix = $("#matrix");
+  const grid = $(".matrix");
   const cards = $$(".matrix .card");
+  const CARD_VARS = ["--tx", "--ty", "--sc", "--ix", "--iy", "--glare-o", "--mx", "--my"];
+  const RESTING = { "--tx": "0deg", "--ty": "0deg", "--sc": "1", "--ix": "0px", "--iy": "0px", "--glare-o": "0" };
   let rectEpoch = 0; // bumped on scroll/resize so cached card rects are re-measured
-  const bump = () => { rectEpoch++; };
-  window.addEventListener("scroll", bump, { passive: true });
-  window.addEventListener("resize", bump);
-  cards.forEach((card) => {
-    let rect = null, epoch = -1, px = 0, py = 0;
-    const move = frame(() => {
-      if (!rect || epoch !== rectEpoch) { rect = card.getBoundingClientRect(); epoch = rectEpoch; }
-      const x = (px - rect.left) / rect.width, y = (py - rect.top) / rect.height;
-      card.style.setProperty("--mx", `${x * 100}%`);
-      card.style.setProperty("--my", `${y * 100}%`);
-      if (finePointer.matches && !reduced.matches) {
-        card.style.setProperty("--ty", `${(x - 0.5) * 7}deg`);
-        card.style.setProperty("--tx", `${(0.5 - y) * 7}deg`);
-      }
+  let matrixVisible = false;
+  // Layout box from untransformed offsets, so card tilt never feeds back into its own measurement.
+  const layoutRect = (card, g) => ({ left: g.left + card.offsetLeft, top: g.top + card.offsetTop, width: card.offsetWidth, height: card.offsetHeight });
+
+  const wave = frame(() => {
+    // Read pass: all layout reads first (one layout), then a write pass with no reads in between.
+    const g = grid.getBoundingClientRect(), h = innerHeight, reads = [];
+    let i = 0;
+    cards.forEach((card) => {
+      if (card.hidden) return;
+      const k = i++ % 2 === 0 ? 1 : -1;
+      if (card.dataset.active === "1") return;
+      reads.push({ card, k, n: clamp((g.top + card.offsetTop + card.offsetHeight / 2 - h * 0.5) / (h * 0.55), -1, 1) });
     });
-    card.addEventListener("pointerenter", () => { rect = null; });
-    card.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; move.queue(); }, { passive: true });
-    card.addEventListener("pointerleave", () => {
-      move.cancel(); rect = null;
-      card.style.setProperty("--tx", "0deg");
-      card.style.setProperty("--ty", "0deg");
+    reads.forEach(({ card, k, n }) => {
+      const sweep = (n + 1) / 2;
+      put(card, {
+        "--tx": `${n > 0 ? -12 * n : -9 * n}deg`, "--ty": `${k * n * 4.5}deg`, "--sc": String(1 - Math.abs(n) * 0.05),
+        "--iy": `${n * -12}px`, "--ix": `${-k * n * 6}px`,
+        "--mx": `${20 + sweep * 60}%`, "--my": `${15 + sweep * 70}%`,
+        "--glare-o": String(Math.max(0, 1 - Math.abs(n) * 1.15) * 0.85)
+      });
     });
   });
-  clearFx.push(() => cards.forEach((c) => { c.style.removeProperty("--tx"); c.style.removeProperty("--ty"); }));
+  const queueWave = () => { if (matrixVisible && motionOk()) wave.queue(); };
+  window.addEventListener("scroll", () => { rectEpoch++; queueWave(); }, { passive: true });
+  window.addEventListener("resize", () => { rectEpoch++; queueWave(); });
+  observeVisible(matrix, (v) => { matrixVisible = v; if (v) queueWave(); else wave.cancel(); });
+
+  const resetCards = []; // per-card cleanup hooks (pending frame / settle timer / cached rect)
+  cards.forEach((card) => {
+    let rect = null, epoch = -1, px = 0, py = 0, kind = "mouse", settleTimer = 0;
+    resetCards.push(() => { move.cancel(); clearTimeout(settleTimer); rect = null; epoch = -1; });
+    const move = frame(() => {
+      if (!rect || epoch !== rectEpoch) { rect = layoutRect(card, grid.getBoundingClientRect()); epoch = rectEpoch; }
+      const x = clamp((px - rect.left) / rect.width, 0, 1), y = clamp((py - rect.top) / rect.height, 0, 1);
+      const vars = { "--mx": `${x * 100}%`, "--my": `${y * 100}%` };
+      if (!reduced.matches) {
+        const touch = kind === "touch", tilt = touch ? 16 : 21, shift = touch ? 16 : 20;
+        Object.assign(vars, {
+          "--ty": `${(x - 0.5) * tilt}deg`, "--tx": `${(0.5 - y) * tilt}deg`, "--sc": touch ? "1" : "1.02",
+          "--ix": `${-(x - 0.5) * shift}px`, "--iy": `${-(y - 0.5) * shift}px`, "--glare-o": "1"
+        });
+      }
+      put(card, vars);
+    });
+    const engage = (e) => {
+      kind = e.pointerType === "touch" ? "touch" : "mouse";
+      px = e.clientX; py = e.clientY;
+      clearTimeout(settleTimer); delete card.dataset.settle;
+      card.dataset.active = "1";
+      move.queue();
+    };
+    const release = () => {
+      move.cancel(); rect = null;
+      if (card.dataset.active !== "1") return;
+      delete card.dataset.active;
+      card.dataset.settle = "1";
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => { delete card.dataset.settle; }, 450);
+      if (matrixVisible && motionOk()) wave.queue();
+      else if (reduced.matches) unset(card, CARD_VARS);
+      else put(card, RESTING);
+    };
+    card.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") engage(e); });
+    card.addEventListener("pointerdown", engage, { passive: true });
+    card.addEventListener("pointermove", (e) => {
+      if (card.dataset.active !== "1") { engage(e); return; }
+      px = e.clientX; py = e.clientY; move.queue();
+    }, { passive: true });
+    card.addEventListener("pointerleave", release);
+    card.addEventListener("pointerup", (e) => { if (e.pointerType === "touch") release(); });
+    card.addEventListener("pointercancel", release);
+  });
+  clearFx.push(() => cards.forEach((c) => { unset(c, CARD_VARS); delete c.dataset.active; delete c.dataset.settle; }));
 
   /* ---------- Matrix filters ---------- */
   const tabs = $$(".filters [data-filter]");
@@ -198,7 +284,9 @@
   function applyFilter(filter, label) {
     const tokens = filter.split(" ");
     let shown = 0;
+    resetCards.forEach((fn) => fn());
     cards.forEach((c) => {
+      delete c.dataset.active; delete c.dataset.settle; // hidden cards must not keep a stale hover tilt
       const tags = c.dataset.tags.split(" ");
       const ok = filter === "all" || tokens.some((t) => tags.includes(t));
       c.hidden = !ok;
@@ -206,6 +294,7 @@
     });
     tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.filter === filter)));
     if (status) status.textContent = `Showing ${shown} of ${cards.length}${filter === "all" ? "" : " · " + label}`;
+    rectEpoch++; queueWave();
   }
   tabs.forEach((t) => t.addEventListener("click", () => applyFilter(t.dataset.filter, t.textContent.trim())));
 
@@ -367,11 +456,15 @@
 
   /* ---------- Motion + tab visibility ---------- */
   onChange(reduced, () => {
-    if (reduced.matches) { frames.forEach((f) => f.cancel()); clearFx.forEach((fn) => fn()); }
+    if (reduced.matches) {
+      $$(".stage-panel video").forEach((v) => { if (!v.paused) v.pause(); });
+      frames.forEach((f) => f.cancel()); clearFx.forEach((fn) => fn());
+    } else window.dispatchEvent(new Event("scroll")); // motion re-enabled: repaint scroll-driven layers
     syncVideos();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) frames.forEach((f) => f.cancel());
+    else window.dispatchEvent(new Event("scroll"));
     syncVideos();
   });
 })();

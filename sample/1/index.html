@@ -41,33 +41,33 @@
 </header>
 
 <main id="main">
-  <!-- Opening cover: scene (0.2x) < desktop (0.55x) < title (1x) < phone + watch (1.25x) -->
+  <!-- Opening cover: scene (0.12x) < desktop (0.45x) < title (0.82x, recedes) < phone (1.42x) + watch (1.65x) -->
   <section class="cover" id="top" data-anchor aria-labelledby="cover-title">
-    <div class="layer z-scene" data-speed="0.2" aria-hidden="true">
+    <div class="layer z-scene" data-speed="0.12" aria-hidden="true">
       <div class="pt" data-depth="6">
         <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
         <span class="gridlines"></span>
       </div>
     </div>
-    <div class="layer z-mid" data-speed="0.55">
+    <div class="layer z-mid" data-speed="0.45">
       <div class="pt" data-depth="14">
-        <figure class="dev desk tilt">
+        <figure class="dev desk tilt" data-fx="mid">
           <span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span>
           <img src="/assets/media/jobfinder/desktop-jobs.jpg" width="1200" height="750" fetchpriority="high" alt="JobFinder job list with new jobs, their company, posting time and resume match score">
         </figure>
       </div>
     </div>
-    <div class="cover-copy">
+    <div class="cover-copy" data-speed="0.82" data-fx="copy">
       <p class="eyebrow mono">Raghav Satyadev <span aria-hidden="true">—</span> Senior Android Engineer · Ahmedabad</p>
       <h1 id="cover-title" class="mega"><span>Android &amp;</span> <em>On-Device AI</em></h1>
       <p class="cover-lede">Ten years of Kotlin, Jetpack Compose and Compose Multiplatform. These days: on-device LLM assistants, evaluation pipelines and agentic workflows that fix bugs on real devices.</p>
     </div>
-    <div class="layer z-near" data-speed="1.25">
+    <div class="layer z-near">
       <div class="pt" data-depth="-26">
-        <figure class="dev phone near-phone">
+        <figure class="dev phone near-phone" data-speed="1.42" data-fx="phone">
           <img src="/assets/media/cashbackpicker/wallet.jpg" width="420" height="936" fetchpriority="high" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck">
         </figure>
-        <figure class="dev watch near-watch">
+        <figure class="dev watch near-watch" data-speed="1.65" data-fx="watch">
           <img src="/assets/media/camerabutton/remote.jpg" width="450" height="450" alt="A round watch used as a camera shutter button for the phone">
         </figure>
       </div>
@@ -127,11 +127,11 @@
         <a class="cta" href="/projects/phonebackup/">Open PhoneBackup <span aria-hidden="true">→</span></a>
       </div>
       <div class="pair-media">
-        <figure class="dev desk pb-desk" data-speed="0.82">
+        <figure class="dev desk pb-desk" data-speed="0.68" data-mclamp="16" data-fx="pbdesk">
           <span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span>
           <img src="/assets/media/phonebackup/backup.jpg" width="704" height="396" loading="lazy" alt="PhoneBackup desktop app copying a phone's Music folder, with speed, files done and time left">
         </figure>
-        <figure class="dev phone pb-phone" data-speed="1.22">
+        <figure class="dev phone pb-phone" data-speed="1.42" data-mclamp="28" data-fx="pbphone">
           <img src="/assets/media/phonebackup/library.jpg" width="420" height="840" loading="lazy" alt="Library grid of photos stored on the PC">
         </figure>
       </div>
@@ -146,7 +146,7 @@
         <p class="sub">Personal apps built over the last few months, most of them paired with Claude Code.</p>
       </header>
       <div class="cols">
-        <div class="col col-out" data-speed="1.16" data-wide>
+        <div class="col col-out" data-speed="1.28" data-wide>
           <a class="tile" href="/projects/cashbackpicker/">
             <figure class="dev phone"><img src="/assets/media/cashbackpicker/wallet.jpg" width="420" height="936" loading="lazy" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck"></figure>
             <span class="t-meta mono">Android · UPI · RuPay</span><strong>CashbackPicker</strong>
@@ -163,7 +163,7 @@
             <span class="t-copy">Open-source, offline cricket scorer with tally-counter controls, rebuilt in Compose Multiplatform.</span>
           </a>
         </div>
-        <div class="col col-mid" data-speed="0.9" data-wide>
+        <div class="col col-mid" data-speed="0.74" data-wide>
           <a class="tile" href="/projects/grammarfix/">
             <figure class="dev phone"><img src="/assets/media/grammarfix/insights-phone.jpg" width="420" height="872" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"></figure>
             <span class="t-meta mono">On-device LLM · llama.cpp · Qwen3</span><strong>GrammarFix</strong>
@@ -175,7 +175,7 @@
             <span class="t-copy">Turns the watch into a Bluetooth camera shutter. It pairs as a keyboard, so nothing is installed on the phone.</span>
           </a>
         </div>
-        <div class="col col-out" data-speed="1.16" data-wide>
+        <div class="col col-out" data-speed="1.32" data-wide>
           <a class="tile" href="/projects/openplayer/">
             <figure class="dev phone"><img src="/assets/media/openplayer/now-playing.jpg" width="420" height="933" loading="lazy" alt="OpenPlayer Now Playing screen with a large album cover"></figure>
             <span class="t-meta mono">Kotlin · Media3 · GPLv3</span><strong>OpenPlayer</strong>
@@ -199,17 +199,17 @@
       </header>
       <div class="bento">
         <a class="bx bx-wide" href="/projects/devexai/">
-          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/media/devexai/flow-poster.jpg" width="1280" height="720" loading="lazy" alt="DevExAI flow: an idea posted in Slack becomes a reviewed, published and installed tool"></figure>
+          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot"><img src="/assets/media/devexai/flow-poster.jpg" width="1280" height="720" loading="lazy" alt="DevExAI flow: an idea posted in Slack becomes a reviewed, published and installed tool"></span></figure>
           <span class="t-meta mono">AI agents · Slack · Claude Opus</span><strong>DevExAI</strong>
           <span class="t-copy">A company's AI toolsmith. A tool idea posted in team chat is checked, planned with Claude Opus, built, reviewed by a second AI and published. Slide deck to working pipeline in three days, with 164 tests.</span>
         </a>
         <a class="bx" href="/projects/androidworld/">
-          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/media/androidworld/device.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></figure>
+          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot"><img src="/assets/media/androidworld/device.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></span></figure>
           <span class="t-meta mono">Compose Desktop · MCP</span><strong>AndroidWorld</strong>
           <span class="t-copy">Logcat, app data, scrcpy and AVDs in one desktop app. Its MCP server lets Claude Code see and drive the selected device.</span>
         </a>
         <a class="bx" href="/projects/agent-workflow/">
-          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/media/agent-workflow/console-pipelines.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></figure>
+          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="shot"><img src="/assets/media/agent-workflow/console-pipelines.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></span></figure>
           <span class="t-meta mono">Shell · JavaScript · Claude Code</span><strong>agent-workflow</strong>
           <span class="t-copy">My whole AI coding setup in one repo: skills, hooks, plugins, MCP servers and agent rules for Claude Code and Gemini.</span>
         </a>
@@ -219,7 +219,7 @@
           <span class="t-copy">One-click Android chores inside Android Studio and IntelliJ IDEA. A maintained fork of adb-idea.</span>
         </a>
         <a class="bx bx-phone" href="/projects/moreapps/">
-          <figure class="dev phone"><img src="/assets/media/moreapps/dialog.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></figure>
+          <figure class="dev phone"><span class="shot"><img src="/assets/media/moreapps/dialog.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></span></figure>
           <span class="t-meta mono">Kotlin · Maven Central</span><strong>MoreApps</strong>
           <span class="t-copy">Compose Multiplatform library: a “More apps” showcase plus update prompts, driven by one JSON file.</span>
         </a>
