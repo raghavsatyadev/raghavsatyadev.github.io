@@ -3,37 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhoneBackup: back up an Android phone over adb · Raghav Satyadev</title>
-  <meta name="description" content="Backs up an Android phone to a PC over adb from a desktop app: live speed and time left, pause and resume (even after a dropped cable), a check of every copied file, and one-click retry for the ones that failed. Windows, macOS and Linux.">
+  <title>PhoneBackup: copy your phone&#x27;s photos and music to your own PC · Raghav Satyadev</title>
+  <meta name="description" content="A free app for Windows, Mac and Linux that copies folders off an Android phone over USB or Wi-Fi, pauses and resumes safely, checks every file, and shares photos into named albums on your own computer. No cloud, no accounts.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="canonical" href="https://raghavsatyadev.github.io/projects/phonebackup/">
   <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
   <meta name="theme-color" content="#1b6b46">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Raghav Satyadev">
-  <meta property="og:title" content="PhoneBackup: back up an Android phone over adb">
-  <meta property="og:description" content="Backs up an Android phone to a PC over adb from a desktop app: live speed and time left, pause and resume (even after a dropped cable), a check of every copied file, and one-click retry for the ones that failed. Windows, macOS and Linux.">
+  <meta property="og:title" content="PhoneBackup: copy your phone&#x27;s photos and music to your own PC">
+  <meta property="og:description" content="A free app for Windows, Mac and Linux that copies folders off an Android phone over USB or Wi-Fi, pauses and resumes safely, checks every file, and shares photos into named albums on your own computer. No cloud, no accounts.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/phonebackup/">
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/phonebackup/backup.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image:width" content="704">
+  <meta property="og:image:height" content="396">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "PhoneBackup",
-  "description": "Backs up an Android phone to a PC over adb from a desktop app: live speed and time left, pause and resume (even after a dropped cable), a check of every copied file, and one-click retry for the ones that failed. Windows, macOS and Linux.",
+  "description": "A free app for Windows, Mac and Linux that copies folders off an Android phone over USB or Wi-Fi, pauses and resumes safely, checks every file, and shares photos into named albums on your own computer. No cloud, no accounts.",
   "operatingSystem": "Windows, macOS, Linux, Android",
   "applicationCategory": "UtilitiesApplication",
-  "author": {
-    "@type": "Person",
-    "name": "Raghav Satyadev",
-    "url": "https://raghavsatyadev.github.io/"
-  },
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/phonebackup/",
   "codeRepository": "https://github.com/raghavsatyadev/PhoneBackup",
   "image": "https://raghavsatyadev.github.io/assets/media/phonebackup/backup.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/PhoneBackup/releases/latest",
-  "softwareVersion": "1.1.0"
+  "softwareVersion": "1.1.1"
 }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,40 +64,115 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">Compose Desktop · Go · adb</span>
-    <h1>PhoneBackup: back up a phone to a PC, and pick up where it stopped.</h1>
-    <p class="lede">Backs up an Android phone to a PC over adb from a desktop app: live speed and time left, pause and resume (even after a dropped cable), a check of every copied file, and one-click retry for the ones that failed. Windows, macOS and Linux.</p>
+    <span class="eyebrow">✦ Free · Windows, Mac, Linux + Android · No cloud</span>
+    <h1>PhoneBackup: copy your phone to your own computer, and pick up where it stopped.</h1>
+    <p class="lede">Copying gigabytes of family photos and music off an Android phone with the Windows file window tends to freeze, or quietly skip files. Cloud backups fix that by charging you every month. PhoneBackup does the job on your own computer over USB or home Wi-Fi, shows how far along it is, and checks every file it copied.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/PhoneBackup/releases/latest">Download v1.1.0</a>
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/PhoneBackup/releases/latest" data-release="raghavsatyadev/PhoneBackup" data-asset=".msi">Download latest</a>
       <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/PhoneBackup">Source on GitHub</a>
       <a class="btn btn-outlined" href="/#projects">All projects</a>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: Archives for Windows, macOS (Intel and Apple silicon) and Linux, plus an Android app that sends photos to the PC over Wi-Fi. Not on Google Play.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>0</b><span>accounts or cloud services involved</span></div>
+      <div class="stat reveal"><b>USB or Wi-Fi</b><span>your choice of cable or home network</span></div>
+      <div class="stat reveal"><b>6 digits</b><span>the only code you type to pair a phone</span></div>
+      <div class="stat reveal"><b>3</b><span>computer types: Windows, Mac and Linux</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Download the installer for your computer from GitHub Releases (.msi for Windows, .dmg for Mac, .deb for Linux), plus an Android app for sending photos over Wi-Fi. Free, and not on Google Play.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">A tour of the phone app</h2></div>
+      <p>About fifteen seconds on the phone: browsing photos that live on your PC, opening one, seeing the automatic groups, sharing, and the settings.</p></div>
+    <div class="two-col">
+      <figure>
+        <div class="phone"><video data-autoplay muted loop playsinline controls preload="metadata" width="480" height="854" poster="/assets/media/phonebackup/demo-poster.jpg" src="/assets/media/phonebackup/demo.mp4" aria-label="PhoneBackup Android app tour: library, photo viewer, categories, share and settings"></video></div>
+        <figcaption>The phone app in sample mode, with a made-up PC and sample photos.</figcaption>
+      </figure>
+      <div>
+        <h3>What you are looking at</h3>
+        <ol>
+        <li><b>Library.</b> Every photo you have sent to your PC, laid out like a normal gallery, with tabs for All, Albums, Categories and Events.</li>
+        <li><b>Opening a photo.</b> The picture grows out of its thumbnail into a full view, so you can see where you came from.</li>
+        <li><b>Categories.</b> If you switch on the optional local AI, photos are grouped into things like Festival, Trip or Documents.</li>
+        <li><b>Share.</b> Pick an album name and tags, then send. Settings lets you switch between light and dark.</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">The app</span><h2 id="screens-title">Screens</h2></div></div>
-    <figure class="wide-shot"><div class="desktop"><img src="/assets/media/phonebackup/backup.jpg" alt="The desktop app copying a phone&#x27;s Music folder, with speed, files done and time left." width="704" height="396" loading="lazy"></div><figcaption>The desktop app copying a phone&#x27;s Music folder, with speed, files done and time left.</figcaption></figure>
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Phone app and desktop app</h2></div>
+      <p>The phone screenshots use a sample mode with a made-up PC and stock photos, so none of them show anyone&#x27;s real pictures.</p></div>
+    <div class="gallery shots">
+      <figure><div class="phone"><img src="/assets/media/phonebackup/library.jpg" alt="Library grid of photos stored on the PC" width="420" height="840" loading="lazy"></div><figcaption>Your photo library, browsed from the phone</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/phonebackup/photo-details.jpg" alt="Photo details with capture date and tags" width="420" height="840" loading="lazy"></div><figcaption>One photo with its date and tags</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/phonebackup/categories.jpg" alt="Categories tab with Festival, Celebration, Trip and Documents groups" width="420" height="840" loading="lazy"></div><figcaption>Photos grouped by what is in them</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/phonebackup/share.jpg" alt="Share screen with an album name and tags" width="420" height="840" loading="lazy"></div><figcaption>Sending photos into a named album</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/phonebackup/pairing.jpg" alt="Six-digit Wi-Fi pairing confirmation" width="420" height="840" loading="lazy"></div><figcaption>Pairing: you confirm a 6-digit code on the PC</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/phonebackup/pcs.jpg" alt="PCs list showing a paired computer and a privacy note" width="420" height="840" loading="lazy"></div><figcaption>The computers this phone may send to</figcaption></figure>
+    </div>
+    <figure class="wide-shot"><div class="desktop"><img src="/assets/media/phonebackup/backup.jpg" alt="The desktop app copying a phone&#x27;s Music folder with speed, files done and time left" width="704" height="396" loading="lazy"></div><figcaption>The desktop app copying a phone&#x27;s Music folder: live speed, files done and time left.</figcaption></figure>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How you use it, from install to everyday use</h2></div>
+      <p>You do not need to be technical. The only slightly fiddly part is switching on USB debugging, and you only do that once.</p></div>
+    <ol class="stage-list">
+      <li><b>Download the apps</b><p>Open GitHub Releases and pick the installer for your computer (<code>.msi</code>, <code>.dmg</code> or <code>.deb</code>). For the phone, download the Android <code>.apk</code> and open it to install.</p></li>
+      <li><b>Switch on debugging</b><p>On the phone open Settings, then About phone, and tap Build number 7 times. Then open Settings, System, Developer options and turn on USB debugging (or Wireless debugging).</p></li>
+      <li><b>Pick what to copy</b><p>Open PhoneBackup on your computer. In the Backup tab choose your phone, the folders on it (camera roll, Music, WhatsApp media, documents) and a folder on the PC.</p></li>
+      <li><b>Watch it copy</b><p>You see a speed chart, files done and time left. Files already on the PC are skipped. Press Pause whenever you like, and Resume later, even after a cable came out.</p></li>
+      <li><b>Check the result</b><p>Every copied file is checked. If any failed, they are listed and one button, Retry failed, tries just those again.</p></li>
+      <li><b>Share photos by Wi-Fi</b><p>Open the Android app on the same Wi-Fi. Your PC shows a 6-digit code; confirm it on the phone once. After that, share photos from any gallery app straight into a named album.</p></li>
+      <li><b>Optional: let AI sort them</b><p>If you already run Ollama on your PC, connect a vision model. It captions photos, folds near-identical burst shots together and groups trips and family events.</p></li>
+    </ol>
   </section>
 
   <section class="case-section" id="features" aria-labelledby="features-title">
-    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does, in plain words</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>Live progress</h3><p>Real-time speed chart, files done and time left.</p></div>
-      <div class="card"><h3>Pause and resume</h3><p>Carries on from a saved status file, even after the cable drops.</p></div>
-      <div class="card"><h3>Checks every file</h3><p>Verifies each copied file and lists the ones that failed, with Retry failed.</p></div>
-      <div class="card"><h3>USB or Wi-Fi</h3><p>Pick the phone, its folders and the PC folder in the Backup tab.</p></div>
-      <div class="card"><h3>Quiet on Windows</h3><p>The Go engine runs in the background with no flashing console windows; the app stays in the tray.</p></div>
-      <div class="card"><h3>Photos from the phone</h3><p>The Android app sends photos to the PC over Wi-Fi through a token-protected upload API.</p></div>
+      <div class="card"><h3>Backups you can pause</h3><p>Copy camera rolls, music, WhatsApp media and documents. Pause, resume and skip files that are already on the PC.</p></div>
+      <div class="card"><h3>Every file is checked</h3><p>Each copied file is verified. Failed ones are listed with a Retry failed button, so nothing is left half done.</p></div>
+      <div class="card"><h3>Cable or Wi-Fi</h3><p>Use USB, or wireless debugging if you would rather not plug in. You choose in the Backup tab.</p></div>
+      <div class="card"><h3>Live progress</h3><p>A speed chart in MB/s, how many files are done and an estimate of the time left.</p></div>
+      <div class="card"><h3>Photos straight to albums</h3><p>After a one-time 6-digit pairing, share from any gallery app into a named album, with tags and the original photo dates kept.</p></div>
+      <div class="card"><h3>A library on your phone</h3><p>Browse what is on your PC from the phone: All, Albums, Categories and Events, with photos that grow into their detail screen.</p></div>
+      <div class="card"><h3>Optional local AI</h3><p>Ollama on your own PC captions photos, collapses near-duplicate bursts and groups trips and events. Nothing is uploaded anywhere.</p></div>
+      <div class="card"><h3>Quiet and tidy</h3><p>On Windows the engine runs in the background with no flashing console windows, and the app can live in the tray. Light and dark mode switch with a circular reveal.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="rules-title">
+    <div class="section-head"><div><span class="kicker">Privacy, offline and safety</span><h2 id="rules-title">What it promises</h2></div>
+      <p>Your photos are personal, so the app keeps them between your phone and your computer and nothing else.</p></div>
+    <ol class="rules">
+      <li>No accounts, no analytics and no outside servers. Everything stays between your phone and your own computer.</li>
+      <li>Photos go only to computers you have paired. Pairing uses a 6-digit code that you approve on the PC screen, and uploads are protected by a token.</li>
+      <li>The AI tagging is optional and runs through Ollama on your own PC, so your pictures are not sent off your machine.</li>
+      <li>On the phone, the app asks to find computers on your local network and to show a notification while a long transfer runs. That is what the permissions are for.</li>
+      <li>USB debugging is the one setting you switch on for folder backups. It is an official Android developer option, and you can turn it off again afterwards.</li>
+      <li>It is free and open source under the Apache 2.0 license, and every change is checked with GitHub's CodeQL security scan. The <a href="/projects/phonebackup/privacy/">privacy policy</a> has the full detail.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">Questions</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Do I need a cloud account or a subscription?</summary><p>No. There is nothing to sign up for. Your files go from the phone to a folder you choose on your computer.</p></details>
+      <details><summary>What if the cable comes out halfway?</summary><p>Progress is saved in a status file, so when you plug back in you can resume instead of starting over. Files that were already copied are skipped.</p></details>
+      <details><summary>Do I have to use the AI tagging?</summary><p>No. It only switches on if you connect your own Ollama vision model. Without it, backups and Wi-Fi sharing work the same.</p></details>
+      <details><summary>Does it work with an iPhone?</summary><p>No. PhoneBackup is for Android phones. The desktop app runs on Windows, Mac and Linux.</p></details>
+      <details><summary>Is it on Google Play?</summary><p>No. Download it from GitHub Releases, where every new version is posted.</p></details>
     </div>
   </section>
 
   <section class="section">
     <div class="contact-card get-card">
       <h2>Try PhoneBackup</h2>
-      <p>Free and open source. Install it from the latest release, or read and build the code.</p>
+      <p>Free and open source. Download the installer for your computer, or read and build the code.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/PhoneBackup/releases/latest">Download v1.1.0</a>
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/PhoneBackup/releases/latest" data-release="raghavsatyadev/PhoneBackup" data-asset=".msi">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/PhoneBackup">Source on GitHub</a>
         <a class="btn btn-outlined" href="/projects/phonebackup/privacy/" style="color:inherit">Privacy policy</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>

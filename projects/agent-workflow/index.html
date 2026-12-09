@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev</title>
+  <meta name="description" content="agent-workflow keeps the rules, skills and settings for several AI coding assistants (Claude Code, Antigravity/Gemini, Codex and a free local AI via Ollama) in one Git folder, installed with one command. A local dashboard picks which AI plans, writes and reviews code, and tracks usage limits.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/agent-workflow/">
+  <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
+  <meta name="theme-color" content="#1b6b46">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="agent-workflow: one playbook for all my AI coding assistants">
+  <meta property="og:description" content="agent-workflow keeps the rules, skills and settings for several AI coding assistants (Claude Code, Antigravity/Gemini, Codex and a free local AI via Ollama) in one Git folder, installed with one command. A local dashboard picks which AI plans, writes and reviews code, and tracks usage limits.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/agent-workflow/">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/agent-workflow/console-pipelines.png">
+  <meta property="og:image:width" content="1360">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "agent-workflow",
+  "description": "agent-workflow keeps the rules, skills and settings for several AI coding assistants (Claude Code, Antigravity/Gemini, Codex and a free local AI via Ollama) in one Git folder, installed with one command. A local dashboard picks which AI plans, writes and reviews code, and tracks usage limits.",
+  "operatingSystem": "Windows, macOS, Linux",
+  "applicationCategory": "DeveloperApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Raghav Satyadev",
+    "url": "https://raghavsatyadev.github.io/"
+  },
+  "url": "https://raghavsatyadev.github.io/projects/agent-workflow/",
+  "codeRepository": "https://github.com/raghavsatyadev/agent-workflow",
+  "image": "https://raghavsatyadev.github.io/assets/media/agent-workflow/console-pipelines.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/devexai.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
+    <span class="eyebrow">✦ Open source · Claude Code · Antigravity · Codex · Ollama</span>
+    <h1>agent-workflow: one playbook for every AI coding assistant.</h1>
+    <p class="lede">AI coding assistants are like new colleagues: each one needs to be told the house rules, given the right checklists, and kept within a budget. Use three or four of them (Claude Code, Antigravity with Gemini, Codex, plus a free AI running on your own PC) and you end up repeating yourself in four places while their monthly limits run out at random. agent-workflow puts the whole playbook in one folder, installs it everywhere with one command, and gives you a dashboard to decide who does what.</p>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/agent-workflow">Get it on GitHub</a>
+      <a class="btn btn-tonal" href="/blog/agent-workflow/">Read the blog post</a>
+      <a class="btn btn-outlined" href="#watch">See the dashboard</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>1</b><span>command to install everything, safe to run again after each update</span></div>
+      <div class="stat reveal"><b>4+</b><span>AI assistants sharing the same rules and skills</span></div>
+      <div class="stat reveal"><b>3</b><span>roles per task: one AI plans, one writes code, one reviews it</span></div>
+      <div class="stat reveal"><b>₹0</b><span>for the small jobs handed to a free AI on your own PC</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>For developers on Windows (via Git Bash), macOS or Linux who already use Claude Code, Antigravity or Codex. It is a set of files plus a small local web dashboard, not an app store download. It is my own day-to-day setup, shared openly under the MIT license.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head">
+      <div><span class="kicker">Watch it in action</span><h2 id="watch-title">The dashboard in nine seconds</h2></div>
+      <p>The settings console runs in your browser, on your own computer. It also opens on your phone over home Wi-Fi, so you can check your limits from the couch.</p>
+    </div>
+    <figure>
+      <div class="desktop"><video controls muted playsinline preload="metadata" width="1280" height="800" poster="/assets/media/agent-workflow/demo-poster.jpg" src="/assets/media/agent-workflow/demo.mp4" aria-label="Agent Workflow console walkthrough: Pipelines, Settings, and Savings and Limits tabs"></video></div>
+      <figcaption>Pipelines, Settings, and Savings &amp; Limits, one tab after another.</figcaption>
+    </figure>
+    <div class="gallery wide" style="margin-top:1.5rem">
+      <figure><img src="/assets/media/agent-workflow/console-pipelines.png" alt="Pipelines tab: which AI plans, which implements and which reviews, for easy, medium and hard tasks" width="1360" height="900" loading="lazy"><figcaption>Pipelines: pick which AI plans, which writes the code and which checks it, for easy, medium and hard jobs.</figcaption></figure>
+      <figure><img src="/assets/media/agent-workflow/console-settings.png" alt="Settings tab with workflow and review switches, quota thresholds and the local AI model" width="1360" height="900" loading="lazy"><figcaption>Settings: when to hand work to another AI as limits run low, and which local model makes quick decisions.</figcaption></figure>
+      <figure><img src="/assets/media/agent-workflow/console-analytics.png" alt="Savings and Limits tab with 7-day token activity, 5-hour and weekly quota bars and a model breakdown" width="1360" height="1394" loading="lazy"><figcaption>Savings &amp; Limits: how much of each 5-hour and weekly allowance is left, and what the free local AI saved.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How you use it</h2></div></div>
+    <ol class="stage-list">
+      <li class="human"><b>Ask your AI to review it first</b><p>The README has a ready prompt: your assistant reads every script on your machine, tells you what would change, and waits for your yes.</p></li>
+      <li><b>Run one installer</b><p><code>bash install.sh</code> links the shared rules, skills and plugins into each assistant's folder. Nothing is copied, so there is one true version.</p></li>
+      <li><b>Restart your assistants</b><p>Claude Code, Antigravity and the rest now start with the same rules and checklists.</p></li>
+      <li><b>Open the dashboard</b><p>Choose which AI plans, which writes code and which reviews, and set when to switch as limits run low.</p></li>
+      <li><b>Link a project</b><p>One script adds the Android skills and shared rules to an app project, or only the shared rules for other projects.</p></li>
+      <li><b>Work as normal</b><p>Small chores (reading long logs, finding code by meaning) go to the free local AI. Big jobs go to the paid assistants.</p></li>
+      <li><b>Edit once, live everywhere</b><p>Change a rule in the folder and every assistant and project sees it at once. Commit it to keep the history.</p></li>
+    </ol>
+    <div class="legend"><span>The setup does it</span><span class="human">You decide</span></div>
+  </section>
+
+  <section class="case-section" id="features" aria-labelledby="features-title">
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What's inside, simply</h2></div></div>
+    <div class="grid">
+      <div class="card"><h3>One folder, linked everywhere</h3><p>Rules, skills and settings live in one Git folder. The installer creates shortcuts (symlinks) to it, so an edit reaches every assistant instantly.</p></div>
+      <div class="card"><h3>Shared house rules</h3><p>One global rules file that both Claude Code and Gemini read: keep files short, check open source first, write reports in a temp folder, and so on.</p></div>
+      <div class="card"><h3>Skills (checklists)</h3><p>Step-by-step guides an assistant follows for a job: building and installing apps, resume scoring, writing READMEs, Material 3 design, running emulators.</p></div>
+      <div class="card"><h3>Android project kit</h3><p>Android and Compose Multiplatform rules and skills that link into each app project, so every app is built and tested the same way.</p></div>
+      <div class="card"><h3>Plan, build, review</h3><p>The dashboard routes each task: one AI plans it, another writes it, a third reviews it. No AI reviews its own work.</p></div>
+      <div class="card"><h3>Usage limit meters</h3><p>Live bars for each assistant's 5-hour and weekly allowance, so work moves to another one before you hit a wall mid-task.</p></div>
+      <div class="card"><h3>Free local helpers</h3><p><code>lm-ask</code> summarises long logs, <code>jgl</code> finds code by meaning and <code>lm-diffcheck</code> checks a branch against the rules, all on a local Ollama model.</p></div>
+      <div class="card"><h3>Plan keeper</h3><p>A plugin that keeps one shared to-do plan per project, so any assistant can pick up where another stopped.</p></div>
+      <div class="card"><h3>Headless Android emulators</h3><p>Phone emulators that run with no window to save memory, viewable in a browser tab, started and paused with one short command.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="privacy-title">
+    <div class="section-head"><div><span class="kicker">Privacy &amp; safety</span><h2 id="privacy-title">What stays on your computer</h2></div></div>
+    <ol class="rules">
+      <li>Nothing is installed until you (or your AI, on your behalf) have read the scripts and said yes.</li>
+      <li>No passwords, tokens or session files are stored in the folder. Personal settings stay in a separate local folder.</li>
+      <li>It never extracts or reuses the login tokens of your AI subscriptions, and never runs them in hidden background loops.</li>
+      <li>The dashboard only answers your own computer and devices on your home network, never the internet.</li>
+      <li>Local AI helpers run on your PC through Ollama, so the text they read never leaves it.</li>
+      <li>Everything is plain files under Git: you can read every line, and undo any change.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Do I need all four AI assistants?</summary><p>No. It works with just Claude Code or just Antigravity. The routing dashboard becomes more useful the more assistants you use.</p></details>
+      <details><summary>What is a "skill"?</summary><p>A written checklist the AI reads when a task matches it, such as "how to build and install this app on every phone". It saves you explaining the same steps again.</p></details>
+      <details><summary>Why symlinks instead of copies?</summary><p>A copy goes stale the moment you edit the original. A symlink is a shortcut, so every assistant always reads the latest version from the one folder.</p></details>
+      <details><summary>Does it work on Windows?</summary><p>Yes. Turn on Developer Mode and run the installer from Git Bash (not WSL), and it creates real Windows links without admin prompts.</p></details>
+      <details><summary>Do I need Ollama?</summary><p>It is optional but recommended. Without it, the small chores simply go to your paid assistants instead.</p></details>
+      <details><summary>Can I use it for my own setup?</summary><p>Yes. Fork it, swap in your own rules and skills, and keep project-specific notes in each project's own folder, not in the public repo.</p></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="contact-card get-card">
+      <h2>Get agent-workflow</h2>
+      <p>Free and open source. Clone it, let your AI review it, then install it with one command.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/agent-workflow">Get it on GitHub</a>
+        <a class="btn btn-tonal" href="/blog/agent-workflow/">Read the blog post</a>
+        <a class="btn btn-outlined" href="/#open-source" style="color:inherit">Back to portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS / Atom</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

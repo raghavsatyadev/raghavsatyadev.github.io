@@ -3,38 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TVFreedom: clean up an Android TV from your phone · Raghav Satyadev</title>
-  <meta name="description" content="TVFreedom finds any Android TV on your Wi-Fi and turns off its ads, tracking, auto-installed apps and pushy updates over adb, using community-made debloat lists. You check every change first, and one tap undoes all of it. No computer or root needed.">
+  <title>TVFreedom: switch off the junk on your Android TV, from your phone · Raghav Satyadev</title>
+  <meta name="description" content="TVFreedom turns off ads, tracking and unwanted preinstalled apps on Android TV, Google TV and Fire TV from your phone over home Wi-Fi. No computer, no root. You review every change, and one tap on Restore undoes all of it.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="canonical" href="https://raghavsatyadev.github.io/projects/tvfreedom/">
   <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
   <meta name="theme-color" content="#1b6b46">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Raghav Satyadev">
-  <meta property="og:title" content="TVFreedom: clean up an Android TV from your phone">
-  <meta property="og:description" content="TVFreedom finds any Android TV on your Wi-Fi and turns off its ads, tracking, auto-installed apps and pushy updates over adb, using community-made debloat lists. You check every change first, and one tap undoes all of it. No computer or root needed.">
+  <meta property="og:title" content="TVFreedom: switch off the junk on your Android TV, from your phone">
+  <meta property="og:description" content="TVFreedom turns off ads, tracking and unwanted preinstalled apps on Android TV, Google TV and Fire TV from your phone over home Wi-Fi. No computer, no root. You review every change, and one tap on Restore undoes all of it.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/tvfreedom/">
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/tvfreedom/demo-poster.jpg">
+  <meta property="og:image:width" content="480">
+  <meta property="og:image:height" content="1070">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "TVFreedom",
-  "description": "TVFreedom finds any Android TV on your Wi-Fi and turns off its ads, tracking, auto-installed apps and pushy updates over adb, using community-made debloat lists. You check every change first, and one tap undoes all of it. No computer or root needed.",
-  "operatingSystem": "Android",
-  "applicationCategory": "UtilitiesApplication",
-  "author": {
-    "@type": "Person",
-    "name": "Raghav Satyadev",
-    "url": "https://raghavsatyadev.github.io/"
-  },
-  "url": "https://raghavsatyadev.github.io/projects/tvfreedom/",
-  "codeRepository": "https://github.com/raghavsatyadev/TVFreedom",
-  "image": "https://raghavsatyadev.github.io/assets/media/tvfreedom/demo-poster.jpg",
-  "downloadUrl": "https://github.com/raghavsatyadev/TVFreedom/releases/latest",
-  "softwareVersion": "0.5.1"
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TVFreedom",
+    "description": "TVFreedom turns off ads, tracking and unwanted preinstalled apps on Android TV, Google TV and Fire TV from your phone over home Wi-Fi. No computer, no root. You review every change, and one tap on Restore undoes all of it.",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Raghav Satyadev",
+      "url": "https://raghavsatyadev.github.io/"
+    },
+    "url": "https://raghavsatyadev.github.io/projects/tvfreedom/",
+    "codeRepository": "https://github.com/raghavsatyadev/TVFreedom",
+    "image": "https://raghavsatyadev.github.io/assets/media/tvfreedom/demo-poster.jpg",
+    "downloadUrl": "https://github.com/raghavsatyadev/TVFreedom/releases/latest",
+    "softwareVersion": "0.5.2"
+  }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,46 +72,114 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">Android · adb over Wi-Fi · mDNS</span>
-    <h1>TVFreedom: a cleaner Android TV, from your phone.</h1>
-    <p class="lede">TVFreedom finds any Android TV on your Wi-Fi and turns off its ads, tracking, auto-installed apps and pushy updates over adb, using community-made debloat lists. You check every change first, and one tap undoes all of it. No computer or root needed.</p>
+    <span class="eyebrow">✦ Android app · Works with Android TV, Google TV and Fire TV · Undo anytime</span>
+    <h1>TVFreedom: a cleaner, quicker TV, set up from your phone.</h1>
+    <p class="lede">Many Android TVs, Google TVs and Fire TVs come loaded with banner ads, background trackers and promo apps you never asked for, and the menus feel sluggish. Cleaning one used to mean plugging in a laptop and typing risky developer commands. TVFreedom does it from your Android phone over home Wi-Fi, with no computer and no root.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/TVFreedom/releases/latest">Download v0.5.1</a>
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/TVFreedom/releases/latest" data-release="raghavsatyadev/TVFreedom" data-asset=".apk">Download latest</a>
       <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/TVFreedom">Source on GitHub</a>
       <a class="btn btn-outlined" href="/#projects">All projects</a>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: TVFreedom.apk for the phone, plus an optional TVFreedomHome launcher for the TV. Not on Google Play.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>131+</b><span>TV models covered by the community cleanup lists</span></div>
+      <div class="stat reveal"><b>44</b><span>brands, from Xiaomi and TCL to Sony and Philips</span></div>
+      <div class="stat reveal"><b>GO</b><span>the word you type before anything on your TV changes</span></div>
+      <div class="stat reveal"><b>1 tap</b><span>on Restore puts every change back</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: <b>TVFreedom.apk</b> for your Android phone, plus an optional <b>TVFreedomHome</b> launcher for the TV itself. Not on Google Play.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">Finding a TV on home Wi-Fi</h2></div></div>
+    <div class="two-col">
+      <figure>
+        <div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="480" height="1070" poster="/assets/media/tvfreedom/demo-poster.jpg" src="/assets/media/tvfreedom/demo.mp4" aria-label="TVFreedom scanning the home Wi-Fi and finding a TV over mDNS and port 5555"></video></div>
+        <figcaption>Scanning the local Wi-Fi network and spotting a TV ready to connect.</figcaption>
+      </figure>
+      <div>
+        <p>A live screen recording of the phone app looking for a TV on the same Wi-Fi network, before anything on the TV changes.</p>
+        <ul>
+        <li><b>Automatic scan</b> checks mDNS and network debugging port 5555 as soon as you open the screen.</li>
+        <li><b>Android local-network prompt</b> lets you confirm the app may talk to devices on your home Wi-Fi.</li>
+        <li><b>Your TV appears in the list</b> ready to tap, or you can type an IP address or pair with a 6-digit code.</li>
+        <li><b>AI helper selector</b> sits right above the list so you can pick community lists only or an optional AI planner.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">The app</span><h2 id="screens-title">Screens</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">What you will see on your phone and your TV</h2></div>
+      <p>Swipe sideways through the phone screens. The wide picture below is what appears on the TV itself.</p></div>
     <div class="gallery shots">
-      <figure><div class="phone"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="1070" poster="/assets/media/tvfreedom/demo-poster.jpg" src="/assets/media/tvfreedom/demo.mp4" aria-label="TVFreedom finding a TV on the Wi-Fi and connecting to it"></video></div><figcaption>Demo</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/setup.jpg" alt="TVFreedom setup: choose the AI model and safety options, then follow the steps to prepare the TV" width="420" height="937" loading="lazy"></div><figcaption>Guided setup</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/pick-tv.jpg" alt="TVs found on the Wi-Fi, with options to enter an address or pair with a code" width="420" height="937" loading="lazy"></div><figcaption>Pick your TV</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/connecting.jpg" alt="Connecting to the chosen TV, with a reminder to allow debugging on the TV screen" width="420" height="937" loading="lazy"></div><figcaption>Connecting over adb</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/tvfreedom/setup.jpg" alt="TVFreedom Set up your TV screen with the optional AI helper model choice, switches for uninstalling user apps and stopping firmware updates, and the steps to do on the TV" width="420" height="937" loading="lazy"></div><figcaption>Set up your TV: the optional AI helper, two extra switches, and the steps to do on the TV.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/tvfreedom/home-dark.jpg" alt="TVFreedom Your TVs screen in dark mode listing one TV found on this Wi-Fi" width="420" height="936" loading="lazy"></div><figcaption>Your TVs: the app finds TVs on your Wi-Fi by itself. You can also add one by address.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/tvfreedom/pick-tv.jpg" alt="TVFreedom Pick your TV screen with the AI planner and a TV found on this Wi-Fi" width="420" height="937" loading="lazy"></div><figcaption>Pick your TV: choose the TV, and see which helper will plan the cleanup.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/tvfreedom/connecting.jpg" alt="TVFreedom connecting to a TV, telling you to tick Always allow and press OK when the TV asks Allow debugging" width="420" height="937" loading="lazy"></div><figcaption>Connecting: the app tells you to say yes to the prompt on the TV.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/tvfreedom/brand-guide.jpg" alt="TVFreedom setup guide with tabs for Google or Android TV, Xiaomi or Mi TV and Fire TV, and numbered steps" width="420" height="936" loading="lazy"></div><figcaption>The setup guide: pick your TV brand and follow four short steps.</figcaption></figure>
     </div>
-    <figure class="wide-shot"><div class="desktop"><img src="/assets/media/tvfreedom/tv-allow-debugging.jpg" alt="The TV asking to allow USB debugging, with the Always allow box and the Allow button" width="1280" height="720" loading="lazy"></div><figcaption>On the TV: tick Always allow and press OK, once.</figcaption></figure>
+    <figure class="wide-shot"><div class="screen-frame"><img src="/assets/media/tvfreedom/tv-allow-debugging.jpg" alt="Android TV screen asking Allow USB debugging with a tick box to always allow from this computer" width="1280" height="720" loading="lazy"></div><figcaption>On the TV: this is the one prompt you must answer. Tick Always allow, then press OK on the remote.</figcaption></figure>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Getting started</span><h2 id="steps-title">How you use it, step by step</h2></div>
+      <p>One-time setup on the TV, then a cleanup that takes a few minutes.</p></div>
+    <ol class="stage-list">
+      <li><b>Install on your phone</b><p>Download <b>TVFreedom.apk</b> on your Android phone and open it. Allow local network access so the phone can spot your TV.</p></li>
+      <li><b>Choose how suggestions are made</b><p><b>No AI</b> uses built-in community lists for 131+ TV models and works offline for most TVs. Gemini Nano, Claude in Termux and Claude API are optional extras.</p></li>
+      <li><b>Unlock Developer options on the TV</b><p>Google TV: <code>Settings, System, About</code>, then click <b>Android TV OS build</b> 7 times. Fire TV: <code>Settings, My Fire TV, About</code>, select the TV's name and click it 7 times.</p></li>
+      <li><b>Turn on network debugging</b><p>Go back into Developer options and switch on <b>Wireless debugging</b> or <b>Network debugging</b>. On Fire TV, switch on <b>ADB debugging</b>. Keep phone and TV on the same Wi-Fi.</p></li>
+      <li><b>Find your TV</b><p>Open TVFreedom, tap <b>Find my TV</b>, then tap your TV's name.</p></li>
+      <li><b>Say yes on the TV</b><p>When <i>Allow debugging?</i> appears on the TV, tick <b>Always allow from this computer</b> and press <b>OK</b> on the remote.</p></li>
+      <li><b>Review, type GO, done</b><p>Check the suggested list, untick anything you want to keep, type <b>GO</b> and wait for the TV to restart. To undo it all later, open the app and tap <b>Restore</b>.</p></li>
+    </ol>
   </section>
 
   <section class="case-section" id="features" aria-labelledby="features-title">
-    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does, in plain words</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>A faster TV</h3><p>Fewer apps run in the background, so menus open faster and the TV has more free memory.</p></div>
-      <div class="card"><h3>Fewer ads, less tracking</h3><p>Turns off the maker&#x27;s ad, promo and data-collection services.</p></div>
-      <div class="card"><h3>No surprise apps</h3><p>Stops the services that install apps you did not ask for, and optionally firmware updates that bring ads back.</p></div>
-      <div class="card"><h3>Nothing breaks</h3><p>A safety guard never touches what the TV needs (system, Wi-Fi, remote, inputs, Cast, voice). It saves a backup first, and Restore puts everything back.</p></div>
-      <div class="card"><h3>Optional AI advice</h3><p>Gemini Nano on the phone, Claude in Termux, the Claude API, or no AI at all. The built-in lists work fine for most TVs.</p></div>
-      <div class="card"><h3>Works on most TVs</h3><p>Android TV and Google TV sets from Xiaomi, TCL, Sony, Philips and Nvidia Shield, and Fire TV.</p></div>
+      <div class="card"><h3>Finds your TV by itself</h3><p>The phone looks for TVs on your Wi-Fi. If yours does not show up, add it by its address or pair with a code.</p></div>
+      <div class="card"><h3>Community cleanup lists</h3><p>Suggestions come from lists covering 131 models across 44 brands, made by the Clean Your TV project (MIT license).</p></div>
+      <div class="card"><h3>Optional AI helper</h3><p>Choose No AI, Gemini Nano on supported phones, Claude in Termux or the Claude API to help plan what to turn off.</p></div>
+      <div class="card"><h3>A built-in safety guard</h3><p>Leaves the TV's core system, Wi-Fi, remote, HDMI inputs, Cast and voice search alone, whatever the list says.</p></div>
+      <div class="card"><h3>You approve every item</h3><p>You see the full list first and can untick anything. Nothing runs until you type GO.</p></div>
+      <div class="card"><h3>Backup first, Restore later</h3><p>A backup is saved before any change. Select your TV and tap Restore to undo everything.</p></div>
+      <div class="card"><h3>Fewer ads and trackers</h3><p>Turns off manufacturer ad banners, telemetry and silent app installers, with an option to pause pushy system updates.</p></div>
+      <div class="card"><h3>Clean home screen and screensaver</h3><p>Optional extras for the TV: a plain home screen and a clock screensaver, from the TVFreedomHome launcher.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="rules-title">
+    <div class="section-head"><div><span class="kicker">Trust</span><h2 id="rules-title">Privacy, safety and what stays on your device</h2></div>
+      <p>Changing your TV sounds scary, so the app is built to be cautious and reversible.</p></div>
+    <ol class="rules">
+      <li>Nothing runs until you read the list and type <b>GO</b>.</li>
+      <li>The safety guard protects the TV's system core, Wi-Fi, remote, HDMI inputs, Cast and voice search.</li>
+      <li>A backup is saved before the first change. <b>Restore</b> undoes everything.</li>
+      <li>Apps are only switched off for the TV's user profile, never erased from the factory partition. Restore and a TV factory reset both bring them back.</li>
+      <li>It all happens between your phone and your TV over home Wi-Fi. With <b>No AI</b>, suggestions come from lists that are already in the app.</li>
+      <li>Only the AI options you switch on talk to an AI. Gemini Nano runs on the phone itself.</li>
+      <li>When you are finished you can turn Developer options and debugging off on the TV again.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Could this break my TV?</summary><p>It is designed not to. The safety guard keeps essential parts alone, you approve every item, and a backup is saved first. Restore or a factory reset brings everything back.</p></details>
+      <details><summary>Why does my TV ask "Allow debugging?"</summary><p>That is the TV checking that you really want a device to control it. Tick <b>Always allow from this computer</b> and press OK on the remote.</p></details>
+      <details><summary>Which TVs work?</summary><p>Android TV, Google TV and Fire TV, including Xiaomi, TCL, Sony, Philips, Hisense, Nvidia Shield, Chromecast with Google TV and most Android TV boxes. Samsung and LG TVs run their own systems instead, so they are not supported.</p></details>
+      <details><summary>Do I need a computer or to root anything?</summary><p>No. Everything runs from your Android phone over Wi-Fi. There is no root, and no laptop to plug in.</p></details>
+      <details><summary>Is it free, and where do I get it?</summary><p>It is free and open source (MIT license). Get it from the GitHub Releases page. It is not on Google Play.</p></details>
     </div>
   </section>
 
   <section class="section">
     <div class="contact-card get-card">
       <h2>Try TVFreedom</h2>
-      <p>Free and open source. Install it from the latest release, or read and build the code.</p>
+      <p>Free and open source. Install the phone app from the latest release, or read and build the code.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/TVFreedom/releases/latest">Download v0.5.1</a>
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/TVFreedom/releases/latest" data-release="raghavsatyadev/TVFreedom" data-asset=".apk">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/TVFreedom">Source on GitHub</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>

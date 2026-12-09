@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://raghavsatyadev.github.io/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/blog/</loc>
@@ -22,27 +22,27 @@
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/tvfreedom/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/grammarfix/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/scus/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/bys/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/camerabutton/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/androidworld/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/androidworld/privacy/</loc>
@@ -50,11 +50,15 @@
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/phonebackup/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/phonebackup/privacy/</loc>
     <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raghavsatyadev.github.io/projects/jobfinder/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/jobfinder/privacy/</loc>
@@ -102,7 +106,23 @@
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/projects/openplayer/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://raghavsatyadev.github.io/projects/cashbackpicker/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://raghavsatyadev.github.io/projects/agent-workflow/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://raghavsatyadev.github.io/projects/adb-menu/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://raghavsatyadev.github.io/projects/moreapps/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://raghavsatyadev.github.io/donate/</loc>

@@ -3,37 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CameraButton: a Wear OS camera shutter · Raghav Satyadev</title>
-  <meta name="description" content="A Wear OS app that turns the watch into a Bluetooth camera shutter. The watch pairs as a keyboard and presses the shutter in the phone&#x27;s own camera app, so nothing is installed on the phone and you keep its camera&#x27;s full quality and features.">
+  <title>CameraButton: use your watch as the shutter for your phone&#x27;s own camera · Raghav Satyadev</title>
+  <meta name="description" content="A Wear OS watch app that acts as a tiny Bluetooth shutter remote. Tap your wrist to take a photo, or start a 3, 5 or 10 second timer, in your phone&#x27;s own camera app. Nothing to install on the phone.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="canonical" href="https://raghavsatyadev.github.io/projects/camerabutton/">
   <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
   <meta name="theme-color" content="#1b6b46">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Raghav Satyadev">
-  <meta property="og:title" content="CameraButton: a Wear OS camera shutter">
-  <meta property="og:description" content="A Wear OS app that turns the watch into a Bluetooth camera shutter. The watch pairs as a keyboard and presses the shutter in the phone&#x27;s own camera app, so nothing is installed on the phone and you keep its camera&#x27;s full quality and features.">
+  <meta property="og:title" content="CameraButton: use your watch as the shutter for your phone&#x27;s own camera">
+  <meta property="og:description" content="A Wear OS watch app that acts as a tiny Bluetooth shutter remote. Tap your wrist to take a photo, or start a 3, 5 or 10 second timer, in your phone&#x27;s own camera app. Nothing to install on the phone.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/camerabutton/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/camerabutton/remote.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/camerabutton/demo-poster.jpg">
+  <meta property="og:image:width" content="450">
+  <meta property="og:image:height" content="450">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "CameraButton",
-  "description": "A Wear OS app that turns the watch into a Bluetooth camera shutter. The watch pairs as a keyboard and presses the shutter in the phone's own camera app, so nothing is installed on the phone and you keep its camera's full quality and features.",
-  "operatingSystem": "Wear OS",
+  "description": "A Wear OS watch app that acts as a tiny Bluetooth shutter remote. Tap your wrist to take a photo, or start a 3, 5 or 10 second timer, in your phone's own camera app. Nothing to install on the phone.",
+  "operatingSystem": "Wear OS 3+",
   "applicationCategory": "UtilitiesApplication",
-  "author": {
-    "@type": "Person",
-    "name": "Raghav Satyadev",
-    "url": "https://raghavsatyadev.github.io/"
-  },
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/camerabutton/",
   "codeRepository": "https://github.com/raghavsatyadev/CameraButton",
-  "image": "https://raghavsatyadev.github.io/assets/media/camerabutton/remote.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/camerabutton/demo-poster.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/CameraButton/releases/latest",
-  "softwareVersion": "2.0.1"
+  "softwareVersion": "2.0.2"
 }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,38 +64,111 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">Wear OS · Bluetooth HID · Kotlin</span>
-    <h1>CameraButton: your watch is the camera shutter.</h1>
-    <p class="lede">A Wear OS app that turns the watch into a Bluetooth camera shutter. The watch pairs as a keyboard and presses the shutter in the phone&#x27;s own camera app, so nothing is installed on the phone and you keep its camera&#x27;s full quality and features.</p>
+    <span class="eyebrow">✦ Free · Wear OS 3 or newer · MIT license</span>
+    <h1>CameraButton: take group photos with a tap on your wrist, in your phone&#x27;s own camera.</h1>
+    <p class="lede">For tripod and group shots, most remote-shutter solutions ask you to install a camera app on the phone, and that app cannot use Night Mode, Portrait or the 5x lens. CameraButton goes only on your watch. It pretends to be a small Bluetooth shutter remote and presses a key in the camera app you already use.</p>
     <div class="btn-row">
       <a class="btn btn-filled" href="https://github.com/raghavsatyadev/CameraButton/releases/latest" data-release="raghavsatyadev/CameraButton" data-asset=".apk">Download latest</a>
       <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/CameraButton">Source on GitHub</a>
       <a class="btn btn-outlined" href="/#projects">All projects</a>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: Wear OS APK for the watch (Wear OS 3 or newer). Not on Google Play.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>0</b><span>apps to install on the phone</span></div>
+      <div class="stat reveal"><b>3, 5, 10</b><span>second timers, plus an instant shot</span></div>
+      <div class="stat reveal"><b>4</b><span>shutter keys to choose from: Volume Up, Volume Down, Enter or Space</span></div>
+      <div class="stat reveal"><b>3+</b><span>Wear OS version needed</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: a Wear OS APK for the watch (Wear OS 3 or newer). Nothing goes on the phone. Free, and not on Google Play.</p></div>
   </section>
 
-  <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">The app</span><h2 id="screens-title">Screens</h2></div></div>
-    <div class="gallery shots">
-      <figure><img class="watch" src="/assets/media/camerabutton/remote.jpg" alt="Round watch with a large camera shutter button, the paired phone name, a timer and settings" width="450" height="450" loading="lazy"><figcaption>The shutter screen on a round watch</figcaption></figure>
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">The remote, in a few taps</h2></div>
+      <p>About thirteen seconds on a round watch: change the timer, flip light and dark, look at settings and the list of phones.</p></div>
+    <div class="two-col">
+      <figure>
+        <div class="watch"><video data-autoplay muted loop playsinline controls preload="metadata" width="450" height="450" poster="/assets/media/camerabutton/demo-poster.jpg" src="/assets/media/camerabutton/demo.mp4" aria-label="CameraButton on a round Wear OS watch: self-timer, light and dark switch, settings and phone list"></video></div>
+        <figcaption>CameraButton recorded on a Wear OS watch.</figcaption>
+      </figure>
+      <div>
+        <h3>What you are looking at</h3>
+        <ol>
+        <li><b>The timer button.</b> Each tap moves through the self-timer choices, so you set it without opening a menu.</li>
+        <li><b>Light and dark.</b> The sun and moon button changes the look with a circular reveal.</li>
+        <li><b>Settings.</b> Choose which key gets sent and whether the screen stays on.</li>
+        <li><b>Phones.</b> The list of phones the watch knows about, which shows who is connected.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
+  <section class="case-section" id="screens" aria-labelledby="screens-title">
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">The watch screens</h2></div>
+      <p>Each screen is one thing to do. There is nothing to scroll through while you are trying to get into the photo.</p></div>
+    <div class="gallery shots">
+      <figure><div class="watch"><img src="/assets/media/camerabutton/remote.jpg" alt="Round watch with a large shutter button, the phone name, a timer and settings" width="450" height="450" loading="lazy"></div><figcaption>The shutter screen: one big camera button</figcaption></figure>
+      <figure><div class="watch"><img src="/assets/media/camerabutton/remote-timer.jpg" alt="Round watch with a Connect button, a shutter button and the timer set to 3 seconds" width="450" height="450" loading="lazy"></div><figcaption>Timer set to 3s; the Connect button joins your phone</figcaption></figure>
+      <figure><div class="watch"><img src="/assets/media/camerabutton/remote-light.jpg" alt="Round watch remote in light theme" width="450" height="450" loading="lazy"></div><figcaption>The same remote in light mode</figcaption></figure>
+      <figure><div class="watch"><img src="/assets/media/camerabutton/devices.jpg" alt="Round watch listing a connected phone with a Disconnect button" width="450" height="450" loading="lazy"></div><figcaption>The Phones list: who you are connected to</figcaption></figure>
+      <figure><div class="watch"><img src="/assets/media/camerabutton/settings.jpg" alt="Round watch settings listing shutter key choices such as Volume down and Enter" width="450" height="450" loading="lazy"></div><figcaption>Settings: choose the shutter key</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How you use it, from install to everyday use</h2></div>
+      <p>Three steps to a first photo, plus a few settings if your camera app is picky.</p></div>
+    <ol class="stage-list">
+      <li><b>Install on the watch</b><p>Download the APK from GitHub Releases and install it on a Wear OS 3 or newer watch. The phone needs nothing.</p></li>
+      <li><b>Pick your phone</b><p>Open CameraButton on the watch and tap Choose phone. If the watch and phone are not paired yet, pair them from the phone's Bluetooth settings.</p></li>
+      <li><b>Open any camera app</b><p>Use the camera you already like, in Night Mode, Portrait or at 5x. Put the phone on a tripod or a shelf.</p></li>
+      <li><b>Tap the shutter</b><p>Tap the big camera button on your watch. The phone's camera takes the shot as if you had pressed a key.</p></li>
+      <li><b>Use the self-timer</b><p>Tap the timer button (it shows 3s, for example) to move between instant, 3, 5 and 10 seconds. Your wrist gives a small buzz as the countdown ticks.</p></li>
+      <li><b>Match the key</b><p>Volume up works with most camera apps. If volume up zooms instead, choose Volume down. If your camera app ignores volume keys, choose Enter. Space is there too.</p></li>
+      <li><b>Keep the screen on</b><p>Turn on keep screen on while you are framing a shot, so the watch does not go dark before you press.</p></li>
+    </ol>
+  </section>
+
   <section class="case-section" id="features" aria-labelledby="features-title">
-    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does, in plain words</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>No phone app</h3><p>The watch pairs as a Bluetooth keyboard and remote, so any camera app works.</p></div>
-      <div class="card"><h3>Self-timer</h3><p>One-tap shutter, or a 3, 5 or 10 second timer.</p></div>
-      <div class="card"><h3>Choice of key</h3><p>Volume up, Volume down, Enter or Space, to suit the phone&#x27;s camera app.</p></div>
-      <div class="card"><h3>Stays connected</h3><p>Keeps the link in the background, with an option to keep the screen on.</p></div>
+      <div class="card"><h3>No phone app</h3><p>The watch pairs as a normal Bluetooth shutter remote, so any camera app that accepts that key works.</p></div>
+      <div class="card"><h3>Your camera, untouched</h3><p>Keep Night Mode, Portrait and every lens, because it is your phone's own camera taking the picture.</p></div>
+      <div class="card"><h3>Instant or timed</h3><p>Take the photo right away or start a 3, 5 or 10 second countdown from your wrist.</p></div>
+      <div class="card"><h3>Buzz on every tick</h3><p>Gentle haptic ticks on your wrist count you down, so you can look at the group instead of the watch.</p></div>
+      <div class="card"><h3>A key that fits</h3><p>Send Volume Up, Volume Down, Enter or Space, whichever your camera app listens for.</p></div>
+      <div class="card"><h3>Ready for group photos</h3><p>The Bluetooth link stays up in the background, and an optional switch keeps the screen awake while you frame.</p></div>
+      <div class="card"><h3>Light or dark</h3><p>A sun and moon button flips the theme with a circular reveal.</p></div>
+      <div class="card"><h3>See who is connected</h3><p>A Phones list shows which phone the watch is connected to, with a Disconnect button when you are done.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="rules-title">
+    <div class="section-head"><div><span class="kicker">Privacy, offline and safety</span><h2 id="rules-title">What it promises</h2></div>
+      <p>A remote that only presses a key has very little to ask for, and that is how this one is built.</p></div>
+    <ol class="rules">
+      <li>Nothing is installed on your phone. The watch appears as an ordinary Bluetooth shutter remote.</li>
+      <li>No accounts, no sign-in and no ads. The watch app does not ask for internet access at all.</li>
+      <li>It sends a key press and nothing else. It cannot see your camera, your photos or anything stored on the phone.</li>
+      <li>The permissions it asks for are Bluetooth, to connect to your phone, plus a background service and a notification so the connection stays up while you set up a shot.</li>
+      <li>If a pairing misbehaves, you fix it in your own Bluetooth settings. The app does not hide or lock anything.</li>
+      <li>It is free and open source under the MIT license.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">Questions</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Do I need to install anything on the phone?</summary><p>No. The watch pairs as a Bluetooth shutter remote, and the camera app on your phone already knows what to do with that.</p></details>
+      <details><summary>It connects, then drops right away. What now?</summary><p>Forget the pairing on both the phone and the watch, then pair them again while CameraButton is open on the watch.</p></details>
+      <details><summary>Which key should I choose?</summary><p>Volume up works with most camera apps. Pick Volume down if volume up zooms your camera instead, and Enter for apps that ignore volume keys.</p></details>
+      <details><summary>Will it work on any watch?</summary><p>It needs a Wear OS 3 or newer watch. It is a Wear OS app, so it does not run on other kinds of watch.</p></details>
+      <details><summary>Is it on Google Play?</summary><p>No. Install the APK from GitHub Releases.</p></details>
     </div>
   </section>
 
   <section class="section">
     <div class="contact-card get-card">
       <h2>Try CameraButton</h2>
-      <p>Free and open source. Install it from the latest release, or read and build the code.</p>
+      <p>Free and open source. Download the watch APK, or read the code on GitHub.</p>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-filled" href="https://github.com/raghavsatyadev/CameraButton/releases/latest" data-release="raghavsatyadev/CameraButton" data-asset=".apk">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/CameraButton">Source on GitHub</a>

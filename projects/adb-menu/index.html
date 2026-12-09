@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADB Menu: one-click Android chores inside your IDE · Raghav Satyadev</title>
+  <meta name="description" content="ADB Menu is a free plugin for Android Studio and IntelliJ IDEA that turns everyday Android testing chores (clear app data, restart with the debugger, revoke permissions, toggle Wi-Fi or mobile data, open a deep link) into one click, with no terminal commands. Maintained fork of adb-idea.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/adb-menu/">
+  <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
+  <meta name="theme-color" content="#1b6b46">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="ADB Menu: one-click Android chores inside your IDE">
+  <meta property="og:description" content="ADB Menu is a free plugin for Android Studio and IntelliJ IDEA that turns everyday Android testing chores (clear app data, restart with the debugger, revoke permissions, toggle Wi-Fi or mobile data, open a deep link) into one click, with no terminal commands. Maintained fork of adb-idea.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/adb-menu/">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/adb-menu/demo-poster.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ADB Menu",
+  "description": "ADB Menu is a free plugin for Android Studio and IntelliJ IDEA that turns everyday Android testing chores (clear app data, restart with the debugger, revoke permissions, toggle Wi-Fi or mobile data, open a deep link) into one click, with no terminal commands. Maintained fork of adb-idea.",
+  "operatingSystem": "Windows, macOS, Linux",
+  "applicationCategory": "DeveloperApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Raghav Satyadev",
+    "url": "https://raghavsatyadev.github.io/"
+  },
+  "url": "https://raghavsatyadev.github.io/projects/adb-menu/",
+  "codeRepository": "https://github.com/raghavsatyadev/adb-menu",
+  "image": "https://raghavsatyadev.github.io/assets/media/adb-menu/demo-poster.jpg",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://plugins.jetbrains.com/plugin/28868-adb-menu"
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/devexai.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
+    <span class="eyebrow">✦ Android Studio · IntelliJ IDEA · JetBrains plugin</span>
+    <h1>ADB Menu: one click instead of a terminal command.</h1>
+    <p class="lede">Building an Android app means doing the same small chores dozens of times a day: wipe the app's saved data to test the sign-in screen again, restart it with the debugger attached, take back a permission to see what happens, switch the phone's Wi-Fi off to test offline mode, open a link straight into one screen. Each one normally means typing a cryptic <code>adb</code> command or digging through the phone's Settings. ADB Menu puts them all one click away, inside the editor you already use.</p>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="https://plugins.jetbrains.com/plugin/28868-adb-menu">Install from JetBrains Marketplace</a>
+      <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/adb-menu">Source on GitHub</a>
+      <a class="btn btn-outlined" href="#watch">Watch it work</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>17</b><span>everyday commands, each one click away</span></div>
+      <div class="stat reveal"><b>3</b><span>ways to run them: sidebar, keyboard popup, or search</span></div>
+      <div class="stat reveal"><b>4</b><span>project types: native Android, Compose Multiplatform, Flutter, React Native</span></div>
+      <div class="stat reveal"><b>0</b><span>terminal commands to type or remember</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>A free plugin for Android Studio and IntelliJ IDEA on Windows, macOS and Linux. Install it from the JetBrains Marketplace inside the IDE. It is a maintained fork of Philippe Breault's original <a href="https://github.com/pbreault/adb-idea">adb-idea</a>, updated for current IDE versions. Apache 2.0 license.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head">
+      <div><span class="kicker">Watch it in action</span><h2 id="watch-title">A chore in one click</h2></div>
+      <p>The ADB Menu panel sits on the right side of the IDE. Click a button and it runs on the connected phone or emulator.</p>
+    </div>
+    <figure>
+      <div class="desktop"><video controls muted playsinline preload="metadata" width="1024" height="640" poster="/assets/media/adb-menu/demo-poster.jpg" src="/assets/media/adb-menu/demo.mp4" aria-label="ADB Menu running app commands from the IDE sidebar"></video></div>
+      <figcaption>Running app commands from the ADB Menu panel, no terminal involved.</figcaption>
+    </figure>
+    <div class="gallery wide" style="margin-top:1.5rem">
+      <figure><img src="/assets/media/adb-menu/operations-popup.jpg" alt="ADB Operations quick popup with a numbered list of commands" width="257" height="166" loading="lazy"><figcaption>The keyboard popup: press the shortcut, then the number next to the command.</figcaption></figure>
+      <figure><img src="/assets/media/adb-menu/find-actions.jpg" alt="Find Action search showing ADB commands after typing ADB" width="463" height="236" loading="lazy"><figcaption>Or type "ADB" in Find Action and pick a command from the list.</figcaption></figure>
+      <figure><img src="/assets/media/adb-menu/debug-howto.jpg" alt="Run/Debug Configurations dialog with a Gradle task buildPlugin runIdea for testing the plugin" width="1100" height="490" loading="lazy"><figcaption>For contributors: run the plugin from source in a test copy of the IDE.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How you use it</h2></div></div>
+    <ol class="stage-list">
+      <li><b>Install the plugin</b><p>In Android Studio or IntelliJ IDEA, open Settings → Plugins → Marketplace, search "ADB Menu", and click Install.</p></li>
+      <li><b>Open your project</b><p>Any Android or Compose Multiplatform project. Flutter and React Native work too when opened at their root folder.</p></li>
+      <li><b>Connect a device</b><p>Plug in a phone with USB debugging on, or start an emulator, the way you normally would.</p></li>
+      <li><b>Open the ADB Menu panel</b><p>Click the ADB Menu tab on the right sidebar. Every command is a labelled button.</p></li>
+      <li><b>Click a chore</b><p>"Clear App Data and Restart", "Revoke Permissions", "Disable Wi-Fi". It finds your app's ID by itself and runs it.</p></li>
+      <li><b>Go faster with the keyboard</b><p>Press <code>Ctrl+Alt+Shift+A</code> (Windows/Linux) or <code>Ctrl+Shift+A</code> (macOS), then the command's number key.</p></li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="features" aria-labelledby="features-title">
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">Every command, simply</h2></div></div>
+    <div class="grid">
+      <div class="card"><h3>Start, restart, stop</h3><p>Start App, Restart App, Kill App and Uninstall App, without touching the phone.</p></div>
+      <div class="card"><h3>Fresh start</h3><p>Clear App Data wipes logins, settings and caches, as if the app was just installed. "and Restart" opens it again straight away.</p></div>
+      <div class="card"><h3>Debugger from launch</h3><p>Start or restart the app with the debugger already attached, so you can catch bugs that happen in the first second.</p></div>
+      <div class="card"><h3>Permission tests</h3><p>Grant or revoke the app's permissions, to test the "please allow camera" screens. Revoke and restart in one go.</p></div>
+      <div class="card"><h3>Deep link sender</h3><p>Type a link and open the app right on that screen. It remembers the last link for each project, with options for opening it fresh.</p></div>
+      <div class="card"><h3>Network switches</h3><p>Turn the phone's Wi-Fi or mobile data on and off from the IDE, to test what your app does offline.</p></div>
+      <div class="card"><h3>Three ways in</h3><p>A sidebar panel for clicking, a numbered popup for the keyboard, and Find Action or Tools → Android → ADB Menu for searching.</p></div>
+      <div class="card"><h3>Not just native Android</h3><p>Flutter and React Native projects opened at their root work too: it reads the app ID from the <code>android/app</code> folder.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="privacy-title">
+    <div class="section-head"><div><span class="kicker">Privacy &amp; safety</span><h2 id="privacy-title">What it touches, and what it doesn't</h2></div></div>
+    <ol class="rules">
+      <li>It only runs the standard <code>adb</code> commands you would type yourself, on the device you connected.</li>
+      <li>It acts on your own app's ID from the open project, not on other apps on the phone.</li>
+      <li>No analytics and no account. The plugin sends nothing to me.</li>
+      <li>Open source: every command it runs is in the code on GitHub.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>What is adb?</summary><p>The Android Debug Bridge: the command-line tool developers use to talk to a connected phone or emulator. ADB Menu runs it for you, so you don't have to remember its commands.</p></details>
+      <details><summary>How is this different from adb-idea?</summary><p>It is a maintained fork. The original stopped keeping up with new IDE versions. ADB Menu adds the sidebar panel, the deep link sender, permission and network switches, and Flutter and React Native support.</p></details>
+      <details><summary>Does it work in IntelliJ IDEA, not just Android Studio?</summary><p>Yes, both, as long as your project is an Android, Compose Multiplatform, Flutter or React Native app.</p></details>
+      <details><summary>Can it clear data for an app that isn't mine?</summary><p>No. It works on the app of the project you have open.</p></details>
+      <details><summary>Is it free?</summary><p>Yes, free and open source under the Apache 2.0 license.</p></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="contact-card get-card">
+      <h2>Get ADB Menu</h2>
+      <p>Free and open source. Install it from the JetBrains Marketplace in a few seconds.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-filled" href="https://plugins.jetbrains.com/plugin/28868-adb-menu">JetBrains Marketplace</a>
+        <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/adb-menu">Source on GitHub</a>
+        <a class="btn btn-outlined" href="/#open-source" style="color:inherit">Back to portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS / Atom</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

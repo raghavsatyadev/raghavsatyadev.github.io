@@ -3,35 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenPlayer: a FOSS Android music player · Raghav Satyadev</title>
-  <meta name="description" content="A fork of the PixelPlayerOSS music player focused on local playback, self-hosted libraries and an expressive Material 3 UI. It works offline by default, and online lookups stay off until you turn them on.">
+  <title>OpenPlayer: a music player for your own files, with nothing watching · Raghav Satyadev</title>
+  <meta name="description" content="A free, open-source Android music player for MP3 and FLAC files on your phone or on your own Navidrome, Subsonic or Jellyfin server. No ads, no Google services, no tracking, and online lookups stay off until you turn them on.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="canonical" href="https://raghavsatyadev.github.io/projects/openplayer/">
   <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
   <meta name="theme-color" content="#1b6b46">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Raghav Satyadev">
-  <meta property="og:title" content="OpenPlayer: a FOSS Android music player">
-  <meta property="og:description" content="A fork of the PixelPlayerOSS music player focused on local playback, self-hosted libraries and an expressive Material 3 UI. It works offline by default, and online lookups stay off until you turn them on.">
+  <meta property="og:title" content="OpenPlayer: a music player for your own files, with nothing watching">
+  <meta property="og:description" content="A free, open-source Android music player for MP3 and FLAC files on your phone or on your own Navidrome, Subsonic or Jellyfin server. No ads, no Google services, no tracking, and online lookups stay off until you turn them on.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/openplayer/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/openplayer/now-playing.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/openplayer/demo-poster.jpg">
+  <meta property="og:image:width" content="480">
+  <meta property="og:image:height" content="854">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "OpenPlayer",
-  "description": "A fork of the PixelPlayerOSS music player focused on local playback, self-hosted libraries and an expressive Material 3 UI. It works offline by default, and online lookups stay off until you turn them on.",
-  "operatingSystem": "Android",
-  "applicationCategory": "UtilitiesApplication",
-  "author": {
-    "@type": "Person",
-    "name": "Raghav Satyadev",
-    "url": "https://raghavsatyadev.github.io/"
-  },
+  "description": "A free, open-source Android music player for MP3 and FLAC files on your phone or on your own Navidrome, Subsonic or Jellyfin server. No ads, no Google services, no tracking, and online lookups stay off until you turn them on.",
+  "operatingSystem": "Android 11+",
+  "applicationCategory": "MultimediaApplication",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/openplayer/",
   "codeRepository": "https://github.com/raghavsatyadev/OpenPlayer",
-  "image": "https://raghavsatyadev.github.io/assets/media/openplayer/now-playing.jpg"
+  "image": "https://raghavsatyadev.github.io/assets/media/openplayer/demo-poster.jpg",
+  "downloadUrl": "https://github.com/raghavsatyadev/OpenPlayer/releases/latest",
+  "softwareVersion": "0.4.0"
 }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,44 +64,117 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">Kotlin · Media3 · GPLv3</span>
-    <h1>OpenPlayer: a music player without Google services.</h1>
-    <p class="lede">A fork of the PixelPlayerOSS music player focused on local playback, self-hosted libraries and an expressive Material 3 UI. It works offline by default, and online lookups stay off until you turn them on.</p>
+    <span class="eyebrow">✦ Free · Android 11 or newer · GPLv3</span>
+    <h1>OpenPlayer: a music player for the files you own, with nothing watching.</h1>
+    <p class="lede">If your music lives as MP3 and FLAC files on your phone, or on a home server such as Navidrome, Subsonic or Jellyfin, most players want a login, show ads or hide tracking code. OpenPlayer plays your library quietly, with zero ad or analytics kits and online music lookups off until you switch them on.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/OpenPlayer">Source on GitHub</a>
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/OpenPlayer/releases/latest" data-release="raghavsatyadev/OpenPlayer" data-asset=".apk">Download latest</a>
+      <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/OpenPlayer">Source on GitHub</a>
       <a class="btn btn-outlined" href="/#projects">All projects</a>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Releases are on the way; until then, build it from source. It needs Android 11 or newer.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>6</b><span>file types: MP3, FLAC, AAC, OGG, WAV and M4A</span></div>
+      <div class="stat reveal"><b>0</b><span>Google services, Firebase or tracking kits inside</span></div>
+      <div class="stat reveal"><b>Off</b><span>online lookups until you switch them on</span></div>
+      <div class="stat reveal"><b>11+</b><span>Android version it needs</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: an Android APK (arm64-v8a fits almost every modern phone). Still in beta and not on Google Play. A Windows installer is posted there too.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">Settings that grow out of the button you tapped</h2></div>
+      <p>About fourteen seconds in the settings: each screen opens from the card you pressed and shrinks back when you go back.</p></div>
+    <div class="two-col">
+      <figure>
+        <div class="phone"><video data-autoplay muted loop playsinline controls preload="metadata" width="480" height="854" poster="/assets/media/openplayer/demo-poster.jpg" src="/assets/media/openplayer/demo.mp4" aria-label="OpenPlayer tour of Settings, Appearance, Playback and Accounts screens"></video></div>
+        <figcaption>OpenPlayer&#x27;s settings, recorded on a real phone.</figcaption>
+      </figure>
+      <div>
+        <h3>What you are looking at</h3>
+        <ol>
+        <li><b>Settings.</b> A list of areas. Tap one and its screen grows out of that card, so you always know where you are.</li>
+        <li><b>Appearance.</b> Language, light or dark theme and colors that can follow the song playing.</li>
+        <li><b>Playback.</b> The choices that shape how songs play.</li>
+        <li><b>Accounts.</b> Where you connect your own music server. The screen says No linked accounts yet until you do.</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">The app</span><h2 id="screens-title">Screens</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Your library, the player and the settings</h2></div>
+      <p>Cover colors tint each screen, so the app looks different for every album you play.</p></div>
     <div class="gallery shots">
-      <figure><div class="phone"><img src="/assets/media/openplayer/songs.jpg" alt="Songs list with album covers and the mini player" width="420" height="933" loading="lazy"></div><figcaption>Songs</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/albums.jpg" alt="Albums grid with cover colors behind each album name" width="420" height="933" loading="lazy"></div><figcaption>Albums</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/now-playing.jpg" alt="Now Playing screen with large cover, seek bar and playback controls" width="420" height="933" loading="lazy"></div><figcaption>Now playing</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/online-services.jpg" alt="Music Management settings with online cover and genre lookups switched off" width="420" height="933" loading="lazy"></div><figcaption>Online lookups off by default</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/welcome.jpg" alt="Welcome screen of the setup flow" width="420" height="933" loading="lazy"></div><figcaption>Setup</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/welcome.jpg" alt="Welcome screen with a Let&#x27;s Go button" width="420" height="933" loading="lazy"></div><figcaption>The first screen you see after installing</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/songs.jpg" alt="Songs list with album covers and the mini player" width="420" height="933" loading="lazy"></div><figcaption>Songs, with a mini player at the bottom</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/albums.jpg" alt="Albums grid with cover colors behind each name" width="420" height="933" loading="lazy"></div><figcaption>Albums, tinted by their cover art</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/now-playing.jpg" alt="Now Playing screen with large cover, seek bar and controls" width="420" height="933" loading="lazy"></div><figcaption>Now Playing: big cover, seek bar, controls</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/online-services.jpg" alt="Music Management settings with online lookups switched off" width="420" height="933" loading="lazy"></div><figcaption>Online lookups, all switched off</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/settings.jpg" alt="Settings home screen" width="420" height="936" loading="lazy"></div><figcaption>Settings, grouped by topic</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/appearance.jpg" alt="Appearance settings with language, app theme and theme preset" width="420" height="936" loading="lazy"></div><figcaption>Appearance: language, theme and colors</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/openplayer/accounts.jpg" alt="Accounts screen with Connect Subsonic, Connect Jellyfin and Connect ListenBrainz buttons" width="420" height="936" loading="lazy"></div><figcaption>Accounts: nothing linked until you connect it</figcaption></figure>
     </div>
   </section>
 
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How you use it, from install to everyday use</h2></div>
+      <p>From the APK file to your first song takes a couple of minutes.</p></div>
+    <ol class="stage-list">
+      <li><b>Download and install</b><p>Open GitHub Releases on your phone and download the APK: <code>arm64-v8a</code> for almost all phones, <code>armeabi-v7a</code> for older 32-bit ones. Open the file to install. You need Android 11 or newer.</p></li>
+      <li><b>Say hello</b><p>The welcome screen walks you through setup. Online lookups are off by default, so you can tap through without enabling anything.</p></li>
+      <li><b>Let it find your music</b><p>Allow access to your music files. OpenPlayer scans for MP3, FLAC, AAC, OGG, WAV and M4A and sorts them by song, album, artist, genre or folder.</p></li>
+      <li><b>Press play</b><p>Open any song for Now Playing. Gapless playback, crossfade, shuffle, repeat, a sleep timer and queue controls are all there.</p></li>
+      <li><b>Make it yours</b><p>Under Settings, then Appearance, pick light or dark and let the colors follow your album art.</p></li>
+      <li><b>Optional: add a server</b><p>Under Accounts, connect your own Subsonic (Navidrome) or Jellyfin server to stream, or download tracks for offline listening.</p></li>
+      <li><b>Optional: turn on lookups</b><p>Under Settings, Music Management, Optional online services you can switch on LRCLIB for lyrics and Deezer for artist photos. MusicBrainz runs only when you tap Lookup.</p></li>
+      <li><b>Stay up to date</b><p>Under Settings, Updates you can follow stable releases or preview builds. They share one signing key, so switching never needs an uninstall.</p></li>
+    </ol>
+  </section>
+
   <section class="case-section" id="features" aria-labelledby="features-title">
-    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does, in plain words</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>Offline first</h3><p>Plays your local library with no network at all.</p></div>
-      <div class="card"><h3>Self-hosted streaming</h3><p>Navidrome / Subsonic and Jellyfin are the only cloud sources.</p></div>
-      <div class="card"><h3>Lookups you choose</h3><p>LRCLIB lyrics and Deezer art stay off until you enable them; MusicBrainz runs only when you ask for it.</p></div>
-      <div class="card"><h3>No Google services</h3><p>No Firebase, Crashlytics, Play billing, Cast or Play Services dependencies.</p></div>
-      <div class="card"><h3>Heading to Multiplatform</h3><p>Now on Koin and Room 3, with shared code moving into a Compose Multiplatform module. A desktop app is next.</p></div>
-      <div class="card"><h3>GPLv3</h3><p>Free software, like the player it is forked from.</p></div>
+      <div class="card"><h3>Plays everything</h3><p>Powered by Media3 and FFmpeg, with gapless playback and crossfade, so albums that flow into each other stay that way.</p></div>
+      <div class="card"><h3>Your library, your way</h3><p>Browse by song, album, artist, genre or folder. Playlists, favorites, listening stats and tag editing are built in.</p></div>
+      <div class="card"><h3>Your own server</h3><p>Sign in to Navidrome, Subsonic or Jellyfin to sync, stream, see cover art and keep downloads private to the app.</p></div>
+      <div class="card"><h3>Lyrics that work</h3><p>Reads lyrics stored in the song and local <code>.lrc</code> files. You can import or edit lyrics, and optionally search LRCLIB.</p></div>
+      <div class="card"><h3>Colors from the cover</h3><p>Each screen picks its accent colors from the album art. Missing artist photos can come from Deezer if you allow it.</p></div>
+      <div class="card"><h3>Back up and restore</h3><p>Export settings, playlists, favorites, lyrics and listening history, and bring them back on a new phone.</p></div>
+      <div class="card"><h3>Quick to open and move around</h3><p>Cards for albums, playlists, artists and genres grow into their screens. A bundled startup profile helps the app launch faster.</p></div>
+      <div class="card"><h3>Two release channels</h3><p>Stable builds and preview builds, switchable inside the app. The package name is <code>io.github.raghavsatyadev.openplayer</code> for update tools such as Obtainium.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="rules-title">
+    <div class="section-head"><div><span class="kicker">Privacy, offline and safety</span><h2 id="rules-title">What it promises</h2></div>
+      <p>OpenPlayer keeps the player separate from anything that touches the internet, so you decide what leaves your phone.</p></div>
+    <ol class="rules">
+      <li>You can play your own files without making an account.</li>
+      <li>No Google Play Services, Firebase, Crashlytics, Play Store billing or other proprietary cloud and tracking kits are inside the app.</li>
+      <li>Online lookups stay off until you switch them on in setup or Settings. MusicBrainz only runs when you tap Lookup, and LRCLIB and Deezer can be turned off again at any time.</li>
+      <li>A server is contacted only after you sign in to your own, and downloads are stored privately by the app.</li>
+      <li>Android asks for access to your music files so the app can find your songs, and for notifications so you get playback controls. The internet permission lets OpenPlayer check GitHub Releases once a day for app updates (which you can switch off in Settings, Updates), plus reach your own server or optional lookups once you turn those on.</li>
+      <li>It is open source under GPLv3, forked from PixelPlayerOSS, and credits the people who started it.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">Questions</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Do I need a home music server?</summary><p>No. OpenPlayer plays files stored on your phone. The server features are extras for people who already run Navidrome, Subsonic or Jellyfin.</p></details>
+      <details><summary>Will it send my listening habits anywhere?</summary><p>No. There are no analytics or crash-reporting kits in it. Online lookups send only what they need, and only after you switch them on.</p></details>
+      <details><summary>What is the difference between stable and preview builds?</summary><p>Stable releases use tags like v1.2.3. Preview builds use tags like v1.2.3-alpha.N and show new things sooner. Both share the same signing key, so you can switch in Settings, Updates.</p></details>
+      <details><summary>Is it on Google Play?</summary><p>No. Install the APK from GitHub Releases, or use an update tool such as Obtainium (tick Include prereleases if you want alpha builds).</p></details>
+      <details><summary>Where did it come from?</summary><p>OpenPlayer is a fork of PixelPlayerOSS by lostf1sh, with proprietary services removed and an open-source-only rule for everything added.</p></details>
     </div>
   </section>
 
   <section class="section">
     <div class="contact-card get-card">
       <h2>Try OpenPlayer</h2>
-      <p>Free and open source. Read the code and build it from GitHub.</p>
+      <p>Free and open source. Download the APK, or read the code on GitHub.</p>
       <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/OpenPlayer/releases/latest" data-release="raghavsatyadev/OpenPlayer" data-asset=".apk">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/OpenPlayer">Source on GitHub</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>

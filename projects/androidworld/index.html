@@ -3,37 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AndroidWorld: a desktop app for Android devices · Raghav Satyadev</title>
-  <meta name="description" content="A Compose Multiplatform desktop app for working with Android devices and emulators: logcat with filters, app data, quick toggles, screen share and AVD management. Its MCP server lets Claude Code see and drive the selected device.">
+  <title>AndroidWorld: every Android device tool in one desktop app · Raghav Satyadev</title>
+  <meta name="description" content="AndroidWorld puts screen mirroring, live logs, app data, quick device settings and emulators into one desktop app for Windows, macOS and Linux, with a local MCP server so AI assistants like Claude Code can see and tap your phone.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="canonical" href="https://raghavsatyadev.github.io/projects/androidworld/">
   <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
   <meta name="theme-color" content="#1b6b46">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Raghav Satyadev">
-  <meta property="og:title" content="AndroidWorld: a desktop app for Android devices">
-  <meta property="og:description" content="A Compose Multiplatform desktop app for working with Android devices and emulators: logcat with filters, app data, quick toggles, screen share and AVD management. Its MCP server lets Claude Code see and drive the selected device.">
+  <meta property="og:title" content="AndroidWorld: every Android device tool in one desktop app">
+  <meta property="og:description" content="AndroidWorld puts screen mirroring, live logs, app data, quick device settings and emulators into one desktop app for Windows, macOS and Linux, with a local MCP server so AI assistants like Claude Code can see and tap your phone.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/androidworld/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/androidworld/device.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/androidworld/demo-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "AndroidWorld",
-  "description": "A Compose Multiplatform desktop app for working with Android devices and emulators: logcat with filters, app data, quick toggles, screen share and AVD management. Its MCP server lets Claude Code see and drive the selected device.",
-  "operatingSystem": "Windows",
-  "applicationCategory": "UtilitiesApplication",
-  "author": {
-    "@type": "Person",
-    "name": "Raghav Satyadev",
-    "url": "https://raghavsatyadev.github.io/"
-  },
-  "url": "https://raghavsatyadev.github.io/projects/androidworld/",
-  "codeRepository": "https://github.com/raghavsatyadev/AndroidWorld",
-  "downloadUrl": "https://github.com/raghavsatyadev/AndroidWorld/releases/latest",
-  "image": "https://raghavsatyadev.github.io/assets/media/androidworld/device.jpg"
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AndroidWorld",
+    "description": "AndroidWorld puts screen mirroring, live logs, app data, quick device settings and emulators into one desktop app for Windows, macOS and Linux, with a local MCP server so AI assistants like Claude Code can see and tap your phone.",
+    "operatingSystem": "Windows, macOS, Linux",
+    "applicationCategory": "DeveloperApplication",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Raghav Satyadev",
+      "url": "https://raghavsatyadev.github.io/"
+    },
+    "url": "https://raghavsatyadev.github.io/projects/androidworld/",
+    "codeRepository": "https://github.com/raghavsatyadev/AndroidWorld",
+    "image": "https://raghavsatyadev.github.io/assets/media/androidworld/demo-poster.jpg",
+    "downloadUrl": "https://github.com/raghavsatyadev/AndroidWorld/releases/latest"
+  }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,43 +71,111 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">Compose Desktop · adb · MCP</span>
+    <span class="eyebrow">✦ Desktop app · Windows, macOS and Linux · For people who build Android apps</span>
     <h1>AndroidWorld: one desktop app for every Android device.</h1>
-    <p class="lede">A Compose Multiplatform desktop app for working with Android devices and emulators: logcat with filters, app data, quick toggles, screen share and AVD management. Its MCP server lets Claude Code see and drive the selected device.</p>
+    <p class="lede">Testing or fixing an Android app usually means juggling Android Studio, adb commands in a terminal, a screen mirroring tool, a database inspector and an emulator manager. AndroidWorld brings them into one fast desktop app. It can also let an AI coding assistant look at your phone's screen and tap through the app.</p>
     <div class="btn-row">
       <a class="btn btn-filled" href="https://github.com/raghavsatyadev/AndroidWorld/releases/latest" data-release="raghavsatyadev/AndroidWorld" data-asset=".msi">Download latest</a>
       <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/AndroidWorld">Source on GitHub</a>
       <a class="btn btn-outlined" href="/#projects">All projects</a>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: a Windows installer (MSI, per-user, no admin prompt). It needs adb on PATH, and scrcpy for screen share. macOS and Linux: build from source with JDK 21.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>~20 ms</b><span>for an AI assistant to read what is on the phone screen</span></div>
+      <div class="stat reveal"><b>5 tools in 1</b><span>device controls, mirroring, logs, databases and emulators</span></div>
+      <div class="stat reveal"><b>3</b><span>desktop systems: Windows, macOS and Linux</span></div>
+      <div class="stat reveal"><b>1 click</b><span>for dark mode, font size, fake GPS or a slow network</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Windows: an MSI installer from GitHub Releases, per user, no admin prompt. It needs <b>adb</b> on your PATH, and <b>scrcpy</b> for screen share. macOS and Linux: build from source with JDK 21. Read the <a href="/projects/androidworld/privacy/">privacy policy</a>.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">A tour of the desktop app</h2></div>
+      <p>A short recording that moves through the pages in the left-hand menu. You can watch it without installing anything.</p></div>
+    <figure>
+      <div class="desktop"><video controls data-autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="/assets/media/androidworld/demo-poster.jpg" src="/assets/media/androidworld/demo.mp4" aria-label="AndroidWorld desktop tour through the Device, Logcat, Commands, System and Screen Share pages"></video></div>
+      <figcaption>A desktop tour: Device, Logcat, Commands, System and Screen Share.</figcaption>
+    </figure>
+    <ul style="max-width:68ch">
+        <li><b>Device</b>: facts about the phone or emulator, the app in front, and an on-screen remote.</li>
+        <li><b>Logcat</b>: the phone's live system messages, with filters.</li>
+        <li><b>Commands</b>: a searchable list of ready-made adb commands, so nobody has to remember them.</li>
+        <li><b>System</b>: the phone's system settings and services.</li>
+        <li><b>Screen Share</b>: the phone's screen on your computer, which you can click and drag to tap and swipe.</li>
+    </ul>
   </section>
 
   <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">The app</span><h2 id="screens-title">Screens</h2></div></div>
-    <figure class="wide-shot"><div class="desktop"><img src="/assets/media/androidworld/device.jpg" alt="The device screen with a connected emulator and the app in front." width="1582" height="882" loading="lazy"></div><figcaption>The device screen with a connected emulator and the app in front.</figcaption></figure>
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">The pages you will use most</h2></div>
+      <p>Swipe sideways to look at each page. These were taken on an Android emulator.</p></div>
+    <div class="gallery wide">
+      <figure><div class="desktop"><img src="/assets/media/androidworld/device.jpg" alt="AndroidWorld Device page with Android version, screen size, battery, the app in front and an on-screen remote control" width="1280" height="812" loading="lazy"></div><figcaption>Device: Android version, screen size, battery, the app in front, and a remote control.</figcaption></figure>
+      <figure><div class="desktop"><img src="/assets/media/androidworld/logcat.jpg" alt="AndroidWorld Logcat page showing live system messages with level buttons and a text filter" width="1280" height="812" loading="lazy"></div><figcaption>Logcat: live system messages. Filter by text, tag, level or app.</figcaption></figure>
+      <figure><div class="desktop"><img src="/assets/media/androidworld/commands.jpg" alt="AndroidWorld Commands page with a searchable list of adb commands grouped by Display, System, Input and Battery" width="1280" height="812" loading="lazy"></div><figcaption>Commands: ready-made adb commands in groups. Risky ones are marked Asks first.</figcaption></figure>
+      <figure><div class="desktop"><img src="/assets/media/androidworld/system.jpg" alt="AndroidWorld Data page with tabs for contacts, text messages, call log and calendar" width="1280" height="812" loading="lazy"></div><figcaption>Data: contacts, texts, call log and calendar from the device. This emulator is brand new, so it is empty.</figcaption></figure>
+      <figure><div class="desktop"><img src="/assets/media/androidworld/screen.jpg" alt="AndroidWorld Screen page with Share screen, Record and Screenshot buttons and resolution, frame rate and bitrate choices" width="1280" height="812" loading="lazy"></div><figcaption>Screen: share and record the phone screen, and choose resolution, frame rate and quality.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Getting started</span><h2 id="steps-title">How you use it, step by step</h2></div>
+      <p>From a fresh download to your first look at a phone, in the order you will do it.</p></div>
+    <ol class="stage-list">
+      <li><b>Install the app</b><p>On Windows, download the <b>MSI</b> from the latest release and run it. It installs for your user only, so there is no admin prompt.</p></li>
+      <li><b>Get adb</b><p>Install Android's platform-tools so <b>adb</b> is on your PATH. Add <b>scrcpy</b> if you want screen share. Google's <code>android</code> command-line tool is optional and handles emulators.</p></li>
+      <li><b>Connect a device</b><p>Plug in a phone with USB debugging on, pair one over Wi-Fi, or start an emulator from inside AndroidWorld.</p></li>
+      <li><b>Pick the device</b><p>Use the device menu at the top right. Every page now shows that device.</p></li>
+      <li><b>Look around</b><p>The left menu has Device, Screen, Apps, Files, Data, Logcat, Controls, System and Commands.</p></li>
+      <li><b>Try the quick controls</b><p>Under Controls, switch dark mode, font size, screen density, language, fake GPS, a proxy or a slow network on and off.</p></li>
+      <li><b>Optional: connect an AI assistant</b><p>Open <b>Settings, AI agents</b> and turn the MCP server on. The app can connect Claude Code in one click. Then ask your assistant to look at the screen or test a fix.</p></li>
+    </ol>
   </section>
 
   <section class="case-section" id="features" aria-labelledby="features-title">
-    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does, in plain words</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>Devices</h3><p>Device list and facts, current app controls and screenshots.</p></div>
-      <div class="card"><h3>Logcat</h3><p>Level, search and package filters.</p></div>
-      <div class="card"><h3>App data</h3><p>Shared preferences and an SQLite editor, permissions and deep links.</p></div>
-      <div class="card"><h3>Quick toggles</h3><p>Font scale, density, locale, location, proxy and emulator network throttle.</p></div>
-      <div class="card"><h3>Screen share</h3><p>Mirror and record the device with scrcpy.</p></div>
-      <div class="card"><h3>Emulators</h3><p>List, start, stop, create and delete AVDs.</p></div>
-      <div class="card"><h3>MCP server</h3><p>Screenshots, UI tree, tap, type and swipe, apps, prefs, databases and logcat for coding agents, with a one-click Claude Code connection.</p></div>
-      <div class="card"><h3>Credits</h3><p>Builds on AndroidDeveloperToolkit (Device Cockpit) and ports parts of Oh My Android, used with their authors&#x27; permission.</p></div>
+      <div class="card"><h3>Devices and emulators</h3><p>Switch between USB phones, Wi-Fi phones and emulators. Create, start and stop emulators without opening Android Studio.</p></div>
+      <div class="card"><h3>See and control the screen</h3><p>Mirror and record the screen with scrcpy, take full-page screenshots, and click and drag to tap and swipe.</p></div>
+      <div class="card"><h3>Live logs</h3><p>Filter the live logcat by text, tag, level or app, so a crash is easy to find.</p></div>
+      <div class="card"><h3>Apps and their data</h3><p>Edit an app's saved settings and SQLite databases in place, switch app permissions, and test deep links.</p></div>
+      <div class="card"><h3>One-click device controls</h3><p>Dark mode, font scale, screen density, language and right-to-left layout, emulator GPS, an HTTP proxy and network speed limits.</p></div>
+      <div class="card"><h3>Commands and a shell</h3><p>A searchable catalog of adb commands, a built-in terminal, and your own saved commands.</p></div>
+      <div class="card"><h3>A local MCP server for AI</h3><p>Claude Code, Antigravity, Codex or Cursor can read the screen in about 20 ms, tap, swipe, type, run TalkBack accessibility checks and inspect crashes. It also runs alone with <code>--mcp</code>.</p></div>
+      <div class="card"><h3>Files and phone data</h3><p>Browse and copy device files, and view contacts, texts, call log and calendar.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="rules-title">
+    <div class="section-head"><div><span class="kicker">Trust</span><h2 id="rules-title">Privacy, safety and what stays on your device</h2></div>
+      <p>AndroidWorld is a developer tool that works on your computer. The full policy is on its own page.</p></div>
+    <ol class="rules">
+      <li>No account, no ads, no analytics and no server of ours. We never receive or sell your data.</li>
+      <li>Settings live in one folder on your computer, <code>%USERPROFILE%\.androidworld</code>.</li>
+      <li>It talks to devices only through Android's own tools, and only to devices you connected and allowed.</li>
+      <li>Two small network checks exist. Screen share asks GitHub once per run for the newest scrcpy version, and a deep link check downloads public verification files from the sites those links name.</li>
+      <li>The MCP server is off until you turn it on. It listens only on your own computer (127.0.0.1) and needs an access key.</li>
+      <li>Screenshots and recordings are saved where you choose. Read the full <a href="/projects/androidworld/privacy/">privacy policy</a>.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Do I need Android Studio?</summary><p>Not for these tools. AndroidWorld is its own app, not an Android Studio plugin. You do need adb. It can manage emulators for you through Google's android command-line tool.</p></details>
+      <details><summary>Do I have to use the AI part?</summary><p>No. The MCP server is off until you turn it on. Everything else works without any AI assistant.</p></details>
+      <details><summary>Which AI assistants can connect?</summary><p>Claude Code, Antigravity, Codex and Cursor can all use the MCP server. Claude Code has a one-click connection.</p></details>
+      <details><summary>Is it safe to let an AI tap my phone?</summary><p>The server has an access setting and an access key, and only listens on your own computer. While you are trying it out, use an emulator or a spare phone rather than your main one.</p></details>
+      <details><summary>What about macOS and Linux?</summary><p>There is no installer for those yet. Build it from source with JDK 21 by running <code>./gradlew :desktop:run</code>.</p></details>
     </div>
   </section>
 
   <section class="section">
     <div class="contact-card get-card">
       <h2>Try AndroidWorld</h2>
-      <p>Free and open source. Download the Windows installer or read the code on GitHub.</p>
+      <p>Free and open source (MIT). Download the Windows installer, or read and build the code on GitHub.</p>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-filled" href="https://github.com/raghavsatyadev/AndroidWorld/releases/latest" data-release="raghavsatyadev/AndroidWorld" data-asset=".msi">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/AndroidWorld">Source on GitHub</a>
+        <a class="btn btn-tonal" href="/projects/androidworld/privacy/">Privacy policy</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>
     </div>

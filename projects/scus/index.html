@@ -3,37 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simple Cricket Umpire Scorer (SCUS) · Raghav Satyadev</title>
-  <meta name="description" content="An open-source, offline scorer for the umpire or scorer at a local cricket match. Tap once per ball, run or wicket; the app keeps the score, overs, run rates and the chase, and shows the result when the match ends. Rebuilt in Compose Multiplatform with Material 3 Expressive motion.">
+  <title>SCUS: a simple cricket score counter for the umpire · Raghav Satyadev</title>
+  <meta name="description" content="A free Android cricket scoring app built for the person standing in the middle: big plus and minus buttons for runs, balls and wickets, automatic run rates and chase progress, saved match history and no ads or accounts.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="canonical" href="https://raghavsatyadev.github.io/projects/scus/">
   <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
   <meta name="theme-color" content="#1b6b46">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Raghav Satyadev">
-  <meta property="og:title" content="Simple Cricket Umpire Scorer (SCUS)">
-  <meta property="og:description" content="An open-source, offline scorer for the umpire or scorer at a local cricket match. Tap once per ball, run or wicket; the app keeps the score, overs, run rates and the chase, and shows the result when the match ends. Rebuilt in Compose Multiplatform with Material 3 Expressive motion.">
+  <meta property="og:title" content="SCUS: a simple cricket score counter for the umpire">
+  <meta property="og:description" content="A free Android cricket scoring app built for the person standing in the middle: big plus and minus buttons for runs, balls and wickets, automatic run rates and chase progress, saved match history and no ads or accounts.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/scus/">
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/scus/demo-poster.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image:width" content="480">
+  <meta property="og:image:height" content="854">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Simple Cricket Umpire Scorer",
-  "description": "An open-source, offline scorer for the umpire or scorer at a local cricket match. Tap once per ball, run or wicket; the app keeps the score, overs, run rates and the chase, and shows the result when the match ends. Rebuilt in Compose Multiplatform with Material 3 Expressive motion.",
-  "operatingSystem": "Android",
-  "applicationCategory": "UtilitiesApplication",
-  "author": {
-    "@type": "Person",
-    "name": "Raghav Satyadev",
-    "url": "https://raghavsatyadev.github.io/"
-  },
+  "name": "SCUS (Simple Cricket Umpire Scorer)",
+  "description": "A free Android cricket scoring app built for the person standing in the middle: big plus and minus buttons for runs, balls and wickets, automatic run rates and chase progress, saved match history and no ads or accounts.",
+  "operatingSystem": "Android, iOS",
+  "applicationCategory": "SportsApplication",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/scus/",
   "codeRepository": "https://github.com/raghavsatyadev/SimpleCricketUmpireScorer",
   "image": "https://raghavsatyadev.github.io/assets/media/scus/demo-poster.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest",
-  "softwareVersion": "1.1.0"
+  "softwareVersion": "1.1.1"
 }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,46 +64,111 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">Compose Multiplatform · Room · Material 3 Expressive</span>
-    <h1>Simple Cricket Umpire Scorer: tap once per ball.</h1>
-    <p class="lede">An open-source, offline scorer for the umpire or scorer at a local cricket match. Tap once per ball, run or wicket; the app keeps the score, overs, run rates and the chase, and shows the result when the match ends. Rebuilt in Compose Multiplatform with Material 3 Expressive motion.</p>
+    <span class="eyebrow">✦ Free · Android + iOS code · MIT license</span>
+    <h1>SCUS: a rock-solid tally counter for the umpire, not a full scorebook.</h1>
+    <p class="lede">At a weekend gully, turf or club match, nobody has time to type 22 player names and every bowling spell. The umpire just needs the balls in the over, the runs, the wickets and the second-innings chase to stay right. SCUS is built for exactly that, with big buttons you can press while still watching the game.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest">Download v1.1.0</a>
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest" data-release="raghavsatyadev/SimpleCricketUmpireScorer" data-asset=".apk">Download latest</a>
       <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer">Source on GitHub</a>
       <a class="btn btn-outlined" href="/#projects">All projects</a>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: Android APK. Desktop and iOS builds come from the same code. Not on Google Play.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b>0</b><span>ads or accounts, ever</span></div>
+      <div class="stat reveal"><b>Big</b><span>thumb-sized plus and minus buttons</span></div>
+      <div class="stat reveal"><b>50</b><span>run milestones get a small celebration</span></div>
+      <div class="stat reveal"><b>Offline</b><span>matches are saved on your phone</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: an Android APK. The iOS version comes from the same code. Free, and not on Google Play.</p></div>
   </section>
 
-  <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">The app</span><h2 id="screens-title">Screens</h2></div></div>
-    <div class="gallery shots">
-      <figure><div class="phone"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="1040" poster="/assets/media/scus/demo-poster.jpg" src="/assets/media/scus/demo.mp4" aria-label="Creating a match and scoring the first balls in SCUS"></video></div><figcaption>Demo</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/scus/dashboard.jpg" alt="Match list showing each score, venue and whether a team won, lost, drew or is still playing" width="420" height="936" loading="lazy"></div><figcaption>Matches with their result</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/scus/create-match.jpg" alt="New match form: date, team names, overs, toss, batting side and location" width="420" height="936" loading="lazy"></div><figcaption>Create a match</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/scus/scoring.jpg" alt="Live scoring with large plus and minus buttons for wickets, overs and runs" width="420" height="910" loading="lazy"></div><figcaption>Scoring</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/scus/match-complete.jpg" alt="Finished match showing the winning team, its score, overs and run rate" width="420" height="936" loading="lazy"></div><figcaption>The result</figcaption></figure>
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">From a new match to a live score</h2></div>
+      <p>About twelve seconds: start a match, open it and score a few balls.</p></div>
+    <div class="two-col">
+      <figure>
+        <div class="phone"><video data-autoplay muted loop playsinline controls preload="metadata" width="480" height="854" poster="/assets/media/scus/demo-poster.jpg" src="/assets/media/scus/demo.mp4" aria-label="SCUS tour: creating a match, opening a match card and live scoring"></video></div>
+        <figcaption>SCUS on a real phone, scoring a made-up match.</figcaption>
+      </figure>
+      <div>
+        <h3>What you are looking at</h3>
+        <ol>
+        <li><b>Create match.</b> Tap Add Match and the setup screen grows out of the button, ready for team names, overs and the toss.</li>
+        <li><b>Open a match.</b> A match card opens into its scoring screen, and shrinks back when you leave.</li>
+        <li><b>Live scoring.</b> Runs, overs and wickets move with each tap, and the run rate updates by itself.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
+  <section class="case-section" id="screens" aria-labelledby="screens-title">
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Four screens that do the whole job</h2></div>
+      <p>Most of the time you will live on the scoring screen. The other three only matter at the start and the end.</p></div>
+    <div class="gallery shots">
+      <figure><div class="phone"><img src="/assets/media/scus/dashboard.jpg" alt="Match list with one in-progress match and an Add Match button" width="420" height="936" loading="lazy"></div><figcaption>Your matches, with Add Match at the bottom</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/scus/create-match.jpg" alt="Create match form with team names, overs and toss" width="420" height="936" loading="lazy"></div><figcaption>Set up a match in a few taps</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/scus/scoring.jpg" alt="Live scoring screen with score, run rate and large plus and minus buttons" width="420" height="936" loading="lazy"></div><figcaption>Live scoring: score, run rate, big buttons</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/scus/match-complete.jpg" alt="Match details showing Won, run rate and the final score with a switch between the two teams" width="420" height="936" loading="lazy"></div><figcaption>Match details: result, run rate and score, one team at a time</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How you use it, from install to everyday use</h2></div>
+      <p>You can be scoring within a minute of the first install.</p></div>
+    <ol class="stage-list">
+      <li><b>Install the app</b><p>Download the APK from GitHub Releases on your Android phone and open it to install.</p></li>
+      <li><b>Make a match</b><p>Tap Add Match. Type the two team names, choose overs per innings, say who won the toss and who bats first.</p></li>
+      <li><b>Open the match</b><p>Tap the match card on the list to reach the scoring screen.</p></li>
+      <li><b>Score as you watch</b><p>Use the big plus buttons for Runs, Overs (legal balls) and Wickets. Tapped wrongly? The small minus buttons put it right.</p></li>
+      <li><b>Read the numbers</b><p>The Current Run Rate updates as you score. In the second innings you also see the Required Run Rate for the chase.</p></li>
+      <li><b>Spot the chase</b><p>The progress bar turns wavy and shifts to amber, then red, as the chasing side falls behind the rate it needs.</p></li>
+      <li><b>Finish and look back</b><p>End the innings, then end the match. It is saved in your history. Copy it any time to start a quick rematch.</p></li>
+    </ol>
+  </section>
+
   <section class="case-section" id="features" aria-labelledby="features-title">
-    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does</h2></div></div>
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does, in plain words</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>Match list</h3><p>Won, lost, draw and in-progress pills. Copy a match to start a rematch; deleting asks first.</p></div>
-      <div class="card"><h3>Create a match</h3><p>Date and time, team names, overs per inning, toss and batting order in connected button groups.</p></div>
-      <div class="card"><h3>Scoring</h3><p>Large run, ball and wicket buttons, an innings bar that turns wavy and red when the chase falls behind, and a celebration for wickets and every 50 runs.</p></div>
-      <div class="card"><h3>Result</h3><p>The winner&#x27;s score with a slowly turning Material shape behind it.</p></div>
-      <div class="card"><h3>Motion</h3><p>Cards grow into their match screen, list items cascade in, and every animation stops when the device has animations off.</p></div>
-      <div class="card"><h3>Offline</h3><p>Everything is stored on the device with Room. No account, no network.</p></div>
+      <div class="card"><h3>Quick setup</h3><p>Team names, overs per innings, toss winner and batting order in a few taps.</p></div>
+      <div class="card"><h3>Big thumb buttons</h3><p>Large plus and minus buttons for runs, legal balls and wickets sit at the bottom of the screen.</p></div>
+      <div class="card"><h3>Easy to correct</h3><p>A small minus button beside each count undoes a mis-tap instantly.</p></div>
+      <div class="card"><h3>Overs counted for you</h3><p>Legal balls roll over to the next over by themselves, so you never lose count.</p></div>
+      <div class="card"><h3>Run rates done</h3><p>Current Run Rate always, Required Run Rate during the chase.</p></div>
+      <div class="card"><h3>A chase you can feel</h3><p>The innings progress bar changes color when the chasing side falls behind, and wickets and every 50 runs get a small animation.</p></div>
+      <div class="card"><h3>History on your phone</h3><p>Browse won, lost, drawn and active matches offline and open a full innings summary.</p></div>
+      <div class="card"><h3>Rematch in one tap</h3><p>Copy a finished match to start a new one with the same teams. Light, dark and system themes are all there.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="rules-title">
+    <div class="section-head"><div><span class="kicker">Privacy, offline and safety</span><h2 id="rules-title">What it promises</h2></div>
+      <p>A scoring app should not need your details. This one does not ask for them.</p></div>
+    <ol class="rules">
+      <li>No accounts and no sign-in. You open the app and start a match.</li>
+      <li>No ads, ever.</li>
+      <li>Matches are stored on your phone, and scoring works with no connection.</li>
+      <li>There are no analytics or crash-reporting libraries in the app. Android lists the basic internet permission for it, but nothing in scoring needs it.</li>
+      <li>You are asked to confirm before a match is deleted, so a stray tap cannot wipe a result.</li>
+      <li>It is free and open source under the MIT license.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">Questions</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Does it track individual batters and bowlers?</summary><p>No. SCUS counts for the match as a whole: runs, balls in the over, wickets and the chase. That is what keeps it fast. If you want a full scorebook, this is not that.</p></details>
+      <details><summary>I pressed the wrong button. Can I fix it?</summary><p>Yes. Every count has a small minus button next to the big plus button.</p></details>
+      <details><summary>Can I choose how many overs?</summary><p>Yes. You set overs per innings when you create the match, so it suits a short or a long format.</p></details>
+      <details><summary>Does it work without internet?</summary><p>Yes. Scoring and your match history do not need a connection.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>The code is shared with an iOS app, but the downloads on GitHub Releases are the Android APK.</p></details>
     </div>
   </section>
 
   <section class="section">
     <div class="contact-card get-card">
-      <h2>Try Simple Cricket Umpire Scorer</h2>
-      <p>Free and open source. Install it from the latest release, or read and build the code.</p>
+      <h2>Try SCUS</h2>
+      <p>Free and open source. Download the APK, or read the code on GitHub.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest">Download v1.1.0</a>
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest" data-release="raghavsatyadev/SimpleCricketUmpireScorer" data-asset=".apk">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer">Source on GitHub</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>

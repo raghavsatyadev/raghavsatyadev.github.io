@@ -99,12 +99,13 @@
           </div>
           <div class="btn-row">
             <a class="btn btn-filled" href="https://github.com/raghavsatyadev/JobFinder/releases/latest">Download</a>
+            <a class="btn btn-tonal" href="/projects/jobfinder/">Full guide &amp; screens</a>
             <a class="btn btn-outlined" href="https://github.com/raghavsatyadev/JobFinder">Source on GitHub</a>
           </div>
         </div>
         <figure>
           <div class="desktop"><video data-autoplay muted loop playsinline preload="metadata" width="1680" height="1050" poster="/assets/media/jobfinder/desktop-poster.jpg" src="/assets/media/jobfinder/desktop.mp4" aria-label="JobFinder desktop app tour: jobs, a job's ATS review and resume edits"></video></div>
-          <figcaption>Desktop tour on sample data. <a href="/blog/two-months-with-claude-code/#jobfinder">How it was built</a>.</figcaption>
+          <figcaption>Desktop tour on sample data. <a href="/projects/jobfinder/tour/">Full video tour</a> · <a href="/blog/two-months-with-claude-code/#jobfinder">How it was built</a>.</figcaption>
         </figure>
       </div>
       <ul class="flagship-points">
@@ -153,13 +154,25 @@
       </div>
       <div class="media-row">
         <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="998" poster="/assets/media/grammarfix/demo-poster.jpg" src="/assets/media/grammarfix/demo.mp4" aria-label="GrammarFix fixing text in a notes app"></video></div>
-        <div class="phone sm"><img src="/assets/media/grammarfix/insights-phone.jpg" width="420" height="873" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"></div>
+        <div class="phone sm"><img src="/assets/media/grammarfix/insights-phone.jpg" width="420" height="872" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"></div>
+      </div>
+    </article>
+
+    <article class="spotlight reveal">
+      <div>
+        <div class="badges"><span class="chip accent">Android</span><span class="chip">UPI</span><span class="chip">RuPay</span></div>
+        <h3><a class="stretched" href="/projects/cashbackpicker/">CashbackPicker</a></h3>
+        <p>Scan any shop's UPI QR code and it tells you which of your RuPay credit cards, and which UPI app, pays the most cashback right now, after monthly caps and minimums. It opens that app pre-filled, tracks caps and fee waivers in a swipeable card wallet, and replays your last 90 days in an honest "What if". No card numbers, no affiliate links.</p>
+      </div>
+      <div class="media-row">
+        <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="854" poster="/assets/media/cashbackpicker/demo-poster.jpg" src="/assets/media/cashbackpicker/demo.mp4" aria-label="CashbackPicker tour: Home, the card wallet, Insights and What if"></video></div>
+        <div class="phone sm"><img src="/assets/media/cashbackpicker/wallet.jpg" width="420" height="936" loading="lazy" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck"></div>
       </div>
     </article>
 
     <div class="grid">
       <a class="card reveal" href="/projects/scus/">
-        <div class="card-media phone-media"><img src="/assets/media/scus/scoring.jpg" width="420" height="910" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"></div>
+        <div class="card-media phone-media"><img src="/assets/media/scus/scoring.jpg" width="420" height="936" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"></div>
         <h3>Simple Cricket Umpire Scorer</h3>
         <p>Open-source, offline cricket scorer with tally-counter controls. Rebuilt in Compose Multiplatform with Material 3 Expressive motion and shared-element transitions.</p>
         <span class="meta">Kotlin · Room</span>
@@ -177,7 +190,7 @@
         <span class="meta">Wear OS · Kotlin</span>
       </a>
       <a class="card reveal" href="/projects/androidworld/">
-        <div class="card-media"><img src="/assets/media/androidworld/device.jpg" width="1582" height="882" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></div>
+        <div class="card-media"><img src="/assets/media/androidworld/device.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></div>
         <h3>AndroidWorld</h3>
         <p>A desktop app for Android devices and emulators: logcat with filters, app data (shared preferences and SQLite editor), quick device toggles, scrcpy screen share and AVD management. Its MCP server lets Claude Code see and drive the selected device.</p>
         <span class="meta">Compose Desktop · MCP</span>
@@ -203,15 +216,20 @@
       <p>More on <a href="https://github.com/raghavsatyadev?tab=repositories">GitHub</a>.</p>
     </div>
     <div class="grid">
-      <a class="card reveal" href="https://github.com/raghavsatyadev/agent-workflow">
+      <a class="card reveal" href="/projects/agent-workflow/">
         <div class="card-media"><img src="/assets/media/agent-workflow/console-pipelines.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></div>
         <h3>agent-workflow</h3><p>My whole AI coding setup in one repo, installed with one script: skills, hooks, plugins, MCP servers and agent rules for Claude Code and Gemini. Includes local-model tools, headless Android emulators and the token-saver and plan-keeper plugins.</p>
         <span class="meta">Shell · JavaScript · Claude Code</span>
       </a>
-      <a class="card reveal" href="https://github.com/raghavsatyadev/MoreApps">
+      <a class="card reveal" href="/projects/moreapps/">
         <div class="card-media phone-media"><img src="/assets/media/moreapps/dialog.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></div>
-        <h3>MoreApps</h3><p>Android library on Maven Central for cross-promoting your apps and forcing soft or hard updates.</p>
+        <h3>MoreApps</h3><p>Compose Multiplatform library (Android and desktop) on Maven Central: a "More apps" showcase plus gentle or required update prompts, all driven by one JSON file you host anywhere.</p>
         <span class="meta">Kotlin · ★ 4</span>
+      </a>
+      <a class="card reveal" href="/projects/adb-menu/">
+        <div class="card-media"><img src="/assets/media/adb-menu/debug-howto.jpg" width="1100" height="490" loading="lazy" alt="ADB Menu plugin being run from source in a test copy of the IDE"></div>
+        <h3>ADB Menu</h3><p>One-click Android chores inside Android Studio and IntelliJ IDEA: clear app data, restart with the debugger, revoke permissions, toggle Wi-Fi or mobile data and open deep links, with no terminal commands. A maintained fork of adb-idea.</p>
+        <span class="meta">JetBrains Plugin · Kotlin</span>
       </a>
       <div class="card reveal">
         <h3>Contributions</h3><p>Fixes in <a href="https://github.com/pbreault/adb-idea">adb-idea</a> and <a href="https://github.com/beastx-ro/first2apply">first2apply</a> for issues affecting 2,000+ developers.</p>

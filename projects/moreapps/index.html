@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoreApps: show your other apps and ask for updates · Raghav Satyadev</title>
+  <meta name="description" content="MoreApps is a free, open-source Compose Multiplatform library for Android and desktop apps. It adds a &quot;More apps&quot; showcase and gentle or required update prompts to your app, all controlled by one JSON file you host anywhere. No backend, no marketing SDK, and it matches your app&#x27;s Material 3 theme.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/moreapps/">
+  <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
+  <meta name="theme-color" content="#1b6b46">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="MoreApps: show your other apps and ask for updates">
+  <meta property="og:description" content="MoreApps is a free, open-source Compose Multiplatform library for Android and desktop apps. It adds a &quot;More apps&quot; showcase and gentle or required update prompts to your app, all controlled by one JSON file you host anywhere. No backend, no marketing SDK, and it matches your app&#x27;s Material 3 theme.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/moreapps/">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/moreapps/preview.jpg">
+  <meta property="og:image:width" content="420">
+  <meta property="og:image:height" content="936">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MoreApps",
+  "description": "MoreApps is a free, open-source Compose Multiplatform library for Android and desktop apps. It adds a \"More apps\" showcase and gentle or required update prompts to your app, all controlled by one JSON file you host anywhere. No backend, no marketing SDK, and it matches your app's Material 3 theme.",
+  "operatingSystem": "Android 7.0+, Windows, macOS, Linux (JVM)",
+  "applicationCategory": "DeveloperApplication",
+  "author": {
+    "@type": "Person",
+    "name": "Raghav Satyadev",
+    "url": "https://raghavsatyadev.github.io/"
+  },
+  "url": "https://raghavsatyadev.github.io/projects/moreapps/",
+  "codeRepository": "https://github.com/raghavsatyadev/MoreApps",
+  "image": "https://raghavsatyadev.github.io/assets/media/moreapps/preview.jpg",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://central.sonatype.com/artifact/io.github.raghavsatyadev/moreapps"
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/devexai.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
+    <span class="eyebrow">✦ Open-source library · Android · Desktop · Compose Multiplatform</span>
+    <h1>MoreApps: show off your other apps, and nudge people to update.</h1>
+    <p class="lede">If you make more than one app on your own, you want two simple things. First, a tidy "More apps" screen so people who like one of your apps can find the others. Second, a way to tell people "a new version is out", or "this old version no longer works, please update", or "this app has moved". Doing that usually means a heavy marketing SDK or writing your own server. MoreApps does both from one plain JSON file you can host anywhere, even on GitHub.</p>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="https://central.sonatype.com/artifact/io.github.raghavsatyadev/moreapps">Get it on Maven Central</a>
+      <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/MoreApps">Source on GitHub</a>
+      <a class="btn btn-outlined" href="#watch">See it in an app</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>1</b><span>JSON file controls everything, hosted anywhere you like</span></div>
+      <div class="stat reveal"><b>2</b><span>platforms: Android (7.0+) and desktop apps</span></div>
+      <div class="stat reveal"><b>4</b><span>prompt types: soft update, required update, soft and hard "app moved"</span></div>
+      <div class="stat reveal"><b>0</b><span>servers to run, and no clash with your app's own libraries</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>This is a building block for app developers, not an app you install on your phone. Developers add one line to their Compose Multiplatform project (Android API 24+ or desktop JVM) from Maven Central. Free and open source under the Apache 2.0 license.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head">
+      <div><span class="kicker">Watch it in action</span><h2 id="watch-title">What your users see</h2></div>
+      <p>Recorded in the library's sample app. The look follows the colours and shapes of whichever app it is placed in.</p>
+    </div>
+    <div class="gallery shots">
+      <figure><div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="480" height="960" poster="/assets/media/moreapps/demo-poster.jpg" src="/assets/media/moreapps/demo.mp4" aria-label="MoreApps sample: opening the More Apps dialog and then an update prompt"></video></div><figcaption>The More Apps list and an update prompt</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/moreapps/preview.jpg" alt="More Apps dialog listing apps with icons, short descriptions and star ratings" width="420" height="936" loading="lazy"></div><figcaption>"More apps": your other apps, with icons and ratings</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/moreapps/update-soft.jpg" alt="Optional update dialog that can be dismissed" width="420" height="932" loading="lazy"></div><figcaption>A gentle "new version available" that people can skip</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/media/moreapps/update-hard.jpg" alt="Update Required dialog with only an Update button" width="420" height="932" loading="lazy"></div><figcaption>"Update required" when an old version must not be used</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How a developer uses it</h2></div></div>
+    <ol class="stage-list">
+      <li><b>Write one JSON file</b><p>List your apps (name, icon, description, store link) and, for each, the latest and minimum version. The repo has a sample to copy.</p></li>
+      <li><b>Host it anywhere</b><p>GitHub, your website, any file host. It is just a file; there is no server to run.</p></li>
+      <li><b>Add the library</b><p>One line in your build file pulls MoreApps from Maven Central.</p></li>
+      <li><b>Start it once</b><p>Call <code>MoreApps.initialize</code> with your JSON link when the app starts. On Android it can also check every 7 days in the background.</p></li>
+      <li><b>Add the screens</b><p>Show <code>MoreAppsDialog</code> from a menu, and place <code>UpdatePromptHost</code> once near the top of your app for update prompts.</p></li>
+      <li class="human"><b>Change the JSON, not the app</b><p>Released a new version, or need everyone off an old one? Edit the file. Every installed copy picks it up, with no new release needed.</p></li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="features" aria-labelledby="features-title">
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">Every key feature, simply</h2></div></div>
+    <div class="grid">
+      <div class="card"><h3>"More apps" showcase</h3><p>A clean list of your other apps with icons, ratings, descriptions and a direct link to each store page.</p></div>
+      <div class="card"><h3>Gentle update reminders</h3><p>When a newer version is out, people see a friendly prompt they can skip.</p></div>
+      <div class="card"><h3>Required updates</h3><p>Set a minimum version. Anyone below it sees "Update required" and can't continue with a broken old version.</p></div>
+      <div class="card"><h3>"This app has moved"</h3><p>Moved to a new store listing? Send people there, as a suggestion or as a must.</p></div>
+      <div class="card"><h3>Matches your app's look</h3><p>It uses your app's own Material 3 colours and shapes, so it looks like part of your app, not an advert.</p></div>
+      <div class="card"><h3>Never clashes with your code</h3><p>It brings its own private copies of the libraries it needs (Koin, Ktor, Coil), so it can't upset your app's setup.</p></div>
+      <div class="card"><h3>Android and desktop</h3><p>One library for both, built with Compose Multiplatform. On desktop you pass the app's ID and version yourself.</p></div>
+      <div class="card"><h3>Background checks</h3><p>On Android, an optional weekly check can show a notification when an update is out, even if the app isn't open.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="privacy-title">
+    <div class="section-head"><div><span class="kicker">Privacy &amp; safety</span><h2 id="privacy-title">What it does and doesn't do</h2></div></div>
+    <ol class="rules">
+      <li>The only thing it downloads is your own JSON file and the app icons it lists.</li>
+      <li>No tracking, no analytics and no ad network. It doesn't collect anything about your users.</li>
+      <li>No account and no MoreApps server. You host the file, so you stay in control.</li>
+      <li>Version checks compare numbers on the device. Nothing about the user is sent anywhere.</li>
+      <li>Open source: every line is on GitHub to read.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Do I need a server?</summary><p>No. Any place that can serve a plain file works, including a GitHub repository or GitHub Pages.</p></details>
+      <details><summary>Does it work with apps that don't use Compose?</summary><p>It is built for Compose Multiplatform (1.13 or newer). Apps on the old View system would need a small Compose host to show the dialogs.</p></details>
+      <details><summary>What happens if the JSON can't be reached?</summary><p>Nothing breaks. The library catches the error, no prompt is shown, and your app carries on as normal.</p></details>
+      <details><summary>Is a "required update" annoying for users?</summary><p>Use it only when an old version truly can't work, for example after a server change. For everything else, the gentle reminder is enough.</p></details>
+      <details><summary>I used version 2.x. How do I move to 3.0?</summary><p>The repo has a configuration and migration guide covering the JSON format and the API changes.</p></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="contact-card get-card">
+      <h2>Get MoreApps</h2>
+      <p>Free and open source. Add it from Maven Central, or read the code and run the sample apps.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-filled" href="https://central.sonatype.com/artifact/io.github.raghavsatyadev/moreapps">Maven Central</a>
+        <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/MoreApps">Source on GitHub</a>
+        <a class="btn btn-outlined" href="/#open-source" style="color:inherit">Back to portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS / Atom</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
