@@ -1,10 +1,11 @@
 /* Base layout, typography and the top app bar shared by every page. */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--md-surface);
   color: var(--md-on-surface);
   font-family: var(--font-plain);

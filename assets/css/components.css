@@ -1,12 +1,13 @@
 /* Shared M3 Expressive components: hero, buttons, chips, cards, media, timeline. */
 
-/* Hero with drifting M3 Expressive shapes */
-.hero { position: relative; padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); overflow: clip;
-  /* Shapes bleed into the side gutter (1.25rem minimum, never past the viewport) instead of being cut flat at the
-   column edge. Fixed lengths: Chrome rejects calc() here. 1320px leaves a 70px gutter beside the 1180px page. */
-  overflow-clip-margin: 1.25rem;
+/* Hero with drifting M3 Expressive shapes. Full-bleed negative margin + matching inline padding lets shapes
+   reach the viewport/gutter edge cleanly on every browser (including mobile Chrome) without overflow-clip-margin
+   widening <main>'s scrollable bounds. */
+.hero {
+  position: relative; padding: clamp(3rem, 9vw, 7rem) 1.25rem clamp(2rem, 6vw, 4rem);
+  margin-inline: -1.25rem; overflow: clip;
 }
-@media (min-width: 1320px) { .hero { overflow-clip-margin: 56px; } }
+@media (min-width: 1320px) { .hero { margin-inline: -56px; padding-inline: 56px; } }
 .hero .eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
@@ -20,7 +21,7 @@
 
 /* Shapes are crisp vectors: site.js swaps each span for an inline <svg> path sized to its box; without JS
    (and for pseudo-elements elsewhere) an SVG mask of the same cubic path cuts the tonal fill. */
-.hero-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; }
 .shape {
   position: absolute; opacity: 0.85; color: var(--md-primary-container); background: currentColor;
   -webkit-mask: var(--shape-mask) center / 100% 100% no-repeat; mask: var(--shape-mask) center / 100% 100% no-repeat;
@@ -203,7 +204,7 @@ a.card:hover .card-media img { transform: scale(1.04); }
 .spotlight {
   display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
   background-color: var(--md-surface-container-low); border-radius: var(--shape-xxl); padding: clamp(1.5rem, 4vw, 3rem);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.25rem; overflow: clip;
   transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects);
 }
 .spotlight:nth-of-type(even) {
@@ -237,7 +238,7 @@ a.card:hover .card-media img { transform: scale(1.04); }
    The bloom is an absolute pseudo (never a flex item) that fades out inside its own box (closest-side). */
 .spotlight > .media-row { position: relative; isolation: isolate; }
 .spotlight > .media-row::before {
-  content: ""; position: absolute; inset: -1rem; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: -1rem 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(closest-side at 36% 54%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
     radial-gradient(36% 34% at 70% 38%, var(--stage-b), var(--stage-b-soft) 45%, transparent);

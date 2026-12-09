@@ -1,10 +1,9 @@
 /* Long-form blog article layout and prose styles. */
-.post-hero { padding: clamp(2.5rem, 7vw, 5rem) 0 1.5rem; position: relative; overflow: clip;
-  /* Shapes bleed into the side gutter (1.25rem minimum, never past the viewport) instead of being cut flat at the
-   column edge. Fixed lengths: Chrome rejects calc() here. 1320px leaves a 70px gutter beside the 1180px page. */
-  overflow-clip-margin: 1.25rem;
+.post-hero {
+  padding: clamp(2.5rem, 7vw, 5rem) 1.25rem 1.5rem; margin-inline: -1.25rem;
+  position: relative; overflow: clip;
 }
-@media (min-width: 1320px) { .post-hero { overflow-clip-margin: 56px; } }
+@media (min-width: 1320px) { .post-hero { margin-inline: -56px; padding-inline: 56px; } }
 /* The clover's lobes sit on its diagonals, so mid-turn they reach ~22px past its box, and parallax adds up to
    24px more. Anchor it to the hero's bottom with that headroom so the short post hero never cuts it flat. */
 .post-hero .shape-b { top: auto; bottom: 2.25rem; }
