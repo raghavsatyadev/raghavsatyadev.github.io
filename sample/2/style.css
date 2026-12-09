@@ -260,7 +260,7 @@ h1 { font-size: clamp(36px, 6.4vw, 66px); font-weight: 700; margin-top: 20px; ov
   background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px, var(--bg-2);
 }
 .shot-d, .shot-p, .shot-w { transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0); }
-.shot-d { width: 92%; height: auto; max-height: 88%; object-fit: contain; border-radius: 8px; border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+.shot-d { width: auto; height: auto; max-width: 92%; max-height: 88%; border-radius: 8px; border: 1px solid var(--line-2); box-shadow: var(--shadow); }
 .shot-p { width: 40%; height: auto; align-self: flex-start; margin-top: 7%; border-radius: 14px; border: 4px solid #000; box-shadow: 0 0 0 1px rgba(255,255,255,.16), var(--shadow); }
 .shot-w { width: 46%; height: auto; align-self: center; border-radius: 50%; border: 5px solid #000; box-shadow: 0 0 0 1px rgba(255,255,255,.16), var(--shadow); }
 .card[data-active="1"] :is(.shot-d, .shot-p, .shot-w) { transition: transform .18s ease-out; }

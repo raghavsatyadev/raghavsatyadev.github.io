@@ -102,9 +102,9 @@
 .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 0.4rem; vertical-align: -1px; border-radius: 4px; background: var(--md-primary-container); }
 .legend span.human::before { border-radius: 50%; background: var(--md-tertiary-container); }
 
-.rules { counter-reset: rule; list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
-.rules li { counter-increment: rule; display: flex; gap: 0.9rem; align-items: baseline; background: var(--md-surface-container-low); border-radius: var(--shape-lg); padding: 0.9rem 1.1rem; }
-.rules li::before { content: counter(rule, decimal-leading-zero); font: 800 1.1rem var(--font-brand); color: var(--md-primary); font-variant-numeric: lining-nums tabular-nums; }
+.rules { counter-reset: rule; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; width: 100%; }
+.rules li { counter-increment: rule; position: relative; min-width: 0; max-width: 100%; background: var(--md-surface-container-low); border-radius: var(--shape-lg); padding: 0.9rem 1.1rem 0.9rem 3.2rem; overflow-wrap: break-word; }
+.rules li::before { content: counter(rule, decimal-leading-zero); position: absolute; left: 1.1rem; top: 0.9rem; font: 800 1.1em/1.5 var(--font-brand); color: var(--md-primary); font-variant-numeric: lining-nums tabular-nums; }
 
 .data-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: var(--shape-lg); background: var(--md-surface-container-low); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .data-table th, .data-table td { text-align: left; padding: 0.8rem 1rem; border-bottom: 1px solid var(--md-outline-variant); vertical-align: top; }

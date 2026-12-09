@@ -373,8 +373,8 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
   background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
   border-radius: var(--shape-lg); padding: 1rem 1.25rem; margin: 1.5rem 0;
 }
-.note p { margin: 0; }
-.note .note-icon { font-size: 1.3rem; line-height: 1.4; }
+.note p { margin: 0; min-width: 0; max-width: 100%; }
+.note .note-icon { font-size: 1.3rem; line-height: 1.4; flex-shrink: 0; }
 
 /* Whole-block link: the title's link covers its spotlight, like a.card */
 .spotlight { position: relative; }
