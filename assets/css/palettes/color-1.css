@@ -1,0 +1,149 @@
+/* Color preview 1: Cobalt & Warm Coral. Loads right after tokens.css; overrides only colour roles. Royal cobalt-indigo lead, warm coral accent, cool ivory / midnight slate chassis. */
+:root {
+  --md-primary: #3052b3;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d5e2ff;
+  --md-on-primary-container: #101f48;
+  --md-secondary: #515e76;
+  --md-secondary-container: #d4e2fd;
+  --md-on-secondary-container: #111b2f;
+  --md-tertiary: #a03f2c;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #ffdbd2;
+  --md-on-tertiary-container: #390b04;
+  --md-surface: #f6f8fb;
+  --md-surface-dim: #d8dce1;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #eff2f6;
+  --md-surface-container: #e8ebf0;
+  --md-surface-container-high: #e0e4e9;
+  --md-surface-container-highest: #d9dde2;
+  --md-on-surface: #191b1e;
+  --md-on-surface-variant: #43464b;
+  --md-outline: #72777d;
+  --md-outline-variant: #c2c7cc;
+  --md-inverse-surface: #1f2225;
+  --md-inverse-on-surface: #eef1f5;
+
+  --bento-1-bg: #dee8ff;
+  --bento-1-fg: #1a294d;
+  --bento-1-accent: #38539b;
+  --bento-2-bg: #fae4c4;
+  --bento-2-fg: #392500;
+  --bento-2-accent: #7f5700;
+  --bento-3-bg: #fcdad2;
+  --bento-3-fg: #3d0f06;
+  --bento-3-accent: #a03f2c;
+  --bento-4-bg: #d5ead9;
+  --bento-4-fg: #032a10;
+  --bento-4-accent: #0b622c;
+  --energy-1: #2f6bff;
+  --energy-2: #06b6d4;
+  --energy-3: #ff4f6d;
+  --energy-4: #ffa53d;
+  --md-inverse-primary: #b2caff;
+  --shot-ink: rgb(25 27 30 / 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --md-primary: #b2caff;
+    --md-on-primary: #122767;
+    --md-primary-container: #213260;
+    --md-on-primary-container: #d4e1ff;
+    --md-secondary: #b6c7e5;
+    --md-secondary-container: #28354c;
+    --md-on-secondary-container: #d2e3ff;
+    --md-tertiary: #ffb4a3;
+    --md-on-tertiary: #5e1506;
+    --md-tertiary-container: #5f2418;
+    --md-on-tertiary-container: #ffdbd2;
+    --md-surface: #12151a;
+    --md-surface-dim: #12151a;
+    --md-surface-container-lowest: #0d0f14;
+    --md-surface-container-low: #181c23;
+    --md-surface-container: #1d212a;
+    --md-surface-container-high: #262b35;
+    --md-surface-container-highest: #313743;
+    --md-on-surface: #e3e8f2;
+    --md-on-surface-variant: #bec6d8;
+    --md-outline: #8890a1;
+    --md-outline-variant: #3e4554;
+    --md-inverse-surface: #e3e8f2;
+    --md-inverse-on-surface: #1d212a;
+
+    --bento-1-bg: #1f2b48;
+    --bento-1-fg: #e3ecff;
+    --bento-1-accent: #b2caff;
+    --bento-2-bg: #372912;
+    --bento-2-fg: #ffe8c5;
+    --bento-2-accent: #ffcf84;
+    --bento-3-bg: #3c1d16;
+    --bento-3-fg: #ffe1da;
+    --bento-3-accent: #ffb4a3;
+    --bento-4-bg: #142c1a;
+    --bento-4-fg: #dcf0df;
+    --bento-4-accent: #9fd7aa;
+    --energy-1: #6f9bff;
+    --energy-2: #3fe0ff;
+    --energy-3: #ff7a8f;
+    --energy-4: #ffc46b;
+    --md-inverse-primary: #3052b3;
+    --shot-ink: rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --md-primary: #b2caff;
+  --md-on-primary: #122767;
+  --md-primary-container: #213260;
+  --md-on-primary-container: #d4e1ff;
+  --md-secondary: #b6c7e5;
+  --md-secondary-container: #28354c;
+  --md-on-secondary-container: #d2e3ff;
+  --md-tertiary: #ffb4a3;
+  --md-on-tertiary: #5e1506;
+  --md-tertiary-container: #5f2418;
+  --md-on-tertiary-container: #ffdbd2;
+  --md-surface: #12151a;
+  --md-surface-dim: #12151a;
+  --md-surface-container-lowest: #0d0f14;
+  --md-surface-container-low: #181c23;
+  --md-surface-container: #1d212a;
+  --md-surface-container-high: #262b35;
+  --md-surface-container-highest: #313743;
+  --md-on-surface: #e3e8f2;
+  --md-on-surface-variant: #bec6d8;
+  --md-outline: #8890a1;
+  --md-outline-variant: #3e4554;
+  --md-inverse-surface: #e3e8f2;
+  --md-inverse-on-surface: #1d212a;
+
+  --bento-1-bg: #1f2b48;
+  --bento-1-fg: #e3ecff;
+  --bento-1-accent: #b2caff;
+  --bento-2-bg: #372912;
+  --bento-2-fg: #ffe8c5;
+  --bento-2-accent: #ffcf84;
+  --bento-3-bg: #3c1d16;
+  --bento-3-fg: #ffe1da;
+  --bento-3-accent: #ffb4a3;
+  --bento-4-bg: #142c1a;
+  --bento-4-fg: #dcf0df;
+  --bento-4-accent: #9fd7aa;
+  --energy-1: #6f9bff;
+  --energy-2: #3fe0ff;
+  --energy-3: #ff7a8f;
+  --energy-4: #ffc46b;
+  --md-inverse-primary: #3052b3;
+  --shot-ink: rgb(0 0 0 / 0.5);
+}
+
+/* Re-assert the OS "more contrast" overrides from tokens.css, which the dark blocks above would otherwise beat by order. */
+@media (prefers-contrast: more) {
+  :root:root {
+    --md-on-surface-variant: var(--md-on-surface);
+    --md-outline: var(--md-on-surface);
+    --md-outline-variant: color-mix(in srgb, var(--md-on-surface) 70%, var(--md-surface));
+  }
+}

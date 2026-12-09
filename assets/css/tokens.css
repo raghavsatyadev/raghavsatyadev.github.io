@@ -1,4 +1,5 @@
-/* Material 3 Expressive design tokens: Botanical Forest & Terracotta OKLCH palette, shapes, Google Sans Flex axes, motion. */
+/* Material 3 Expressive design tokens: Botanical Forest & Terracotta OKLCH palette, Google AI-era energizing
+   spectrum, shapes, Google Sans Flex axes, motion. */
 :root {
   color-scheme: light;
   --md-primary: #1b6b46;
@@ -63,31 +64,60 @@
   --mask-clover4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 15.69C101.01 14.91 102.03 14.14 103.04 13.36C126.77 -4.89 160.37 -2.71 181.54 18.46C202.71 39.63 204.89 73.23 186.64 96.96C185.86 97.97 185.09 98.99 184.31 100C185.09 101.01 185.86 102.03 186.64 103.04C204.89 126.77 202.71 160.37 181.54 181.54C160.37 202.71 126.77 204.89 103.04 186.64C102.03 185.86 101.01 185.09 100 184.31C98.99 185.09 97.97 185.86 96.96 186.64C73.23 204.89 39.63 202.71 18.46 181.54C-2.71 160.37 -4.89 126.77 13.36 103.04C14.14 102.03 14.91 101.01 15.69 100C14.91 98.99 14.14 97.97 13.36 96.96C-4.89 73.23 -2.71 39.63 18.46 18.46C39.63 -2.71 73.23 -4.89 96.96 13.36C97.97 14.14 98.99 14.91 100 15.69Z'/%3E%3C/svg%3E");
   --mask-burst12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M25.94 55.96C32.15 55.19 36.40 49.33 35.22 43.19C34.54 39.68 33.87 36.17 33.19 32.66C31.55 24.17 40.04 17.30 48 20.66C51.30 22.05 54.59 23.44 57.89 24.83C63.64 27.26 70.26 24.32 72.30 18.41C73.47 15.03 74.64 11.65 75.81 8.27C78.64 0.11 89.43 -1.60 94.64 5.29C96.80 8.14 98.96 10.99 101.11 13.85C104.88 18.83 112.08 19.59 116.81 15.49C119.51 13.15 122.21 10.81 124.91 8.47C131.44 2.81 141.65 6.73 142.71 15.30C143.16 18.85 143.60 22.40 144.04 25.94C144.81 32.15 150.67 36.40 156.81 35.22C160.32 34.54 163.83 33.87 167.34 33.19C175.83 31.55 182.70 40.04 179.34 48C177.95 51.30 176.56 54.59 175.17 57.89C172.74 63.64 175.68 70.26 181.59 72.30C184.97 73.47 188.35 74.64 191.73 75.81C199.89 78.64 201.60 89.43 194.71 94.64C191.86 96.80 189.01 98.96 186.15 101.11C181.17 104.88 180.41 112.08 184.51 116.81C186.85 119.51 189.19 122.21 191.53 124.91C197.19 131.44 193.27 141.65 184.70 142.71C181.15 143.16 177.60 143.60 174.06 144.04C167.85 144.81 163.60 150.67 164.78 156.81C165.46 160.32 166.13 163.83 166.81 167.34C168.45 175.83 159.96 182.70 152 179.34C148.70 177.95 145.41 176.56 142.11 175.17C136.36 172.74 129.74 175.68 127.70 181.59C126.53 184.97 125.36 188.35 124.19 191.73C121.36 199.89 110.57 201.60 105.36 194.71C103.20 191.86 101.04 189.01 98.89 186.15C95.12 181.17 87.92 180.41 83.19 184.51C80.49 186.85 77.79 189.19 75.09 191.53C68.56 197.19 58.35 193.27 57.29 184.70C56.84 181.15 56.40 177.60 55.96 174.06C55.19 167.85 49.33 163.60 43.19 164.78C39.68 165.46 36.17 166.13 32.66 166.81C24.17 168.45 17.30 159.96 20.66 152C22.05 148.70 23.44 145.41 24.83 142.11C27.26 136.36 24.32 129.74 18.41 127.70C15.03 126.53 11.65 125.36 8.27 124.19C0.11 121.36 -1.60 110.57 5.29 105.36C8.14 103.20 10.99 101.04 13.85 98.89C18.83 95.12 19.59 87.92 15.49 83.19C13.15 80.49 10.81 77.79 8.47 75.09C2.81 68.56 6.73 58.35 15.30 57.29C18.85 56.84 22.40 56.40 25.94 55.96Z'/%3E%3C/svg%3E");
 
-  /* Hero aura + surface lighting: tonal tints of the forest seed and terracotta tertiary, never neon */
-  --glow-primary: color-mix(in oklch, var(--md-primary) 15%, transparent);
-  --glow-tertiary: color-mix(in oklch, var(--md-tertiary) 11%, transparent);
-  --glow-warm: color-mix(in oklch, var(--bento-2-accent) 9%, transparent);
+  /* Google AI-era "energizing" spectrum: four hue-shifted neighbours of the palette at high luminance (never
+     chalky tints). Palette files override only --energy-1..4 and --md-inverse-primary; everything below re-resolves. */
+  --energy-1: #10b981;
+  --energy-2: #06b6d4;
+  --energy-3: #f59e0b;
+  --energy-4: #f9633e;
+  --energy-glow-strength: 1;
+  /* Periodic (first stop = last) so a flowing ribbon loops without a seam; animate background-position 0 -> 200%. */
+  --energy-loop: linear-gradient(90deg, var(--energy-1), var(--energy-2), var(--energy-3), var(--energy-4), var(--energy-1)) 0 0 / 200% 100% repeat-x;
+  --md-inverse-primary: #8ce0ad;
+
+  /* Hero aura + surface lighting: the energizing spectrum as soft light, scaled by --energy-glow-strength. */
+  --glow-amt: calc(var(--energy-glow-strength) * 20%);
+  --glow-primary: color-mix(in oklch, var(--energy-1) var(--glow-amt), transparent);
+  --glow-tertiary: color-mix(in oklch, var(--energy-4) var(--glow-amt), transparent);
+  --glow-warm: color-mix(in oklch, var(--energy-3) var(--glow-amt), transparent);
+  --glow-cool: color-mix(in oklch, var(--energy-2) var(--glow-amt), transparent);
   --spot-hue: var(--md-primary);
   --spot-strength: 9%;
   --sheen: rgb(255 255 255 / 0.34);
   --sheen-soft: rgb(255 255 255 / 0.2);
   --rim-mix: #ffffff;
   --rim-amount: 55%;
-  /* Screenshot stages: forest + terracotta blooms in the space around a shot, and a hairline rim plus tinted
-     halo on its frame. Only the amounts and ink change per theme; the mixes follow the active palette. */
-  --stage-a-amt: 16%;
-  --stage-b-amt: 9%;
-  --shot-rim: color-mix(in oklch, var(--md-on-surface) 9%, transparent);
-  --shot-ink: rgb(16 36 26 / 0.16);
+  /* Screenshot stages: three energizing light pools around a shot (a/b/c = energy 1/3/2), plus a luminous rim,
+     a dual-tone halo and a grounding contact shadow on the frame. Only amounts and ink change per theme. */
+  --stage-a-amt: calc(var(--energy-glow-strength) * 30%);
+  --stage-b-amt: calc(var(--energy-glow-strength) * 24%);
+  --stage-c-amt: calc(var(--energy-glow-strength) * 22%);
+  --shot-rim: color-mix(in oklch, var(--energy-1) 46%, transparent);
+  --shot-ink: rgb(16 36 26 / 0.2);
+  --halo-a: color-mix(in oklch, var(--energy-1) calc(var(--energy-glow-strength) * 40%), transparent);
+  --halo-b: color-mix(in oklch, var(--energy-4) calc(var(--energy-glow-strength) * 34%), transparent);
   /* Bento media: light mode lifts the card colour toward white (airy); dark mode tints it with the card's accent. */
   --bloom-lift: rgb(255 255 255 / 0.6);
   --bloom-tint-amt: 0%;
-  --stage-a: color-mix(in oklch, var(--md-primary) var(--stage-a-amt), transparent);
-  --stage-b: color-mix(in oklch, var(--md-tertiary) var(--stage-b-amt), transparent);
+  --stage-a: color-mix(in oklch, var(--energy-1) var(--stage-a-amt), transparent);
+  --stage-b: color-mix(in oklch, var(--energy-3) var(--stage-b-amt), transparent);
+  --stage-c: color-mix(in oklch, var(--energy-2) var(--stage-c-amt), transparent);
   /* Eased falloff for blooms (stop at ~45%), so a pool never shows the rim of its ellipse. */
-  --stage-a-soft: color-mix(in oklch, var(--stage-a) 38%, transparent);
-  --stage-b-soft: color-mix(in oklch, var(--stage-b) 38%, transparent);
-  --shot-halo: 0 0 0 1px var(--shot-rim), 0 26px 52px -26px var(--shot-ink), 0 14px 56px -22px var(--stage-a);
+  --stage-a-soft: color-mix(in oklch, var(--stage-a) 40%, transparent);
+  --stage-b-soft: color-mix(in oklch, var(--stage-b) 40%, transparent);
+  --stage-c-soft: color-mix(in oklch, var(--stage-c) 40%, transparent);
+  --shot-glow: 0 30px 56px -30px var(--shot-ink), -22px 24px 72px -18px var(--halo-a), 24px 32px 84px -20px var(--halo-b);
+  --shot-halo: 0 0 0 1px var(--shot-rim), var(--shot-glow);
+  /* Hero shapes ("1 + 1 = 3"): translucent gradient planes that blend into a third hue where they overlap. */
+  --shape-blend: multiply;
+  --shape-fill-opacity: 0.78;
+  --shape-a-start: var(--md-primary-container);
+  --shape-a-end: color-mix(in oklch, var(--energy-1) 42%, var(--md-surface));
+  --shape-b-start: var(--md-tertiary-container);
+  --shape-b-end: color-mix(in oklch, var(--energy-3) 40%, var(--md-surface));
+  --shape-c-start: var(--bento-2-bg);
+  --shape-c-end: color-mix(in oklch, var(--energy-2) 44%, var(--md-surface));
+  --shape-glow: color-mix(in oklch, var(--energy-1) 30%, transparent);
 
   /* Typography: Google Sans Flex everywhere + Google Sans Code for literal code */
   --font-brand: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -151,18 +181,25 @@
     --bento-4-fg: #ebe6ff;
     --bento-4-accent: #c7bcff;
     --font-grad: -25;
-    --glow-primary: color-mix(in oklch, var(--md-primary) 17%, transparent);
-    --glow-tertiary: color-mix(in oklch, var(--md-tertiary) 13%, transparent);
-    --glow-warm: color-mix(in oklch, var(--bento-2-accent) 9%, transparent);
+    --energy-1: #2ef2a4;
+    --energy-2: #38e8ff;
+    --energy-3: #ffd166;
+    --energy-4: #ff7b5c;
+    --energy-glow-strength: 1.1;
+    --md-inverse-primary: #1b6b46;
     --spot-strength: 11%;
     --sheen: rgb(255 255 255 / 0.22);
     --sheen-soft: rgb(255 255 255 / 0.07);
     --rim-mix: var(--md-primary);
     --rim-amount: 30%;
-    --stage-a-amt: 20%;
-    --stage-b-amt: 15%;
-    --shot-rim: color-mix(in oklch, var(--md-primary) 20%, transparent);
-    --shot-ink: rgb(0 0 0 / 0.5);
+    --shot-rim: color-mix(in oklch, var(--energy-1) 58%, transparent);
+    --shot-ink: rgb(0 0 0 / 0.55);
+    --shape-blend: screen;
+    --shape-fill-opacity: 0.7;
+    --shape-a-end: color-mix(in oklch, var(--energy-1) 34%, var(--md-primary-container));
+    --shape-b-end: color-mix(in oklch, var(--energy-4) 30%, var(--md-tertiary-container));
+    --shape-c-end: color-mix(in oklch, var(--energy-2) 30%, var(--bento-2-bg));
+    --shape-glow: color-mix(in oklch, var(--energy-1) 34%, transparent);
     --bloom-lift: transparent;
     --bloom-tint-amt: 22%;
   }
@@ -208,18 +245,25 @@
   --bento-4-fg: #ebe6ff;
   --bento-4-accent: #c7bcff;
   --font-grad: -25;
-  --glow-primary: color-mix(in oklch, var(--md-primary) 17%, transparent);
-  --glow-tertiary: color-mix(in oklch, var(--md-tertiary) 13%, transparent);
-  --glow-warm: color-mix(in oklch, var(--bento-2-accent) 9%, transparent);
+  --energy-1: #2ef2a4;
+  --energy-2: #38e8ff;
+  --energy-3: #ffd166;
+  --energy-4: #ff7b5c;
+  --energy-glow-strength: 1.1;
+  --md-inverse-primary: #1b6b46;
   --spot-strength: 11%;
   --sheen: rgb(255 255 255 / 0.22);
   --sheen-soft: rgb(255 255 255 / 0.07);
   --rim-mix: var(--md-primary);
   --rim-amount: 30%;
-  --stage-a-amt: 20%;
-  --stage-b-amt: 15%;
-  --shot-rim: color-mix(in oklch, var(--md-primary) 20%, transparent);
-  --shot-ink: rgb(0 0 0 / 0.5);
+  --shot-rim: color-mix(in oklch, var(--energy-1) 58%, transparent);
+  --shot-ink: rgb(0 0 0 / 0.55);
+  --shape-blend: screen;
+  --shape-fill-opacity: 0.7;
+  --shape-a-end: color-mix(in oklch, var(--energy-1) 34%, var(--md-primary-container));
+  --shape-b-end: color-mix(in oklch, var(--energy-4) 30%, var(--md-tertiary-container));
+  --shape-c-end: color-mix(in oklch, var(--energy-2) 30%, var(--bento-2-bg));
+  --shape-glow: color-mix(in oklch, var(--energy-1) 34%, transparent);
   --bloom-lift: transparent;
   --bloom-tint-amt: 22%;
 }

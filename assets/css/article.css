@@ -48,7 +48,7 @@
 .prose .figure { margin: 1.75rem 0 2.25rem; max-width: none; }
 .prose .media-row { justify-content: flex-start; }
 /* Mixed phone + desktop rows leave empty room beside the shorter shot: set them on a tonal stage, centred,
-   with forest + terracotta light pooling behind the frames. */
+   with three energy pools of light behind the frames. */
 .prose .figure.media-row {
   justify-content: center; align-items: center; gap: 1.5rem;
   padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 1.5rem);
@@ -56,6 +56,7 @@
   background:
     radial-gradient(32% 48% at 34% 46%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
     radial-gradient(28% 42% at 68% 58%, var(--stage-b), var(--stage-b-soft) 45%, transparent),
+    radial-gradient(26% 36% at 52% 84%, var(--stage-c), var(--stage-c-soft) 45%, transparent),
     var(--md-surface-container-low);
 }
 

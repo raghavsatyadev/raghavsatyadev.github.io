@@ -8,67 +8,101 @@
   margin-inline: -1.25rem; overflow: clip;
 }
 @media (min-width: 1320px) { .hero { margin-inline: -56px; padding-inline: 56px; } }
-.hero .eyebrow {
-  display: inline-flex; align-items: center; gap: 0.5rem;
+:is(.hero, .gallery-head) .eyebrow {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
   background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
   padding: 0.35rem 0.9rem; border-radius: var(--shape-full);
   font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; margin-bottom: 1.25rem;
   font-variation-settings: "wdth" 100, "ROND" 15, "GRAD" var(--font-grad);
   transition: font-variation-settings var(--dur-medium) var(--ease-spatial-fast);
 }
+/* Live luminous underglow (Google AI Mode text-field light): a flowing spectrum hairline tucked under the pill.
+   Loops live only on pseudo-elements, so the entrance animations on the hosts are never replaced. */
+:is(.hero, .gallery-head) .eyebrow::after, :is(.hero, .flagship, .contact-card, .get-card) .btn-filled::after {
+  content: ""; position: absolute; top: calc(100% - 2px); left: 18%; right: 18%; height: 3px; border-radius: 3px; pointer-events: none;
+  background: var(--energy-loop);
+  box-shadow: -12px 3px 12px -1px var(--halo-a), 12px 4px 14px -1px var(--halo-b);
+  opacity: 0.9; animation: energy-flow 6s linear infinite;
+  transition: scale var(--dur-medium) var(--ease-spatial), opacity var(--dur-short);
+}
+@keyframes energy-flow { to { background-position: 200% 0; } }
+/* site.js wraps the leading ✦ so it can glow in the spectrum. */
+.spark {
+  display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(135deg, color-mix(in oklch, var(--energy-1), var(--md-on-tertiary-container) 25%), color-mix(in oklch, var(--energy-4), var(--md-on-tertiary-container) 25%));
+  filter: drop-shadow(0 0 5px color-mix(in oklch, var(--energy-1) 70%, transparent));
+  animation: spark 3.2s var(--ease-effects) infinite alternate;
+}
+@keyframes spark { from { scale: 0.86; rotate: -12deg; } to { scale: 1.14; rotate: 14deg; } }
 .hero h1 { max-width: 16ch; }
 .hero .lede { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--md-on-surface-variant); max-width: 52ch; }
 
-/* Shapes are crisp vectors: site.js swaps each span for an inline <svg> path sized to its box; without JS
-   (and for pseudo-elements elsewhere) an SVG mask of the same cubic path cuts the tonal fill. */
-.hero-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; }
+/* Shapes are crisp vectors: site.js swaps each span for an inline <svg> (own gradient + clipped rim) sized to its
+   box; without JS an SVG mask of the same cubic path cuts the tonal fill. The field is isolated so the planes
+   blend only with each other and the aura: multiply in light, screen in dark, a third hue where they overlap. */
+.hero-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; isolation: isolate; }
 .shape {
-  position: absolute; opacity: 0.85; color: var(--md-primary-container); background: currentColor;
+  position: absolute; color: var(--md-primary-container); background: currentColor; mix-blend-mode: var(--shape-blend);
   -webkit-mask: var(--shape-mask) center / 100% 100% no-repeat; mask: var(--shape-mask) center / 100% 100% no-repeat;
   /* Pointer parallax (site.js sets --hx/--hy in -1..1) rides on `translate`, so it never fights the rotation. */
   translate: calc(var(--hx, 0) * var(--depth, 0) * 1px) calc(var(--hy, 0) * var(--depth, 0) * 1px);
   animation: drift 60s linear infinite;
 }
-.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; width: 380px; height: 380px; right: -50px; top: 10px; }
-.shape-b { --shape-mask: var(--mask-clover4); --depth: -24; width: 210px; height: 210px; right: 270px; top: 250px; color: var(--md-tertiary-container); animation-direction: reverse; animation-duration: 72s; }
-.shape-c { --shape-mask: var(--mask-burst12); --depth: 34; width: 124px; height: 124px; right: 125px; top: 385px; color: var(--bento-2-bg); animation-duration: 48s; }
+.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; --g0: var(--shape-a-start); --g1: var(--shape-a-end); width: 380px; height: 380px; right: -50px; top: 10px; }
+.shape-b { --shape-mask: var(--mask-clover4); --depth: -24; --g0: var(--shape-b-start); --g1: var(--shape-b-end); width: 210px; height: 210px; right: 236px; top: 236px; color: var(--md-tertiary-container); animation-direction: reverse; animation-duration: 72s; }
+.shape-c { --shape-mask: var(--mask-burst12); --depth: 34; --g0: var(--shape-c-start); --g1: var(--shape-c-end); width: 124px; height: 124px; right: 112px; top: 362px; color: var(--bento-2-bg); animation-duration: 48s; }
+/* Wide screens: once .page caps (1221px+), .hero ends mid-page, so pull the cluster inside it rather than hard-cutting the glow. */
+@media (min-width: 1221px) { .shape-a { right: 20px; } .shape-b { right: 306px; } .shape-c { right: 182px; } }
+@media (min-width: 1320px) { .shape-a { right: 44px; } .shape-b { right: 330px; } .shape-c { right: 206px; } }
 .shape.is-vector { -webkit-mask: none; mask: none; background: none; }
-.shape svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.shape .shape-fill { fill: currentColor; }
-.shape .shape-rim { fill: none; stroke: color-mix(in oklch, currentColor, var(--rim-mix) var(--rim-amount)); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.shape svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 18px var(--shape-glow)); }
+.shape .shape-fill { fill: currentColor; fill-opacity: var(--shape-fill-opacity); }
+.shape .g0 { stop-color: var(--g0); }
+.shape .g1 { stop-color: var(--g1); }
+.shape .shape-rim { fill: none; stroke: color-mix(in oklch, var(--g1), var(--rim-mix) var(--rim-amount)); stroke-width: 3; vector-effect: non-scaling-stroke; }
 @keyframes drift {
   from { rotate: 0deg; }
   to   { rotate: 360deg; }
 }
+/* Phones keep two overlapping planes in the top-right corner, clear of the text column's start. */
 @media (max-width: 760px) {
-  .shape-a { width: 220px; height: 220px; right: -80px; top: -20px; opacity: 0.6; }
-  .shape-b, .shape-c { display: none; }
+  .shape-a { width: 220px; height: 220px; right: -96px; top: -64px; opacity: 0.62; }
+  .shape-b { width: 112px; height: 112px; right: 44px; top: -46px; opacity: 0.7; }
+  .shape-c { display: none; }
 }
 
-/* Off-screen sections pause their endless loops (site.js toggles .is-idle). Doubled class out-ranks
-   later page-specific `animation:` shorthands on `.flagship::before/::after` and `.contact-card::after`. */
-.is-idle.is-idle::before, .is-idle.is-idle::after, .is-idle .shape, .is-idle .hero-shapes::before, .is-idle .donate-blob { animation-play-state: paused; }
+/* Off-screen sections pause their endless loops (site.js toggles .is-idle), and a hidden tab pauses everything
+   (.is-doc-hidden on <html>). The doubled class out-ranks later page-specific `animation:` shorthands. */
+.is-idle.is-idle::before, .is-idle.is-idle::after, .is-idle.is-idle *, .is-idle.is-idle *::before, .is-idle.is-idle *::after,
+:root.is-doc-hidden *, :root.is-doc-hidden *::before, :root.is-doc-hidden *::after { animation-play-state: paused !important; }
 
-/* Ambient aura: layered forest + terracotta light behind the headline and shapes. Every ellipse fades out
-   inside the clipped hero box, and only opacity/translate move (compositor), slowly. */
+/* Ambient aura: multi-hue energizing mist behind the headline and shapes. Every pool eases out inside the clipped
+   hero box, and only opacity/translate move (compositor), slowly. */
 .hero-shapes::before {
   content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(22% 34% at 74% 38%, var(--glow-primary), transparent),
-    radial-gradient(16% 24% at 57% 66%, var(--glow-tertiary), transparent),
-    radial-gradient(17% 28% at 21% 34%, var(--glow-primary), transparent),
-    radial-gradient(13% 20% at 38% 18%, var(--glow-warm), transparent);
+    radial-gradient(26% 40% at 76% 36%, var(--glow-primary), color-mix(in oklch, var(--glow-primary) 40%, transparent) 50%, transparent),
+    radial-gradient(20% 30% at 58% 70%, var(--glow-tertiary), color-mix(in oklch, var(--glow-tertiary) 40%, transparent) 50%, transparent),
+    radial-gradient(18% 30% at 92% 74%, var(--glow-cool), transparent),
+    radial-gradient(20% 34% at 18% 30%, var(--glow-cool), color-mix(in oklch, var(--glow-cool) 40%, transparent) 50%, transparent),
+    radial-gradient(14% 24% at 40% 14%, var(--glow-warm), transparent);
+  /* Feather the field's own edges so no pool is ever cut flat by the hero's clip. */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 10% 86%, transparent), linear-gradient(transparent, #000 14% 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 10% 86%, transparent) intersect, linear-gradient(transparent, #000 14% 82%, transparent);
   animation: aura 16s var(--ease-effects) infinite alternate;
 }
 @keyframes aura {
-  from { opacity: 0.7; translate: -1.2% -1%; }
+  from { opacity: 0.75; translate: -1.2% -1%; }
   to   { opacity: 1; translate: 1.2% 1.5%; }
 }
 @media (max-width: 760px) {
   .hero-shapes::before {
     background:
-      radial-gradient(34% 22% at 70% 18%, var(--glow-primary), transparent),
-      radial-gradient(30% 18% at 26% 46%, var(--glow-tertiary), transparent);
+      radial-gradient(46% 24% at 76% 14%, var(--glow-primary), color-mix(in oklch, var(--glow-primary) 40%, transparent) 50%, transparent),
+      radial-gradient(40% 20% at 20% 42%, var(--glow-cool), transparent),
+      radial-gradient(42% 22% at 74% 64%, var(--glow-tertiary), transparent),
+      radial-gradient(30% 16% at 30% 88%, var(--glow-warm), transparent);
   }
 }
 
@@ -92,12 +126,12 @@
 
 /* Specular sweep: one pass on hover-in, then it snaps back unseen (no transition when not hovered).
    It is a background layer, so nothing gets clipped (the eyebrow link's 44px tap target stays intact). */
-.hero .eyebrow, .hero .btn-filled {
+:is(.hero, .gallery-head) .eyebrow, .hero .btn-filled {
   background-image: linear-gradient(105deg, transparent 42%, var(--sheen) 50%, transparent 58%);
   background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat;
 }
 @media (hover: hover) {
-  .hero .eyebrow:hover {
+  :is(.hero, .gallery-head) .eyebrow:hover {
     background-position: 0 0;
     font-variation-settings: "wdth" 100, "ROND" 100, "GRAD" calc(var(--font-grad) + 60);
     transition: font-variation-settings var(--dur-medium) var(--ease-spatial-fast), background-position 900ms var(--ease-effects);
@@ -112,10 +146,12 @@ a.card, .card.interactive, .spotlight, .flagship, .stat {
   background-image: var(--spot-light);
 }
 a.card::after, .card.interactive::after, .spotlight::after {
-  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--spot-hue) calc(var(--spot) * 60%), transparent), transparent 70%);
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  /* Energy rim: the spectrum wheels around the pointer and fades with distance, only while --spot is up. */
+  background: conic-gradient(from 210deg at var(--mx, 50%) var(--my, 0%), var(--energy-1), var(--energy-2), var(--energy-3), var(--energy-4), var(--energy-1));
+  opacity: var(--spot);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), #000 30%, transparent 75%) intersect, linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 @media (hover: hover) and (pointer: fine) {
   a.card:hover, .card.interactive:hover, .spotlight:hover, .flagship:hover, .stat:hover { --spot: 1; }
@@ -131,7 +167,7 @@ a.card::after, .card.interactive::after, .spotlight::after {
   font: 700 1rem var(--font-brand); text-decoration: none;
   font-variation-settings: "wdth" 100, "ROND" 15, "GRAD" var(--font-grad);
   --btn-motion: border-radius var(--dur-medium) var(--ease-spatial-fast), transform var(--dur-medium) var(--ease-spatial),
-    box-shadow var(--dur-short), font-variation-settings var(--dur-medium) var(--ease-spatial-fast);
+    box-shadow var(--dur-short), font-variation-settings var(--dur-medium) var(--ease-spatial-fast), --lum var(--dur-medium) var(--ease-effects);
   transition: var(--btn-motion);
 }
 /* Variable-font spring: corners and letterforms round together (ROND + GRAD keep the width stable). */
@@ -141,6 +177,46 @@ a.card::after, .card.interactive::after, .spotlight::after {
 .btn-filled:hover { box-shadow: var(--elev-2); }
 .btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .btn-outlined { background: transparent; color: var(--md-primary); box-shadow: inset 0 0 0 1px var(--md-outline); }
+/* Luminous CTAs: a three-hue energy halo painted under the button (corners and label stay crisp) plus the
+   flowing ribbon on its flat bottom edge (rule above); both surge on hover and on keyboard focus. */
+@property --lum { syntax: "<number>"; inherits: false; initial-value: 0; }
+:is(.hero, .flagship, .contact-card, .get-card) .btn-filled {
+  position: relative; --lum: 0.5;
+  box-shadow: var(--elev-1),
+    -14px 10px calc(22px + var(--lum) * 18px) -12px color-mix(in oklch, var(--energy-1) calc(var(--lum) * 100%), transparent),
+    0 14px calc(24px + var(--lum) * 20px) -14px color-mix(in oklch, var(--energy-2) calc(var(--lum) * 90%), transparent),
+    14px 10px calc(22px + var(--lum) * 18px) -12px color-mix(in oklch, var(--energy-3) calc(var(--lum) * 100%), transparent);
+}
+:is(.hero, .flagship, .contact-card, .get-card) .btn-filled:is(:hover, :focus-visible) { --lum: 1; }
+:is(.hero, .flagship, .contact-card, .get-card) .btn-filled:is(:hover, :focus-visible)::after { scale: 1.2 1.5; opacity: 1; }
+/* Inverse panels: the filled CTA takes inverse-primary (the other theme's primary) with a panel-coloured label,
+   so it clears 3:1 against the panel and 4.5:1 for its text; the tonal one becomes a glassy outline. */
+.contact-card, .get-card { position: relative; overflow: clip; isolation: isolate; }
+:is(.contact-card, .get-card) .btn-filled { background-color: var(--md-inverse-primary); color: var(--md-inverse-surface); }
+:is(.contact-card, .get-card) .btn-tonal {
+  background: color-mix(in oklch, var(--md-inverse-on-surface) 12%, transparent); color: var(--md-inverse-on-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-inverse-on-surface) 62%, transparent);
+}
+:is(.contact-card, .get-card) .btn-outlined { color: var(--md-inverse-on-surface); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-inverse-on-surface) 62%, transparent); }
+
+/* Surface ribbons: the same spectrum as a bottom-edge light with a colour mist rising from it, faded at both
+   ends. Spotlight, flagship and contact panels idle at a low glow; cards light up only under the pointer. */
+a.card, .card.interactive, .spotlight { isolation: isolate; }
+.spotlight::before, a.card:not(.blog-teaser)::before, .card.interactive:not(.blog-teaser)::before,
+.contact-card::before, .flagship > :last-child::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; z-index: -1; pointer-events: none;
+  background: var(--energy-loop); transform-origin: bottom;
+  -webkit-mask: linear-gradient(to top, #000 2px, rgb(0 0 0 / 0.34) 3px, transparent), linear-gradient(90deg, transparent 4%, #000 28%, #000 72%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(to top, #000 2px, rgb(0 0 0 / 0.34) 3px, transparent) intersect, linear-gradient(90deg, transparent 4%, #000 28%, #000 72%, transparent 96%);
+  opacity: calc(0.5 * var(--energy-glow-strength)); animation: energy-flow 16s linear infinite;
+  transition: opacity var(--dur-medium) var(--ease-effects), scale var(--dur-medium) var(--ease-spatial);
+}
+a.card:not(.blog-teaser)::before, .card.interactive:not(.blog-teaser)::before { opacity: 0; animation-play-state: paused; }
+@media (hover: hover) {
+  a.card:not(.blog-teaser):hover::before, .card.interactive:not(.blog-teaser):hover::before, .spotlight:hover::before { opacity: 1; scale: 1 1.6; animation-play-state: running; }
+}
+a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-state: running; }
 
 /* Tags: small, flat labels (no outline, no button height) so they don't read as clickable. */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.75rem 0 0; list-style: none; }
@@ -226,7 +302,7 @@ a.card:hover .card-media img { transform: scale(1.04); }
 /* Frames carry a hairline rim and a soft tinted halo (box-shadow: ink overflow, so it never adds page scroll). */
 .phone {
   width: min(100%, 240px); margin-inline: auto; border-radius: 28px; overflow: hidden; background: #000;
-  box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), 0 18px 56px -18px var(--stage-a);
+  box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), var(--shot-glow);
 }
 .phone.sm { width: min(100%, 180px); }
 .phone video, .phone img { width: 100%; }
@@ -234,16 +310,17 @@ a.card:hover .card-media img { transform: scale(1.04); }
   width: 100%; border-radius: var(--shape-lg); overflow: hidden;
   box-shadow: var(--elev-3), var(--shot-halo); background: var(--md-surface-container-highest);
 }
-/* Screenshot stage: where shots leave room in their column, forest + terracotta light pools behind them.
+/* Screenshot stage: where shots leave room in their column, three energy pools (eased falloff) behind them.
    The bloom is an absolute pseudo (never a flex item) that fades out inside its own box (closest-side). */
 .spotlight > .media-row { position: relative; isolation: isolate; }
 .spotlight > .media-row::before {
   content: ""; position: absolute; inset: -1rem 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(closest-side at 36% 54%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
-    radial-gradient(36% 34% at 70% 38%, var(--stage-b), var(--stage-b-soft) 45%, transparent);
+    radial-gradient(36% 34% at 70% 38%, var(--stage-b), var(--stage-b-soft) 45%, transparent),
+    radial-gradient(30% 30% at 62% 78%, var(--stage-c), var(--stage-c-soft) 45%, transparent);
   /* Brightens with the spotlight's own hover light (--spot is inherited and already eased). */
-  opacity: calc(0.72 + var(--spot) * 0.28);
+  opacity: calc(0.7 + var(--spot) * 0.3);
 }
 .desktop::before {
   content: ""; display: block; height: 26px;
@@ -262,10 +339,11 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
   /* Extra room so frame halos are not cut flat by the scroller; margins give it back to the layout
      (the inline bleed stays inside the 1.25rem page gutter). */
   padding: 1.25rem 1rem 1.75rem; margin: -0.75rem -0.75rem; scroll-padding-inline: 1rem;
-  /* Ambient stage: two soft pools that stay put while the strip scrolls. */
+  /* Ambient stage: three soft pools that stay put while the strip scrolls. */
   background:
-    radial-gradient(30% 46% at 28% 50%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
-    radial-gradient(26% 40% at 72% 54%, var(--stage-b), var(--stage-b-soft) 45%, transparent);
+    radial-gradient(30% 46% at 24% 50%, var(--stage-a), var(--stage-a-soft) 45%, transparent),
+    radial-gradient(24% 40% at 52% 62%, var(--stage-c), var(--stage-c-soft) 45%, transparent),
+    radial-gradient(26% 40% at 78% 46%, var(--stage-b), var(--stage-b-soft) 45%, transparent);
 }
 .gallery.wide { grid-auto-columns: min(88%, 520px); }
 .gallery > * { scroll-snap-align: start; }

@@ -78,6 +78,12 @@ code {
   background: color-mix(in srgb, var(--md-surface) 78%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
 }
+/* A 2px energy hairline flows along the bar's lower edge, faded at both ends (keyframes in components.css). */
+.app-bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; opacity: 0.6;
+  background: var(--energy-loop); animation: energy-flow 18s linear infinite;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
 .app-bar .page { display: flex; align-items: center; gap: 0.75rem; min-height: 64px; }
 .brand {
   display: inline-flex; align-items: center; gap: 0.6rem;

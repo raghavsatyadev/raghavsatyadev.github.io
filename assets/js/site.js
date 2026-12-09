@@ -20,8 +20,23 @@
     root.dataset.theme ? root.dataset.theme === "dark"
       : matchMedia("(prefers-color-scheme: dark)").matches;
 
-  const sunSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-  const moonSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  // Theme icons are built as SVG nodes (never parsed from markup strings).
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const icon = (parts) => {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    const attrs = { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+      "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" };
+    Object.keys(attrs).forEach((k) => svg.setAttribute(k, attrs[k]));
+    parts.forEach(([tag, a]) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.keys(a).forEach((k) => node.setAttribute(k, a[k]));
+      svg.appendChild(node);
+    });
+    return svg;
+  };
+  const sunIcon = () => icon([["circle", { cx: "12", cy: "12", r: "4" }],
+    ["path", { d: "M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" }]]);
+  const moonIcon = () => icon([["path", { d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" }]]);
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   const syncThemeMeta = () => {
@@ -105,7 +120,7 @@
 
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
     const sync = () => {
-      btn.innerHTML = isDark() ? sunSvg : moonSvg;
+      btn.replaceChildren(isDark() ? sunIcon() : moonIcon());
       btn.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme");
     };
     syncs.push(sync);
@@ -159,8 +174,20 @@
     svg.setAttribute("shape-rendering", "geometricPrecision");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
+    // Each plane gets its own diagonal gradient; the stop colours are CSS (--g0/--g1 per shape, tokens per theme).
     // The rim is a 2px stroke clipped to the shape, so only its inner 1px shows: a soft edge, never a halo.
     const defs = document.createElementNS(NS, "defs");
+    const grad = document.createElementNS(NS, "linearGradient");
+    grad.setAttribute("id", id + "-g");
+    grad.setAttribute("x1", "0.1"); grad.setAttribute("y1", "0");
+    grad.setAttribute("x2", "0.9"); grad.setAttribute("y2", "1");
+    ["g0", "g1"].forEach((cls, i) => {
+      const stop = document.createElementNS(NS, "stop");
+      stop.setAttribute("class", cls);
+      stop.setAttribute("offset", String(i));
+      grad.appendChild(stop);
+    });
+    defs.appendChild(grad);
     const clip = document.createElementNS(NS, "clipPath");
     clip.setAttribute("id", id);
     const clipPath = document.createElementNS(NS, "path");
@@ -170,6 +197,7 @@
     const fill = document.createElementNS(NS, "path");
     fill.setAttribute("class", "shape-fill");
     fill.setAttribute("d", d);
+    fill.style.fill = "url(#" + id + "-g)";
     const rim = document.createElementNS(NS, "path");
     rim.setAttribute("class", "shape-rim");
     rim.setAttribute("d", d);
@@ -234,12 +262,30 @@
     });
   }, { passive: true });
 
-  // Pause the endless loops (shape rotation, aura, flagship blobs) while their section is off-screen.
+  // The eyebrow's leading sparkle gets its own span so it can glow in the energy spectrum.
+  document.querySelectorAll(".hero .eyebrow, .gallery-head .eyebrow").forEach((eb) => {
+    const t = eb.firstChild;
+    if (!t || t.nodeType !== 3) return;
+    const m = /^(\s*)✦/.exec(t.nodeValue);
+    if (!m) return;
+    const spark = document.createElement("span");
+    spark.className = "spark";
+    spark.setAttribute("aria-hidden", "true");
+    spark.appendChild(document.createTextNode("✦"));
+    t.nodeValue = t.nodeValue.slice(m[0].length);
+    eb.insertBefore(spark, t);
+  });
+
+  // Pause the endless loops (shapes, aura, blobs, energy ribbons) while their section is off-screen,
+  // and everything while the tab is hidden.
+  const syncHidden = () => document.documentElement.classList.toggle("is-doc-hidden", document.hidden);
+  document.addEventListener("visibilitychange", syncHidden);
+  syncHidden();
   if ("IntersectionObserver" in window) {
     const idle = new IntersectionObserver((entries) => {
       entries.forEach((e) => e.target.classList.toggle("is-idle", !e.isIntersecting));
     });
-    document.querySelectorAll(".hero, .post-hero, .flagship, .contact-card, .donate-card").forEach((el) => idle.observe(el));
+    document.querySelectorAll(".hero, .post-hero, .gallery-head, .flagship, .spotlight, .contact-card, .get-card, .donate-card").forEach((el) => idle.observe(el));
   }
 })();
 

@@ -34,15 +34,16 @@
 .flagship .lede { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 60ch; margin: 0.5rem 0 0; }
 .flagship-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-top: 2rem; }
 @media (max-width: 900px) { .flagship-grid { grid-template-columns: 1fr; } }
-/* The panel is primary-container, so the demo frame glows terracotta + warm (a forest glow would vanish). */
-.flagship .desktop { box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), 0 18px 64px -18px var(--stage-b); }
+/* On primary-container a primary-hued glow would vanish, so the demo frame leans on the warm and cool energies. */
+.flagship .desktop { box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), 0 30px 56px -30px var(--shot-ink), -24px 22px 72px -18px var(--halo-b), 26px 30px 80px -20px var(--stage-c); }
 .flagship-grid > figure { position: relative; }
 .flagship-grid > figure::before {
   content: ""; position: absolute; inset: -1.25rem 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(closest-side at 62% 56%, var(--stage-b), var(--stage-b-soft) 45%, transparent),
-    radial-gradient(34% 40% at 22% 30%, var(--glow-warm), transparent);
-  opacity: calc(0.7 + var(--spot) * 0.3);
+    radial-gradient(34% 40% at 22% 30%, var(--glow-warm), transparent),
+    radial-gradient(closest-side at 76% 68%, var(--stage-c), var(--stage-c-soft) 45%, transparent);
+  opacity: calc(0.68 + var(--spot) * 0.32);
 }
 .flagship .btn-filled { background: var(--md-on-primary-container); color: var(--md-primary-container); }
 .flagship .btn-outlined { color: var(--md-on-primary-container); box-shadow: inset 0 0 0 1px currentColor; }
