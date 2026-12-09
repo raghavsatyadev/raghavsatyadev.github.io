@@ -14,7 +14,7 @@
   <meta property="og:title" content="CashbackPicker: which card pays you back the most">
   <meta property="og:description" content="Scan any shop&#x27;s UPI QR code and CashbackPicker tells you which of your RuPay credit cards, and which UPI app, gives the most cashback right now, after your monthly limits. Free, offline-first Android app with no accounts, no affiliate links and no card numbers.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/cashbackpicker/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/cashbackpicker/demo-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/cashbackpicker/demo-light-poster.jpg">
   <meta property="og:image:width" content="380">
   <meta property="og:image:height" content="854">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   },
   "url": "https://raghavsatyadev.github.io/projects/cashbackpicker/",
   "codeRepository": "https://github.com/raghavsatyadev/CashbackPicker",
-  "image": "https://raghavsatyadev.github.io/assets/media/cashbackpicker/demo-poster.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/cashbackpicker/demo-light-poster.jpg",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -44,12 +44,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -93,14 +95,14 @@
       <p>Sample cards and payments. Home, the swipeable card wallet, the quick actions, Insights, a card opening into its details, and the "What if" replay.</p>
     </div>
     <div class="gallery shots">
-      <figure><div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="380" height="854" poster="/assets/media/cashbackpicker/demo-poster.jpg" src="/assets/media/cashbackpicker/demo.mp4" aria-label="CashbackPicker tour: Home, the card wallet, Insights, a card's details and What if"></video></div><figcaption>The app in 18 seconds</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/cashbackpicker/home.jpg" alt="Home screen with a large Scan QR button and this month's cashback" width="420" height="936" loading="lazy"></div><figcaption>Home: one big button to scan, and what you earned this month</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/cashbackpicker/recommend.jpg" alt="Best way to pay at Blinkit Groceries: Kiwi Yes Bank Klick via Kiwi gives ₹37.50 back on ₹1,250, with Tata Neu Infinity as the next option" width="420" height="932" loading="lazy"></div><figcaption>After a scan: the best card and app for this shop, in rupees</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/cashbackpicker/wallet.jpg" alt="Wallet showing a stack of credit cards you can swipe through" width="420" height="936" loading="lazy"></div><figcaption>Your cards as a deck you can swipe through</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/cashbackpicker/card-detail.jpg" alt="Axis Bank SUPERMONEY RuPay card details: 3% on UPI, lifetime free, statement day and net rewards this card year" width="420" height="936" loading="lazy"></div><figcaption>One card's rules, limits and what it earned you this year</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/cashbackpicker/insights.jpg" alt="Insights with monthly cashback, spending by category and a best-pick streak" width="420" height="932" loading="lazy"></div><figcaption>Insights: where your cashback came from</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/cashbackpicker/what-if.jpg" alt="What if: cards you don't have would have earned up to ₹1,752 on your last 90 days, ranked after their yearly fee" width="420" height="932" loading="lazy"></div><figcaption>What if: would another card have earned you more?</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/cashbackpicker/history.jpg" alt="Payments list with each shop, amount, the card and app used, and the cashback earned" width="420" height="932" loading="lazy"></div><figcaption>Every payment and the cashback it earned</figcaption></figure>
+      <figure><div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/cashbackpicker/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/cashbackpicker/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="380" height="854" data-src-light="/assets/media/cashbackpicker/demo-light.mp4" data-src-dark="/assets/media/cashbackpicker/demo-dark.mp4" data-poster-light="/assets/media/cashbackpicker/demo-light-poster.jpg" data-poster-dark="/assets/media/cashbackpicker/demo-dark-poster.jpg" aria-label="CashbackPicker tour: Home, the card wallet, Insights, a card's details and What if"></video></div></div><figcaption>The app in 18 seconds</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/cashbackpicker/home-light.jpg" alt="Home screen with a large Scan QR button and this month's cashback" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/cashbackpicker/home-dark.jpg" alt="Home screen with a large Scan QR button and this month's cashback" width="420" height="936" loading="lazy"></div><figcaption>Home: one big button to scan, and what you earned this month</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/cashbackpicker/recommend-light.jpg" alt="Best way to pay at Blinkit Groceries: Kiwi Yes Bank Klick via Kiwi gives ₹37.50 back on ₹1,250, with Tata Neu Infinity as the next option" width="420" height="932" loading="lazy"><img class="only-dark" src="/assets/media/cashbackpicker/recommend-dark.jpg" alt="Best way to pay at Blinkit Groceries: Kiwi Yes Bank Klick via Kiwi gives ₹37.50 back on ₹1,250, with Tata Neu Infinity as the next option" width="420" height="932" loading="lazy"></div><figcaption>After a scan: the best card and app for this shop, in rupees</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/cashbackpicker/wallet-light.jpg" alt="Wallet showing a stack of credit cards you can swipe through" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/cashbackpicker/wallet-dark.jpg" alt="Wallet showing a stack of credit cards you can swipe through" width="420" height="936" loading="lazy"></div><figcaption>Your cards as a deck you can swipe through</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/cashbackpicker/card-detail-light.jpg" alt="Axis Bank SUPERMONEY RuPay card details: 3% on UPI, lifetime free, statement day and net rewards this card year" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/cashbackpicker/card-detail-dark.jpg" alt="Axis Bank SUPERMONEY RuPay card details: 3% on UPI, lifetime free, statement day and net rewards this card year" width="420" height="936" loading="lazy"></div><figcaption>One card's rules, limits and what it earned you this year</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/cashbackpicker/insights-light.jpg" alt="Insights with monthly cashback, spending by category and a best-pick streak" width="420" height="932" loading="lazy"><img class="only-dark" src="/assets/media/cashbackpicker/insights-dark.jpg" alt="Insights with monthly cashback, spending by category and a best-pick streak" width="420" height="932" loading="lazy"></div><figcaption>Insights: where your cashback came from</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/cashbackpicker/what-if-light.jpg" alt="What if: cards you don't have would have earned up to ₹1,752 on your last 90 days, ranked after their yearly fee" width="420" height="932" loading="lazy"><img class="only-dark" src="/assets/media/cashbackpicker/what-if-dark.jpg" alt="What if: cards you don't have would have earned up to ₹1,752 on your last 90 days, ranked after their yearly fee" width="420" height="932" loading="lazy"></div><figcaption>What if: would another card have earned you more?</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/cashbackpicker/history-light.jpg" alt="Payments list with each shop, amount, the card and app used, and the cashback earned" width="420" height="932" loading="lazy"><img class="only-dark" src="/assets/media/cashbackpicker/history-dark.jpg" alt="Payments list with each shop, amount, the card and app used, and the cashback earned" width="420" height="932" loading="lazy"></div><figcaption>Every payment and the cashback it earned</figcaption></figure>
     </div>
   </section>
 

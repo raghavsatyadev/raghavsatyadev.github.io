@@ -37,6 +37,26 @@ body {
 
 img, video { max-width: 100%; height: auto; display: block; }
 
+/* Theme-paired media: each screenshot/poster comes as .only-light + .only-dark and only the one matching the
+   theme renders. Hide-only (never "display: block") with !important, so frame rules such as
+   `.gallery.shots .phone img { display: block }` can't show both, and each element keeps its own display. */
+:root[data-theme="light"] .only-dark, :root[data-theme="dark"] .only-light { display: none !important; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .only-dark { display: none !important; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .only-light { display: none !important; } }
+
+/* Theme videos (theme-media.js): the <video data-theme-video> sits on the decoded poster of the active theme,
+   and fades in over it (.is-loading) once a frame is ready, so a switch never flashes black or the old theme. */
+.vid-shell { position: relative; display: block; width: 100%; overflow: hidden; line-height: 0; border-radius: inherit; }
+/* :root:root lifts this over frame rules like `a.card:hover .card-media img` (scale) and `.card-media.phone-media img` (52%). */
+:root:root .vid-shell > img.vid-poster {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover;
+  pointer-events: none; z-index: 0; box-shadow: none; transform: none; border-radius: inherit;
+}
+.vid-shell > video { position: relative; z-index: 1; width: 100%; height: auto; display: block; transition: opacity 140ms ease; }
+.vid-shell > video.is-loading { opacity: 0; }
+.watch .vid-shell { width: 100%; height: 100%; }
+.watch .vid-shell > video { height: 100%; object-fit: cover; }
+
 a, button, [role="button"], summary { -webkit-tap-highlight-color: transparent; }
 
 a { color: var(--md-primary); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }

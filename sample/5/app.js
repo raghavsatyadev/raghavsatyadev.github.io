@@ -33,16 +33,20 @@
 
   /* ---------- Theme ---------- */
   const themeBtn = $("[data-theme-toggle]");
-  function setTheme(t) {
+  // Theme-paired screenshots and videos (theme-media.js, loaded before this file).
+  const media = window.ThemeMedia;
+  function setTheme(t, user) {
     root.dataset.theme = t;
     try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* storage off */ }
     themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = t === "dark" ? "#090a0f" : "#fafbfc";
+    if (user && media) media.prepareSwitch(t, { timeoutMs: 250 });
   }
-  const toggleTheme = () => setTheme(root.dataset.theme === "light" ? "dark" : "light");
+  const toggleTheme = () => setTheme(root.dataset.theme === "light" ? "dark" : "light", true);
   themeBtn.addEventListener("click", toggleTheme);
   setTheme(root.dataset.theme === "light" ? "light" : "dark");
+  if (media) media.init();
 
   /* ---------- Shortcut labels ---------- */
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -69,6 +73,8 @@
   function syncVideos() {
     $$(".stage-panel video").forEach((v) => {
       const on = v.closest(".v").classList.contains("is-on") && panelShown(v.closest(".stage-panel"));
+      // A view just shown loads its parked theme file (also with reduced motion or a user pause).
+      if (on && media && v.dataset.pendingSrc) media.hydrate(v.closest(".v") || v);
       if (reduced.matches) { v.controls = true; if (!on && !v.paused) v.pause(); return; }
       v.controls = false;
       if (on && v.dataset.userPaused !== "1") playSafe(v); else if (!v.paused) v.pause();
@@ -84,7 +90,11 @@
     v.addEventListener("play", paint);
     v.addEventListener("pause", paint);
     btn.addEventListener("click", () => {
-      if (v.paused) { delete v.dataset.userPaused; playSafe(v); }
+      if (v.paused) {
+        delete v.dataset.userPaused;
+        if (media && v.dataset.pendingSrc) media.hydrate(v.parentElement || v);
+        playSafe(v);
+      }
       else { v.dataset.userPaused = "1"; v.pause(); }
     });
     onChange(reduced, () => { btn.hidden = reduced.matches; });

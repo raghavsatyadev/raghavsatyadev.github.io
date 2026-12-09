@@ -14,7 +14,7 @@
   <meta property="og:title" content="ADB Menu: one-click Android chores inside your IDE">
   <meta property="og:description" content="ADB Menu is a free plugin for Android Studio and IntelliJ IDEA that turns everyday Android testing chores (clear app data, restart with the debugger, revoke permissions, toggle Wi-Fi or mobile data, open a deep link) into one click, with no terminal commands. Maintained fork of adb-idea.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/adb-menu/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/adb-menu/toolwindow.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/adb-menu/toolwindow-dark.jpg">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   },
   "url": "https://raghavsatyadev.github.io/projects/adb-menu/",
   "codeRepository": "https://github.com/raghavsatyadev/adb-menu",
-  "image": "https://raghavsatyadev.github.io/assets/media/adb-menu/toolwindow.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/adb-menu/toolwindow-dark.jpg",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -44,12 +44,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -93,13 +95,13 @@
       <p>The ADB Menu panel sits on the right side of the IDE. Click a button and it runs on the connected phone or emulator.</p>
     </div>
     <figure>
-      <div class="desktop"><img src="/assets/media/adb-menu/toolwindow.jpg" width="1920" height="1080" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"></div>
+      <div class="desktop"><img class="only-light" src="/assets/media/adb-menu/toolwindow-light.jpg" width="1920" height="1080" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"><img class="only-dark" src="/assets/media/adb-menu/toolwindow-dark.jpg" width="1920" height="1080" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"></div>
       <figcaption>The ADB Menu panel in Android Studio: every command is one click away, no terminal involved.</figcaption>
     </figure>
     <div class="gallery wide" style="margin-top:1.5rem">
-      <figure><img src="/assets/media/adb-menu/operations-popup.jpg" alt="ADB Operations Popup over the code editor with ten numbered commands, from Uninstall App to Open Deep Link" width="680" height="520" loading="lazy"><figcaption>The keyboard popup: press the shortcut, then the number next to the command.</figcaption></figure>
-      <figure><img src="/assets/media/adb-menu/find-actions.jpg" alt="Find Action search with ADB typed, listing the ADB Menu commands under Tools" width="974" height="625" loading="lazy"><figcaption>Or type "ADB" in Find Action and pick a command from the list.</figcaption></figure>
-      <figure><img src="/assets/media/adb-menu/deeplink-dialog.jpg" alt="Send Deep Link dialog with a camerabutton URL, a green Valid URL badge and three launch options" width="680" height="250" loading="lazy"><figcaption>Open Deep Link checks the URL as you type, then sends it to the app on the device.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/adb-menu/operations-popup-light.jpg" alt="ADB Operations Popup over the code editor with ten numbered commands, from Uninstall App to Open Deep Link" width="680" height="520" loading="lazy"><img class="only-dark" src="/assets/media/adb-menu/operations-popup-dark.jpg" alt="ADB Operations Popup over the code editor with ten numbered commands, from Uninstall App to Open Deep Link" width="680" height="520" loading="lazy"><figcaption>The keyboard popup: press the shortcut, then the number next to the command.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/adb-menu/find-actions-light.jpg" alt="Find Action search with ADB typed, listing the ADB Menu commands under Tools" width="974" height="625" loading="lazy"><img class="only-dark" src="/assets/media/adb-menu/find-actions-dark.jpg" alt="Find Action search with ADB typed, listing the ADB Menu commands under Tools" width="974" height="625" loading="lazy"><figcaption>Or type "ADB" in Find Action and pick a command from the list.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/adb-menu/deeplink-dialog-light.jpg" alt="Send Deep Link dialog with a camerabutton URL, a green Valid URL badge and three launch options" width="680" height="250" loading="lazy"><img class="only-dark" src="/assets/media/adb-menu/deeplink-dialog-dark.jpg" alt="Send Deep Link dialog with a camerabutton URL, a green Valid URL badge and three launch options" width="680" height="250" loading="lazy"><figcaption>Open Deep Link checks the URL as you type, then sends it to the app on the device.</figcaption></figure>
     </div>
   </section>
 

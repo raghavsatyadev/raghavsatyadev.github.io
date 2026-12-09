@@ -14,7 +14,7 @@
   <meta property="og:title" content="agent-workflow: one playbook for all my AI coding assistants">
   <meta property="og:description" content="agent-workflow keeps the rules, skills and settings for several AI coding assistants (Claude Code, Antigravity/Gemini, Codex and a free local AI via Ollama) in one Git folder, installed with one command. A local dashboard picks which AI plans, writes and reviews code, and tracks usage limits.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/agent-workflow/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/agent-workflow/console-pipelines.png">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/agent-workflow/console-pipelines-light.png">
   <meta property="og:image:width" content="1360">
   <meta property="og:image:height" content="900">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   },
   "url": "https://raghavsatyadev.github.io/projects/agent-workflow/",
   "codeRepository": "https://github.com/raghavsatyadev/agent-workflow",
-  "image": "https://raghavsatyadev.github.io/assets/media/agent-workflow/console-pipelines.png",
+  "image": "https://raghavsatyadev.github.io/assets/media/agent-workflow/console-pipelines-light.png",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -43,12 +43,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -92,13 +94,13 @@
       <p>The settings console runs in your browser, on your own computer. It also opens on your phone over home Wi-Fi, so you can check your limits from the couch.</p>
     </div>
     <figure>
-      <div class="desktop"><video controls muted playsinline preload="metadata" width="1280" height="800" poster="/assets/media/agent-workflow/demo-poster.jpg" src="/assets/media/agent-workflow/demo.mp4" aria-label="Agent Workflow console walkthrough: Pipelines, Settings, and Savings and Limits tabs"></video></div>
+      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/agent-workflow/demo-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/agent-workflow/demo-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls muted playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/agent-workflow/demo-light.mp4" data-src-dark="/assets/media/agent-workflow/demo-dark.mp4" data-poster-light="/assets/media/agent-workflow/demo-light-poster.jpg" data-poster-dark="/assets/media/agent-workflow/demo-dark-poster.jpg" aria-label="Agent Workflow console walkthrough: Pipelines, Settings, and Savings and Limits tabs"></video></div></div>
       <figcaption>Pipelines, Settings, and Savings &amp; Limits, one tab after another.</figcaption>
     </figure>
     <div class="gallery wide" style="margin-top:1.5rem">
-      <figure><img src="/assets/media/agent-workflow/console-pipelines.png" alt="Pipelines tab: which AI plans, which implements and which reviews, for easy, medium and hard tasks" width="1360" height="900" loading="lazy"><figcaption>Pipelines: pick which AI plans, which writes the code and which checks it, for easy, medium and hard jobs.</figcaption></figure>
-      <figure><img src="/assets/media/agent-workflow/console-settings.png" alt="Settings tab with workflow and review switches, quota thresholds and the local AI model" width="1360" height="900" loading="lazy"><figcaption>Settings: when to hand work to another AI as limits run low, and which local model makes quick decisions.</figcaption></figure>
-      <figure><img src="/assets/media/agent-workflow/console-analytics.png" alt="Savings and Limits tab with 7-day token activity, 5-hour and weekly quota bars and a model breakdown" width="1360" height="1394" loading="lazy"><figcaption>Savings &amp; Limits: how much of each 5-hour and weekly allowance is left, and what the free local AI saved.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/agent-workflow/console-pipelines-light.png" alt="Pipelines tab: which AI plans, which implements and which reviews, for easy, medium and hard tasks" width="1360" height="900" loading="lazy"><img class="only-dark" src="/assets/media/agent-workflow/console-pipelines-dark.png" alt="Pipelines tab: which AI plans, which implements and which reviews, for easy, medium and hard tasks" width="1360" height="900" loading="lazy"><figcaption>Pipelines: pick which AI plans, which writes the code and which checks it, for easy, medium and hard jobs.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/agent-workflow/console-settings-light.png" alt="Settings tab with workflow and review switches, quota thresholds and the local AI model" width="1360" height="900" loading="lazy"><img class="only-dark" src="/assets/media/agent-workflow/console-settings-dark.png" alt="Settings tab with workflow and review switches, quota thresholds and the local AI model" width="1360" height="900" loading="lazy"><figcaption>Settings: when to hand work to another AI as limits run low, and which local model makes quick decisions.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/agent-workflow/console-analytics-light.png" alt="Savings and Limits tab with 7-day token activity, 5-hour and weekly quota bars and a model breakdown" width="1360" height="1394" loading="lazy"><img class="only-dark" src="/assets/media/agent-workflow/console-analytics-dark.png" alt="Savings and Limits tab with 7-day token activity, 5-hour and weekly quota bars and a model breakdown" width="1360" height="1394" loading="lazy"><figcaption>Savings &amp; Limits: how much of each 5-hour and weekly allowance is left, and what the free local AI saved.</figcaption></figure>
     </div>
   </section>
 

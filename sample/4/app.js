@@ -308,9 +308,10 @@
   });
 
   /* ---------- ACT 3 · on the bench ---------- */
-  function shotHTML(p) {
+  // Dark .bcard stages show the dark screenshot; white .gcard tiles show the light one.
+  function shotHTML(p, light) {
     var m = p.shot;
-    return '<div class="bshot bshot--' + p.kind + '"><img src="' + m.src + '" width="' + m.w + '" height="' + m.h + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async"></div>';
+    return '<div class="bshot bshot--' + p.kind + '"><img src="' + ((light && m.srcLight) || m.src) + '" width="' + m.w + '" height="' + m.h + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async"></div>';
   }
   var bySlug = {};
   D.projects.forEach(function (p) { bySlug[p.slug] = p; });
@@ -323,7 +324,7 @@
       "<p>" + esc(p.line) + '</p><span class="metric">' + esc(p.metric) + '</span><span class="go">Explore <span aria-hidden="true">→</span></span></div></a>';
   }).join("");
   $("[data-bench-grid]").innerHTML = D.projects.filter(function (p) { return heroSlugs.indexOf(p.slug) < 0; }).map(function (p) {
-    return '<a class="gcard" href="/projects/' + p.slug + '/" data-tags="' + p.tags + '"><div class="gcard-media">' + shotHTML(p) + "</div>" +
+    return '<a class="gcard" href="/projects/' + p.slug + '/" data-tags="' + p.tags + '"><div class="gcard-media">' + shotHTML(p, true) + "</div>" +
       '<div class="gcard-body"><span class="label mono">' + esc(p.label) + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.line) + '</p><span class="metric">' + esc(p.metric) + "</span></div></a>";
   }).join("");
   var cards = $$(".bcard, .gcard"), filterBtns = $$("[data-filter]");

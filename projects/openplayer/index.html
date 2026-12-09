@@ -14,7 +14,7 @@
   <meta property="og:title" content="OpenPlayer: a music player for your own files, with nothing watching">
   <meta property="og:description" content="A free, open-source Android music player for MP3 and FLAC files on your phone or on your own Navidrome, Subsonic or Jellyfin server. No ads, no Google services, no tracking, and online lookups stay off until you turn them on.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/openplayer/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/openplayer/demo-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/openplayer/demo-dark-poster.jpg">
   <meta property="og:image:width" content="380">
   <meta property="og:image:height" content="854">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,19 +31,21 @@
   "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/openplayer/",
   "codeRepository": "https://github.com/raghavsatyadev/OpenPlayer",
-  "image": "https://raghavsatyadev.github.io/assets/media/openplayer/demo-poster.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/openplayer/demo-dark-poster.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/OpenPlayer/releases/latest",
   "softwareVersion": "0.4.0"
 }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -86,7 +88,7 @@
       <p>About fourteen seconds in the settings: each screen opens from the card you pressed and shrinks back when you go back.</p></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><video data-autoplay muted loop playsinline controls preload="metadata" width="380" height="854" poster="/assets/media/openplayer/demo-poster.jpg" src="/assets/media/openplayer/demo.mp4" aria-label="OpenPlayer tour of Settings, Appearance, Playback and Accounts screens"></video></div>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/openplayer/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/openplayer/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/openplayer/demo-light.mp4" data-src-dark="/assets/media/openplayer/demo-dark.mp4" data-poster-light="/assets/media/openplayer/demo-light-poster.jpg" data-poster-dark="/assets/media/openplayer/demo-dark-poster.jpg" aria-label="OpenPlayer tour of Settings, Appearance, Playback and Accounts screens"></video></div></div>
         <figcaption>OpenPlayer&#x27;s settings, recorded on a real phone.</figcaption>
       </figure>
       <div>
@@ -105,14 +107,14 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Your library, the player and the settings</h2></div>
       <p>Cover colors tint each screen, so the app looks different for every album you play.</p></div>
     <div class="gallery shots">
-      <figure><div class="phone"><img src="/assets/media/openplayer/welcome.jpg" alt="Welcome screen with a Let&#x27;s Go button" width="420" height="933" loading="lazy"></div><figcaption>The first screen you see after installing</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/songs.jpg" alt="Songs list with album covers and the mini player" width="420" height="933" loading="lazy"></div><figcaption>Songs, with a mini player at the bottom</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/albums.jpg" alt="Albums grid with cover colors behind each name" width="420" height="933" loading="lazy"></div><figcaption>Albums, tinted by their cover art</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/now-playing.jpg" alt="Now Playing screen with large cover, seek bar and controls" width="420" height="933" loading="lazy"></div><figcaption>Now Playing: big cover, seek bar, controls</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/online-services.jpg" alt="Music Management settings with online lookups switched off" width="420" height="933" loading="lazy"></div><figcaption>Online lookups, all switched off</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/settings.jpg" alt="Settings home screen" width="420" height="936" loading="lazy"></div><figcaption>Settings, grouped by topic</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/appearance.jpg" alt="Appearance settings with language, app theme and theme preset" width="420" height="936" loading="lazy"></div><figcaption>Appearance: language, theme and colors</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/openplayer/accounts.jpg" alt="Accounts screen with Connect Subsonic, Connect Jellyfin and Connect ListenBrainz buttons" width="420" height="936" loading="lazy"></div><figcaption>Accounts: nothing linked until you connect it</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/welcome-light.jpg" alt="Welcome screen with a Let&#x27;s Go button" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/welcome-dark.jpg" alt="Welcome screen with a Let&#x27;s Go button" width="420" height="933" loading="lazy"></div><figcaption>The first screen you see after installing</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/songs-light.jpg" alt="Songs list with album covers and the mini player" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/songs-dark.jpg" alt="Songs list with album covers and the mini player" width="420" height="933" loading="lazy"></div><figcaption>Songs, with a mini player at the bottom</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/albums-light.jpg" alt="Albums grid with cover colors behind each name" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/albums-dark.jpg" alt="Albums grid with cover colors behind each name" width="420" height="933" loading="lazy"></div><figcaption>Albums, tinted by their cover art</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/now-playing-light.jpg" alt="Now Playing screen with large cover, seek bar and controls" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/now-playing-dark.jpg" alt="Now Playing screen with large cover, seek bar and controls" width="420" height="933" loading="lazy"></div><figcaption>Now Playing: big cover, seek bar, controls</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/online-services-light.jpg" alt="Music Management settings with online lookups switched off" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/online-services-dark.jpg" alt="Music Management settings with online lookups switched off" width="420" height="933" loading="lazy"></div><figcaption>Online lookups, all switched off</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/settings-light.jpg" alt="Settings home screen" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/settings-dark.jpg" alt="Settings home screen" width="420" height="936" loading="lazy"></div><figcaption>Settings, grouped by topic</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/appearance-light.jpg" alt="Appearance settings with language, app theme and theme preset" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/appearance-dark.jpg" alt="Appearance settings with language, app theme and theme preset" width="420" height="936" loading="lazy"></div><figcaption>Appearance: language, theme and colors</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/accounts-light.jpg" alt="Accounts screen with Connect Subsonic, Connect Jellyfin and Connect ListenBrainz buttons" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/accounts-dark.jpg" alt="Accounts screen with Connect Subsonic, Connect Jellyfin and Connect ListenBrainz buttons" width="420" height="936" loading="lazy"></div><figcaption>Accounts: nothing linked until you connect it</figcaption></figure>
     </div>
   </section>
 

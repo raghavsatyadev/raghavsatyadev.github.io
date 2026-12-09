@@ -30,6 +30,14 @@ body {
   padding-bottom: calc(84px + env(safe-area-inset-bottom)); -webkit-font-smoothing: antialiased; transition: background .3s, color .3s;
 }
 img { display: block; max-width: 100%; height: auto; }
+/* Theme-paired media (/assets/js/theme-media.js): only the copy matching the theme renders. Hide-only with
+   !important so frame rules (img { display: block }) can't show both. This sample is light unless data-theme="dark".
+   A <video data-theme-video> sits in .vid-shell over its decoded poster (img.vid-poster) and fades in when ready. */
+:root[data-theme="dark"] .only-light, :root:not([data-theme="dark"]) .only-dark { display: none !important; }
+.vid-shell { position: relative; display: block; overflow: hidden; line-height: 0; }
+:root:root .vid-shell > img.vid-poster { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; pointer-events: none; z-index: 0; box-shadow: none; transform: none; }
+.vid-shell > video { position: relative; z-index: 1; width: 100%; height: auto; display: block; transition: opacity 140ms ease; }
+.vid-shell > video.is-loading { opacity: 0; }
 a { color: inherit; }
 a, button { touch-action: manipulation; }
 h1, h2, h3, p { margin: 0; }

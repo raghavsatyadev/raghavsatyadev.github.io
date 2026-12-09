@@ -14,7 +14,7 @@
   <meta property="og:title" content="CameraButton: use your watch as the shutter for your phone&#x27;s own camera">
   <meta property="og:description" content="A Wear OS watch app that acts as a tiny Bluetooth shutter remote. Tap your wrist to take a photo, or start a 3, 5 or 10 second timer, in your phone&#x27;s own camera app. Nothing to install on the phone.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/camerabutton/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/camerabutton/demo-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/camerabutton/demo-light-poster.jpg">
   <meta property="og:image:width" content="450">
   <meta property="og:image:height" content="450">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,19 +31,21 @@
   "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/camerabutton/",
   "codeRepository": "https://github.com/raghavsatyadev/CameraButton",
-  "image": "https://raghavsatyadev.github.io/assets/media/camerabutton/demo-poster.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/camerabutton/demo-light-poster.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/CameraButton/releases/latest",
   "softwareVersion": "2.0.2"
 }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -83,19 +85,19 @@
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">The remote, in a few taps</h2></div>
-      <p>About thirteen seconds on a round watch: change the timer, flip light and dark, look at settings and the list of phones.</p></div>
+      <p>About twelve seconds on a round watch: cycle the timer, scroll shutter-key settings and check the list of phones.</p></div>
     <div class="two-col">
       <figure>
-        <div class="watch"><video data-autoplay muted loop playsinline controls preload="metadata" width="450" height="450" poster="/assets/media/camerabutton/demo-poster.jpg" src="/assets/media/camerabutton/demo.mp4" aria-label="CameraButton on a round Wear OS watch: self-timer, light and dark switch, settings and phone list"></video></div>
+        <div class="watch"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/camerabutton/demo-light-poster.jpg" width="450" height="450" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/camerabutton/demo-dark-poster.jpg" width="450" height="450" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="450" height="450" data-src-light="/assets/media/camerabutton/demo-light.mp4" data-src-dark="/assets/media/camerabutton/demo-dark.mp4" data-poster-light="/assets/media/camerabutton/demo-light-poster.jpg" data-poster-dark="/assets/media/camerabutton/demo-dark-poster.jpg" aria-label="CameraButton on a round Wear OS watch: self-timer, settings and phone list"></video></div></div>
         <figcaption>CameraButton recorded on a Wear OS watch.</figcaption>
       </figure>
       <div>
         <h3>What you are looking at</h3>
         <ol>
         <li><b>The timer button.</b> Each tap moves through the self-timer choices, so you set it without opening a menu.</li>
-        <li><b>Light and dark.</b> The sun and moon button changes the look with a circular reveal.</li>
         <li><b>Settings.</b> Choose which key gets sent and whether the screen stays on.</li>
         <li><b>Phones.</b> The list of phones the watch knows about, which shows who is connected.</li>
+        <li><b>Light and dark.</b> The sun and moon button switches the watch between light and dark with a circular reveal.</li>
         </ol>
       </div>
     </div>
@@ -105,11 +107,10 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">The watch screens</h2></div>
       <p>Each screen is one thing to do. There is nothing to scroll through while you are trying to get into the photo.</p></div>
     <div class="gallery shots">
-      <figure><div class="watch"><img src="/assets/media/camerabutton/remote.jpg" alt="Round watch with a large shutter button, the phone name, a timer and settings" width="450" height="450" loading="lazy"></div><figcaption>The shutter screen: one big camera button</figcaption></figure>
-      <figure><div class="watch"><img src="/assets/media/camerabutton/remote-timer.jpg" alt="Round watch with a Connect button, a shutter button and the timer set to 3 seconds" width="450" height="450" loading="lazy"></div><figcaption>Timer set to 3s; the Connect button joins your phone</figcaption></figure>
-      <figure><div class="watch"><img src="/assets/media/camerabutton/remote-light.jpg" alt="Round watch remote in light theme" width="450" height="450" loading="lazy"></div><figcaption>The same remote in light mode</figcaption></figure>
-      <figure><div class="watch"><img src="/assets/media/camerabutton/devices.jpg" alt="Round watch listing a connected phone with a Disconnect button" width="450" height="450" loading="lazy"></div><figcaption>The Phones list: who you are connected to</figcaption></figure>
-      <figure><div class="watch"><img src="/assets/media/camerabutton/settings.jpg" alt="Round watch settings listing shutter key choices such as Volume down and Enter" width="450" height="450" loading="lazy"></div><figcaption>Settings: choose the shutter key</figcaption></figure>
+      <figure><div class="watch"><img class="only-light" src="/assets/media/camerabutton/remote-light.jpg" alt="Round watch with a large shutter button, the phone name, a timer and settings" width="450" height="450" loading="lazy"><img class="only-dark" src="/assets/media/camerabutton/remote-dark.jpg" alt="Round watch with a large shutter button, the phone name, a timer and settings" width="450" height="450" loading="lazy"></div><figcaption>The shutter screen: one big camera button</figcaption></figure>
+      <figure><div class="watch"><img class="only-light" src="/assets/media/camerabutton/remote-timer-light.jpg" alt="Round watch with a Connect button, a shutter button and the timer set to 3 seconds" width="450" height="450" loading="lazy"><img class="only-dark" src="/assets/media/camerabutton/remote-timer-dark.jpg" alt="Round watch with a Connect button, a shutter button and the timer set to 3 seconds" width="450" height="450" loading="lazy"></div><figcaption>Timer set to 3s; the Connect button joins your phone</figcaption></figure>
+      <figure><div class="watch"><img class="only-light" src="/assets/media/camerabutton/devices-light.jpg" alt="Round watch listing a connected phone with a Disconnect button" width="450" height="450" loading="lazy"><img class="only-dark" src="/assets/media/camerabutton/devices-dark.jpg" alt="Round watch listing a connected phone with a Disconnect button" width="450" height="450" loading="lazy"></div><figcaption>The Phones list: who you are connected to</figcaption></figure>
+      <figure><div class="watch"><img class="only-light" src="/assets/media/camerabutton/settings-light.jpg" alt="Round watch settings listing shutter key choices such as Volume down and Enter" width="450" height="450" loading="lazy"><img class="only-dark" src="/assets/media/camerabutton/settings-dark.jpg" alt="Round watch settings listing shutter key choices such as Volume down and Enter" width="450" height="450" loading="lazy"></div><figcaption>Settings: choose the shutter key</figcaption></figure>
     </div>
   </section>
 

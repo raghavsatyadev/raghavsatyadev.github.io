@@ -16,11 +16,13 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -47,12 +49,12 @@
 
   <section class="case-section" aria-labelledby="desktop-title">
     <div class="section-head"><div><span class="kicker">Windows</span><h2 id="desktop-title">Desktop tour</h2></div></div>
-    <video src="desktop.mp4" width="1680" height="1050" controls muted playsinline preload="metadata" style="width:100%;height:auto;border-radius:16px" aria-label="The desktop app: job filters, a job with its ATS review, resume edits and company ratings, then searches, AI filters and settings"></video>
+    <div class="vid-shell" style="border-radius:16px"><img class="vid-poster only-light" src="/assets/media/jobfinder/desktop-light-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/jobfinder/desktop-dark-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><video data-theme-video width="1680" height="1050" controls muted playsinline preload="none" data-src-light="desktop-light.mp4" data-src-dark="desktop-dark.mp4" data-poster-light="/assets/media/jobfinder/desktop-light-poster.jpg" data-poster-dark="/assets/media/jobfinder/desktop-dark-poster.jpg" aria-label="The desktop app: job filters, a job with its ATS review, resume edits and company ratings, then searches, AI filters and settings"></video></div>
   </section>
 
   <section class="case-section" aria-labelledby="phone-title">
     <div class="section-head"><div><span class="kicker">Android</span><h2 id="phone-title">Phone tour</h2></div></div>
-    <video src="phone.mp4" width="540" height="1200" controls muted playsinline preload="metadata" style="display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border-radius:16px" aria-label="The phone app: jobs and a job's ATS review"></video>
+    <div class="vid-shell" style="max-width:360px;margin:0 auto;border-radius:16px"><img class="vid-poster only-light" src="/assets/media/jobfinder/phone-light-poster.jpg" width="540" height="1200" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/jobfinder/phone-dark-poster.jpg" width="540" height="1200" alt="" aria-hidden="true" loading="lazy"><video data-theme-video width="540" height="1200" controls muted playsinline preload="none" data-src-light="phone-light.mp4" data-src-dark="phone-dark.mp4" data-poster-light="/assets/media/jobfinder/phone-light-poster.jpg" data-poster-dark="/assets/media/jobfinder/phone-dark-poster.jpg" aria-label="The phone app: jobs and a job's ATS review"></video></div>
   </section>
 </main>
 

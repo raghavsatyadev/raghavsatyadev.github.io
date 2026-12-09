@@ -18,8 +18,14 @@
     if (save) { try { localStorage.setItem('s1-theme', t); } catch (e) { /* private mode */ } }
   }
   applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark', false);
+  // Theme-paired screenshots and videos (theme-media.js, loaded before this file).
+  var media = window.ThemeMedia;
+  if (media) media.init();
   if (themeBtn) themeBtn.addEventListener('click', function () {
-    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+    if (media) media.prepareSwitch(next, { timeoutMs: 250 });
+    onResize();   // the bento now shows the other theme's screenshot: re-measure its over-scan
   });
 
   /* ---------- Layout cache ---------- */
@@ -27,7 +33,7 @@
   var items = [];      // scroll-speed layers: { el, speed, fx, wide, cover, top, h }
   var depthEls = [];   // pointer-depth layers: { el, depth }
   var tiles = [];      // gallery device frames: { el, box, top, h }
-  var bentos = [];     // bento screenshots: { img, box, top, h, sc, amp }
+  var bentos = [];     // bento screenshots: { imgs (light + dark pair), wrap, box, top, h, sc, amp }
   var wipe = null;     // aperture section measurements
 
   function docTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
@@ -44,8 +50,8 @@
     });
     bentos = [];
     Array.prototype.forEach.call(document.querySelectorAll('.bx'), function (box) {
-      var wrap = box.querySelector('.shot, .ide-pane'), img = wrap && wrap.querySelector('img');
-      if (img) bentos.push({ img: img, wrap: wrap, box: box, top: 0, h: 0, sc: 1.07, amp: 0 });
+      var wrap = box.querySelector('.shot, .ide-pane'), imgs = wrap ? Array.prototype.slice.call(wrap.querySelectorAll('img')) : [];
+      if (imgs.length) bentos.push({ imgs: imgs, wrap: wrap, box: box, top: 0, h: 0, sc: 1.07, amp: 0 });
     });
     depthEls = Array.prototype.map.call(document.querySelectorAll('.pt[data-depth]'), function (el) {
       return { el: el, depth: parseFloat(el.dataset.depth) || 0 };
@@ -64,6 +70,12 @@
     }
   }
 
+  // Of a light/dark pair only one renders; the hidden one has no box.
+  function shownHeight(imgs) {
+    for (var i = 0; i < imgs.length; i++) if (imgs[i].offsetHeight > 0) return imgs[i].offsetHeight;
+    return 0;
+  }
+
   function measure() {
     vh = window.innerHeight;
     items.forEach(function (it) { it.top = docTop(it.anchor); it.h = it.anchor.offsetHeight; });
@@ -72,7 +84,7 @@
     bentos.forEach(function (c) {
       c.top = layoutTop(c.box); c.h = c.box.offsetHeight;
       // The scale over-scan must cover the travel, or the frame background shows at the clip edge.
-      var ih = c.img.offsetHeight, slack = Math.max(0, (c.wrap.offsetHeight - ih) / 2);
+      var ih = shownHeight(c.imgs), slack = Math.max(0, (c.wrap.offsetHeight - ih) / 2);
       c.sc = 1.07; c.amp = 0;
       if (ih > 0) {
         if (slack + (c.sc - 1) * ih / 2 < BENTO_AMP + 1) c.sc = Math.min(1.16, 1 + 2 * (BENTO_AMP + 1 - slack) / ih);
@@ -149,7 +161,8 @@
     for (i = 0; i < bentos.length; i++) {
       c = bentos[i];
       if (c.top + c.h < lo || c.top > hi) continue;
-      c.img.style.transform = 'translate3d(0,' + px(cardOffset(y, c) * -c.amp) + 'px,0) scale(' + r4(c.sc) + ')';
+      o = 'translate3d(0,' + px(cardOffset(y, c) * -c.amp) + 'px,0) scale(' + r4(c.sc) + ')';
+      for (var k = 0; k < c.imgs.length; k++) c.imgs[k].style.transform = o;
     }
   }
 
@@ -210,7 +223,7 @@
     items.forEach(function (it) { clearEl(it.el); });
     depthEls.forEach(function (d) { clearEl(d.el); });
     tiles.forEach(function (c) { clearEl(c.el); });
-    bentos.forEach(function (c) { clearEl(c.img); });
+    bentos.forEach(function (c) { c.imgs.forEach(clearEl); });
     if (wipe && wipe.left) {
       [wipe.left, wipe.right, wipe.stage, wipe.desk, wipe.phone, wipe.tag].forEach(function (el) { if (el) clearEl(el); });
     }
@@ -316,6 +329,7 @@
       if (!v) return;
       if (v.paused || v.ended) {
         userPaused.delete(v);
+        if (media && v.dataset.pendingSrc) media.hydrate(v.parentElement || v);
         var pr = v.play();
         if (pr && pr.catch) pr.catch(function () { /* blocked: leave the button on Play */ });
       } else {
@@ -329,7 +343,12 @@
   if ('IntersectionObserver' in window) {
     var vio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { visible.add(en.target); tryPlay(en.target); }
+        if (en.isIntersecting) {
+          // A theme video parked off-screen loads its file now (also with reduced motion or a user pause).
+          if (media && en.target.dataset.pendingSrc) media.hydrate(en.target.parentElement || en.target);
+          visible.add(en.target);
+          tryPlay(en.target);
+        }
         else { visible.delete(en.target); en.target.pause(); }
       });
     }, { threshold: 0.2 });

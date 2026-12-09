@@ -45,6 +45,9 @@
     themeMeta.setAttribute("content", surface || (isDark() ? "#0f1219" : "#f8f9fc"));
   };
   syncThemeMeta();
+  // Theme videos and posters (theme-media.js, loaded before this file): load the current theme's files.
+  const media = window.ThemeMedia;
+  if (media) media.init();
 
   const syncs = [];
   const applyTheme = (next, deferMeta) => {
@@ -60,6 +63,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let activeVt = null;
   let fallbackTimer = 0;
+  let switchSeq = 0;   // a newer switch makes an older one's pending media work stale
 
   const endSwitch = () => {
     activeVt = null;
@@ -71,15 +75,18 @@
   };
 
   const switchTheme = (next, x, y) => {
+    const seq = ++switchSeq;
+    const isStale = () => seq !== switchSeq;
     clearTimeout(fallbackTimer);
     if (activeVt) {
       try { activeVt.skipTransition(); } catch (e) {}
       activeVt = null;
     }
 
-    if (!document.startViewTransition) {
+    if (!document.startViewTransition || reducedMotion.matches) {
       root.classList.remove("theme-switching");
       applyTheme(next, false);
+      if (media) media.prepareSwitch(next, { isStale, timeoutMs: 250 });
       return;
     }
 
@@ -98,12 +105,14 @@
     root.classList.add("theme-switching");
 
     // A transition that never starts (hidden tab) must not leave the toggle dead.
+    // The snapshot of the new theme waits (up to 420ms) for its visible posters and videos to be ready.
     let applied = false;
-    const apply = () => {
-      if (applied) return;
+    const apply = async () => {
+      if (applied || isStale()) return;
       applied = true;
       clearTimeout(fallbackTimer);
       applyTheme(next, true);
+      if (media) await media.prepareSwitch(next, { isStale, timeoutMs: 420 });
     };
     const vt = document.startViewTransition(apply);
     activeVt = vt;
@@ -112,7 +121,7 @@
         apply();
         endSwitch();
       }
-    }, 1000);
+    }, 1500);
 
     vt.finished.catch(() => {}).then(() => {
       // A newer switch owns the class and variables now.
@@ -149,8 +158,11 @@
   const player = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const v = e.target;
-      if (e.isIntersecting && !reduced) v.play().catch(() => {});
-      else v.pause();
+      if (e.isIntersecting && !reduced) {
+        // A theme video parked off-screen gets its file now, right before it plays.
+        if (v.dataset.pendingSrc && media) media.hydrate(v.parentElement || v);
+        v.play().catch(() => {});
+      } else v.pause();
     });
   }, { threshold: 0.25 });
   document.querySelectorAll("video[data-autoplay]").forEach((v) => player.observe(v));

@@ -14,7 +14,7 @@
   <meta property="og:title" content="BulkYoutubeSearch: find a whole song list on YouTube">
   <meta property="og:description" content="Paste or import a list of song names and BulkYoutubeSearch finds each one on YouTube in the background, switching between your own API keys as they run out. A free Android app with a found-songs library, artist filters and an in-app player.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/bys/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/bys/demo-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/bys/demo-dark-poster.jpg">
   <meta property="og:image:width" content="480">
   <meta property="og:image:height" content="934">
   <meta name="twitter:card" content="summary">
@@ -39,19 +39,21 @@
     },
     "url": "https://raghavsatyadev.github.io/projects/bys/",
     "codeRepository": "https://github.com/raghavsatyadev/BulkYoutubeSearch",
-    "image": "https://raghavsatyadev.github.io/assets/media/bys/demo-poster.jpg",
+    "image": "https://raghavsatyadev.github.io/assets/media/bys/demo-dark-poster.jpg",
     "downloadUrl": "https://github.com/raghavsatyadev/BulkYoutubeSearch/releases/latest",
     "softwareVersion": "0.0.3"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -93,7 +95,7 @@
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">From a pile of songs to a library you can play</h2></div></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="480" height="934" poster="/assets/media/bys/demo-poster.jpg" src="/assets/media/bys/demo.mp4" aria-label="BulkYoutubeSearch opening the found songs library and playing a song"></video></div>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/bys/demo-light-poster.jpg" width="480" height="934" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/bys/demo-dark-poster.jpg" width="480" height="934" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="480" height="934" data-src-light="/assets/media/bys/demo-light.mp4" data-src-dark="/assets/media/bys/demo-dark.mp4" data-poster-light="/assets/media/bys/demo-light-poster.jpg" data-poster-dark="/assets/media/bys/demo-dark-poster.jpg" aria-label="BulkYoutubeSearch opening the found songs library and playing a song"></video></div></div>
         <figcaption>A walkthrough of the found-songs library and the in-app player.</figcaption>
       </figure>
       <div>
@@ -111,13 +113,13 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Screens you will use</h2></div>
       <p>Swipe sideways to see each screen. Every one of them is a real screenshot from the app.</p></div>
     <div class="gallery shots">
-      <figure><div class="phone"><img src="/assets/media/bys/dashboard.jpg" alt="BulkYoutubeSearch home screen with songs found and still to find, and shortcuts to the library, review and API keys" width="420" height="825" loading="lazy"></div><figcaption>Home: how many songs are found and how many are still waiting, with shortcuts to your library, review and API keys.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/bys/home-dark.jpg" alt="BulkYoutubeSearch home screen in dark mode with a box to paste song names and an Import JSON button" width="420" height="936" loading="lazy"></div><figcaption>The home screen in dark mode. This is where you paste a list or tap Import JSON.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/bys/found-songs.jpg" alt="Searchable library of found songs, each with its video thumbnail, artist, release date and a delete button" width="420" height="825" loading="lazy"></div><figcaption>Found Songs: your searchable library, with a thumbnail, artist and release date on every row.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/bys/artist-filter.jpg" alt="Found songs narrowed to two artists by tapping their filter chips" width="420" height="836" loading="lazy"></div><figcaption>Filter by artist: tap one or more artist chips to narrow the list.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/bys/sort-menu.jpg" alt="Sort menu open over the found songs list with song name, artist and release date options, ascending or descending" width="420" height="936" loading="lazy"></div><figcaption>Sort by song name, artist or release date, in either direction.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/bys/player.jpg" alt="A found song video playing inside the app with a full screen button" width="420" height="836" loading="lazy"></div><figcaption>The player: watch any match without leaving the app.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/bys/api-keys.jpg" alt="Manage API keys screen listing five keys that are ready to search, with an Add Key button" width="420" height="936" loading="lazy"></div><figcaption>Manage API keys: add as many as you like. The app moves to the next key when one runs out.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/dashboard-light.jpg" alt="BulkYoutubeSearch home screen with songs found and still to find, and shortcuts to the library, review and API keys" width="420" height="825" loading="lazy"><img class="only-dark" src="/assets/media/bys/dashboard-dark.jpg" alt="BulkYoutubeSearch home screen with songs found and still to find, and shortcuts to the library, review and API keys" width="420" height="825" loading="lazy"></div><figcaption>Home: how many songs are found and how many are still waiting, with shortcuts to your library, review and API keys.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/home-light.jpg" alt="BulkYoutubeSearch home screen with a box to paste song names and an Import JSON button" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/bys/home-dark.jpg" alt="BulkYoutubeSearch home screen with a box to paste song names and an Import JSON button" width="420" height="936" loading="lazy"></div><figcaption>The home screen: paste a list of song names or tap Import JSON.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/found-songs-light.jpg" alt="Searchable library of found songs, each with its video thumbnail, artist, release date and a delete button" width="420" height="825" loading="lazy"><img class="only-dark" src="/assets/media/bys/found-songs-dark.jpg" alt="Searchable library of found songs, each with its video thumbnail, artist, release date and a delete button" width="420" height="825" loading="lazy"></div><figcaption>Found Songs: your searchable library, with a thumbnail, artist and release date on every row.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/artist-filter-light.jpg" alt="Found songs narrowed to two artists by tapping their filter chips" width="420" height="836" loading="lazy"><img class="only-dark" src="/assets/media/bys/artist-filter-dark.jpg" alt="Found songs narrowed to two artists by tapping their filter chips" width="420" height="836" loading="lazy"></div><figcaption>Filter by artist: tap one or more artist chips to narrow the list.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/sort-menu-light.jpg" alt="Sort menu open over the found songs list with song name, artist and release date options, ascending or descending" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/bys/sort-menu-dark.jpg" alt="Sort menu open over the found songs list with song name, artist and release date options, ascending or descending" width="420" height="936" loading="lazy"></div><figcaption>Sort by song name, artist or release date, in either direction.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/player-light.jpg" alt="A found song video playing inside the app with a full screen button" width="420" height="836" loading="lazy"><img class="only-dark" src="/assets/media/bys/player-dark.jpg" alt="A found song video playing inside the app with a full screen button" width="420" height="836" loading="lazy"></div><figcaption>The player: watch any match without leaving the app.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/api-keys-light.jpg" alt="Manage API keys screen listing five keys that are ready to search, with an Add Key button" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/bys/api-keys-dark.jpg" alt="Manage API keys screen listing five keys that are ready to search, with an Add Key button" width="420" height="936" loading="lazy"></div><figcaption>Manage API keys: add as many as you like. The app moves to the next key when one runs out.</figcaption></figure>
     </div>
     <figure class="wide-shot"><div class="screen-frame"><img src="/assets/media/bys/player-fullscreen.jpg" alt="Found song video playing full screen in landscape inside BulkYoutubeSearch" width="960" height="430" loading="lazy"></div><figcaption>Full-screen landscape player. You can also shrink the video to picture-in-picture and keep using your phone.</figcaption></figure>
   </section>

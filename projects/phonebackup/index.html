@@ -14,7 +14,7 @@
   <meta property="og:title" content="PhoneBackup: copy your phone&#x27;s photos and music to your own PC">
   <meta property="og:description" content="A free app for Windows, Mac and Linux that copies folders off an Android phone over USB or Wi-Fi, pauses and resumes safely, checks every file, and shares photos into named albums on your own computer. No cloud, no accounts.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/phonebackup/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/phonebackup/backup.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/phonebackup/backup-dark.jpg">
   <meta property="og:image:width" content="704">
   <meta property="og:image:height" content="396">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,19 +31,21 @@
   "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/phonebackup/",
   "codeRepository": "https://github.com/raghavsatyadev/PhoneBackup",
-  "image": "https://raghavsatyadev.github.io/assets/media/phonebackup/backup.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/phonebackup/backup-dark.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/PhoneBackup/releases/latest",
   "softwareVersion": "1.1.1"
 }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -86,7 +88,7 @@
       <p>About fifteen seconds on the phone: browsing photos that live on your PC, opening one, seeing the automatic groups, sharing, and the settings.</p></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><video data-autoplay muted loop playsinline controls preload="metadata" width="380" height="854" poster="/assets/media/phonebackup/demo-poster.jpg" src="/assets/media/phonebackup/demo.mp4" aria-label="PhoneBackup Android app tour: library, photo viewer, categories, share and settings"></video></div>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/phonebackup/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/phonebackup/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/phonebackup/demo-light.mp4" data-src-dark="/assets/media/phonebackup/demo-dark.mp4" data-poster-light="/assets/media/phonebackup/demo-light-poster.jpg" data-poster-dark="/assets/media/phonebackup/demo-dark-poster.jpg" aria-label="PhoneBackup Android app tour: library, photo viewer, categories, share and settings"></video></div></div>
         <figcaption>The phone app in sample mode, with a made-up PC and sample photos.</figcaption>
       </figure>
       <div>
@@ -105,14 +107,14 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Phone app and desktop app</h2></div>
       <p>The phone screenshots use a sample mode with a made-up PC and stock photos, so none of them show anyone&#x27;s real pictures.</p></div>
     <div class="gallery shots">
-      <figure><div class="phone"><img src="/assets/media/phonebackup/library.jpg" alt="Library grid of photos stored on the PC" width="420" height="840" loading="lazy"></div><figcaption>Your photo library, browsed from the phone</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/phonebackup/photo-details.jpg" alt="Photo details with capture date and tags" width="420" height="840" loading="lazy"></div><figcaption>One photo with its date and tags</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/phonebackup/categories.jpg" alt="Categories tab with Festival, Celebration, Trip and Documents groups" width="420" height="840" loading="lazy"></div><figcaption>Photos grouped by what is in them</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/phonebackup/share.jpg" alt="Share screen with an album name and tags" width="420" height="840" loading="lazy"></div><figcaption>Sending photos into a named album</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/phonebackup/pairing.jpg" alt="Six-digit Wi-Fi pairing confirmation" width="420" height="840" loading="lazy"></div><figcaption>Pairing: you confirm a 6-digit code on the PC</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/phonebackup/pcs.jpg" alt="PCs list showing a paired computer and a privacy note" width="420" height="840" loading="lazy"></div><figcaption>The computers this phone may send to</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/phonebackup/library-light.jpg" alt="Library grid of photos stored on the PC" width="420" height="840" loading="lazy"><img class="only-dark" src="/assets/media/phonebackup/library-dark.jpg" alt="Library grid of photos stored on the PC" width="420" height="840" loading="lazy"></div><figcaption>Your photo library, browsed from the phone</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/phonebackup/photo-details-light.jpg" alt="Photo details with capture date and tags" width="420" height="840" loading="lazy"><img class="only-dark" src="/assets/media/phonebackup/photo-details-dark.jpg" alt="Photo details with capture date and tags" width="420" height="840" loading="lazy"></div><figcaption>One photo with its date and tags</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/phonebackup/categories-light.jpg" alt="Categories tab with Festival, Celebration, Trip and Documents groups" width="420" height="840" loading="lazy"><img class="only-dark" src="/assets/media/phonebackup/categories-dark.jpg" alt="Categories tab with Festival, Celebration, Trip and Documents groups" width="420" height="840" loading="lazy"></div><figcaption>Photos grouped by what is in them</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/phonebackup/share-light.jpg" alt="Share screen with an album name and tags" width="420" height="840" loading="lazy"><img class="only-dark" src="/assets/media/phonebackup/share-dark.jpg" alt="Share screen with an album name and tags" width="420" height="840" loading="lazy"></div><figcaption>Sending photos into a named album</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/phonebackup/pairing-light.jpg" alt="Six-digit Wi-Fi pairing confirmation" width="420" height="840" loading="lazy"><img class="only-dark" src="/assets/media/phonebackup/pairing-dark.jpg" alt="Six-digit Wi-Fi pairing confirmation" width="420" height="840" loading="lazy"></div><figcaption>Pairing: you confirm a 6-digit code on the PC</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/phonebackup/pcs-light.jpg" alt="PCs list showing a paired computer and a privacy note" width="420" height="840" loading="lazy"><img class="only-dark" src="/assets/media/phonebackup/pcs-dark.jpg" alt="PCs list showing a paired computer and a privacy note" width="420" height="840" loading="lazy"></div><figcaption>The computers this phone may send to</figcaption></figure>
     </div>
-    <figure class="wide-shot"><div class="desktop"><img src="/assets/media/phonebackup/backup.jpg" alt="The desktop app copying a phone&#x27;s Music folder with speed, files done and time left" width="704" height="396" loading="lazy"></div><figcaption>The desktop app copying a phone&#x27;s Music folder: live speed, files done and time left.</figcaption></figure>
+    <figure class="wide-shot"><div class="desktop"><img class="only-light" src="/assets/media/phonebackup/backup-light.jpg" alt="The desktop app copying a phone&#x27;s Music folder with speed, files done and time left" width="704" height="396" loading="lazy"><img class="only-dark" src="/assets/media/phonebackup/backup-dark.jpg" alt="The desktop app copying a phone&#x27;s Music folder with speed, files done and time left" width="704" height="396" loading="lazy"></div><figcaption>The desktop app copying a phone&#x27;s Music folder: live speed, files done and time left.</figcaption></figure>
   </section>
 
   <section class="case-section" id="steps" aria-labelledby="steps-title">

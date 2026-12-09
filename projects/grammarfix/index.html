@@ -14,7 +14,7 @@
   <meta property="og:title" content="GrammarFix: fix your writing in any Android app, offline">
   <meta property="og:description" content="GrammarFix checks and rewrites what you type in WhatsApp, Gmail, Keep, Chrome or any Android app. A small open-source AI model lives on your phone, so after one download it works offline and your text never leaves the device.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/grammarfix/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/grammarfix/demo-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/grammarfix/demo-dark-poster.jpg">
   <meta property="og:image:width" content="480">
   <meta property="og:image:height" content="998">
   <meta name="twitter:card" content="summary">
@@ -39,19 +39,21 @@
     },
     "url": "https://raghavsatyadev.github.io/projects/grammarfix/",
     "codeRepository": "https://github.com/raghavsatyadev/GrammarFix",
-    "image": "https://raghavsatyadev.github.io/assets/media/grammarfix/demo-poster.jpg",
+    "image": "https://raghavsatyadev.github.io/assets/media/grammarfix/demo-dark-poster.jpg",
     "downloadUrl": "https://github.com/raghavsatyadev/GrammarFix/releases/latest",
     "softwareVersion": "0.0.3"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -93,7 +95,7 @@
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">Fixing real typos inside Google Keep</h2></div></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="480" height="998" poster="/assets/media/grammarfix/demo-poster.jpg" src="/assets/media/grammarfix/demo.mp4" aria-label="GrammarFix fixing typos in a Google Keep note on a real phone, screen recording"></video></div>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/grammarfix/demo-light-poster.jpg" width="480" height="998" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/grammarfix/demo-dark-poster.jpg" width="480" height="998" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="480" height="998" data-src-light="/assets/media/grammarfix/demo-light.mp4" data-src-dark="/assets/media/grammarfix/demo-dark.mp4" data-poster-light="/assets/media/grammarfix/demo-light-poster.jpg" data-poster-dark="/assets/media/grammarfix/demo-dark-poster.jpg" aria-label="GrammarFix fixing typos in a Google Keep note on a real phone, screen recording"></video></div></div>
         <figcaption>A live recording of GrammarFix correcting a note in Google Keep.</figcaption>
       </figure>
       <div>
@@ -111,10 +113,10 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">The four tabs of the app</h2></div>
       <p>The app itself is only for setting up and tuning. The real work happens in the other apps you type in.</p></div>
     <div class="gallery shots">
-      <figure><div class="phone"><img src="/assets/media/grammarfix/model.jpg" alt="GrammarFix Model tab showing the offline model as Ready, a Delete model button and a Fast mode switch" width="420" height="910" loading="lazy"></div><figcaption>Model: the offline model is downloaded and Ready. Fast mode answers in about 2 to 5 seconds.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/grammarfix/setup.jpg" alt="GrammarFix Setup tab with the offline model ready and the Display over other apps and Accessibility permissions granted" width="420" height="910" loading="lazy"></div><figcaption>Setup: the two permissions the bubble needs, each with a short plain explanation.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/grammarfix/tones.jpg" alt="GrammarFix Tones tab with tone detection and the built-in tones Polish, Rephrase and Shorten" width="420" height="910" loading="lazy"></div><figcaption>Tones: pick a built-in style, reword it, or write your own.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/grammarfix/insights-phone.jpg" alt="GrammarFix Insights tab with words polished, fixes applied, how often writing was clean, and a 30 day activity chart" width="420" height="872" loading="lazy"></div><figcaption>Insights: counts of words checked and fixes applied. Your sentences are never saved.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/grammarfix/model-light.jpg" alt="GrammarFix Model tab showing the offline model as Ready, a Delete model button and a Fast mode switch" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/grammarfix/model-dark.jpg" alt="GrammarFix Model tab showing the offline model as Ready, a Delete model button and a Fast mode switch" width="420" height="910" loading="lazy"></div><figcaption>Model: the offline model is downloaded and Ready. Fast mode answers in about 2 to 5 seconds.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/grammarfix/setup-light.jpg" alt="GrammarFix Setup tab with the offline model ready and the Display over other apps and Accessibility permissions granted" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/grammarfix/setup-dark.jpg" alt="GrammarFix Setup tab with the offline model ready and the Display over other apps and Accessibility permissions granted" width="420" height="910" loading="lazy"></div><figcaption>Setup: the two permissions the bubble needs, each with a short plain explanation.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/grammarfix/tones-light.jpg" alt="GrammarFix Tones tab with tone detection and the built-in tones Polish, Rephrase and Shorten" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/grammarfix/tones-dark.jpg" alt="GrammarFix Tones tab with tone detection and the built-in tones Polish, Rephrase and Shorten" width="420" height="910" loading="lazy"></div><figcaption>Tones: pick a built-in style, reword it, or write your own.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/grammarfix/insights-phone-light.jpg" alt="GrammarFix Insights tab with words polished, fixes applied, how often writing was clean, and a 30 day activity chart" width="420" height="872" loading="lazy"><img class="only-dark" src="/assets/media/grammarfix/insights-phone-dark.jpg" alt="GrammarFix Insights tab with words polished, fixes applied, how often writing was clean, and a 30 day activity chart" width="420" height="872" loading="lazy"></div><figcaption>Insights: counts of words checked and fixes applied. Your sentences are never saved.</figcaption></figure>
     </div>
   </section>
 

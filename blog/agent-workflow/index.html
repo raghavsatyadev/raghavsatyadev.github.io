@@ -36,11 +36,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -115,7 +117,7 @@ bash scripts/link-project.sh &lt;project-dir&gt; --replace  # swap old copies fo
           <li><strong>Trivial work</strong> such as a yes or no check is not delegated at all. It goes to the local model or a cheap subagent.</li>
         </ul>
         <figure class="figure">
-          <div class="desktop"><a href="/assets/media/agent-workflow/console-pipelines.png"><img src="/assets/media/agent-workflow/console-pipelines.png" width="1360" height="900" loading="lazy" alt="Agent Workflow Pipelines tab: a thread started in Antigravity, with Claude CLI and Claude Opus 5.5 set as the implementer for hard tasks"></a></div>
+          <div class="desktop"><a class="only-light" href="/assets/media/agent-workflow/console-pipelines-light.png"><img class="only-light" src="/assets/media/agent-workflow/console-pipelines-light.png" width="1360" height="900" loading="lazy" alt="Agent Workflow Pipelines tab: a thread started in Antigravity, with Claude CLI and Claude Opus 5.5 set as the implementer for hard tasks"></a><a class="only-dark" href="/assets/media/agent-workflow/console-pipelines-dark.png"><img class="only-dark" src="/assets/media/agent-workflow/console-pipelines-dark.png" width="1360" height="900" loading="lazy" alt="Agent Workflow Pipelines tab: a thread started in Antigravity, with Claude CLI and Claude Opus 5.5 set as the implementer for hard tasks"></a></div>
           <figcaption>The Pipelines tab. Here an Antigravity lead plans and reviews, and hard tasks go to Claude Opus 5.5.</figcaption>
         </figure>
         <p>Before each delegation the lead checks quota and model health. If the implementer has less than 10% left, it asks me whether to switch provider, do the work itself, pause or carry on. It also asks after two failures in a row from the same model.</p>
@@ -145,7 +147,7 @@ bash scripts/link-project.sh &lt;project-dir&gt; --replace  # swap old copies fo
         </table></div>
         <p>Smaller hooks in Claude Code rate how hard a request is, warn when a session gets long and run <code>lm-diffcheck</code> before a code review. <code>/tool-savings</code> reports the totals. The model is not stored in the repo, so you pull or build it with Ollama.</p>
         <figure class="figure">
-          <div class="desktop"><a href="/assets/media/agent-workflow/console-settings.png"><img src="/assets/media/agent-workflow/console-settings.png" width="1360" height="900" loading="lazy" alt="Agent Workflow Settings tab with workflow and review switches, quota thresholds and the local decision model set to nimble on Ollama"></a></div>
+          <div class="desktop"><a class="only-light" href="/assets/media/agent-workflow/console-settings-light.png"><img class="only-light" src="/assets/media/agent-workflow/console-settings-light.png" width="1360" height="900" loading="lazy" alt="Agent Workflow Settings tab with workflow and review switches, quota thresholds and the local decision model set to nimble on Ollama"></a><a class="only-dark" href="/assets/media/agent-workflow/console-settings-dark.png"><img class="only-dark" src="/assets/media/agent-workflow/console-settings-dark.png" width="1360" height="900" loading="lazy" alt="Agent Workflow Settings tab with workflow and review switches, quota thresholds and the local decision model set to nimble on Ollama"></a></div>
           <figcaption>The Settings tab: review switches, quota thresholds and the local decision model.</figcaption>
         </figure>
 
@@ -280,7 +282,7 @@ emu down emulator-5554         # stop and save a snapshot</code></pre>
 }</code></pre>
         <p>The last good reading is saved to <code>~/.agents/cross-delegate-quota.json</code>, so the meters don't go blank when a provider can't be reached or the server restarts. Once a window's reset time has passed, it shows as full again.</p>
         <figure class="figure">
-          <div class="desktop"><a href="/assets/media/agent-workflow/console-analytics.png"><img src="/assets/media/agent-workflow/console-analytics.png" width="1360" height="1394" loading="lazy" alt="Agent Workflow Savings and Limits tab with estimated savings, routed token activity, 5-hour and weekly quota bars and a model breakdown"></a></div>
+          <div class="desktop"><a class="only-light" href="/assets/media/agent-workflow/console-analytics-light.png"><img class="only-light" src="/assets/media/agent-workflow/console-analytics-light.png" width="1360" height="1394" loading="lazy" alt="Agent Workflow Savings and Limits tab with estimated savings, routed token activity, 5-hour and weekly quota bars and a model breakdown"></a><a class="only-dark" href="/assets/media/agent-workflow/console-analytics-dark.png"><img class="only-dark" src="/assets/media/agent-workflow/console-analytics-dark.png" width="1360" height="1394" loading="lazy" alt="Agent Workflow Savings and Limits tab with estimated savings, routed token activity, 5-hour and weekly quota bars and a model breakdown"></a></div>
           <figcaption>Savings &amp; Limits. The money and token numbers are estimates, not a bill.</figcaption>
         </figure>
         <p>The savings figure compares each delegated run with what the same tokens would have cost on Opus, using rough per-million prices. When a run has no token count, it assumes a typical size for the tier. Treat it as a sense of direction.</p>

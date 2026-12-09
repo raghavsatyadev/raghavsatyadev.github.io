@@ -14,7 +14,7 @@
   <meta property="og:title" content="JobFinder: be one of the first to apply">
   <meta property="og:description" content="JobFinder runs your saved job searches on 13+ job boards from your own computer, shows new jobs minutes after they are posted, hides the ones you don&#x27;t want using plain-English AI rules, and scores your resume against each job. Free, open source, no account and no server.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/jobfinder/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/jobfinder/desktop-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/jobfinder/desktop-light-poster.jpg">
   <meta property="og:image:width" content="1680">
   <meta property="og:image:height" content="1050">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   },
   "url": "https://raghavsatyadev.github.io/projects/jobfinder/",
   "codeRepository": "https://github.com/raghavsatyadev/JobFinder",
-  "image": "https://raghavsatyadev.github.io/assets/media/jobfinder/desktop-poster.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/jobfinder/desktop-light-poster.jpg",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -44,12 +44,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -93,16 +95,16 @@
       <p>Sample data, no real accounts. You see the job list fill up, one job opened with its resume match score, and the exact resume edits it suggests. <a href="/projects/jobfinder/tour/">The full video tour</a> has chapters and the phone app.</p>
     </div>
     <figure>
-      <div class="desktop"><video controls muted playsinline preload="metadata" width="1680" height="1050" poster="/assets/media/jobfinder/desktop-poster.jpg" src="/assets/media/jobfinder/desktop.mp4" aria-label="JobFinder desktop tour: the job list, one job's resume match review and suggested resume edits"></video></div>
+      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/jobfinder/desktop-light-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/jobfinder/desktop-dark-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls muted playsinline preload="none" width="1680" height="1050" data-src-light="/assets/media/jobfinder/desktop-light.mp4" data-src-dark="/assets/media/jobfinder/desktop-dark.mp4" data-poster-light="/assets/media/jobfinder/desktop-light-poster.jpg" data-poster-dark="/assets/media/jobfinder/desktop-dark-poster.jpg" aria-label="JobFinder desktop tour: the job list, one job's resume match review and suggested resume edits"></video></div></div>
       <figcaption>The desktop app: new jobs come in, the AI hides poor matches, and each job gets a resume score.</figcaption>
     </figure>
     <div class="gallery wide" style="margin-top:1.5rem">
-      <figure><img src="/assets/media/jobfinder/desktop-jobs.jpg" alt="JobFinder job list with new jobs, their company, posting time and resume match score" width="1200" height="750" loading="lazy"><figcaption>Your inbox of new jobs, newest first, from every board at once.</figcaption></figure>
-      <figure><img src="/assets/media/jobfinder/desktop-job.jpg" alt="One job opened next to the job list, with salary, source, status labels and its resume review" width="1200" height="750" loading="lazy"><figcaption>One job opened: salary, where it was found, a label to track it, and its resume review.</figcaption></figure>
-      <figure><img src="/assets/media/jobfinder/desktop-ats.jpg" alt="Resume match review showing a score out of 100 and the keywords the resume is missing" width="1200" height="750" loading="lazy"><figcaption>How well your resume fits this job, and which words it is missing.</figcaption></figure>
-      <figure><img src="/assets/media/jobfinder/desktop-ai-filters.jpg" alt="AI filter settings where rules are written in plain English" width="1200" height="750" loading="lazy"><figcaption>Filters written in everyday words, like "remote only, no Java".</figcaption></figure>
-      <figure><img src="/assets/media/jobfinder/desktop-form-answers.jpg" alt="Saved answers from application forms, such as notice period and expected salary, each with the site it came from" width="1200" height="750" loading="lazy"><figcaption>Answers you typed once on a form, offered again on the next one. Passwords and card details are never saved.</figcaption></figure>
-      <figure><img src="/assets/media/jobfinder/desktop-setup.jpg" alt="Set up this computer: three short pages for the AI, searches and the phone, with a list of free AI keys" width="1200" height="750" loading="lazy"><figcaption>Setup checks what your computer can run and suggests free AI keys if it needs help.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/jobfinder/desktop-jobs-light.jpg" alt="JobFinder job list with new jobs, their company, posting time and resume match score" width="1200" height="750" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/desktop-jobs-dark.jpg" alt="JobFinder job list with new jobs, their company, posting time and resume match score" width="1200" height="750" loading="lazy"><figcaption>Your inbox of new jobs, newest first, from every board at once.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/jobfinder/desktop-job-light.jpg" alt="One job opened next to the job list, with salary, source, status labels and its resume review" width="1200" height="750" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/desktop-job-dark.jpg" alt="One job opened next to the job list, with salary, source, status labels and its resume review" width="1200" height="750" loading="lazy"><figcaption>One job opened: salary, where it was found, a label to track it, and its resume review.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/jobfinder/desktop-ats-light.jpg" alt="Resume match review showing a score out of 100 and the keywords the resume is missing" width="1200" height="750" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/desktop-ats-dark.jpg" alt="Resume match review showing a score out of 100 and the keywords the resume is missing" width="1200" height="750" loading="lazy"><figcaption>How well your resume fits this job, and which words it is missing.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/jobfinder/desktop-ai-filters-light.jpg" alt="AI filter settings where rules are written in plain English" width="1200" height="750" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/desktop-ai-filters-dark.jpg" alt="AI filter settings where rules are written in plain English" width="1200" height="750" loading="lazy"><figcaption>Filters written in everyday words, like "remote only, no Java".</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/jobfinder/desktop-form-answers-light.jpg" alt="Saved answers from application forms, such as notice period and expected salary, each with the site it came from" width="1200" height="750" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/desktop-form-answers-dark.jpg" alt="Saved answers from application forms, such as notice period and expected salary, each with the site it came from" width="1200" height="750" loading="lazy"><figcaption>Answers you typed once on a form, offered again on the next one. Passwords and card details are never saved.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/jobfinder/desktop-setup-light.jpg" alt="Set up this computer: three short pages for the AI, searches and the phone, with a list of free AI keys" width="1200" height="750" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/desktop-setup-dark.jpg" alt="Set up this computer: three short pages for the AI, searches and the phone, with a list of free AI keys" width="1200" height="750" loading="lazy"><figcaption>Setup checks what your computer can run and suggests free AI keys if it needs help.</figcaption></figure>
     </div>
   </section>
 
@@ -112,10 +114,10 @@
       <p>The Android app keeps its own copy of your jobs, so you can read them on the bus with no connection. Changes you make offline are sent back when the phone is home again.</p>
     </div>
     <div class="gallery shots">
-      <figure><div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="540" height="1200" poster="/assets/media/jobfinder/phone-poster.jpg" src="/assets/media/jobfinder/phone.mp4" aria-label="JobFinder Android app scrolling jobs and opening a job's resume match"></video></div><figcaption>The phone app in use</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/jobfinder/phone-jobs.jpg" alt="Job list on the phone with match scores on each card" width="420" height="910" loading="lazy"></div><figcaption>Your jobs, with match scores</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/jobfinder/phone-job.jpg" alt="One job on the phone with its resume review" width="420" height="910" loading="lazy"></div><figcaption>One job and its review</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/jobfinder/phone-pairing.jpg" alt="Pairing screen that connects the phone to the computer on the same Wi-Fi" width="420" height="933" loading="lazy"></div><figcaption>Pairing with your computer on home Wi-Fi</figcaption></figure>
+      <figure><div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/jobfinder/phone-light-poster.jpg" width="540" height="1200" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/jobfinder/phone-dark-poster.jpg" width="540" height="1200" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="540" height="1200" data-src-light="/assets/media/jobfinder/phone-light.mp4" data-src-dark="/assets/media/jobfinder/phone-dark.mp4" data-poster-light="/assets/media/jobfinder/phone-light-poster.jpg" data-poster-dark="/assets/media/jobfinder/phone-dark-poster.jpg" aria-label="JobFinder Android app scrolling jobs and opening a job's resume match"></video></div></div><figcaption>The phone app in use</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/jobfinder/phone-jobs-light.jpg" alt="Job list on the phone with match scores on each card" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/phone-jobs-dark.jpg" alt="Job list on the phone with match scores on each card" width="420" height="910" loading="lazy"></div><figcaption>Your jobs, with match scores</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/jobfinder/phone-job-light.jpg" alt="One job on the phone with its resume review" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/phone-job-dark.jpg" alt="One job on the phone with its resume review" width="420" height="910" loading="lazy"></div><figcaption>One job and its review</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/jobfinder/phone-pairing-light.jpg" alt="Pairing screen that connects the phone to the computer on the same Wi-Fi" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/jobfinder/phone-pairing-dark.jpg" alt="Pairing screen that connects the phone to the computer on the same Wi-Fi" width="420" height="933" loading="lazy"></div><figcaption>Pairing with your computer on home Wi-Fi</figcaption></figure>
     </div>
   </section>
 

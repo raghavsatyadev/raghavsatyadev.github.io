@@ -14,7 +14,7 @@
   <meta property="og:title" content="AndroidWorld: every Android device tool in one desktop app">
   <meta property="og:description" content="AndroidWorld puts screen mirroring, live logs, app data, quick device settings and emulators into one desktop app for Windows, macOS and Linux, with a local MCP server so AI assistants like Claude Code can see and tap your phone.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/androidworld/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/androidworld/demo-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/androidworld/demo-dark-poster.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,18 +39,20 @@
     },
     "url": "https://raghavsatyadev.github.io/projects/androidworld/",
     "codeRepository": "https://github.com/raghavsatyadev/AndroidWorld",
-    "image": "https://raghavsatyadev.github.io/assets/media/androidworld/demo-poster.jpg",
+    "image": "https://raghavsatyadev.github.io/assets/media/androidworld/demo-dark-poster.jpg",
     "downloadUrl": "https://github.com/raghavsatyadev/AndroidWorld/releases/latest"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -92,7 +94,7 @@
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">A tour of the desktop app</h2></div>
       <p>A short recording that moves through the pages in the left-hand menu. You can watch it without installing anything.</p></div>
     <figure>
-      <div class="desktop"><video controls data-autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="/assets/media/androidworld/demo-poster.jpg" src="/assets/media/androidworld/demo.mp4" aria-label="AndroidWorld desktop tour through the Device, Logcat, Commands, System and Screen Share pages"></video></div>
+      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/androidworld/demo-light-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/androidworld/demo-dark-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="1280" height="720" data-src-light="/assets/media/androidworld/demo-light.mp4" data-src-dark="/assets/media/androidworld/demo-dark.mp4" data-poster-light="/assets/media/androidworld/demo-light-poster.jpg" data-poster-dark="/assets/media/androidworld/demo-dark-poster.jpg" aria-label="AndroidWorld desktop tour through the Device, Logcat, Commands, System and Screen Share pages"></video></div></div>
       <figcaption>A desktop tour: Device, Logcat, Commands, System and Screen Share.</figcaption>
     </figure>
     <ul style="max-width:68ch">
@@ -108,11 +110,11 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">The pages you will use most</h2></div>
       <p>Swipe sideways to look at each page. These were taken on an Android emulator.</p></div>
     <div class="gallery wide">
-      <figure><div class="desktop"><img src="/assets/media/androidworld/device.jpg" alt="AndroidWorld Device page with Android version, screen size, battery, the app in front and an on-screen remote control" width="1280" height="812" loading="lazy"></div><figcaption>Device: Android version, screen size, battery, the app in front, and a remote control.</figcaption></figure>
-      <figure><div class="desktop"><img src="/assets/media/androidworld/logcat.jpg" alt="AndroidWorld Logcat page showing live system messages with level buttons and a text filter" width="1280" height="812" loading="lazy"></div><figcaption>Logcat: live system messages. Filter by text, tag, level or app.</figcaption></figure>
-      <figure><div class="desktop"><img src="/assets/media/androidworld/commands.jpg" alt="AndroidWorld Commands page with a searchable list of adb commands grouped by Display, System, Input and Battery" width="1280" height="812" loading="lazy"></div><figcaption>Commands: ready-made adb commands in groups. Risky ones are marked Asks first.</figcaption></figure>
-      <figure><div class="desktop"><img src="/assets/media/androidworld/system.jpg" alt="AndroidWorld Data page with tabs for contacts, text messages, call log and calendar" width="1280" height="812" loading="lazy"></div><figcaption>Data: contacts, texts, call log and calendar from the device. This emulator is brand new, so it is empty.</figcaption></figure>
-      <figure><div class="desktop"><img src="/assets/media/androidworld/screen.jpg" alt="AndroidWorld Screen page with Share screen, Record and Screenshot buttons and resolution, frame rate and bitrate choices" width="1280" height="812" loading="lazy"></div><figcaption>Screen: share and record the phone screen, and choose resolution, frame rate and quality.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/device-light.jpg" alt="AndroidWorld Device page with Android version, screen size, battery, the app in front and an on-screen remote control" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/device-dark.jpg" alt="AndroidWorld Device page with Android version, screen size, battery, the app in front and an on-screen remote control" width="1280" height="812" loading="lazy"></div><figcaption>Device: Android version, screen size, battery, the app in front, and a remote control.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/logcat-light.jpg" alt="AndroidWorld Logcat page showing live system messages with level buttons and a text filter" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/logcat-dark.jpg" alt="AndroidWorld Logcat page showing live system messages with level buttons and a text filter" width="1280" height="812" loading="lazy"></div><figcaption>Logcat: live system messages. Filter by text, tag, level or app.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/commands-light.jpg" alt="AndroidWorld Commands page with a searchable list of adb commands grouped by Display, System, Input and Battery" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/commands-dark.jpg" alt="AndroidWorld Commands page with a searchable list of adb commands grouped by Display, System, Input and Battery" width="1280" height="812" loading="lazy"></div><figcaption>Commands: ready-made adb commands in groups. Risky ones are marked Asks first.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/system-light.jpg" alt="AndroidWorld Data page with tabs for contacts, text messages, call log and calendar" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/system-dark.jpg" alt="AndroidWorld Data page with tabs for contacts, text messages, call log and calendar" width="1280" height="812" loading="lazy"></div><figcaption>Data: contacts, texts, call log and calendar from the device. This emulator is brand new, so it is empty.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/screen-light.jpg" alt="AndroidWorld Screen page with Share screen, Record and Screenshot buttons and resolution, frame rate and bitrate choices" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/screen-dark.jpg" alt="AndroidWorld Screen page with Share screen, Record and Screenshot buttons and resolution, frame rate and bitrate choices" width="1280" height="812" loading="lazy"></div><figcaption>Screen: share and record the phone screen, and choose resolution, frame rate and quality.</figcaption></figure>
     </div>
   </section>
 

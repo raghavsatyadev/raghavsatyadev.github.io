@@ -15,10 +15,14 @@
   };
   if (!root.dataset.theme) root.dataset.theme = 'light';
   syncTheme();
+  // Theme-paired screenshots and videos (theme-media.js, loaded before this file).
+  const media = window.ThemeMedia;
+  if (media) media.init();
   themeBtn.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('s3-theme', root.dataset.theme); } catch (e) { /* private mode */ }
     syncTheme();
+    if (media) media.prepareSwitch(root.dataset.theme, { timeoutMs: 250 });
   });
 
   /* ---------- spotlight deck ---------- */
@@ -168,6 +172,7 @@
         tab.tabIndex = on ? 0 : -1;
       });
       shots.forEach((s, j) => s.classList.toggle('is-on', i === j));
+      if (media) media.hydrate(shots[i]);   // a theme video parked in a hidden screen loads when shown
       stage.setAttribute('aria-labelledby', tabs[i].id);
       stage.removeAttribute('aria-label');
       if (focus) tabs[i].focus();
@@ -308,6 +313,15 @@
   /* ---------- index row hover peek ---------- */
   const peek = document.querySelector('.peek');
   const peekImg = peek.querySelector('img');
+  let activePeekRow = null;
+  const syncPeekSrc = (el) => {
+    const srcEl = el || activePeekRow || peekImg;
+    if (!srcEl) return;
+    const src = (root.dataset.theme === 'dark' ? srcEl.dataset.previewDark : srcEl.dataset.previewLight) || srcEl.dataset.preview;
+    if (src && peekImg.getAttribute('src') !== src) peekImg.src = src;
+  };
+  syncPeekSrc(peekImg);
+  themeBtn.addEventListener('click', () => { syncPeekSrc(); });
   const canPeek = matchMedia('(hover: hover) and (min-width: 900px)');
   let peekW = 240;
   let peekH = 180;
@@ -328,7 +342,8 @@
   document.querySelectorAll('.idx-list a').forEach((a) => {
     a.addEventListener('pointerenter', (e) => {
       if (!canPeek.matches) return;
-      if (peekImg.getAttribute('src') !== a.dataset.preview) peekImg.src = a.dataset.preview;
+      activePeekRow = a;
+      syncPeekSrc(a);
       measurePeek(); // once per hover, never on pointermove
       px = e.clientX; py = e.clientY;
       placePeek();

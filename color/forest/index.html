@@ -11,6 +11,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/palettes/color-forest.css">
@@ -19,6 +20,7 @@
   <link rel="stylesheet" href="/assets/css/portfolio.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/palettes/switcher.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/palette.js" defer></script>
 </head>
@@ -84,7 +86,7 @@
           </div>
         </div>
         <figure>
-          <div class="desktop"><video data-autoplay muted loop playsinline preload="metadata" width="1680" height="1050" poster="/assets/media/jobfinder/desktop-poster.jpg" src="/assets/media/jobfinder/desktop.mp4" aria-label="JobFinder desktop app tour: jobs, a job's ATS review and resume edits"></video></div>
+          <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/jobfinder/desktop-light-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/jobfinder/desktop-dark-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1680" height="1050" data-src-light="/assets/media/jobfinder/desktop-light.mp4" data-src-dark="/assets/media/jobfinder/desktop-dark.mp4" data-poster-light="/assets/media/jobfinder/desktop-light-poster.jpg" data-poster-dark="/assets/media/jobfinder/desktop-dark-poster.jpg" aria-label="JobFinder desktop app tour: jobs, a job's ATS review and resume edits"></video></div></div>
           <figcaption>Desktop tour on sample data. <a href="/projects/jobfinder/tour/">Full video tour</a> · <a href="/blog/two-months-with-claude-code/#jobfinder">How it was built</a>.</figcaption>
         </figure>
       </div>
@@ -110,7 +112,7 @@
         <p>A company's AI toolsmith. Anyone posts a tool idea in team chat; DevExAI checks it is safe, plans it with Claude Opus, builds a ready-to-install tool for the team's AI coding assistants, has a second AI review it, and publishes a post crediting the person who had the idea. Slide deck to working pipeline in three days, with 164 tests.</p>
       </div>
       <div class="media-row">
-        <div class="desktop"><video data-autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="/assets/media/devexai/flow-poster.jpg" src="/assets/media/devexai/flow.mp4" aria-label="DevExAI end to end: an idea posted in Slack becomes a reviewed, published and installed tool"></video></div>
+        <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/flow-light-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/flow-dark-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="720" data-src-light="/assets/media/devexai/flow-light.mp4" data-src-dark="/assets/media/devexai/flow-dark.mp4" data-poster-light="/assets/media/devexai/flow-light-poster.jpg" data-poster-dark="/assets/media/devexai/flow-dark-poster.jpg" aria-label="DevExAI end to end: an idea posted in Slack becomes a reviewed, published and installed tool"></video></div></div>
       </div>
     </article>
 
@@ -121,8 +123,8 @@
         <p>A phone app that finds any Android TV on the Wi-Fi and turns off its ads, tracking and auto-installed apps over adb, using community-made debloat lists. You check every change first, a safety guard never touches what the TV needs, and Restore undoes it all. No computer or root needed.</p>
       </div>
       <div class="media-row">
-        <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="1070" poster="/assets/media/tvfreedom/demo-poster.jpg" src="/assets/media/tvfreedom/demo.mp4" aria-label="TVFreedom finding a TV"></video></div>
-        <div class="phone sm"><img src="/assets/media/tvfreedom/setup.jpg" width="420" height="937" loading="lazy" alt="TVFreedom setup walking you through the choices to make before finding your TV"></div>
+        <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/tvfreedom/demo-light-poster.jpg" width="480" height="1070" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/tvfreedom/demo-dark-poster.jpg" width="480" height="1070" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="480" height="1070" data-src-light="/assets/media/tvfreedom/demo-light.mp4" data-src-dark="/assets/media/tvfreedom/demo-dark.mp4" data-poster-light="/assets/media/tvfreedom/demo-light-poster.jpg" data-poster-dark="/assets/media/tvfreedom/demo-dark-poster.jpg" aria-label="TVFreedom finding a TV"></video></div></div>
+        <div class="phone sm"><img class="only-light" src="/assets/media/tvfreedom/setup-light.jpg" width="420" height="937" loading="lazy" alt="TVFreedom setup walking you through the choices to make before finding your TV"><img class="only-dark" src="/assets/media/tvfreedom/setup-dark.jpg" width="420" height="937" loading="lazy" alt="TVFreedom setup walking you through the choices to make before finding your TV"></div>
       </div>
     </article>
 
@@ -133,8 +135,8 @@
         <p>A Grammarly-style writing assistant built in three days. An on-device Qwen3 model fixes text in any app, and no text leaves the phone.</p>
       </div>
       <div class="media-row">
-        <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="998" poster="/assets/media/grammarfix/demo-poster.jpg" src="/assets/media/grammarfix/demo.mp4" aria-label="GrammarFix fixing text in a notes app"></video></div>
-        <div class="phone sm"><img src="/assets/media/grammarfix/insights-phone.jpg" width="420" height="872" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"></div>
+        <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/grammarfix/demo-light-poster.jpg" width="480" height="998" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/grammarfix/demo-dark-poster.jpg" width="480" height="998" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="480" height="998" data-src-light="/assets/media/grammarfix/demo-light.mp4" data-src-dark="/assets/media/grammarfix/demo-dark.mp4" data-poster-light="/assets/media/grammarfix/demo-light-poster.jpg" data-poster-dark="/assets/media/grammarfix/demo-dark-poster.jpg" aria-label="GrammarFix fixing text in a notes app"></video></div></div>
+        <div class="phone sm"><img class="only-light" src="/assets/media/grammarfix/insights-phone-light.jpg" width="420" height="872" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"><img class="only-dark" src="/assets/media/grammarfix/insights-phone-dark.jpg" width="420" height="872" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"></div>
       </div>
     </article>
 
@@ -145,44 +147,44 @@
         <p>Scan any shop's UPI QR code and it tells you which of your RuPay credit cards, and which UPI app, pays the most cashback right now, after monthly caps and minimums. It opens that app pre-filled, tracks caps and fee waivers in a swipeable card wallet, and replays your last 90 days in an honest "What if". No card numbers, no affiliate links.</p>
       </div>
       <div class="media-row">
-        <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="380" height="854" poster="/assets/media/cashbackpicker/demo-poster.jpg" src="/assets/media/cashbackpicker/demo.mp4" aria-label="CashbackPicker tour: Home, the card wallet, Insights and What if"></video></div>
-        <div class="phone sm"><img src="/assets/media/cashbackpicker/wallet.jpg" width="420" height="936" loading="lazy" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck"></div>
+        <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/cashbackpicker/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/cashbackpicker/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="380" height="854" data-src-light="/assets/media/cashbackpicker/demo-light.mp4" data-src-dark="/assets/media/cashbackpicker/demo-dark.mp4" data-poster-light="/assets/media/cashbackpicker/demo-light-poster.jpg" data-poster-dark="/assets/media/cashbackpicker/demo-dark-poster.jpg" aria-label="CashbackPicker tour: Home, the card wallet, Insights and What if"></video></div></div>
+        <div class="phone sm"><img class="only-light" src="/assets/media/cashbackpicker/wallet-light.jpg" width="420" height="936" loading="lazy" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck"><img class="only-dark" src="/assets/media/cashbackpicker/wallet-dark.jpg" width="420" height="936" loading="lazy" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck"></div>
       </div>
     </article>
 
     <div class="grid">
       <a class="card reveal" href="/projects/scus/">
-        <div class="card-media phone-media"><img src="/assets/media/scus/scoring.jpg" width="420" height="936" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"></div>
+        <div class="card-media phone-media"><img class="only-light" src="/assets/media/scus/scoring-light.jpg" width="420" height="936" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"><img class="only-dark" src="/assets/media/scus/scoring-dark.jpg" width="420" height="936" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"></div>
         <h3>Simple Cricket Umpire Scorer</h3>
         <p>Open-source, offline cricket scorer with tally-counter controls. Rebuilt in Compose Multiplatform with Material 3 Expressive motion and shared-element transitions.</p>
         <span class="meta">Kotlin · Room</span>
       </a>
       <a class="card reveal" href="/projects/bys/">
-        <div class="card-media phone-media"><img src="/assets/media/bys/found-songs.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"></div>
+        <div class="card-media phone-media"><img class="only-light" src="/assets/media/bys/found-songs-light.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"><img class="only-dark" src="/assets/media/bys/found-songs-dark.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"></div>
         <h3>BulkYoutubeSearch</h3>
         <p>Searches YouTube for a whole list of songs at once and keeps a "found songs" library with search, import, artist filters, sorting and a full-screen player.</p>
         <span class="meta">Jetpack Compose</span>
       </a>
       <a class="card reveal" href="/projects/camerabutton/">
-        <div class="card-media watch-media"><img src="/assets/media/camerabutton/remote.jpg" width="450" height="450" loading="lazy" alt="A round watch used as a camera shutter button for the phone"></div>
+        <div class="card-media watch-media"><img class="only-light" src="/assets/media/camerabutton/remote-light.jpg" width="450" height="450" loading="lazy" alt="A round watch used as a camera shutter button for the phone"><img class="only-dark" src="/assets/media/camerabutton/remote-dark.jpg" width="450" height="450" loading="lazy" alt="A round watch used as a camera shutter button for the phone"></div>
         <h3>CameraButton</h3>
         <p>A Wear OS app that turns the watch into a Bluetooth camera shutter. It pairs as a keyboard and presses the shutter in the phone's own camera app, so nothing is installed on the phone. Self-timer and a choice of shutter key.</p>
         <span class="meta">Wear OS · Kotlin</span>
       </a>
       <a class="card reveal" href="/projects/androidworld/">
-        <div class="card-media"><img src="/assets/media/androidworld/device.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></div>
+        <div class="card-media"><img class="only-light" src="/assets/media/androidworld/device-light.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"><img class="only-dark" src="/assets/media/androidworld/device-dark.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></div>
         <h3>AndroidWorld</h3>
         <p>A desktop app for Android devices and emulators: logcat with filters, app data (shared preferences and SQLite editor), quick device toggles, scrcpy screen share and AVD management. Its MCP server lets Claude Code see and drive the selected device.</p>
         <span class="meta">Compose Desktop · MCP</span>
       </a>
       <a class="card reveal" href="/projects/phonebackup/">
-        <div class="card-media"><img src="/assets/media/phonebackup/backup.jpg" width="704" height="396" loading="lazy" alt="PhoneBackup desktop app copying a phone's Music folder, with speed, files done and time left"></div>
+        <div class="card-media"><img class="only-light" src="/assets/media/phonebackup/backup-light.jpg" width="704" height="396" loading="lazy" alt="PhoneBackup desktop app copying a phone's Music folder, with speed, files done and time left"><img class="only-dark" src="/assets/media/phonebackup/backup-dark.jpg" width="704" height="396" loading="lazy" alt="PhoneBackup desktop app copying a phone's Music folder, with speed, files done and time left"></div>
         <h3>PhoneBackup</h3>
         <p>Backs up an Android phone to a PC over adb from a desktop app: live speed and time left, pause and resume (even after a dropped cable), checks every copied file and retries the ones that failed. Windows, macOS and Linux.</p>
         <span class="meta">Compose Desktop · Go · adb</span>
       </a>
       <a class="card reveal" href="/projects/openplayer/">
-        <div class="card-media phone-media"><img src="/assets/media/openplayer/now-playing.jpg" width="420" height="933" loading="lazy" alt="OpenPlayer Now Playing screen with a large album cover"></div>
+        <div class="card-media phone-media"><img class="only-light" src="/assets/media/openplayer/now-playing-light.jpg" width="420" height="933" loading="lazy" alt="OpenPlayer Now Playing screen with a large album cover"><img class="only-dark" src="/assets/media/openplayer/now-playing-dark.jpg" width="420" height="933" loading="lazy" alt="OpenPlayer Now Playing screen with a large album cover"></div>
         <h3>OpenPlayer</h3>
         <p>A fork of the PixelPlayerOSS music player, kept free of Google services: offline playback, Navidrome and Jellyfin streaming, and online lookups off by default. Now on Koin and Room 3, with shared code moving into Compose Multiplatform ahead of a desktop app.</p>
         <span class="meta">Kotlin · Media3 · GPLv3</span>
@@ -197,17 +199,17 @@
     </div>
     <div class="grid">
       <a class="card reveal" href="/projects/agent-workflow/">
-        <div class="card-media"><img src="/assets/media/agent-workflow/console-pipelines.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></div>
+        <div class="card-media"><img class="only-light" src="/assets/media/agent-workflow/console-pipelines-light.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"><img class="only-dark" src="/assets/media/agent-workflow/console-pipelines-dark.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></div>
         <h3>agent-workflow</h3><p>My whole AI coding setup in one repo, installed with one script: skills, hooks, plugins, MCP servers and agent rules for Claude Code and Gemini. Includes local-model tools, headless Android emulators and the token-saver and plan-keeper plugins.</p>
         <span class="meta">Shell · JavaScript · Claude Code</span>
       </a>
       <a class="card reveal" href="/projects/moreapps/">
-        <div class="card-media phone-media"><img src="/assets/media/moreapps/dialog.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></div>
+        <div class="card-media phone-media"><img class="only-light" src="/assets/media/moreapps/dialog-light.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"><img class="only-dark" src="/assets/media/moreapps/dialog-dark.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></div>
         <h3>MoreApps</h3><p>Compose Multiplatform library (Android and desktop) on Maven Central: a "More apps" showcase plus gentle or required update prompts, all driven by one JSON file you host anywhere.</p>
         <span class="meta">Kotlin · ★ 4</span>
       </a>
       <a class="card reveal" href="/projects/adb-menu/">
-        <div class="card-media"><img src="/assets/media/adb-menu/toolwindow.jpg" width="1920" height="1080" loading="lazy" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"></div>
+        <div class="card-media"><img class="only-light" src="/assets/media/adb-menu/toolwindow-light.jpg" width="1920" height="1080" loading="lazy" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"><img class="only-dark" src="/assets/media/adb-menu/toolwindow-dark.jpg" width="1920" height="1080" loading="lazy" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"></div>
         <h3>ADB Menu</h3><p>One-click Android chores inside Android Studio and IntelliJ IDEA: clear app data, restart with the debugger, revoke permissions, toggle Wi-Fi or mobile data and open deep links, with no terminal commands. A maintained fork of adb-idea.</p>
         <span class="meta">JetBrains Plugin · Kotlin</span>
       </a>
@@ -295,7 +297,7 @@
         <h3>Agent Workflow: One Setup for Claude Code and Antigravity</h3>
         <p>How one repo keeps both agents in step, splits work between them and shows how much quota is left.</p>
       </div>
-      <img src="/assets/media/og-blog-agent-workflow.jpg" width="1200" height="630" loading="lazy" alt="">
+      <img class="only-light" src="/assets/media/og-blog-agent-workflow-light.jpg" width="1200" height="630" loading="lazy" alt=""><img class="only-dark" src="/assets/media/og-blog-agent-workflow-dark.jpg" width="1200" height="630" loading="lazy" alt="">
     </a>
   </section>
 

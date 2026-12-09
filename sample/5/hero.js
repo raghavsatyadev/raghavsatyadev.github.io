@@ -23,11 +23,15 @@
   let stageVisible = false;
 
   /* ---------- Videos: play only the active slide's live view while on screen ---------- */
+  // Theme videos (theme-media.js, loaded before this file): parked ones get their file when their view shows.
+  const media = window.ThemeMedia;
+  if (media) media.init();
   const playSafe = (v) => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
   function syncVideos() {
     $$("video").forEach((v) => {
       const view = v.closest(".hx-view");
       const on = stageVisible && !document.hidden && view.classList.contains("is-on") && view.closest(".hx-slide") === slides[cur];
+      if (on && media && v.dataset.pendingSrc) media.hydrate(view);
       if (reduced.matches) { v.controls = true; if (!on && !v.paused) v.pause(); return; }
       v.controls = false;
       if (on && v.dataset.userPaused !== "1") {
@@ -46,7 +50,11 @@
     v.addEventListener("play", paint);
     v.addEventListener("pause", paint);
     btn.addEventListener("click", () => {
-      if (v.paused) { delete v.dataset.userPaused; playSafe(v); }
+      if (v.paused) {
+        delete v.dataset.userPaused;
+        if (media && v.dataset.pendingSrc) media.hydrate(v.parentElement || v);
+        playSafe(v);
+      }
       else { v.dataset.userPaused = "1"; v.pause(); }
     });
     const hide = () => { btn.hidden = reduced.matches; };

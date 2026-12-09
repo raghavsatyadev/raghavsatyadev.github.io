@@ -14,7 +14,7 @@
   <meta property="og:title" content="TVFreedom: switch off the junk on your Android TV, from your phone">
   <meta property="og:description" content="TVFreedom turns off ads, tracking and unwanted preinstalled apps on Android TV, Google TV and Fire TV from your phone over home Wi-Fi. No computer, no root. You review every change, and one tap on Restore undoes all of it.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/tvfreedom/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/tvfreedom/demo-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/tvfreedom/demo-light-poster.jpg">
   <meta property="og:image:width" content="480">
   <meta property="og:image:height" content="1070">
   <meta name="twitter:card" content="summary">
@@ -39,19 +39,21 @@
     },
     "url": "https://raghavsatyadev.github.io/projects/tvfreedom/",
     "codeRepository": "https://github.com/raghavsatyadev/TVFreedom",
-    "image": "https://raghavsatyadev.github.io/assets/media/tvfreedom/demo-poster.jpg",
+    "image": "https://raghavsatyadev.github.io/assets/media/tvfreedom/demo-light-poster.jpg",
     "downloadUrl": "https://github.com/raghavsatyadev/TVFreedom/releases/latest",
     "softwareVersion": "0.5.2"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -93,7 +95,7 @@
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">Finding a TV on home Wi-Fi</h2></div></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="480" height="1070" poster="/assets/media/tvfreedom/demo-poster.jpg" src="/assets/media/tvfreedom/demo.mp4" aria-label="TVFreedom scanning the home Wi-Fi and finding a TV over mDNS and port 5555"></video></div>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/tvfreedom/demo-light-poster.jpg" width="480" height="1070" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/tvfreedom/demo-dark-poster.jpg" width="480" height="1070" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="480" height="1070" data-src-light="/assets/media/tvfreedom/demo-light.mp4" data-src-dark="/assets/media/tvfreedom/demo-dark.mp4" data-poster-light="/assets/media/tvfreedom/demo-light-poster.jpg" data-poster-dark="/assets/media/tvfreedom/demo-dark-poster.jpg" aria-label="TVFreedom scanning the home Wi-Fi and finding a TV over mDNS and port 5555"></video></div></div>
         <figcaption>Scanning the local Wi-Fi network and spotting a TV ready to connect.</figcaption>
       </figure>
       <div>
@@ -112,13 +114,13 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">What you will see on your phone and your TV</h2></div>
       <p>Swipe sideways through the phone screens. The wide picture below is what appears on the TV itself.</p></div>
     <div class="gallery shots">
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/setup.jpg" alt="TVFreedom Set up your TV screen with the optional AI helper model choice, switches for uninstalling user apps and stopping firmware updates, and the steps to do on the TV" width="420" height="937" loading="lazy"></div><figcaption>Set up your TV: the optional AI helper, two extra switches, and the steps to do on the TV.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/home-dark.jpg" alt="TVFreedom Your TVs screen in dark mode listing one TV found on this Wi-Fi" width="420" height="936" loading="lazy"></div><figcaption>Your TVs: the app finds TVs on your Wi-Fi by itself. You can also add one by address.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/pick-tv.jpg" alt="TVFreedom Pick your TV screen with the AI planner and a TV found on this Wi-Fi" width="420" height="937" loading="lazy"></div><figcaption>Pick your TV: choose the TV, and see which helper will plan the cleanup.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/connecting.jpg" alt="TVFreedom connecting to a TV, telling you to tick Always allow and press OK when the TV asks Allow debugging" width="420" height="937" loading="lazy"></div><figcaption>Connecting: the app tells you to say yes to the prompt on the TV.</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/tvfreedom/brand-guide.jpg" alt="TVFreedom setup guide with tabs for Google or Android TV, Xiaomi or Mi TV and Fire TV, and numbered steps" width="420" height="936" loading="lazy"></div><figcaption>The setup guide: pick your TV brand and follow four short steps.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/tvfreedom/setup-light.jpg" alt="TVFreedom Set up your TV screen with the optional AI helper model choice, switches for uninstalling user apps and stopping firmware updates, and the steps to do on the TV" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/tvfreedom/setup-dark.jpg" alt="TVFreedom Set up your TV screen with the optional AI helper model choice, switches for uninstalling user apps and stopping firmware updates, and the steps to do on the TV" width="420" height="937" loading="lazy"></div><figcaption>Set up your TV: the optional AI helper, two extra switches, and the steps to do on the TV.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/tvfreedom/home-light.jpg" alt="TVFreedom Your TVs screen listing one TV found on this Wi-Fi" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/tvfreedom/home-dark.jpg" alt="TVFreedom Your TVs screen listing one TV found on this Wi-Fi" width="420" height="936" loading="lazy"></div><figcaption>Your TVs: the app finds TVs on your Wi-Fi by itself. You can also add one by address.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/tvfreedom/pick-tv-light.jpg" alt="TVFreedom Pick your TV screen with the AI planner and a TV found on this Wi-Fi" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/tvfreedom/pick-tv-dark.jpg" alt="TVFreedom Pick your TV screen with the AI planner and a TV found on this Wi-Fi" width="420" height="937" loading="lazy"></div><figcaption>Pick your TV: choose the TV, and see which helper will plan the cleanup.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/tvfreedom/connecting-light.jpg" alt="TVFreedom connecting to a TV, telling you to tick Always allow and press OK when the TV asks Allow debugging" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/tvfreedom/connecting-dark.jpg" alt="TVFreedom connecting to a TV, telling you to tick Always allow and press OK when the TV asks Allow debugging" width="420" height="937" loading="lazy"></div><figcaption>Connecting: the app tells you to say yes to the prompt on the TV.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/tvfreedom/brand-guide-light.jpg" alt="TVFreedom setup guide with tabs for Google or Android TV, Xiaomi or Mi TV and Fire TV, and numbered steps" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/tvfreedom/brand-guide-dark.jpg" alt="TVFreedom setup guide with tabs for Google or Android TV, Xiaomi or Mi TV and Fire TV, and numbered steps" width="420" height="936" loading="lazy"></div><figcaption>The setup guide: pick your TV brand and follow four short steps.</figcaption></figure>
     </div>
-    <figure class="wide-shot"><div class="screen-frame"><img src="/assets/media/tvfreedom/tv-allow-debugging.jpg" alt="Android TV screen asking Allow USB debugging with a tick box to always allow from this computer" width="1280" height="720" loading="lazy"></div><figcaption>On the TV: this is the one prompt you must answer. Tick Always allow, then press OK on the remote.</figcaption></figure>
+    <figure class="wide-shot"><div class="screen-frame"><img class="only-light" src="/assets/media/tvfreedom/tv-allow-debugging-light.jpg" alt="Android TV screen asking Allow USB debugging with a tick box to always allow from this computer" width="1280" height="720" loading="lazy"><img class="only-dark" src="/assets/media/tvfreedom/tv-allow-debugging-dark.jpg" alt="Android TV screen asking Allow USB debugging with a tick box to always allow from this computer" width="1280" height="720" loading="lazy"></div><figcaption>On the TV: this is the one prompt you must answer. Tick Always allow, then press OK on the remote.</figcaption></figure>
   </section>
 
   <section class="case-section" id="steps" aria-labelledby="steps-title">

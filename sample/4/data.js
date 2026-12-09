@@ -2,8 +2,12 @@
 (function () {
   "use strict";
   var M = "/assets/media/";
-  function img(path, w, h, alt) { return { src: M + path, w: w, h: h, alt: alt }; }
-  function vid(path, poster, w, h, label) { return { video: true, src: M + path, poster: M + poster, w: w, h: h, alt: label }; }
+  // Media comes as -light / -dark pairs (posters as -light-poster / -dark-poster). This sample has no theme toggle:
+  // the hero worlds sit on dark moods, so src is the dark copy; bench shots also carry srcLight for the white cards.
+  // Logos are single files with no theme pair.
+  function th(path, t) { return M + (/-logo-/.test(path) ? path : path.replace(/(-poster)?(\.\w+)$/, "-" + t + "$1$2")); }
+  function img(path, w, h, alt) { return { src: th(path, "dark"), srcLight: th(path, "light"), w: w, h: h, alt: alt }; }
+  function vid(path, poster, w, h, label) { return { video: true, src: th(path, "dark"), poster: th(poster, "dark"), w: w, h: h, alt: label }; }
 
   /* Six flagship worlds for the mood-shifting hero. kind: desk | phone | tv */
   var worlds = [

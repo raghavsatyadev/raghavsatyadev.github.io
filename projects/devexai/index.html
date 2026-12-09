@@ -14,7 +14,7 @@
   <meta property="og:title" content="DevExAI: a company's AI toolsmith">
   <meta property="og:description" content="From an idea in Slack to a reviewed, installable AI coding tool: safety check, Claude Opus plan, AI build, Opus review, human approval, one-command install.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/devexai/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/devexai/flow-poster.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/devexai/flow-dark-poster.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,18 +26,20 @@
     "description": "A self-hosted AI toolsmith: ideas posted in team chat become safety-checked, AI-built, AI-reviewed and human-approved tools for AI coding assistants.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux",
-    "image": "https://raghavsatyadev.github.io/assets/media/devexai/flow-poster.jpg",
+    "image": "https://raghavsatyadev.github.io/assets/media/devexai/flow-dark-poster.jpg",
     "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
     "url": "https://raghavsatyadev.github.io/projects/devexai/"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -78,7 +80,7 @@
   <section class="case-section" id="flow" aria-labelledby="flow-title">
     <div class="section-head"><div><span class="kicker">End to end</span><h2 id="flow-title">From idea to installed tool</h2></div></div>
     <figure>
-      <div class="desktop"><video controls muted playsinline preload="metadata" width="1280" height="720" poster="/assets/media/devexai/flow-poster.jpg" src="/assets/media/devexai/flow.mp4" aria-label="DevExAI end-to-end flow, 58 seconds, captioned"></video></div>
+      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/flow-light-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/flow-dark-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls muted playsinline preload="none" width="1280" height="720" data-src-light="/assets/media/devexai/flow-light.mp4" data-src-dark="/assets/media/devexai/flow-dark.mp4" data-poster-light="/assets/media/devexai/flow-light-poster.jpg" data-poster-dark="/assets/media/devexai/flow-dark-poster.jpg" aria-label="DevExAI end-to-end flow, 58 seconds, captioned"></video></div></div>
       <figcaption>58 seconds, captioned. A developer posts an idea in #ai-ideas; the bot plans it, a maintainer approves, the bot builds and reviews it, publishes a post, and the tool gets installed.</figcaption>
     </figure>
   </section>
@@ -106,14 +108,14 @@
     <div class="section-head"><div><span class="kicker">The product</span><h2 id="screens-title">Dashboard, plans and the blog</h2></div>
       <p>Maintainers sign in to a web dashboard to see every idea and act on it. Anything they can do there, they can also do in chat.</p></div>
     <div class="gallery wide">
-      <figure><img src="/assets/media/devexai/ideas.jpg" alt="DevExAI dashboard listing ideas with their stage" width="941" height="457" loading="lazy"><figcaption>Every idea and its stage</figcaption></figure>
-      <figure><img src="/assets/media/devexai/idea-plan-ready.jpg" alt="An idea page with the plan ready for approval" width="1568" height="761" loading="lazy"><figcaption>An idea waiting for plan approval</figcaption></figure>
-      <figure><img src="/assets/media/devexai/plan.jpg" alt="The plan written by Claude Opus" width="1568" height="761" loading="lazy"><figcaption>The plan, in plain words</figcaption></figure>
-      <figure><img src="/assets/media/devexai/history.jpg" alt="The idea's history of every step" width="1568" height="761" loading="lazy"><figcaption>A full history of every step</figcaption></figure>
-      <figure><img src="/assets/media/devexai/blog-post.jpg" alt="The published blog post with install steps" width="1568" height="761" loading="lazy"><figcaption>The published post with install steps</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/ideas-light.jpg" alt="DevExAI dashboard listing ideas with their stage" width="941" height="457" loading="lazy"><img class="only-dark" src="/assets/media/devexai/ideas-dark.jpg" alt="DevExAI dashboard listing ideas with their stage" width="941" height="457" loading="lazy"><figcaption>Every idea and its stage</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/idea-plan-ready-light.jpg" alt="An idea page with the plan ready for approval" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/idea-plan-ready-dark.jpg" alt="An idea page with the plan ready for approval" width="1568" height="761" loading="lazy"><figcaption>An idea waiting for plan approval</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/plan-light.jpg" alt="The plan written by Claude Opus" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/plan-dark.jpg" alt="The plan written by Claude Opus" width="1568" height="761" loading="lazy"><figcaption>The plan, in plain words</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/history-light.jpg" alt="The idea's history of every step" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/history-dark.jpg" alt="The idea's history of every step" width="1568" height="761" loading="lazy"><figcaption>A full history of every step</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/blog-post-light.jpg" alt="The published blog post with install steps" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/blog-post-dark.jpg" alt="The published blog post with install steps" width="1568" height="761" loading="lazy"><figcaption>The published post with install steps</figcaption></figure>
     </div>
     <figure style="margin-top:1.5rem">
-      <div class="desktop"><video data-autoplay muted loop playsinline preload="metadata" width="1280" height="620" poster="/assets/media/devexai/demo-poster.jpg" src="/assets/media/devexai/demo.mp4" aria-label="DevExAI dashboard walkthrough with demo data"></video></div>
+      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/demo-light-poster.jpg" width="1280" height="620" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/demo-dark-poster.jpg" width="1280" height="620" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="620" data-src-light="/assets/media/devexai/demo-light.mp4" data-src-dark="/assets/media/devexai/demo-dark.mp4" data-poster-light="/assets/media/devexai/demo-light-poster.jpg" data-poster-dark="/assets/media/devexai/demo-dark-poster.jpg" aria-label="DevExAI dashboard walkthrough with demo data"></video></div></div>
       <figcaption>The dashboard side of the same journey, with demo users.</figcaption>
     </figure>
   </section>

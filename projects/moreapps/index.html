@@ -14,7 +14,7 @@
   <meta property="og:title" content="MoreApps: show your other apps and ask for updates">
   <meta property="og:description" content="MoreApps is a free, open-source Compose Multiplatform library for Android and desktop apps. It adds a &quot;More apps&quot; showcase and gentle or required update prompts to your app, all controlled by one JSON file you host anywhere. No backend, no marketing SDK, and it matches your app&#x27;s Material 3 theme.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/moreapps/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/moreapps/preview.jpg">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/moreapps/preview-light.jpg">
   <meta property="og:image:width" content="420">
   <meta property="og:image:height" content="936">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   },
   "url": "https://raghavsatyadev.github.io/projects/moreapps/",
   "codeRepository": "https://github.com/raghavsatyadev/MoreApps",
-  "image": "https://raghavsatyadev.github.io/assets/media/moreapps/preview.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/moreapps/preview-light.jpg",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -44,12 +44,14 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -93,10 +95,10 @@
       <p>Recorded in the library's sample app. The look follows the colours and shapes of whichever app it is placed in.</p>
     </div>
     <div class="gallery shots">
-      <figure><div class="phone"><video controls data-autoplay muted loop playsinline preload="metadata" width="480" height="960" poster="/assets/media/moreapps/demo-poster.jpg" src="/assets/media/moreapps/demo.mp4" aria-label="MoreApps sample: opening the More Apps dialog and then an update prompt"></video></div><figcaption>The More Apps list and an update prompt</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/moreapps/preview.jpg" alt="More Apps dialog listing apps with icons, short descriptions and star ratings" width="420" height="936" loading="lazy"></div><figcaption>"More apps": your other apps, with icons and ratings</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/moreapps/update-soft.jpg" alt="Optional update dialog that can be dismissed" width="420" height="932" loading="lazy"></div><figcaption>A gentle "new version available" that people can skip</figcaption></figure>
-      <figure><div class="phone"><img src="/assets/media/moreapps/update-hard.jpg" alt="Update Required dialog with only an Update button" width="420" height="932" loading="lazy"></div><figcaption>"Update required" when an old version must not be used</figcaption></figure>
+      <figure><div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/moreapps/demo-light-poster.jpg" width="480" height="960" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/moreapps/demo-dark-poster.jpg" width="480" height="960" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="480" height="960" data-src-light="/assets/media/moreapps/demo-light.mp4" data-src-dark="/assets/media/moreapps/demo-dark.mp4" data-poster-light="/assets/media/moreapps/demo-light-poster.jpg" data-poster-dark="/assets/media/moreapps/demo-dark-poster.jpg" aria-label="MoreApps sample: opening the More Apps dialog and then an update prompt"></video></div></div><figcaption>The More Apps list and an update prompt</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/moreapps/preview-light.jpg" alt="More Apps dialog listing apps with icons, short descriptions and star ratings" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/moreapps/preview-dark.jpg" alt="More Apps dialog listing apps with icons, short descriptions and star ratings" width="420" height="936" loading="lazy"></div><figcaption>"More apps": your other apps, with icons and ratings</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/moreapps/update-soft-light.jpg" alt="Optional update dialog that can be dismissed" width="420" height="932" loading="lazy"><img class="only-dark" src="/assets/media/moreapps/update-soft-dark.jpg" alt="Optional update dialog that can be dismissed" width="420" height="932" loading="lazy"></div><figcaption>A gentle "new version available" that people can skip</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/moreapps/update-hard-light.jpg" alt="Update Required dialog with only an Update button" width="420" height="932" loading="lazy"><img class="only-dark" src="/assets/media/moreapps/update-hard-dark.jpg" alt="Update Required dialog with only an Update button" width="420" height="932" loading="lazy"></div><figcaption>"Update required" when an old version must not be used</figcaption></figure>
     </div>
   </section>
 

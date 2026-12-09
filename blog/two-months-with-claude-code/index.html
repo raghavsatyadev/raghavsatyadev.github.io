@@ -36,11 +36,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/article.css">
+  <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
@@ -92,11 +94,11 @@
         </ul>
         <div class="figure media-row">
           <figure style="flex: 1 1 420px">
-            <div class="desktop"><video data-autoplay muted loop playsinline preload="metadata" width="1680" height="1050" poster="/assets/media/jobfinder/desktop-poster.jpg" src="/assets/media/jobfinder/desktop.mp4" aria-label="JobFinder desktop app tour"></video></div>
+            <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/jobfinder/desktop-light-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/jobfinder/desktop-dark-poster.jpg" width="1680" height="1050" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1680" height="1050" data-src-light="/assets/media/jobfinder/desktop-light.mp4" data-src-dark="/assets/media/jobfinder/desktop-dark.mp4" data-poster-light="/assets/media/jobfinder/desktop-light-poster.jpg" data-poster-dark="/assets/media/jobfinder/desktop-dark-poster.jpg" aria-label="JobFinder desktop app tour"></video></div></div>
             <figcaption>Desktop app tour, recorded by the project's own demo recorder.</figcaption>
           </figure>
           <figure>
-            <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="540" height="1200" poster="/assets/media/jobfinder/phone-poster.jpg" src="/assets/media/jobfinder/phone.mp4" aria-label="JobFinder Android app tour"></video></div>
+            <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/jobfinder/phone-light-poster.jpg" width="540" height="1200" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/jobfinder/phone-dark-poster.jpg" width="540" height="1200" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="540" height="1200" data-src-light="/assets/media/jobfinder/phone-light.mp4" data-src-dark="/assets/media/jobfinder/phone-dark.mp4" data-poster-light="/assets/media/jobfinder/phone-light-poster.jpg" data-poster-dark="/assets/media/jobfinder/phone-dark-poster.jpg" aria-label="JobFinder Android app tour"></video></div></div>
             <figcaption>Android app</figcaption>
           </figure>
         </div>
@@ -105,7 +107,7 @@
         <h3 id="devexai">DevExAI: an AI toolsmith for a whole company <span class="count">38 commits in 3 days</span></h3>
         <p>The idea: anyone at a company drops a tool idea into team chat. An AI pipeline checks it's safe, researches it, builds a ready-to-install tool for the company's AI coding assistants, and publishes a blog post crediting the person who had the idea. In three days it went from proposal and slide deck to a working Slack bot, a review dashboard, a builder that writes the files for approved ideas, a <code>devexai install &lt;tool&gt;</code> command, a Windows tray app and a signed self-updater. <a href="/projects/devexai/">Read the full DevExAI case study</a>, with the end-to-end flow video.</p>
         <figure class="figure">
-          <div class="desktop"><video data-autoplay muted loop playsinline preload="metadata" width="1280" height="620" poster="/assets/media/devexai/demo-poster.jpg" src="/assets/media/devexai/demo.mp4" aria-label="DevExAI dashboard walkthrough"></video></div>
+          <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/demo-light-poster.jpg" width="1280" height="620" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/demo-dark-poster.jpg" width="1280" height="620" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="620" data-src-light="/assets/media/devexai/demo-light.mp4" data-src-dark="/assets/media/devexai/demo-dark.mp4" data-poster-light="/assets/media/devexai/demo-light-poster.jpg" data-poster-dark="/assets/media/devexai/demo-dark-poster.jpg" aria-label="DevExAI dashboard walkthrough"></video></div></div>
           <figcaption>One idea moving through the dashboard, from plan to published post. This runs in replay mode with demo users.</figcaption>
         </figure>
 
@@ -113,11 +115,11 @@
         <p>It started as scripts to debloat my Xiaomi TV and Mi Box. It became a phone app that finds any Android TV on the network and debloats it over adb, with backups you can restore. There's even a Termux path that installs Claude Code on the phone itself.</p>
         <div class="figure media-row">
           <figure>
-            <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="1070" poster="/assets/media/tvfreedom/demo-poster.jpg" src="/assets/media/tvfreedom/demo.mp4" aria-label="TVFreedom finding a TV"></video></div>
+            <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/tvfreedom/demo-light-poster.jpg" width="480" height="1070" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/tvfreedom/demo-dark-poster.jpg" width="480" height="1070" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="480" height="1070" data-src-light="/assets/media/tvfreedom/demo-light.mp4" data-src-dark="/assets/media/tvfreedom/demo-dark.mp4" data-poster-light="/assets/media/tvfreedom/demo-light-poster.jpg" data-poster-dark="/assets/media/tvfreedom/demo-dark-poster.jpg" aria-label="TVFreedom finding a TV"></video></div></div>
             <figcaption>Finding a TV on the network</figcaption>
           </figure>
           <figure style="flex: 1 1 360px">
-            <img class="desktop" src="/assets/media/tvfreedom/tv-allow-debugging.jpg" width="1280" height="720" loading="lazy" alt="Android TV asking to allow USB debugging for the TVFreedom app">
+            <img class="desktop only-light" src="/assets/media/tvfreedom/tv-allow-debugging-light.jpg" width="1280" height="720" loading="lazy" alt="Android TV asking to allow USB debugging for the TVFreedom app"><img class="desktop only-dark" src="/assets/media/tvfreedom/tv-allow-debugging-dark.jpg" width="1280" height="720" loading="lazy" alt="Android TV asking to allow USB debugging for the TVFreedom app">
             <figcaption>The TV asks to trust the app's key. Both sides run on emulators here, so this shows setup and discovery only, not a full debloat.</figcaption>
           </figure>
         </div>
@@ -135,15 +137,15 @@
         </ul>
         <div class="figure media-row">
           <figure>
-            <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="380" height="854" poster="/assets/media/scus/demo-poster.jpg" src="/assets/media/scus/demo.mp4" aria-label="Simple Cricket Umpire Scorer demo"></video></div>
+            <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/scus/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/scus/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="380" height="854" data-src-light="/assets/media/scus/demo-light.mp4" data-src-dark="/assets/media/scus/demo-dark.mp4" data-poster-light="/assets/media/scus/demo-light-poster.jpg" data-poster-dark="/assets/media/scus/demo-dark-poster.jpg" aria-label="Simple Cricket Umpire Scorer demo"></video></div></div>
             <figcaption>Cricket scorer</figcaption>
           </figure>
           <figure>
-            <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="934" poster="/assets/media/bys/demo-poster.jpg" src="/assets/media/bys/demo.mp4" aria-label="BulkYoutubeSearch found songs demo"></video></div>
+            <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/bys/demo-light-poster.jpg" width="480" height="934" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/bys/demo-dark-poster.jpg" width="480" height="934" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="480" height="934" data-src-light="/assets/media/bys/demo-light.mp4" data-src-dark="/assets/media/bys/demo-dark.mp4" data-poster-light="/assets/media/bys/demo-light-poster.jpg" data-poster-dark="/assets/media/bys/demo-dark-poster.jpg" aria-label="BulkYoutubeSearch found songs demo"></video></div></div>
             <figcaption>BulkYoutubeSearch</figcaption>
           </figure>
           <figure>
-            <div class="phone sm"><video data-autoplay muted loop playsinline preload="metadata" width="480" height="998" poster="/assets/media/grammarfix/demo-poster.jpg" src="/assets/media/grammarfix/demo.mp4" aria-label="GrammarFix fixing text in a notes app"></video></div>
+            <div class="phone sm"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/grammarfix/demo-light-poster.jpg" width="480" height="998" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/grammarfix/demo-dark-poster.jpg" width="480" height="998" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="480" height="998" data-src-light="/assets/media/grammarfix/demo-light.mp4" data-src-dark="/assets/media/grammarfix/demo-dark.mp4" data-poster-light="/assets/media/grammarfix/demo-light-poster.jpg" data-poster-dark="/assets/media/grammarfix/demo-dark-poster.jpg" aria-label="GrammarFix fixing text in a notes app"></video></div></div>
             <figcaption>GrammarFix (from its docs, since the model only runs on ARM phones)</figcaption>
           </figure>
         </div>
@@ -172,9 +174,9 @@ bash install.sh</code></pre>
         <h3 id="agent-kit">Android Agent Kit</h3>
         <p>I pulled the rules, hooks, skills and local CI from one app into a drop-in <strong><a href="https://github.com/raghavsatyadev/Android-Agent-Kit">Android Agent Kit</a></strong>, now rolled into four of my projects. It includes per-project skills for Material 3 Expressive patterns and for testing on devices without leaving them in a messed-up state.</p>
         <div class="gallery figure" role="list" aria-label="Apps using the Android Agent Kit">
-          <img role="listitem" src="/assets/media/agentkit/scus-list.jpg" width="420" height="936" loading="lazy" alt="Cricket scorer match list showing past and running matches with their results">
-          <img role="listitem" src="/assets/media/agentkit/bys-found-songs.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found">
-          <img role="listitem" src="/assets/media/grammarfix/insights.jpg" width="420" height="910" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied">
+          <img class="only-light" role="listitem" src="/assets/media/agentkit/scus-list-light.jpg" width="420" height="936" loading="lazy" alt="Cricket scorer match list showing past and running matches with their results"><img class="only-dark" role="listitem" src="/assets/media/agentkit/scus-list-dark.jpg" width="420" height="936" loading="lazy" alt="Cricket scorer match list showing past and running matches with their results">
+          <img class="only-light" role="listitem" src="/assets/media/agentkit/bys-found-songs-light.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"><img class="only-dark" role="listitem" src="/assets/media/agentkit/bys-found-songs-dark.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found">
+          <img class="only-light" role="listitem" src="/assets/media/grammarfix/insights-light.jpg" width="420" height="910" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"><img class="only-dark" role="listitem" src="/assets/media/grammarfix/insights-dark.jpg" width="420" height="910" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied">
         </div>
 
         <h3 id="skills">Skills</h3>
