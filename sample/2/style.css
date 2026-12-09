@@ -313,10 +313,13 @@ h1 { font-size: clamp(36px, 6.4vw, 66px); font-weight: 700; margin-top: 20px; ov
   position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; display: flex; gap: 2px; padding: 4px;
   border: 1px solid var(--line-2); border-radius: 99px; background: color-mix(in oklab, var(--panel) 82%, transparent);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 40px -12px rgba(0,0,0,.5); max-width: calc(100% - 24px);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
 }
-.switcher a { padding: 5px 11px; border-radius: 99px; font: 500 12px var(--f-mono); color: var(--fg-2); transition: background .2s, color .2s; }
+.switcher::-webkit-scrollbar { display: none; }
+.switcher a { flex: none; padding: 5px 11px; border-radius: 99px; font: 500 12px var(--f-mono); color: var(--fg-2); transition: background .2s, color .2s; }
 .switcher a:hover { color: var(--fg); }
 .switcher a[aria-current="page"] { background: var(--fg); color: var(--bg); }
+@media (max-width: 399px) { .switcher a { padding: 5px 7px; } }
 
 /* Command palette */
 .cmdk { width: min(640px, calc(100% - 24px)); max-width: none; max-height: min(520px, calc(100dvh - 120px)); padding: 0; margin: 12vh auto auto; border: 0; background: transparent; color: var(--fg); overflow: visible; overscroll-behavior: contain; }

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Raghav Satyadev · Sample 4 · Studio Scroll</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Design sample 4: a mood-shifting showcase and pinned studio scroll take on Raghav Satyadev’s portfolio.">
+  <meta name="theme-color" content="#112142">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="/assets/media/jobfinder/desktop-jobs.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stages.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+  <!-- ACT 1 · mood-shifting showcase -->
+  <section class="hero" id="top" data-hero data-tone="#112142" aria-roledescription="carousel" aria-label="Flagship builds">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Raghav Satyadev, back to top"><span class="brand-mark" aria-hidden="true">RS</span><span class="brand-dot" aria-hidden="true">·</span><span class="brand-name">Raghav Satyadev</span></a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#craft">Craft</a><a href="#work">Work</a><a href="#story">Story</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="pill pill-solid topcta" href="#work">Open Projects</a>
+    </header>
+
+    <p class="hero-word" aria-hidden="true"><span data-hero-word>JOBFINDER</span></p>
+
+    <div class="hero-grid">
+      <div class="hero-copy" data-hero-copy>
+        <p class="ident">Senior Android Engineer · Ahmedabad · 10 yrs</p>
+        <p class="kicker mono" data-f="kicker">01 · Desktop + Phone</p>
+        <h1 class="hero-title" data-f="name">JobFinder</h1>
+        <p class="hero-sub" data-f="sub">Be one of the first to apply.</p>
+        <p class="hero-desc" data-f="desc">Checks your saved searches on LinkedIn, Indeed, Glassdoor and a dozen other job boards, has a local AI filter out the jobs you don’t want, and scores your resume against the rest.</p>
+        <ul class="tags" data-f="tags"><li>Compose Multiplatform</li><li>Local AI</li><li>ATS score</li></ul>
+        <p class="hero-stat"><b class="mono" data-f="statn">13+</b><span data-f="statl">job boards, plus any other as a custom board</span></p>
+      </div>
+
+      <div class="hero-stage" data-stage tabindex="0" aria-label="Device preview. Drag, swipe or use the arrow keys to change build.">
+        <div class="rig rig--desk-phone" data-rig><div class="rig-inner"><figure class="dev dev--desk" style="--ar:1200 / 750"><img src="/assets/media/jobfinder/desktop-jobs.jpg" width="1200" height="750" alt="JobFinder desktop app listing new jobs from saved searches" draggable="false" fetchpriority="high"></figure><figure class="dev dev--phone" style="--ar:420 / 910"><img src="/assets/media/jobfinder/phone-jobs.jpg" width="420" height="910" alt="JobFinder Android app showing the same jobs, paired with the PC" draggable="false" decoding="async"></figure></div></div>
+      </div>
+
+      <aside class="inspect" aria-labelledby="inspect-title">
+        <p class="inspect-head mono" id="inspect-title">Inspect build</p>
+        <div class="views" role="group" aria-label="Preview view" data-views><button type="button" data-view="0" aria-pressed="true">Overview</button><button type="button" data-view="1" aria-pressed="false">ATS review</button><button type="button" data-view="2" aria-pressed="false">Video</button></div>
+        <dl class="readouts">
+          <div><dt class="mono">Platform</dt><dd data-f="platform">Windows MSI · Linux .deb · Android APK</dd></div>
+          <div><dt class="mono">Privacy</dt><dd data-f="privacy">No account, no server, no telemetry</dd></div>
+          <div><dt class="mono">Stack</dt><dd data-f="stack">Compose Multiplatform · Room · Koin · JCEF · Ktor</dd></div>
+        </dl>
+        <div class="inspect-cta">
+          <a class="pill pill-solid" data-f="page" href="/projects/jobfinder/" aria-label="Open the JobFinder project page">Open project page <span aria-hidden="true">→</span></a>
+          <a class="pill pill-line" data-f="gh" href="https://github.com/raghavsatyadev/JobFinder" aria-label="JobFinder on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="dock" role="group" aria-label="Choose a build">
+      <div class="dock-thumbs" data-dock></div>
+      <div class="dock-ctrl">
+        <button class="round" type="button" data-prev aria-label="Previous build">‹</button>
+        <span class="count mono" data-count aria-hidden="true">01 / 06</span>
+        <button class="round" type="button" data-next aria-label="Next build">›</button>
+        <span class="dock-label mono">Drag or tap to explore</span>
+      </div>
+    </div>
+    <noscript><p class="noscript">Switching builds needs JavaScript. Every project is on the <a href="/">main portfolio</a>.</p></noscript>
+    <p class="sr-only" role="status" aria-live="polite" data-hero-status></p>
+  </section>
+
+  <!-- ACT 2 · pinned studio scroll -->
+  <section class="craft" id="craft" data-tone="#e8e2d8" aria-labelledby="craft-title">
+    <h2 class="sr-only" id="craft-title">Craft</h2>
+    <div class="craft-track" data-craft>
+      <div class="stage-pin">
+        <div class="shots" aria-hidden="true">
+          <picture class="shot" data-shot><source media="(max-width: 767px)" srcset="art/beat-01-m.webp" width="720" height="900"><img src="art/beat-01.webp" width="1280" height="720" alt="" decoding="async"></picture>
+          <picture class="shot" data-shot><source media="(max-width: 767px)" srcset="art/beat-02-m.webp" width="720" height="900"><img src="art/beat-02.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></picture>
+          <picture class="shot" data-shot><source media="(max-width: 767px)" srcset="art/beat-03-m.webp" width="720" height="900"><img src="art/beat-03.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></picture>
+          <picture class="shot" data-shot><source media="(max-width: 767px)" srcset="art/beat-04-m.webp" width="720" height="900"><img src="art/beat-04.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></picture>
+          <picture class="shot" data-shot><source media="(max-width: 767px)" srcset="art/beat-05-m.webp" width="720" height="900"><img src="art/beat-05.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></picture>
+        </div>
+        <div class="pin-head">
+          <span class="pin-brand"><span class="brand-mark" aria-hidden="true">RS</span> Craft</span>
+          <nav class="chapters" aria-label="Craft chapters" data-chapters></nav>
+        </div>
+        <div class="beats" data-beats></div>
+        <p class="hud-num mono" aria-hidden="true" data-hud>01</p>
+        <ol class="ticks" aria-hidden="true" data-ticks><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+    </div>
+    <noscript><p class="noscript">The studio scroll needs JavaScript.</p></noscript>
+  </section>
+
+  <!-- ACT 3 · on the bench -->
+  <section class="bench" id="work" data-tone="#1b1815" aria-labelledby="bench-title">
+    <svg class="drip drip-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v22c-40 0-48 40-90 40s-46-40-90-40-50 52-96 52-44-52-90-52-48 30-90 30-46-30-90-30-52 46-98 46-44-46-90-46-46 34-90 34-48-34-90-34-50 50-96 50-44-50-90-50-48 26-90 26-46-26-90-26-50 44-96 44S50 22 0 22Z"/></svg>
+    <div class="bench-head wrap">
+      <p class="kicker mono">03 · Work</p>
+      <h2 id="bench-title" class="bench-title">On the Bench</h2>
+      <p class="bench-lede">Personal projects from the last few months, most of them paired with Claude Code. Open one for screens, the latest release and the source; none is on Google Play yet.</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All · 14</button>
+        <button type="button" data-filter="android" aria-pressed="false">Android</button>
+        <button type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI &amp; Agents</button>
+        <button type="button" data-filter="tvwear" aria-pressed="false">Watch &amp; TV</button>
+        <button type="button" data-filter="devtools" aria-pressed="false">DevTools</button>
+      </div>
+      <p class="filter-status mono" data-filter-status aria-live="polite">Showing 14 of 14</p>
+    </div>
+    <svg class="drip drip-mid" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v30c-60 0-60 50-120 50s-60-50-120-50-60 50-120 50-60-50-120-50-60 50-120 50-60-50-120-50-60 50-120 50-60-50-120-50-60 50-120 50-60-50-120-50-60 50-120 50S60 30 0 30Z"/></svg>
+    <div class="bench-body">
+      <div class="wrap">
+        <div class="bench-hero" data-bench-hero></div>
+        <div class="bench-grid" data-bench-grid></div>
+        <p class="bench-empty" data-bench-empty hidden>No builds in this filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4 · story -->
+  <section class="story" id="story" data-tone="#efe7da" aria-labelledby="story-title">
+    <div class="marquee" aria-hidden="true" data-marquee>
+      <div class="band band-line" data-band="-1"><span>Android · Compose · On-device AI · Multiplatform · </span><span>Android · Compose · On-device AI · Multiplatform · </span><span>Android · Compose · On-device AI · Multiplatform · </span></div>
+      <div class="band band-fill" data-band="1"><span>Agentic workflows · Kotlin · Desktop · Wear OS · </span><span>Agentic workflows · Kotlin · Desktop · Wear OS · </span><span>Agentic workflows · Kotlin · Desktop · Wear OS · </span></div>
+    </div>
+    <div class="wrap">
+      <h2 class="sr-only" id="story-title">Story</h2>
+      <blockquote class="quote"><p>“Good software is a slow thing: shaped on real phones, stripped of bloat, and built to stay fast long after the demo.”</p><footer class="mono">Raghav Satyadev · how I build</footer></blockquote>
+      <div class="story-grid">
+        <div>
+          <p class="kicker mono">04 · Experience</p>
+          <h3 class="story-h">Ten years of Android.</h3>
+          <ol class="timeline">
+            <li><span class="when mono">Mar 2025 – Present</span><div><h4>Android Developer II <small>senior, on-device AI</small></h4><p class="org">Infocusp Innovations · Ahmedabad</p><p>Built the Compose chat and voice UI, plus 8 on-device tools, for a global consumer voice assistant running an on-device LLM. Designed a Python LLM evaluation framework (ADB + LLM-as-a-judge) and cut runtime 3× (2+ days → 16 hours). Built a synthetic multimodal data pipeline: 2M+ images and 8M+ QA pairs, with generation 800× faster. Led a team of 5 on a Compose Multiplatform TV and movie tracking app.</p></div></li>
+            <li><span class="when mono">Dec 2023 – Mar 2025</span><div><h4>Freelance Android Developer</h4><p class="org">Self-employed · Remote</p><p>Wrote and reviewed RLHF data for coding LLMs at micro1; trained 700 contributors. Launched an open-source Android project template that saves 50+ hours of onboarding.</p></div></li>
+            <li><span class="when mono">Mar 2022 – Oct 2023</span><div><h4>Senior Software Developer / Team Lead</h4><p class="org">Programming.com · Remote</p><p>Wi-Fi printer setup for a 50K+ download app, with 95% fewer connection errors. IoT pairing over BLE or Wi-Fi hotspot in under 10 seconds, in multi-module Hilt apps.</p></div></li>
+            <li><span class="when mono">Nov 2018 – Oct 2020</span><div><h4>Co-Founder / Lead Developer</h4><p class="org">iCodeAnalyst · Rajkot</p><p>Led 5 developers across Android, iOS and web; grew the client base 150% in 18 months. An app for nurses in Mali that collected 1,900+ newborn health records.</p></div></li>
+            <li><span class="when mono">Aug 2016 – Oct 2017</span><div><h4>Software Developer</h4><p class="org">Infibeam.com · Ahmedabad</p><p>Shipped 9 Android apps on the edX open-source platform.</p></div></li>
+          </ol>
+        </div>
+        <div class="writing">
+          <p class="kicker mono">Writing</p>
+          <h3 class="story-h">Notes from the build.</h3>
+          <a class="post" href="/blog/agent-workflow/"><img src="/assets/media/og-blog-agent-workflow.jpg" width="1200" height="630" loading="lazy" alt=""><span class="mono">7 Dec 2026 · 14 min read</span><h4>Agent Workflow: One Setup for Claude Code and Antigravity</h4><p>How one repo keeps both agents in step, splits work between them and shows how much quota is left.</p></a>
+          <a class="post" href="/blog/two-months-with-claude-code/"><span class="mono">22 Oct 2026</span><h4>Two Months, 11 Projects, ~320 Commits: What I Built with Claude Code</h4><p>Side projects, home-made plugins, skills and hooks, and what I learned between August and October 2026.</p></a>
+          <a class="pill pill-ink" href="/blog/">All posts <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ACT 5 · wordmark footer -->
+<footer class="foot" id="contact" data-tone="#11100f" aria-labelledby="contact-title">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="kicker mono">05 · Contact</p>
+      <h2 id="contact-title" class="foot-title">Let’s build something.</h2>
+      <p class="foot-lede">Android, Compose Multiplatform or on-device AI: happy to talk.</p>
+      <p class="avail mono">Ahmedabad, India · Senior Android Engineer</p>
+      <p class="next mono">Next build · JobFinder for macOS and iPhone, in progress</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="mailto:raghavsatyadev@gmail.com"><span class="mono">Email</span>raghavsatyadev@gmail.com</a></li>
+      <li><a href="https://github.com/raghavsatyadev" rel="me"><span class="mono">GitHub</span>github.com/raghavsatyadev</a></li>
+      <li><a href="https://www.linkedin.com/in/rjsatyadev/" rel="me"><span class="mono">LinkedIn</span>in/rjsatyadev</a></li>
+      <li><a href="/blog/"><span class="mono">Blog</span>Engineering notes</a></li>
+      <li><a href="/"><span class="mono">Main Portfolio</span>raghavsatyadev.github.io</a></li>
+    </ul>
+  </div>
+  <svg class="wordmark" viewBox="0 0 920 190" role="img" aria-label="Raghav"><text x="460" y="172" text-anchor="middle">RAGHAV</text></svg>
+  <p class="foot-meta wrap mono"><span>© 2026 Raghav Satyadev</span><span>Sample 4 · Studio Scroll</span></p>
+</footer>
+
+<nav class="switcher" aria-label="Design samples">
+  <a href="/">Live</a><a href="/sample/1/">1</a><a href="/sample/2/">2</a><a href="/sample/3/">3</a><a href="/sample/4/" aria-current="page">4</a><a href="/sample/5/">5</a><a href="/sample/">All</a>
+</nav>
+</body>
+</html>

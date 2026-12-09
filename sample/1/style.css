@@ -283,12 +283,15 @@ html.js .shutter {
 .switcher {
   position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60;
   transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 999px;
+  max-width: calc(100% - 16px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
   background: var(--chrome-bg); border: 1px solid var(--line); box-shadow: 0 16px 40px -18px rgba(0, 0, 0, .6);
   -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
 }
-.switcher a { font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 10px 13px; border-radius: 999px; color: var(--ink2); transition: color .3s, background-color .3s; }
+.switcher::-webkit-scrollbar { display: none; }
+.switcher a { flex: none; font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 10px 13px; border-radius: 999px; color: var(--ink2); transition: color .3s, background-color .3s; }
 .switcher a:hover { color: var(--ink); }
 .switcher a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 399px) { .switcher { max-width: calc(100% - 16px); } .switcher a { padding: 10px 9px; } }
 
 /* ---------- Reveal ---------- */
 html.js .rv { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 1s var(--ease), transform 1s var(--ease); }
