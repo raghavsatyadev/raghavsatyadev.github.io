@@ -1,12 +1,13 @@
-/* Colour previews (/color/1/ .. /color/6/): floating bottom pill to flip between the live palettes.
+/* Colour previews (/color/1/ .. /color/5/, /color/forest/): floating bottom pill to flip between the live palettes.
    Swatch chips always show each palette's light primary + tertiary so the identity reads the same in both themes. */
-.sw-now { --sw-a: #1b6b46; --sw-b: #9c4422; }
+.sw-now { --sw-a: #1b5de0; --sw-b: #c43159; }
 .sw-1 { --sw-a: #3052b3; --sw-b: #a03f2c; }
 .sw-2 { --sw-a: #00667a; --sw-b: #994800; }
 .sw-3 { --sw-a: #833e71; --sw-b: #99480a; }
 .sw-4 { --sw-a: #913e1f; --sw-b: #3b6945; }
 .sw-5 { --sw-a: #262b38; --sw-b: #825900; }
 .sw-6 { --sw-a: #1b5de0; --sw-b: #c43159; }
+.sw-forest { --sw-a: #1b6b46; --sw-b: #9c4422; }
 
 /* Room under the footer so the bar never covers it (two rows on phones, one row from 560px). */
 body { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }

@@ -1,4 +1,4 @@
-/* /color/ gallery: today's palette and the six previews side by side. Each option carries its own
+/* /color/ gallery: the live Google AI Luminous palette and six alternative previews side by side. Each option carries its own
    colours as inline custom properties (--l-* light, --d-* dark), so the specimens show real tokens. */
 .gallery-head { padding: clamp(2rem, 6vw, 4rem) 0 clamp(1.5rem, 4vw, 2.5rem); max-width: 60ch; }
 .gallery-head h1 { margin: 0.75rem 0 0.75rem; }

@@ -40,7 +40,9 @@
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   const syncThemeMeta = () => {
-    if (themeMeta) themeMeta.setAttribute("content", isDark() ? "#121614" : "#f9f8f3");
+    if (!themeMeta) return;
+    const surface = getComputedStyle(root).getPropertyValue("--md-surface").trim();
+    themeMeta.setAttribute("content", surface || (isDark() ? "#0f1219" : "#f8f9fc"));
   };
   syncThemeMeta();
 

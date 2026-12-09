@@ -1,47 +1,47 @@
-/* Material 3 Expressive design tokens: Botanical Forest & Terracotta OKLCH palette, Google AI-era energizing
-   spectrum, shapes, Google Sans Flex axes, motion. */
+/* Material 3 Expressive design tokens: Google AI Luminous OKLCH palette (cobalt lead, rose-coral second
+   voice, low-chroma cloud / ink chassis), energizing spectrum, shapes, Google Sans Flex axes, motion. */
 :root {
   color-scheme: light;
-  --md-primary: #1b6b46;
+  --md-primary: #1b5de0;
   --md-on-primary: #ffffff;
-  --md-primary-container: #ceead9;
-  --md-on-primary-container: #092919;
-  --md-secondary: #566253;
-  --md-secondary-container: #dae6d5;
-  --md-on-secondary-container: #141f13;
-  --md-tertiary: #9c4422;
+  --md-primary-container: #d9e5ff;
+  --md-on-primary-container: #0a1f52;
+  --md-secondary: #545f75;
+  --md-secondary-container: #dce3f5;
+  --md-on-secondary-container: #121b2e;
+  --md-tertiary: #c43159;
   --md-on-tertiary: #ffffff;
-  --md-tertiary-container: #ffdbcf;
-  --md-on-tertiary-container: #370e00;
+  --md-tertiary-container: #ffd9df;
+  --md-on-tertiary-container: #3f0016;
 
-  /* Calm warm alabaster chassis (OKLCH L ~0.98, C <= 0.012) — never stock purple or neon mint */
-  --md-surface: #f9f8f3;
-  --md-surface-dim: #dedcd4;
+  /* Calm low-chroma cloud chassis so the energized cobalt-cyan-rose-gold spectrum can pop */
+  --md-surface: #f8f9fc;
+  --md-surface-dim: #d9dbe2;
   --md-surface-container-lowest: #ffffff;
-  --md-surface-container-low: #f3f2ec;
-  --md-surface-container: #ecebe4;
-  --md-surface-container-high: #e5e4dc;
-  --md-surface-container-highest: #dfddd5;
-  --md-on-surface: #191c19;
-  --md-on-surface-variant: #424842;
-  --md-outline: #727971;
-  --md-outline-variant: #c3c8c0;
-  --md-inverse-surface: #1d231f;
-  --md-inverse-on-surface: #f0f2ec;
+  --md-surface-container-low: #f1f3f8;
+  --md-surface-container: #ebedf3;
+  --md-surface-container-high: #e4e7ee;
+  --md-surface-container-highest: #dee1e8;
+  --md-on-surface: #191c22;
+  --md-on-surface-variant: #444852;
+  --md-outline: #747883;
+  --md-outline-variant: #c4c7d0;
+  --md-inverse-surface: #1f232b;
+  --md-inverse-on-surface: #eff1f7;
 
-  /* 4 harmonized semantic Bento container worlds (equal perceived lightness, hue-tinted ink >= 4.5:1) */
-  --bento-1-bg: #d8efe1;
-  --bento-1-fg: #0d3320;
-  --bento-1-accent: #186843;
-  --bento-2-bg: #fae4c4;
-  --bento-2-fg: #3b2300;
-  --bento-2-accent: #855300;
-  --bento-3-bg: #fadbd0;
-  --bento-3-fg: #3b1103;
-  --bento-3-accent: #9c4422;
-  --bento-4-bg: #e3e0fa;
-  --bento-4-fg: #1f1b42;
-  --bento-4-accent: #4b4393;
+  /* 4 harmonized semantic Bento container worlds (cobalt, gold, rose, mint — equal perceived lightness, >= 4.5:1) */
+  --bento-1-bg: #dde7ff;
+  --bento-1-fg: #0f2350;
+  --bento-1-accent: #2a56c6;
+  --bento-2-bg: #fbe6b8;
+  --bento-2-fg: #3a2700;
+  --bento-2-accent: #7d5800;
+  --bento-3-bg: #ffdde3;
+  --bento-3-fg: #44071d;
+  --bento-3-accent: #b02a52;
+  --bento-4-bg: #d3f2e4;
+  --bento-4-fg: #00311f;
+  --bento-4-accent: #00704a;
 
   /* Optical grade compensation (0 in light, -25 in dark to prevent light-on-dark halation) */
   --font-grad: 0;
@@ -66,14 +66,14 @@
 
   /* Google AI-era "energizing" spectrum: four hue-shifted neighbours of the palette at high luminance (never
      chalky tints). Palette files override only --energy-1..4 and --md-inverse-primary; everything below re-resolves. */
-  --energy-1: #10b981;
-  --energy-2: #06b6d4;
-  --energy-3: #f59e0b;
-  --energy-4: #f9633e;
+  --energy-1: #2f7dff;
+  --energy-2: #00c8f5;
+  --energy-3: #ff4b82;
+  --energy-4: #ffba08;
   --energy-glow-strength: 1;
   /* Periodic (first stop = last) so a flowing ribbon loops without a seam; animate background-position 0 -> 200%. */
   --energy-loop: linear-gradient(90deg, var(--energy-1), var(--energy-2), var(--energy-3), var(--energy-4), var(--energy-1)) 0 0 / 200% 100% repeat-x;
-  --md-inverse-primary: #8ce0ad;
+  --md-inverse-primary: #9bc2ff;
 
   /* Hero aura + surface lighting: the energizing spectrum as soft light, scaled by --energy-glow-strength. */
   --glow-amt: calc(var(--energy-glow-strength) * 20%);
@@ -93,7 +93,7 @@
   --stage-b-amt: calc(var(--energy-glow-strength) * 24%);
   --stage-c-amt: calc(var(--energy-glow-strength) * 22%);
   --shot-rim: color-mix(in oklch, var(--energy-1) 46%, transparent);
-  --shot-ink: rgb(16 36 26 / 0.2);
+  --shot-ink: rgb(20 26 40 / 0.18);
   --halo-a: color-mix(in oklch, var(--energy-1) calc(var(--energy-glow-strength) * 40%), transparent);
   --halo-b: color-mix(in oklch, var(--energy-4) calc(var(--energy-glow-strength) * 34%), transparent);
   /* Bento media: light mode lifts the card colour toward white (airy); dark mode tints it with the card's accent. */
@@ -144,50 +144,50 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --md-primary: #8ce0ad;
-    --md-on-primary: #003820;
-    --md-primary-container: #1c3d2b;
-    --md-on-primary-container: #b8f1cd;
-    --md-secondary: #bccbb8;
-    --md-secondary-container: #2c392b;
-    --md-on-secondary-container: #d8e7d3;
-    --md-tertiary: #ffb599;
-    --md-on-tertiary: #5c1900;
-    --md-tertiary-container: #5c2711;
-    --md-on-tertiary-container: #ffdbcf;
-    --md-surface: #121614;
-    --md-surface-dim: #121614;
-    --md-surface-container-lowest: #0d100e;
-    --md-surface-container-low: #181d1a;
-    --md-surface-container: #1d231f;
-    --md-surface-container-high: #262d29;
-    --md-surface-container-highest: #313934;
-    --md-on-surface: #e4eae5;
-    --md-on-surface-variant: #bfc9c0;
-    --md-outline: #89938b;
-    --md-outline-variant: #3f4841;
-    --md-inverse-surface: #e4eae5;
-    --md-inverse-on-surface: #1d231f;
+    --md-primary: #9bc2ff;
+    --md-on-primary: #002e6b;
+    --md-primary-container: #1b3c78;
+    --md-on-primary-container: #d9e5ff;
+    --md-secondary: #bcc6dc;
+    --md-secondary-container: #333d50;
+    --md-on-secondary-container: #d8e2f8;
+    --md-tertiary: #ff9eb5;
+    --md-on-tertiary: #5d1029;
+    --md-tertiary-container: #6b1d36;
+    --md-on-tertiary-container: #ffd9df;
+    --md-surface: #0f1219;
+    --md-surface-dim: #0f1219;
+    --md-surface-container-lowest: #0a0d13;
+    --md-surface-container-low: #151922;
+    --md-surface-container: #1a1f29;
+    --md-surface-container-high: #242a35;
+    --md-surface-container-highest: #2f3541;
+    --md-on-surface: #e2e6f0;
+    --md-on-surface-variant: #c0c6d4;
+    --md-outline: #8a90a0;
+    --md-outline-variant: #3f4654;
+    --md-inverse-surface: #e2e6f0;
+    --md-inverse-on-surface: #1a1f29;
 
-    --bento-1-bg: #173324;
-    --bento-1-fg: #d5f5e1;
-    --bento-1-accent: #8ce0ad;
-    --bento-2-bg: #362912;
-    --bento-2-fg: #fce9c5;
-    --bento-2-accent: #ffd07b;
-    --bento-3-bg: #3b1e15;
-    --bento-3-fg: #fde2d8;
-    --bento-3-accent: #ffb599;
-    --bento-4-bg: #26213d;
-    --bento-4-fg: #ebe6ff;
-    --bento-4-accent: #c7bcff;
+    --bento-1-bg: #1c2b4d;
+    --bento-1-fg: #dde7ff;
+    --bento-1-accent: #9bc2ff;
+    --bento-2-bg: #3a2c0c;
+    --bento-2-fg: #fde6b5;
+    --bento-2-accent: #ffd36b;
+    --bento-3-bg: #43182a;
+    --bento-3-fg: #ffdde4;
+    --bento-3-accent: #ff9eb5;
+    --bento-4-bg: #10342a;
+    --bento-4-fg: #d2f4e4;
+    --bento-4-accent: #7fdcb2;
     --font-grad: -25;
-    --energy-1: #2ef2a4;
-    --energy-2: #38e8ff;
-    --energy-3: #ffd166;
-    --energy-4: #ff7b5c;
+    --energy-1: #5ca0ff;
+    --energy-2: #3be4ff;
+    --energy-3: #ff6e9c;
+    --energy-4: #ffd54f;
     --energy-glow-strength: 1.1;
-    --md-inverse-primary: #1b6b46;
+    --md-inverse-primary: #1b5de0;
     --spot-strength: 11%;
     --sheen: rgb(255 255 255 / 0.22);
     --sheen-soft: rgb(255 255 255 / 0.07);
@@ -208,50 +208,50 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --md-primary: #8ce0ad;
-  --md-on-primary: #003820;
-  --md-primary-container: #1c3d2b;
-  --md-on-primary-container: #b8f1cd;
-  --md-secondary: #bccbb8;
-  --md-secondary-container: #2c392b;
-  --md-on-secondary-container: #d8e7d3;
-  --md-tertiary: #ffb599;
-  --md-on-tertiary: #5c1900;
-  --md-tertiary-container: #5c2711;
-  --md-on-tertiary-container: #ffdbcf;
-  --md-surface: #121614;
-  --md-surface-dim: #121614;
-  --md-surface-container-lowest: #0d100e;
-  --md-surface-container-low: #181d1a;
-  --md-surface-container: #1d231f;
-  --md-surface-container-high: #262d29;
-  --md-surface-container-highest: #313934;
-  --md-on-surface: #e4eae5;
-  --md-on-surface-variant: #bfc9c0;
-  --md-outline: #89938b;
-  --md-outline-variant: #3f4841;
-  --md-inverse-surface: #e4eae5;
-  --md-inverse-on-surface: #1d231f;
+  --md-primary: #9bc2ff;
+  --md-on-primary: #002e6b;
+  --md-primary-container: #1b3c78;
+  --md-on-primary-container: #d9e5ff;
+  --md-secondary: #bcc6dc;
+  --md-secondary-container: #333d50;
+  --md-on-secondary-container: #d8e2f8;
+  --md-tertiary: #ff9eb5;
+  --md-on-tertiary: #5d1029;
+  --md-tertiary-container: #6b1d36;
+  --md-on-tertiary-container: #ffd9df;
+  --md-surface: #0f1219;
+  --md-surface-dim: #0f1219;
+  --md-surface-container-lowest: #0a0d13;
+  --md-surface-container-low: #151922;
+  --md-surface-container: #1a1f29;
+  --md-surface-container-high: #242a35;
+  --md-surface-container-highest: #2f3541;
+  --md-on-surface: #e2e6f0;
+  --md-on-surface-variant: #c0c6d4;
+  --md-outline: #8a90a0;
+  --md-outline-variant: #3f4654;
+  --md-inverse-surface: #e2e6f0;
+  --md-inverse-on-surface: #1a1f29;
 
-  --bento-1-bg: #173324;
-  --bento-1-fg: #d5f5e1;
-  --bento-1-accent: #8ce0ad;
-  --bento-2-bg: #362912;
-  --bento-2-fg: #fce9c5;
-  --bento-2-accent: #ffd07b;
-  --bento-3-bg: #3b1e15;
-  --bento-3-fg: #fde2d8;
-  --bento-3-accent: #ffb599;
-  --bento-4-bg: #26213d;
-  --bento-4-fg: #ebe6ff;
-  --bento-4-accent: #c7bcff;
+  --bento-1-bg: #1c2b4d;
+  --bento-1-fg: #dde7ff;
+  --bento-1-accent: #9bc2ff;
+  --bento-2-bg: #3a2c0c;
+  --bento-2-fg: #fde6b5;
+  --bento-2-accent: #ffd36b;
+  --bento-3-bg: #43182a;
+  --bento-3-fg: #ffdde4;
+  --bento-3-accent: #ff9eb5;
+  --bento-4-bg: #10342a;
+  --bento-4-fg: #d2f4e4;
+  --bento-4-accent: #7fdcb2;
   --font-grad: -25;
-  --energy-1: #2ef2a4;
-  --energy-2: #38e8ff;
-  --energy-3: #ffd166;
-  --energy-4: #ff7b5c;
+  --energy-1: #5ca0ff;
+  --energy-2: #3be4ff;
+  --energy-3: #ff6e9c;
+  --energy-4: #ffd54f;
   --energy-glow-strength: 1.1;
-  --md-inverse-primary: #1b6b46;
+  --md-inverse-primary: #1b5de0;
   --spot-strength: 11%;
   --sheen: rgb(255 255 255 / 0.22);
   --sheen-soft: rgb(255 255 255 / 0.07);
