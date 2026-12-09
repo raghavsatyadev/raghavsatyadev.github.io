@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raghav Satyadev · Android &amp; On-Device AI · Sample 1</title>
+  <meta name="description" content="Design sample 1: a cinematic scroll story through Raghav Satyadev's Android, Compose Multiplatform and on-device AI work.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Raghav Satyadev">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#08090d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' text-anchor='middle' fill='%23e9b872'%3ER%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('s1-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="chrome" aria-label="Site">
+  <a class="brand" href="#top" aria-label="Raghav Satyadev, back to top">RAGHAV SATYADEV</a>
+  <div class="chrome-r">
+    <nav class="jump" aria-label="Chapters">
+      <a href="#jobfinder">Work</a>
+      <a href="#gallery">Apps</a>
+      <a href="#tools">Tools</a>
+      <a href="#career">Career</a>
+    </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+      <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Opening cover: scene (0.2x) < desktop (0.55x) < title (1x) < phone + watch (1.25x) -->
+  <section class="cover" id="top" data-anchor aria-labelledby="cover-title">
+    <div class="layer z-scene" data-speed="0.2" aria-hidden="true">
+      <div class="pt" data-depth="6">
+        <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+        <span class="gridlines"></span>
+      </div>
+    </div>
+    <div class="layer z-mid" data-speed="0.55">
+      <div class="pt" data-depth="14">
+        <figure class="dev desk tilt">
+          <span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/media/jobfinder/desktop-jobs.jpg" width="1200" height="750" fetchpriority="high" alt="JobFinder job list with new jobs, their company, posting time and resume match score">
+        </figure>
+      </div>
+    </div>
+    <div class="cover-copy">
+      <p class="eyebrow mono">Raghav Satyadev <span aria-hidden="true">—</span> Senior Android Engineer · Ahmedabad</p>
+      <h1 id="cover-title" class="mega"><span>Android &amp;</span> <em>On-Device AI</em></h1>
+      <p class="cover-lede">Ten years of Kotlin, Jetpack Compose and Compose Multiplatform. These days: on-device LLM assistants, evaluation pipelines and agentic workflows that fix bugs on real devices.</p>
+    </div>
+    <div class="layer z-near" data-speed="1.25">
+      <div class="pt" data-depth="-26">
+        <figure class="dev phone near-phone">
+          <img src="/assets/media/cashbackpicker/wallet.jpg" width="420" height="936" fetchpriority="high" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck">
+        </figure>
+        <figure class="dev watch near-watch">
+          <img src="/assets/media/camerabutton/remote.jpg" width="450" height="450" alt="A round watch used as a camera shutter button for the phone">
+        </figure>
+      </div>
+    </div>
+    <a class="scroll-cue mono" href="#jobfinder"><span>Scroll the story</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- Aperture wipe revealing chapter 01's paired stage -->
+  <section class="wipe z-wipe" id="jobfinder" aria-labelledby="ch1-title">
+    <div class="wipe-sticky">
+      <div class="stage">
+        <div class="stage-desk dev desk" data-wipe="desk">
+          <span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <video data-play muted loop playsinline preload="metadata" width="1680" height="1050" poster="/assets/media/jobfinder/desktop-poster.jpg" aria-label="JobFinder desktop app tour: jobs, a job's ATS review and resume edits">
+            <source src="/assets/media/jobfinder/desktop.mp4" type="video/mp4">
+          </video>
+          <button class="vid-toggle" type="button" data-video-toggle data-state="paused" aria-label="Play video">
+            <svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+          </button>
+        </div>
+        <figure class="stage-phone dev phone" data-wipe="phone">
+          <img src="/assets/media/jobfinder/phone-jobs.jpg" width="420" height="910" loading="lazy" alt="Job list on the phone with match scores on each card">
+        </figure>
+        <p class="stage-tag mono" aria-hidden="true">01 · Desktop + Phone · one Kotlin codebase</p>
+      </div>
+      <div class="shutter shutter-l" aria-hidden="true"><span class="sh-meta mono">Aperture / 01</span><span class="sh-word">Selected</span></div>
+      <div class="shutter shutter-r" aria-hidden="true"><span class="sh-word">work</span><span class="sh-meta mono">Chapters 01 — 05</span></div>
+    </div>
+  </section>
+
+  <section class="chapter ch1" aria-label="JobFinder details">
+    <div class="wrap split">
+      <header class="ch-head rv">
+        <p class="idx mono"><b>01</b> / 05 · Flagship · Compose Multiplatform</p>
+        <h2 id="ch1-title" class="h2">JobFinder</h2>
+      </header>
+      <div class="rv">
+        <p class="lede">Be one of the first to apply. JobFinder checks your saved searches on LinkedIn, Indeed, Glassdoor and a dozen other job boards, shows new jobs as soon as they are posted, has a local AI filter out the ones you don't want, and scores your resume against the rest. No account and no server: everything stays on your computer.</p>
+        <dl class="facts">
+          <div><dt>13+</dt><dd>job boards, plus any other as a custom board</dd></div>
+          <div><dt>0</dt><dd>accounts, servers or telemetry</dd></div>
+          <div><dt>3</dt><dd>installers: Windows MSI, Linux .deb, Android APK</dd></div>
+        </dl>
+        <a class="cta" href="/projects/jobfinder/">Open the JobFinder story <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter ch2" id="phonebackup" data-anchor aria-labelledby="ch2-title">
+    <div class="wrap pair-grid">
+      <div class="pair-copy rv">
+        <p class="idx mono"><b>02</b> / 05 · Desktop + Phone · adb sync</p>
+        <h2 id="ch2-title" class="h2">PhoneBackup</h2>
+        <p class="lede">Backs up an Android phone to a PC over adb from a desktop app: live speed and time left, pause and resume (even after a dropped cable), checks every copied file and retries the ones that failed.</p>
+        <p class="tags mono">Compose Desktop · Go · adb · Windows, macOS, Linux</p>
+        <a class="cta" href="/projects/phonebackup/">Open PhoneBackup <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pair-media">
+        <figure class="dev desk pb-desk" data-speed="0.82">
+          <span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/media/phonebackup/backup.jpg" width="704" height="396" loading="lazy" alt="PhoneBackup desktop app copying a phone's Music folder, with speed, files done and time left">
+        </figure>
+        <figure class="dev phone pb-phone" data-speed="1.22">
+          <img src="/assets/media/phonebackup/library.jpg" width="420" height="840" loading="lazy" alt="Library grid of photos stored on the PC">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter ch3" id="gallery" data-anchor aria-labelledby="ch3-title">
+    <div class="wrap">
+      <header class="ch-head center rv">
+        <p class="idx mono"><b>03</b> / 05 · Phone · Watch · TV</p>
+        <h2 id="ch3-title" class="h2">Android, on-device AI <em>&amp; Wear OS</em></h2>
+        <p class="sub">Personal apps built over the last few months, most of them paired with Claude Code.</p>
+      </header>
+      <div class="cols">
+        <div class="col col-out" data-speed="1.16" data-wide>
+          <a class="tile" href="/projects/cashbackpicker/">
+            <figure class="dev phone"><img src="/assets/media/cashbackpicker/wallet.jpg" width="420" height="936" loading="lazy" alt="CashbackPicker wallet showing RuPay credit cards as a swipeable deck"></figure>
+            <span class="t-meta mono">Android · UPI · RuPay</span><strong>CashbackPicker</strong>
+            <span class="t-copy">Scan a shop's UPI QR code and it picks the RuPay card and UPI app that pay the most cashback right now.</span>
+          </a>
+          <a class="tile" href="/projects/tvfreedom/">
+            <figure class="dev phone"><img src="/assets/media/tvfreedom/home-dark.jpg" width="420" height="936" loading="lazy" alt="TVFreedom Your TVs screen in dark mode listing one TV found on this Wi-Fi"></figure>
+            <span class="t-meta mono">Android · adb · mDNS</span><strong>TVFreedom</strong>
+            <span class="t-copy">Finds any Android TV on the Wi-Fi and turns off its ads, tracking and auto-installed apps over adb. Restore undoes it all.</span>
+          </a>
+          <a class="tile" href="/projects/scus/">
+            <figure class="dev phone"><img src="/assets/media/scus/scoring.jpg" width="420" height="936" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"></figure>
+            <span class="t-meta mono">Kotlin · Room</span><strong>SCUS</strong>
+            <span class="t-copy">Open-source, offline cricket scorer with tally-counter controls, rebuilt in Compose Multiplatform.</span>
+          </a>
+        </div>
+        <div class="col col-mid" data-speed="0.9" data-wide>
+          <a class="tile" href="/projects/grammarfix/">
+            <figure class="dev phone"><img src="/assets/media/grammarfix/insights-phone.jpg" width="420" height="872" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"></figure>
+            <span class="t-meta mono">On-device LLM · llama.cpp · Qwen3</span><strong>GrammarFix</strong>
+            <span class="t-copy">A Grammarly-style writing assistant built in three days. An on-device Qwen3 model fixes text in any app, and no text leaves the phone.</span>
+          </a>
+          <a class="tile tile-watch" href="/projects/camerabutton/">
+            <figure class="dev watch"><img src="/assets/media/camerabutton/remote.jpg" width="450" height="450" loading="lazy" alt="A round watch used as a camera shutter button for the phone"></figure>
+            <span class="t-meta mono">Wear OS · Kotlin</span><strong>CameraButton</strong>
+            <span class="t-copy">Turns the watch into a Bluetooth camera shutter. It pairs as a keyboard, so nothing is installed on the phone.</span>
+          </a>
+        </div>
+        <div class="col col-out" data-speed="1.16" data-wide>
+          <a class="tile" href="/projects/openplayer/">
+            <figure class="dev phone"><img src="/assets/media/openplayer/now-playing.jpg" width="420" height="933" loading="lazy" alt="OpenPlayer Now Playing screen with a large album cover"></figure>
+            <span class="t-meta mono">Kotlin · Media3 · GPLv3</span><strong>OpenPlayer</strong>
+            <span class="t-copy">A PixelPlayerOSS fork kept free of Google services: offline playback plus Navidrome and Jellyfin streaming.</span>
+          </a>
+          <a class="tile" href="/projects/bys/">
+            <figure class="dev phone"><img src="/assets/media/bys/found-songs.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"></figure>
+            <span class="t-meta mono">Jetpack Compose</span><strong>BulkYoutubeSearch</strong>
+            <span class="t-copy">Searches YouTube for a whole list of songs at once and keeps a searchable “found songs” library.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter ch4" id="tools" data-anchor aria-labelledby="ch4-title">
+    <div class="wrap">
+      <header class="ch-head rv">
+        <p class="idx mono"><b>04</b> / 05 · Web · Desktop · IDE</p>
+        <h2 id="ch4-title" class="h2">DevTools &amp; <em>agentic workflows</em></h2>
+      </header>
+      <div class="bento">
+        <a class="bx bx-wide" href="/projects/devexai/">
+          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/media/devexai/flow-poster.jpg" width="1280" height="720" loading="lazy" alt="DevExAI flow: an idea posted in Slack becomes a reviewed, published and installed tool"></figure>
+          <span class="t-meta mono">AI agents · Slack · Claude Opus</span><strong>DevExAI</strong>
+          <span class="t-copy">A company's AI toolsmith. A tool idea posted in team chat is checked, planned with Claude Opus, built, reviewed by a second AI and published. Slide deck to working pipeline in three days, with 164 tests.</span>
+        </a>
+        <a class="bx" href="/projects/androidworld/">
+          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/media/androidworld/device.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></figure>
+          <span class="t-meta mono">Compose Desktop · MCP</span><strong>AndroidWorld</strong>
+          <span class="t-copy">Logcat, app data, scrcpy and AVDs in one desktop app. Its MCP server lets Claude Code see and drive the selected device.</span>
+        </a>
+        <a class="bx" href="/projects/agent-workflow/">
+          <figure class="dev desk"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/media/agent-workflow/console-pipelines.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></figure>
+          <span class="t-meta mono">Shell · JavaScript · Claude Code</span><strong>agent-workflow</strong>
+          <span class="t-copy">My whole AI coding setup in one repo: skills, hooks, plugins, MCP servers and agent rules for Claude Code and Gemini.</span>
+        </a>
+        <a class="bx" href="/projects/adb-menu/">
+          <figure class="ide"><span class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="ide-pane"><img src="/assets/media/adb-menu/toolwindow.jpg" width="1920" height="1080" loading="lazy" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"></span></figure>
+          <span class="t-meta mono">JetBrains Plugin · Kotlin</span><strong>ADB Menu</strong>
+          <span class="t-copy">One-click Android chores inside Android Studio and IntelliJ IDEA. A maintained fork of adb-idea.</span>
+        </a>
+        <a class="bx bx-phone" href="/projects/moreapps/">
+          <figure class="dev phone"><img src="/assets/media/moreapps/dialog.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></figure>
+          <span class="t-meta mono">Kotlin · Maven Central</span><strong>MoreApps</strong>
+          <span class="t-copy">Compose Multiplatform library: a “More apps” showcase plus update prompts, driven by one JSON file.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter ch5" id="career" aria-labelledby="ch5-title">
+    <div class="wrap">
+      <header class="ch-head rv">
+        <p class="idx mono"><b>05</b> / 05 · Career &amp; contact</p>
+        <h2 id="ch5-title" class="h2">Ten years of Android. <em>Now on-device AI.</em></h2>
+      </header>
+      <dl class="stats rv">
+        <div><dt>10</dt><dd>years of Android</dd></div>
+        <div><dt>50K+</dt><dd>downloads on an app I shipped</dd></div>
+        <div><dt>150%</dt><dd>client growth leading a team of 5</dd></div>
+        <div><dt>~320</dt><dd>AI-paired commits in two months</dd></div>
+      </dl>
+      <ol class="roles">
+        <li class="rv"><span class="when mono">Mar 2025 – Present</span><div><h3>Android Developer II (senior, on-device AI)</h3><p class="org">Infocusp Innovations · Ahmedabad</p><p>Built the Compose chat and voice UI, plus 8 on-device tools, for a global consumer voice assistant running an on-device LLM. Designed a Python LLM evaluation framework (ADB + LLM-as-a-judge) and cut runtime 3×.</p></div></li>
+        <li class="rv"><span class="when mono">Dec 2023 – Mar 2025</span><div><h3>Freelance Android Developer</h3><p class="org">Self-employed · Remote</p><p>Wrote and reviewed RLHF data for coding LLMs at micro1; trained 700 contributors.</p></div></li>
+        <li class="rv"><span class="when mono">Mar 2022 – Oct 2023</span><div><h3>Senior Software Developer / Team Lead</h3><p class="org">Programming.com · Remote</p><p>Wi-Fi printer setup for a 50K+ download app, with 95% fewer connection errors.</p></div></li>
+        <li class="rv"><span class="when mono">Nov 2018 – Oct 2020</span><div><h3>Co-Founder / Lead Developer</h3><p class="org">iCodeAnalyst · Rajkot</p><p>Led 5 developers across Android, iOS and web; grew the client base 150% in 18 months.</p></div></li>
+        <li class="rv"><span class="when mono">Aug 2016 – Oct 2017</span><div><h3>Software Developer</h3><p class="org">Infibeam.com · Ahmedabad</p><p>Shipped 9 Android apps on the edX open-source platform.</p></div></li>
+      </ol>
+      <a class="blog rv" href="/blog/agent-workflow/">
+        <img src="/assets/media/og-blog-agent-workflow.jpg" width="1200" height="630" loading="lazy" alt="">
+        <span class="blog-copy"><span class="t-meta mono">From the blog · 7 Dec 2026 · 14 min read</span><strong>Agent Workflow: One Setup for Claude Code and Antigravity</strong><span class="t-copy">How one repo keeps both agents in step, splits work between them and shows how much quota is left.</span></span>
+      </a>
+      <div class="contact rv">
+        <p class="mega small">Let's build <em>something.</em></p>
+        <ul class="c-links">
+          <li><a href="mailto:raghavsatyadev@gmail.com"><span class="mono">Email</span>raghavsatyadev@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/rjsatyadev/" rel="me"><span class="mono">LinkedIn</span>in/rjsatyadev</a></li>
+          <li><a href="https://github.com/raghavsatyadev" rel="me"><span class="mono">GitHub</span>raghavsatyadev</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>© 2026 Raghav Satyadev</span><span>Sample 1 · Cinematic 2.5D scroll story</span>
+</footer>
+
+<nav class="switcher" aria-label="Design samples">
+  <a href="/">Live</a>
+  <a href="/sample/1/" aria-current="page">1</a>
+  <a href="/sample/2/">2</a>
+  <a href="/sample/3/">3</a>
+  <a href="/sample/">All</a>
+</nav>
+
+<script src="app.js" defer></script>
+</body>
+</html>
