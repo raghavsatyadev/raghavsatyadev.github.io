@@ -109,6 +109,8 @@ pre:not(.wrap) code { overflow-wrap: normal; }
 .app-bar::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; opacity: 0.6;
   background: var(--energy-loop); animation: energy-flow 18s linear infinite;
+  /* Own GPU layer: its per-frame repaint no longer re-blurs the whole bar's backdrop (dropped frames on scroll). */
+  will-change: transform;
   -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
 }
 .app-bar .page { display: flex; align-items: center; gap: 0.75rem; min-height: 64px; }
