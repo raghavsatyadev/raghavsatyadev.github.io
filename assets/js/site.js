@@ -61,22 +61,29 @@
   // circle itself is a CSS mask animation on ::view-transition-new(root) driven by --vt-r.
   // Browsers without View Transitions, and reduced motion, swap at once.
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  // Spring step response sampled into a CSS linear() easing (z = damping, w = stiffness over the run).
-  const springEase = (z, w, n = 64) => {
-    const wd = w * Math.sqrt(1 - z * z);
+  // The reveal radius as one CSS linear() easing, built per switch: the circle springs out of the toggle
+  // into a small bubble that overshoots and wobbles (where the eye already is), then sweeps across the
+  // screen with a slow start and a calm, spring-free landing at the far corner.
+  const REVEAL_MS = 1300;
+  const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
+  const BUBBLE = 110;          // px radius the circle springs to around the toggle
+  const BUBBLE_Z = 0.3;        // damping: ~37% overshoot, then a couple of visible wobbles
+  const BUBBLE_W = 0.028;      // natural frequency, rad per ms (wobbles settle in ~350 ms)
+  const SWEEP_FROM = 0.26;     // fraction of the run where the sweep to the corner starts
+  const revealEase = (end, n = 96) => {
+    const b = Math.min(BUBBLE, end) / end;
+    const wd = BUBBLE_W * Math.sqrt(1 - BUBBLE_Z * BUBBLE_Z);
     const pts = [];
     for (let i = 0; i <= n; i++) {
-      const t = i / n;
-      const x = i === n ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
-      pts.push(x.toFixed(4));
+      const ms = (i / n) * REVEAL_MS;
+      const spring = 1 - Math.exp(-BUBBLE_Z * BUBBLE_W * ms) *
+        (Math.cos(wd * ms) + (BUBBLE_Z * BUBBLE_W / wd) * Math.sin(wd * ms));
+      const u = Math.max(0, (i / n - SWEEP_FROM) / (1 - SWEEP_FROM));
+      const sweep = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      pts.push((i === n ? 1 : b * spring + (1 - b) * sweep).toFixed(4));
     }
     return `linear(${pts.join(",")})`;
   };
-  const REVEAL_MS = 1600;
-  const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
-  // The circle is the spring: it starts from rest, sweeps past the far corner, recoils about 11% so the
-  // old theme peeks back in at the far corner, then springs out again and settles (z 0.33, ends at 1.0).
-  const REVEAL_EASE = springEase(0.33, 12);
   let activeVt = null;
   let fallbackTimer = 0;
   let switchSeq = 0;   // a newer switch makes an older one's pending media work stale
@@ -118,10 +125,10 @@
       document.head.appendChild(st);
     }
     // A radial mask (not clip-path) so the light/dark seam is a soft, blurred band. --vt-r is a registered
-    // <length> (base.css), so the radius animates smoothly on the spring curve.
+    // <length> (base.css), so the radius animates smoothly along revealEase.
     const end = radius + REVEAL_FEATHER;
     const grad = `radial-gradient(circle at ${cx}px ${cy}px,#000 calc(var(--vt-r) - ${REVEAL_FEATHER}px),transparent var(--vt-r))`;
-    st.textContent = `@keyframes theme-reveal{from{--vt-r:0px}to{--vt-r:${end}px}}::view-transition-new(root){--vt-r:0px;-webkit-mask-image:${grad};mask-image:${grad};animation:theme-reveal ${REVEAL_MS}ms ${REVEAL_EASE} both}`;
+    st.textContent = `@keyframes theme-reveal{from{--vt-r:0px}to{--vt-r:${end}px}}::view-transition-new(root){--vt-r:0px;-webkit-mask-image:${grad};mask-image:${grad};animation:theme-reveal ${REVEAL_MS}ms ${revealEase(end)} both}`;
     root.classList.add("theme-switching");
 
     // A transition that never starts (hidden tab) must not leave the toggle dead.
