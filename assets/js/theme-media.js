@@ -207,10 +207,17 @@
 
   // Swap a visible video in place: the decoded poster shows underneath while the new file loads,
   // then it seeks to the same point in the loop and resumes if it was playing.
+  // Remembers the last valid playback time/ratio across rapid back-and-forth theme switches.
   function swapVisible(v, targetTheme, isStale) {
-    var wasPlaying = !v.paused && !v.ended;
+    var wasPlaying = (!v.paused && !v.ended) || !!v._tmWasPlaying;
     var d0 = v.duration;
-    var ratio = d0 > 0 && isFinite(d0) ? v.currentTime / d0 : 0;
+    var prevTime = d0 > 0 && isFinite(d0) && !v._tmHold ? v.currentTime : (v._tmLastTime || 0);
+    var ratio = d0 > 0 && isFinite(d0) && !v._tmHold ? (v.currentTime / d0) : (v._tmLastRatio || 0);
+    var prevDur = d0 > 0 && isFinite(d0) && !v._tmHold ? d0 : (v._tmLastDur || 0);
+    v._tmLastTime = prevTime;
+    v._tmLastRatio = ratio;
+    v._tmLastDur = prevDur;
+    v._tmWasPlaying = wasPlaying;
     if (!loadNow(v, targetTheme, "auto")) return null;
     var token = v._tmToken;
     v._tmHold = true;
@@ -221,6 +228,7 @@
         done = true;
         if (v._tmToken === token) {
           v._tmHold = false;
+          v._tmWasPlaying = false;
           v.classList.remove("is-loading");
           if (wasPlaying && !isStale() && !reducedMq.matches) {
             var pr = v.play();
@@ -233,10 +241,13 @@
       v.addEventListener("loadeddata", function () {
         if (v._tmToken !== token || v.dataset.activeTheme !== targetTheme) return resolve();
         var d = v.duration;
-        if (!(ratio > 0.02 && d > 0 && isFinite(d))) return finish();
-        var t = setTimeout(finish, 120);
+        var target = (prevDur > 0 && Math.abs(d - prevDur) <= 0.5 && prevTime > 0.05)
+          ? Math.min(d - 0.05, prevTime)
+          : (ratio > 0.01 && d > 0 && isFinite(d) ? Math.min(d - 0.05, ratio * d) : 0);
+        if (!(target > 0.02)) return finish();
+        var t = setTimeout(finish, 160);
         v.addEventListener("seeked", function () { clearTimeout(t); finish(); }, { once: true });
-        try { v.currentTime = Math.min(d - 0.1, ratio * d); } catch (e) { clearTimeout(t); finish(); }
+        try { v.currentTime = target; } catch (e) { clearTimeout(t); finish(); }
       }, { once: true });
       v.addEventListener("error", function () {
         if (v._tmToken === token) v._tmHold = false;

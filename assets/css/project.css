@@ -10,7 +10,7 @@
 .gallery .watch { width: 100%; margin-top: 1rem; }
 .wide-shot { margin-top: 1.5rem; width: 100%; max-width: 960px; }
 .screen-frame {
-  width: 100%; border-radius: var(--shape-lg); overflow: hidden; background: #000;
+  width: 100%; border-radius: var(--shape-lg); overflow: hidden; background: var(--md-surface-container-highest);
   box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), var(--shot-glow);
 }
 .screen-frame img, .screen-frame video { width: 100%; display: block; border-radius: 0; box-shadow: none; }

@@ -304,7 +304,7 @@ a.card:hover .card-media img { transform: scale(1.04); }
 .media-row > * { min-width: 0; max-width: 100%; }
 /* Frames carry a hairline rim and a soft tinted halo (box-shadow: ink overflow, so it never adds page scroll). */
 .phone {
-  width: min(100%, 240px); margin-inline: auto; border-radius: 28px; overflow: hidden; background: #000;
+  width: min(100%, 240px); margin-inline: auto; border-radius: 28px; overflow: hidden; background: var(--md-surface-container-highest);
   box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), var(--shot-glow);
 }
 .phone.sm { width: min(100%, 180px); }
