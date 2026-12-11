@@ -62,14 +62,14 @@
   // Browsers without View Transitions, and reduced motion, swap at once.
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   // The reveal radius as one CSS linear() easing, built per switch: the circle springs out of the toggle
-  // into a small bubble that overshoots and wobbles (where the eye already is), then sweeps across the
+  // into a small bubble with a gentle overshoot (where the eye already is), then sweeps across the
   // screen with a slow start and a calm, spring-free landing at the far corner.
   const REVEAL_MS = 1300;
   const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
-  const BUBBLE = 110;          // px radius the circle springs to around the toggle
-  const BUBBLE_Z = 0.3;        // damping: ~37% overshoot, then a couple of visible wobbles
-  const BUBBLE_W = 0.028;      // natural frequency, rad per ms (wobbles settle in ~350 ms)
-  const SWEEP_FROM = 0.26;     // fraction of the run where the sweep to the corner starts
+  const BUBBLE = 96;           // px radius the circle springs to around the toggle
+  const BUBBLE_Z = 0.52;       // damping: a gentle ~15% overshoot and one soft settle
+  const BUBBLE_W = 0.022;      // natural frequency, rad per ms (settles in ~350 ms)
+  const SWEEP_FROM = 0.24;     // fraction of the run where the sweep to the corner starts
   const revealEase = (end, n = 96) => {
     const b = Math.min(BUBBLE, end) / end;
     const wd = BUBBLE_W * Math.sqrt(1 - BUBBLE_Z * BUBBLE_Z);
