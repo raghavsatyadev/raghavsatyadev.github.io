@@ -61,20 +61,30 @@
   // circle itself is a CSS mask animation on ::view-transition-new(root) driven by --vt-r.
   // Browsers without View Transitions, and reduced motion, swap at once.
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  // Spring step response (damping 0.8): starts from rest, picks up speed, then settles with a small
-  // overshoot. Sampled into a CSS linear() easing.
-  const REVEAL_MS = 1100;
-  const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
-  const REVEAL_EASE = (() => {
-    const z = 0.8, w = 6.2, wd = w * Math.sqrt(1 - z * z);
+  // Spring step responses sampled into CSS linear() easings (z = damping, w = stiffness over the run).
+  // noUndershoot keeps the value at or above 1 once it first gets there (only the overshoot bounces).
+  const springEase = (z, w, noUndershoot = false, n = 48) => {
+    const wd = w * Math.sqrt(1 - z * z);
     const pts = [];
-    for (let i = 0; i <= 40; i++) {
-      const t = i / 40;
-      const x = i === 40 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+    let reached = false;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      let x = i === n ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+      if (x >= 1) reached = true;
+      if (noUndershoot && reached) x = Math.max(x, 1);
       pts.push(x.toFixed(4));
     }
     return `linear(${pts.join(",")})`;
-  })();
+  };
+  const REVEAL_MS = 1100;
+  const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
+  // The circle: starts from rest, picks up speed, eases into the far corner.
+  const REVEAL_EASE = springEase(0.8, 6.2);
+  // The new theme zooms in from the toggle and bounces as it lands (overshoots ~2%, then settles), so the
+  // spring is visible even though the circle's own overshoot happens off screen. It never shrinks below
+  // full size after landing, which would show a strip of the old theme at the screen edge.
+  const POP_FROM = 0.93;
+  const POP_EASE = springEase(0.38, 13, true);
   let activeVt = null;
   let fallbackTimer = 0;
   let switchSeq = 0;   // a newer switch makes an older one's pending media work stale
@@ -119,7 +129,7 @@
     // <length> (base.css), so the radius animates smoothly on the spring curve.
     const end = radius + REVEAL_FEATHER;
     const grad = `radial-gradient(circle at ${cx}px ${cy}px,#000 calc(var(--vt-r) - ${REVEAL_FEATHER}px),transparent var(--vt-r))`;
-    st.textContent = `@keyframes theme-reveal{from{--vt-r:0px}to{--vt-r:${end}px}}::view-transition-new(root){--vt-r:0px;-webkit-mask-image:${grad};mask-image:${grad};animation:theme-reveal ${REVEAL_MS}ms ${REVEAL_EASE} both}`;
+    st.textContent = `@keyframes theme-reveal{from{--vt-r:0px}to{--vt-r:${end}px}}@keyframes theme-pop{from{transform:scale(${POP_FROM})}to{transform:scale(1)}}::view-transition-new(root){--vt-r:0px;transform-origin:${cx}px ${cy}px;-webkit-mask-image:${grad};mask-image:${grad};animation:theme-reveal ${REVEAL_MS}ms ${REVEAL_EASE} both,theme-pop ${REVEAL_MS}ms ${POP_EASE} both}`;
     root.classList.add("theme-switching");
 
     // A transition that never starts (hidden tab) must not leave the toggle dead.
