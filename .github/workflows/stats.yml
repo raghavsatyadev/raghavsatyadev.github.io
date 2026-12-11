@@ -30,6 +30,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Diagnose API (temporary)
+        env:
+          T: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          B=https://raghav.goatcounter.com/api/v0
+          echo "me: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $T" $B/me)"
+          for p in "/stats/total" "/stats/total?start=2026-12-11T00:00:00Z" "/stats/hits?limit=2" "/sites"; do
+            echo "$p: $(curl -s -w ' [%{http_code}]' -H "Authorization: Bearer $T" -H 'Content-Type: application/json' "$B$p" | head -c 300)"
+          done
       - name: Fetch stats
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
