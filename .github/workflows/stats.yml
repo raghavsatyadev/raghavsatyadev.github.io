@@ -33,7 +33,11 @@ jobs:
       - name: Fetch stats
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
-        run: node .github/scripts/goatcounter-stats.mjs out/stats.json
+        # Fail soft: on an API error (new or empty site, outage) keep the previous snapshot and leave a warning.
+        run: |
+          node .github/scripts/goatcounter-stats.mjs out/stats.new.json \
+            && mv out/stats.new.json out/stats.json \
+            || echo "::warning title=Stats snapshot::GoatCounter fetch failed; kept the previous stats.json"
       - name: Commit snapshot
         working-directory: out
         run: |
