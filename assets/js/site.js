@@ -61,25 +61,20 @@
   // circle itself is a CSS mask animation on ::view-transition-new(root) driven by --vt-r.
   // Browsers without View Transitions, and reduced motion, swap at once.
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  // Spring step responses sampled into CSS linear() easings (z = damping, w = stiffness over the run).
-  const springEase = (z, w, n = 48) => {
-    const wd = w * Math.sqrt(1 - z * z);
+  // Spring step response (damping 0.8): starts from rest, picks up speed, then settles with a small
+  // overshoot. Sampled into a CSS linear() easing.
+  const REVEAL_MS = 1100;
+  const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
+  const REVEAL_EASE = (() => {
+    const z = 0.8, w = 6.2, wd = w * Math.sqrt(1 - z * z);
     const pts = [];
-    for (let i = 0; i <= n; i++) {
-      const t = i / n;
-      const x = i === n ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const x = i === 40 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
       pts.push(x.toFixed(4));
     }
     return `linear(${pts.join(",")})`;
-  };
-  const REVEAL_MS = 1100;
-  const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
-  // The circle: starts from rest, picks up speed, eases into the far corner.
-  const REVEAL_EASE = springEase(0.8, 6.2);
-  // The new theme zooms in from the toggle and wobbles as it lands (overshoots ~1.5%, then settles),
-  // so the spring is visible even though the circle's own overshoot happens off screen.
-  const POP_FROM = 0.93;
-  const POP_EASE = springEase(0.38, 13);
+  })();
   let activeVt = null;
   let fallbackTimer = 0;
   let switchSeq = 0;   // a newer switch makes an older one's pending media work stale
