@@ -61,26 +61,25 @@
   // circle itself is a CSS mask animation on ::view-transition-new(root) driven by --vt-r.
   // Browsers without View Transitions, and reduced motion, swap at once.
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  // The reveal radius as one CSS linear() easing, built per switch: the circle springs out of the toggle
-  // into a small bubble with a gentle overshoot (where the eye already is), then sweeps across the
-  // screen with a slow start and a calm, spring-free landing at the far corner.
-  const REVEAL_MS = 1300;
+  // The reveal radius as one CSS linear() easing (fractions of the full radius): the circle grows out of
+  // the toggle to 10%, glides back to 8%, then sweeps to the far corner. Each leg is a sine ease that
+  // starts and ends at rest, so the turn near the button is soft and the landing is calm.
+  const REVEAL_MS = 1000;
   const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
-  const BUBBLE = 96;           // px radius the circle springs to around the toggle
-  const BUBBLE_Z = 0.52;       // damping: a gentle ~15% overshoot and one soft settle
-  const BUBBLE_W = 0.022;      // natural frequency, rad per ms (settles in ~350 ms)
-  const SWEEP_FROM = 0.24;     // fraction of the run where the sweep to the corner starts
-  const revealEase = (end, n = 96) => {
-    const b = Math.min(BUBBLE, end) / end;
-    const wd = BUBBLE_W * Math.sqrt(1 - BUBBLE_Z * BUBBLE_Z);
+  const GROW_TO = 0.10;        // first peak near the toggle
+  const EASE_BACK = 0.02;      // how far it glides back before the sweep
+  const GROW_END = 0.30;       // fraction of the run: grow 0-30%, ease back 30-55%, sweep 55-100%
+  const BACK_END = 0.55;
+  const revealEase = (n = 96) => {
+    const out = (u) => Math.sin((u * Math.PI) / 2);
+    const io = (u) => (1 - Math.cos(u * Math.PI)) / 2;
     const pts = [];
     for (let i = 0; i <= n; i++) {
-      const ms = (i / n) * REVEAL_MS;
-      const spring = 1 - Math.exp(-BUBBLE_Z * BUBBLE_W * ms) *
-        (Math.cos(wd * ms) + (BUBBLE_Z * BUBBLE_W / wd) * Math.sin(wd * ms));
-      const u = Math.max(0, (i / n - SWEEP_FROM) / (1 - SWEEP_FROM));
-      const sweep = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-      pts.push((i === n ? 1 : b * spring + (1 - b) * sweep).toFixed(4));
+      const p = i / n;
+      const v = p < GROW_END ? GROW_TO * out(p / GROW_END)
+        : p < BACK_END ? GROW_TO - EASE_BACK * io((p - GROW_END) / (BACK_END - GROW_END))
+        : (GROW_TO - EASE_BACK) + (1 - GROW_TO + EASE_BACK) * io((p - BACK_END) / (1 - BACK_END));
+      pts.push((i === n ? 1 : v).toFixed(4));
     }
     return `linear(${pts.join(",")})`;
   };
@@ -128,7 +127,7 @@
     // <length> (base.css), so the radius animates smoothly along revealEase.
     const end = radius + REVEAL_FEATHER;
     const grad = `radial-gradient(circle at ${cx}px ${cy}px,#000 calc(var(--vt-r) - ${REVEAL_FEATHER}px),transparent var(--vt-r))`;
-    st.textContent = `@keyframes theme-reveal{from{--vt-r:0px}to{--vt-r:${end}px}}::view-transition-new(root){--vt-r:0px;-webkit-mask-image:${grad};mask-image:${grad};animation:theme-reveal ${REVEAL_MS}ms ${revealEase(end)} both}`;
+    st.textContent = `@keyframes theme-reveal{from{--vt-r:0px}to{--vt-r:${end}px}}::view-transition-new(root){--vt-r:0px;-webkit-mask-image:${grad};mask-image:${grad};animation:theme-reveal ${REVEAL_MS}ms ${revealEase()} both}`;
     root.classList.add("theme-switching");
 
     // A transition that never starts (hidden tab) must not leave the toggle dead.
