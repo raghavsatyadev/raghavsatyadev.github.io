@@ -359,3 +359,21 @@
     }).catch(() => {});
   });
 })();
+
+// Footer visitor stats (stats.js): loaded only when the footer comes near the screen, so it costs
+// nothing for readers who never scroll that far. /stats/ includes stats.js itself.
+(() => {
+  const footer = document.querySelector(".site-footer");
+  if (!footer || document.querySelector('script[src$="/assets/js/stats.js"]')) return;
+  const add = () => {
+    const s = document.createElement("script");
+    s.src = "/assets/js/stats.js";
+    s.defer = true;
+    document.head.append(s);
+  };
+  if (!("IntersectionObserver" in window)) return add();
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); add(); }
+  }, { rootMargin: "600px 0px" });
+  io.observe(footer);
+})();

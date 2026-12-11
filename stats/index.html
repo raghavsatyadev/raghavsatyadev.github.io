@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site stats · Raghav Satyadev</title>
+  <meta name="description" content="Open visitor stats for raghavsatyadev.github.io: visits per day, most read pages, where readers come from and what they read on. Cookie-free, from GoatCounter.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/stats/">
+  <meta name="theme-color" content="#1b5de0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="Site stats · Raghav Satyadev">
+  <meta property="og:description" content="Open, cookie-free visitor stats for this site.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/stats/">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/og-blog-two-months.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..200,0..100&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/stats.css">
+  <script src="/assets/js/theme-media.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/stats.js" defer></script>
+  <script src="/assets/js/stats-page.js" defer></script>
+<script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page stats-page" data-state="loading">
+  <section class="hero">
+    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
+    <span class="eyebrow">✦ Open stats</span>
+    <h1>Who reads this site</h1>
+    <p class="lede">Visits, pages and sources for this site, counted by <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data. <span data-stat="updated">Updated every few hours.</span></p>
+  </section>
+
+  <p class="stats-status" data-stat="status" role="status">Loading the latest numbers…</p>
+
+  <div class="stats" data-stat="tiles" hidden></div>
+
+  <section class="section" aria-labelledby="days-title" data-stat="days-section" hidden>
+    <div class="section-head"><h2 id="days-title">Visits per day</h2><p data-stat="days-note"></p></div>
+    <figure class="chart-card">
+      <div class="day-chart" data-stat="days-chart"></div>
+      <details class="chart-table">
+        <summary>Show as a table</summary>
+        <div class="table-scroll"><table data-stat="days-table"><thead><tr><th scope="col">Day</th><th scope="col">Visits</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="insights-title" data-stat="insights-section" hidden>
+    <div class="section-head"><h2 id="insights-title">At a glance</h2></div>
+    <ul class="insight-list" data-stat="insights"></ul>
+  </section>
+
+  <section class="section" aria-labelledby="break-title" data-stat="breakdowns" hidden>
+    <div class="section-head"><h2 id="break-title">What people read, and how they got here</h2><p>Rows with fewer than 3 visits are left out, and links show only the site they came from.</p></div>
+    <div class="stats-grid">
+      <article class="chart-card"><h3>Most read pages</h3><ol class="hbars" data-stat="pages"></ol></article>
+      <article class="chart-card"><h3>Where visitors come from</h3><ol class="hbars" data-stat="sources"></ol></article>
+      <article class="chart-card"><h3>Countries</h3><ol class="hbars" data-stat="countries"></ol></article>
+      <article class="chart-card"><h3>Screens</h3><div data-stat="devices"></div><h4>Browsers</h4><ol class="hbars compact" data-stat="browsers"></ol><h4>Systems</h4><ol class="hbars compact" data-stat="systems"></ol></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

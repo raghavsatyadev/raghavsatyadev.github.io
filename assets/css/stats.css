@@ -1,0 +1,69 @@
+/* /stats/ page: daily visits chart, ranked bars and the screen split. Colours come from tokens.css. */
+.stats-status { color: var(--md-on-surface-variant); margin: 0 0 1rem; }
+.stats-page .stats { margin-top: 0; }
+
+.chart-card {
+  margin: 0; min-width: 0; background: var(--md-surface-container-low); border-radius: var(--shape-xl);
+  padding: clamp(1.15rem, 4vw, 1.5rem);
+}
+.chart-card h3 { margin: 0 0 1rem; font-size: 1.1rem; }
+.chart-card h4 { margin: 1.5rem 0 0.6rem; font-size: 0.95rem; color: var(--md-on-surface-variant); }
+.stats-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+/* Daily bars */
+.day-chart { position: relative; width: 100%; min-height: 220px; touch-action: pan-y; }
+.day-chart svg { display: block; width: 100%; height: 220px; overflow: visible; }
+.day-chart .bar { fill: var(--md-primary); transition: fill var(--dur-short); }
+.day-chart .bar.on { fill: var(--md-tertiary); }
+.day-chart .grid { stroke: var(--md-outline-variant); stroke-width: 1; stroke-dasharray: 2 4; }
+.day-chart .base { stroke: var(--md-outline); stroke-width: 1; }
+.day-chart .tick { fill: var(--md-on-surface-variant); font: 500 11px/1 var(--font-plain); font-variant-numeric: tabular-nums; }
+.chart-tip {
+  position: absolute; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
+  padding: 0.4rem 0.7rem; border-radius: var(--shape-sm); font-size: 0.85rem; box-shadow: var(--elev-2, 0 2px 8px rgb(0 0 0 / 0.2));
+}
+.chart-tip b { font-variant-numeric: tabular-nums; }
+.chart-tip span { display: block; opacity: 0.8; font-size: 0.78rem; }
+
+.chart-table { margin-top: 1rem; font-size: 0.9rem; }
+.chart-table summary { cursor: pointer; color: var(--md-primary); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.table-scroll { max-height: 18rem; overflow: auto; margin-top: 0.5rem; }
+.chart-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--md-outline-variant); }
+.chart-table td:last-child, .chart-table th:last-child { text-align: right; }
+
+/* Insights */
+.insight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.insight-list li {
+  background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+  border-radius: var(--shape-lg); padding: 1rem 1.2rem; font-weight: 600; font-size: 1.02rem;
+}
+.insight-list a { color: inherit; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
+
+/* Ranked bars: label and number in text colours, the bar is the only coloured mark. */
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.hbars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; align-items: baseline; }
+.hb-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--md-on-surface); }
+.hb-label a { color: inherit; }
+.hb-value { color: var(--md-on-surface-variant); font-variant-numeric: lining-nums tabular-nums; }
+.hb-track { grid-column: 1 / -1; height: 8px; border-radius: var(--shape-full); background: var(--md-surface-container-highest); overflow: hidden; }
+.hb-track span { display: block; height: 100%; border-radius: var(--shape-full); background: var(--md-primary); }
+.hbars.compact { gap: 0.5rem; }
+.hbars.compact .hb-track { height: 6px; }
+.chart-card .empty { color: var(--md-on-surface-variant); margin: 0; }
+
+/* Screen split: ordered small to large, so one hue from light to deep (not three unrelated colours). */
+.seg { display: flex; gap: 2px; height: 28px; border-radius: var(--shape-sm); overflow: hidden; }
+.seg span { min-width: 4px; }
+.seg-phone { background: var(--md-primary); }
+.seg-tablet { background: color-mix(in oklch, var(--md-primary) 62%, var(--md-surface)); }
+.seg-desktop { background: color-mix(in oklch, var(--md-primary) 32%, var(--md-surface)); }
+.seg-legend { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--md-on-surface-variant); }
+.seg-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.seg-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.seg-legend b { color: var(--md-on-surface); font-variant-numeric: tabular-nums; }
+
+@media (forced-colors: active) {
+  .day-chart .bar, .hb-track span, .seg span, .seg-legend i { fill: CanvasText; background: CanvasText; forced-color-adjust: none; }
+}

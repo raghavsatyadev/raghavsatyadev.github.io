@@ -160,6 +160,28 @@ pre:not(.wrap) code { overflow-wrap: normal; }
 .site-footer .page { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
 .site-footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 
+/* Visitor stats strip, added to the top of the footer by stats.js once a snapshot loads. */
+.site-footer .footer-stats { margin-bottom: 1.75rem; animation: fs-in var(--dur-long) var(--ease-effects); }
+.footer-stats-link {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; width: 100%;
+  padding: 0.85rem 1rem 0.85rem 1.25rem; border-radius: var(--shape-lg);
+  background: var(--md-surface-container); color: var(--md-on-surface-variant); text-decoration: none;
+  transition: border-radius var(--dur-medium) var(--ease-spatial), background-color var(--dur-short);
+}
+.footer-stats-link:hover { border-radius: var(--shape-xl); background: var(--md-surface-container-high); }
+.footer-stats-link:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+.fs-total { font-variant-numeric: lining-nums tabular-nums; }
+.fs-total b { color: var(--md-on-surface); font: 750 1.15rem/1 var(--font-brand); font-variation-settings: "wdth" 108, "ROND" 75; }
+.footer-stats .spark { width: 118px; height: 28px; flex-shrink: 0; }
+.spark rect { fill: var(--md-primary); }
+.spark rect.zero { fill: var(--md-outline-variant); }
+.fs-insight { flex: 1 1 14rem; min-width: 0; color: var(--md-on-surface); }
+.fs-more { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 650; color: var(--md-primary); margin-left: auto; }
+.footer-stats-link:hover .fs-more svg { transform: translateX(3px); }
+.fs-more svg { transition: transform var(--dur-medium) var(--ease-spatial); }
+@keyframes fs-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .site-footer .footer-stats { animation: none; } }
+
 /* Reveal-on-scroll (enabled by site.js). Uses a one-shot animation at zero specificity so interactive
    cards/panels keep full ownership of their own `transition`, `transform`, and hero entrance animations. */
 .js .reveal:not(.is-visible) { opacity: 0; transform: translateY(28px) scale(0.98); }

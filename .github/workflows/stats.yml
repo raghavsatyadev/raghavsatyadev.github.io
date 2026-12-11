@@ -1,0 +1,44 @@
+# Daily GoatCounter snapshot for the footer strip and /stats/.
+# Writes stats.json to the `stats` branch (not master), so the site's history and Pages builds stay clean.
+# The page reads it from raw.githubusercontent.com. Needs the GOATCOUNTER_TOKEN secret (read statistics only).
+name: Stats snapshot
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: stats
+          path: out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch stats
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: node .github/scripts/goatcounter-stats.mjs out/stats.json
+      - name: Commit snapshot
+        working-directory: out
+        run: |
+          git add stats.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update stats snapshot"
+          git push origin HEAD:stats
