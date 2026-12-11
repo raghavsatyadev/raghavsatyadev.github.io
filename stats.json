@@ -1,1 +1,50 @@
-{"generated":"2026-12-11T00:00:00Z","launched":"2026-12-11","total":0,"days":[],"pages":[],"sources":[],"direct":0,"search":0,"countries":[],"browsers":[],"systems":[],"devices":null}
+{
+ "generated": "2026-12-11T18:40:49.526Z",
+ "launched": "2026-12-11",
+ "total": 3,
+ "days": [
+  {
+   "d": "2026-12-11",
+   "n": 3
+  }
+ ],
+ "pages": [
+  {
+   "path": "/",
+   "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
+   "n": 1
+  },
+  {
+   "path": "/projects/grammarfix",
+   "title": "GrammarFix: fix your writing in any Android app, offline · Raghav Satyadev",
+   "n": 1
+  },
+  {
+   "path": "/projects/jobfinder",
+   "title": "JobFinder: be one of the first to apply · Raghav Satyadev",
+   "n": 1
+  }
+ ],
+ "sources": [],
+ "direct": 3,
+ "search": 0,
+ "countries": [
+  {
+   "name": "India",
+   "n": 3
+  }
+ ],
+ "browsers": [
+  {
+   "name": "Chrome",
+   "n": 3
+  }
+ ],
+ "systems": [
+  {
+   "name": "Windows",
+   "n": 3
+  }
+ ],
+ "devices": null
+}
