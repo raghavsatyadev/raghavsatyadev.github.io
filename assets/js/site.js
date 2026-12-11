@@ -57,10 +57,24 @@
     if (!deferMeta) syncThemeMeta();
   };
 
-  // The new theme is uncovered by a circle that grows from the toggle (the same reveal as SCUS); the
-  // circle itself is a CSS animation on ::view-transition-new(root) driven by --vt-x/--vt-y/--vt-r.
+  // The new theme is uncovered by a soft-edged circle that grows from the toggle on a spring curve; the
+  // circle itself is a CSS mask animation on ::view-transition-new(root) driven by --vt-r.
   // Browsers without View Transitions, and reduced motion, swap at once.
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // Spring step response (damping 0.8): starts from rest, picks up speed, then settles with a small
+  // overshoot. Sampled into a CSS linear() easing.
+  const REVEAL_MS = 1100;
+  const REVEAL_FEATHER = 36;   // px width of the blurred seam between the two themes
+  const REVEAL_EASE = (() => {
+    const z = 0.8, w = 6.2, wd = w * Math.sqrt(1 - z * z);
+    const pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const x = i === 40 ? 1 : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+      pts.push(x.toFixed(4));
+    }
+    return `linear(${pts.join(",")})`;
+  })();
   let activeVt = null;
   let fallbackTimer = 0;
   let switchSeq = 0;   // a newer switch makes an older one's pending media work stale
@@ -101,7 +115,11 @@
       st.id = "vt-origin";
       document.head.appendChild(st);
     }
-    st.textContent = `@keyframes theme-reveal{from{clip-path:circle(0px at ${cx}px ${cy}px)}to{clip-path:circle(${radius}px at ${cx}px ${cy}px)}}::view-transition-new(root){clip-path:circle(0px at ${cx}px ${cy}px);animation:theme-reveal 520ms cubic-bezier(0.4,0,0.2,1) both}`;
+    // A radial mask (not clip-path) so the light/dark seam is a soft, blurred band. --vt-r is a registered
+    // <length> (base.css), so the radius animates smoothly on the spring curve.
+    const end = radius + REVEAL_FEATHER;
+    const grad = `radial-gradient(circle at ${cx}px ${cy}px,#000 calc(var(--vt-r) - ${REVEAL_FEATHER}px),transparent var(--vt-r))`;
+    st.textContent = `@keyframes theme-reveal{from{--vt-r:0px}to{--vt-r:${end}px}}::view-transition-new(root){--vt-r:0px;-webkit-mask-image:${grad};mask-image:${grad};animation:theme-reveal ${REVEAL_MS}ms ${REVEAL_EASE} both}`;
     root.classList.add("theme-switching");
 
     // A transition that never starts (hidden tab) must not leave the toggle dead.

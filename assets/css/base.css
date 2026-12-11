@@ -20,8 +20,9 @@ body {
 }
 
 /* Light/dark switch (site.js): the old theme stays still underneath and the new theme is revealed by a
-   circle growing from the toggle (--vt-x/--vt-y/--vt-r are set on <html> by site.js). The new layer starts
-   fully clipped, so there is no flash of the new theme before the circle begins. */
+   soft-edged circle growing from the toggle (site.js writes the keyframes and animates --vt-r). The new layer
+   starts fully masked, so there is no flash of the new theme before the circle begins. */
+@property --vt-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
 ::view-transition-group(root), ::view-transition-image-pair(root), ::view-transition-old(root) { animation: none; }
 ::view-transition-old(root), ::view-transition-new(root) {
   mix-blend-mode: normal;
