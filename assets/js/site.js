@@ -13,7 +13,9 @@
     }
   });
 
-  const saved = localStorage.getItem("theme");
+  // Storage can throw (blocked cookies, Safari private mode); then the theme just follows the system setting.
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
   if (saved === "light" || saved === "dark") root.dataset.theme = saved;
 
   const isDark = () =>
@@ -52,7 +54,7 @@
   const syncs = [];
   const applyTheme = (next, deferMeta) => {
     root.dataset.theme = next;
-    localStorage.setItem("theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
     syncs.forEach((sync) => sync());
     if (!deferMeta) syncThemeMeta();
   };
@@ -168,7 +170,19 @@
     });
   });
 
-  const reduced = reducedMotion.matches;
+  // With no saved choice the page follows the OS setting, so the toggle must re-sync when that changes.
+  const osDarkMq = matchMedia("(prefers-color-scheme: dark)");
+  if (osDarkMq.addEventListener) osDarkMq.addEventListener("change", () => {
+    if (root.dataset.theme) return;
+    syncs.forEach((sync) => sync());
+    syncThemeMeta();
+  });
+
+  // Reduce-motion can be switched on mid-session: pause autoplay videos then (checked live below too).
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) document.querySelectorAll("video[data-autoplay]").forEach((v) => v.pause());
+  });
+
   if (!("IntersectionObserver" in window)) {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     return;
@@ -185,10 +199,10 @@
     entries.forEach((e) => {
       const v = e.target;
       if (media && v.hasAttribute("data-theme-video")) {
-        media.setInView(v, e.isIntersecting && !reduced);
+        media.setInView(v, e.isIntersecting && !reducedMotion.matches);
         return;
       }
-      if (e.isIntersecting && !reduced) v.play().catch(() => {});
+      if (e.isIntersecting && !reducedMotion.matches) v.play().catch(() => {});
       else v.pause();
     });
   }, { threshold: 0.25 });
