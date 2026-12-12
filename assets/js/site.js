@@ -138,7 +138,7 @@
       applied = true;
       clearTimeout(fallbackTimer);
       applyTheme(next, true);
-      if (media) await media.prepareSwitch(next, { isStale, timeoutMs: 420 });
+      if (media) await media.prepareSwitch(next, { isStale, timeoutMs: 900 });
     };
     const vt = document.startViewTransition(apply);
     activeVt = vt;
@@ -184,11 +184,12 @@
   const player = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const v = e.target;
-      if (e.isIntersecting && !reduced) {
-        // A theme video parked off-screen gets its file now, right before it plays.
-        if (v.dataset.pendingSrc && media) media.hydrate(v.parentElement || v);
-        v.play().catch(() => {});
-      } else v.pause();
+      if (media && v.hasAttribute("data-theme-video")) {
+        media.setInView(v, e.isIntersecting && !reduced);
+        return;
+      }
+      if (e.isIntersecting && !reduced) v.play().catch(() => {});
+      else v.pause();
     });
   }, { threshold: 0.25 });
   document.querySelectorAll("video[data-autoplay]").forEach((v) => player.observe(v));
