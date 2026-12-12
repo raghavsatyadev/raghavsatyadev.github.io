@@ -1,18 +1,27 @@
 {
- "generated": "2026-12-11T18:42:56.035Z",
+ "generated": "2026-12-12T14:57:28.834Z",
  "launched": "2026-12-11",
- "total": 3,
+ "total": 8,
  "days": [
   {
    "d": "2026-12-11",
    "n": 3
+  },
+  {
+   "d": "2026-12-12",
+   "n": 5
   }
  ],
  "pages": [
   {
+   "path": "/stats",
+   "title": "Site stats · Raghav Satyadev",
+   "n": 4
+  },
+  {
    "path": "/",
    "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
-   "n": 1
+   "n": 2
   },
   {
    "path": "/projects/grammarfix",
@@ -26,23 +35,27 @@
   }
  ],
  "sources": [],
- "direct": 3,
+ "direct": 6,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 3
+   "n": 8
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 3
+   "n": 8
   }
  ],
  "systems": [
   {
    "name": "Windows",
+   "n": 5
+  },
+  {
+   "name": "Android",
    "n": 3
   }
  ],
