@@ -273,7 +273,17 @@ a.card:has(.card-media:not(.phone-media, .watch-media)):hover {
 }
 .card h3 { margin-bottom: 0.35rem; }
 .card p { color: var(--md-on-surface-variant); margin-bottom: 0.5rem; }
-.card .meta { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top: auto; padding-top: 0.75rem; font-variant-numeric: lining-nums tabular-nums; }
+.card .meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: nowrap;
+  font-size: 0.82rem; color: var(--md-on-surface-variant); margin-top: auto; padding-top: 0.75rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.meta-stack { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta-stats { display: inline-flex; align-items: center; gap: 0.55rem; flex-shrink: 0; white-space: nowrap; }
+.stat-pill { display: inline-flex; align-items: center; gap: 0.22rem; }
+.stat-pill svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.85; }
+.chip.stat-pill { gap: 0.28rem; }
+.kicker .stat-pill { margin-left: 0.45rem; }
 .card.featured { background-color: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: none; }
 .card.featured p, .card.featured .meta, .card.featured .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
 .card-media { margin: calc(clamp(1.15rem, 4vw, 1.5rem) * -1) calc(clamp(1.15rem, 4vw, 1.5rem) * -1) 1.25rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--md-surface-container-highest); }

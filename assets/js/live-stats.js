@@ -33,6 +33,36 @@
       .catch(() => null);
   };
 
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ICONS = {
+    download: [["path", { d: "M12 3v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" }]],
+    star: [["path", { d: "M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" }]],
+  };
+  const makeIcon = (name) => {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    ICONS[name].forEach(([tag, attrs]) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.keys(attrs).forEach((k) => node.setAttribute(k, attrs[k]));
+      svg.appendChild(node);
+    });
+    return svg;
+  };
+  const makeStat = (icon, text, title, cls = "stat-pill") => {
+    const span = document.createElement("span");
+    span.className = cls;
+    if (title) span.title = title;
+    if (icon) span.append(makeIcon(icon));
+    span.append(document.createTextNode(text));
+    return span;
+  };
+
   const apply = (d) => {
     if (!d) return;
     if (d.commitsLabel) {
@@ -45,39 +75,41 @@
       document.querySelectorAll("[data-repo-meta]").forEach((el) => {
         const repo = d.repos[el.dataset.repoMeta];
         if (!repo) return;
-        const base = el.dataset.baseMeta || el.textContent.trim();
+        const base = (el.dataset.baseMeta || el.textContent.trim()).replace(/\s*·\s*★\s*\d+/, "");
         el.dataset.baseMeta = base;
-        const parts = [base];
-        if (repo.latestRelease && !base.includes(repo.latestRelease)) parts.push(repo.latestRelease);
-        if (repo.stars > 0 && !/★/.test(base)) parts.push(`★ ${nf.format(repo.stars)}`);
-        else if (repo.stars > 0 && /★\s*\d+/.test(base)) {
-          parts[0] = base.replace(/★\s*\d+/, `★ ${nf.format(repo.stars)}`);
+        const jbKey = el.dataset.jetbrainsDownloads;
+        const jbDownloads = jbKey && d.jetbrains && d.jetbrains[jbKey] ? d.jetbrains[jbKey].downloads : 0;
+        const downloads = jbDownloads || repo.releaseDownloads || 0;
+        const dlTitle = jbDownloads
+          ? `${nf.format(jbDownloads)} JetBrains Marketplace installs`
+          : `${nf.format(downloads)} GitHub release downloads`;
+
+        const isCardMeta = el.classList.contains("meta");
+        const statsWrap = document.createElement("span");
+        statsWrap.className = "meta-stats";
+        if (repo.latestRelease) statsWrap.append(makeStat(null, repo.latestRelease, "Latest release"));
+        if (repo.stars > 0) statsWrap.append(makeStat("star", nf.format(repo.stars), `${nf.format(repo.stars)} GitHub stars`));
+        if (downloads > 0) statsWrap.append(makeStat("download", nf.format(downloads), dlTitle));
+
+        if (!statsWrap.childNodes.length) return;
+        if (isCardMeta) {
+          const stack = document.createElement("span");
+          stack.className = "meta-stack";
+          stack.textContent = base;
+          el.replaceChildren(stack, statsWrap);
+        } else {
+          el.replaceChildren(document.createTextNode(base + " · "), statsWrap);
         }
-        if (repo.releaseDownloads > 0) parts.push(`↓ ${nf.format(repo.releaseDownloads)}`);
-        el.textContent = parts.join(" · ");
       });
       document.querySelectorAll("[data-repo-badges]").forEach((wrap) => {
         const repo = d.repos[wrap.dataset.repoBadges];
         if (!repo || wrap.dataset.hydrated) return;
         wrap.dataset.hydrated = "1";
-        const addChip = (text, title) => {
-          const s = document.createElement("span");
-          s.className = "chip";
-          s.textContent = text;
-          if (title) s.title = title;
-          wrap.append(s);
-        };
-        if (repo.latestRelease) addChip(repo.latestRelease, "Latest GitHub release");
-        if (repo.stars > 0) addChip(`★ ${nf.format(repo.stars)}`, "GitHub stars");
-        if (repo.releaseDownloads > 0) addChip(`↓ ${nf.format(repo.releaseDownloads)}`, "GitHub release downloads");
-      });
-    }
-    if (d.jetbrains) {
-      document.querySelectorAll("[data-jetbrains-downloads]").forEach((el) => {
-        const jb = d.jetbrains[el.dataset.jetbrainsDownloads];
-        if (!jb || !jb.downloads) return;
-        const cur = el.textContent.trim();
-        if (!cur.includes("installs")) el.textContent = `${cur} · ${nf.format(jb.downloads)} installs`;
+        if (repo.latestRelease) wrap.append(makeStat(null, repo.latestRelease, "Latest GitHub release", "chip"));
+        if (repo.stars > 0) wrap.append(makeStat("star", nf.format(repo.stars), `${nf.format(repo.stars)} GitHub stars`, "chip stat-pill"));
+        if (repo.releaseDownloads > 0) {
+          wrap.append(makeStat("download", nf.format(repo.releaseDownloads), `${nf.format(repo.releaseDownloads)} GitHub release downloads`, "chip stat-pill"));
+        }
       });
     }
   };
