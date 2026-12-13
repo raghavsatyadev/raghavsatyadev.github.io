@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-12T14:57:28.834Z",
+ "generated": "2026-12-13T11:07:33.989Z",
  "launched": "2026-12-11",
- "total": 8,
+ "total": 12,
  "days": [
   {
    "d": "2026-12-11",
@@ -10,18 +10,27 @@
   {
    "d": "2026-12-12",
    "n": 5
+  },
+  {
+   "d": "2026-12-13",
+   "n": 4
   }
  ],
  "pages": [
   {
    "path": "/stats",
    "title": "Site stats · Raghav Satyadev",
-   "n": 4
+   "n": 6
   },
   {
    "path": "/",
    "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
-   "n": 2
+   "n": 3
+  },
+  {
+   "path": "/projects/devexai",
+   "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
+   "n": 1
   },
   {
    "path": "/projects/grammarfix",
@@ -35,28 +44,28 @@
   }
  ],
  "sources": [],
- "direct": 6,
+ "direct": 9,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 8
+   "n": 12
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 8
+   "n": 12
   }
  ],
  "systems": [
   {
    "name": "Windows",
-   "n": 5
+   "n": 7
   },
   {
    "name": "Android",
-   "n": 3
+   "n": 5
   }
  ],
  "devices": null
