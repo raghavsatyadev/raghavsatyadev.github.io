@@ -260,12 +260,16 @@ a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-stat
 .card {
   position: relative; display: flex; flex-direction: column; min-width: 0; max-width: 100%;
   background-color: var(--md-surface-container-low); color: inherit; text-decoration: none;
-  border-radius: var(--shape-xl); padding: clamp(1.15rem, 4vw, 1.5rem); overflow: hidden;
+  border-radius: var(--shape-xl); padding: clamp(1.15rem, 4vw, 1.5rem); overflow: clip;
   transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects);
 }
 a.card:hover, .card.interactive:hover {
   transform: translateY(-3px); border-radius: var(--shape-lg) var(--shape-xxl);
   background-color: var(--md-surface-container); text-decoration: none;
+}
+/* Full-bleed desktop screenshots sit flush to the top edge: keep top corners tighter on hover so UI isn't clipped */
+a.card:has(.card-media:not(.phone-media, .watch-media)):hover {
+  border-radius: var(--shape-lg) var(--shape-lg) var(--shape-lg) var(--shape-xxl);
 }
 .card h3 { margin-bottom: 0.35rem; }
 .card p { color: var(--md-on-surface-variant); margin-bottom: 0.5rem; }
@@ -274,7 +278,8 @@ a.card:hover, .card.interactive:hover {
 .card.featured p, .card.featured .meta, .card.featured .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
 .card-media { margin: calc(clamp(1.15rem, 4vw, 1.5rem) * -1) calc(clamp(1.15rem, 4vw, 1.5rem) * -1) 1.25rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--md-surface-container-highest); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-long) var(--ease-spatial); }
-a.card:hover .card-media img { transform: scale(1.04); }
+a.card:hover .card-media.phone-media img,
+a.card:hover .card-media.watch-media img { transform: scale(1.04); }
 
 /* Project spotlight (text + media side by side) */
 .spotlight {
