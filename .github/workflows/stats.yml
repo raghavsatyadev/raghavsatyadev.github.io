@@ -38,10 +38,18 @@ jobs:
           node .github/scripts/goatcounter-stats.mjs out/stats.new.json \
             && mv out/stats.new.json out/stats.json \
             || echo "::warning title=Stats snapshot::GoatCounter fetch failed; kept the previous stats.json"
+      - name: Fetch GitHub & Marketplace stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+        run: |
+          node .github/scripts/github-stats.mjs out/github.new.json \
+            && mv out/github.new.json out/github.json \
+            || echo "::warning title=GitHub stats::GitHub fetch failed; kept the previous github.json"
       - name: Commit snapshot
         working-directory: out
         run: |
-          git add stats.json
+          git add stats.json github.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Update stats snapshot"

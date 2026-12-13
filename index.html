@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/live-stats.js" defer></script>
 <script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -72,10 +73,10 @@
       <a class="btn btn-outlined" href="mailto:raghavsatyadev@gmail.com">Email me</a>
     </div>
     <div class="stats">
-      <div class="stat reveal"><b>10</b><span>years of Android</span></div>
+      <div class="stat reveal"><b data-stat="years">10</b><span>years of Android</span></div>
       <div class="stat reveal"><b>50K+</b><span>downloads on an app I shipped</span></div>
       <div class="stat reveal"><b>150%</b><span>client growth leading a team of 5</span></div>
-      <div class="stat reveal"><b>~320</b><span>AI-paired commits in two months</span></div>
+      <div class="stat reveal"><b data-stat="commits">1.7k+</b><span>AI-agent commits since Sep 2026</span></div>
     </div>
   </section>
 
@@ -122,7 +123,7 @@
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="section-head">
       <div><span class="kicker">Selected work</span><h2 id="projects-title">Projects</h2></div>
-      <p>Personal projects built over the last few months, most of them paired with Claude Code. Open one for screens, features, the latest release download and the source; none is on Google Play yet. <a href="/blog/two-months-with-claude-code/">Read the story</a>.</p>
+      <p>Personal projects built over the last few months with Claude Code, Antigravity and T3 Code. Open one for screens, features, the latest release download and the source; none is on Google Play yet. <a href="/blog/two-months-with-claude-code/">Read the story</a>.</p>
     </div>
 
     <article class="spotlight reveal">
@@ -177,37 +178,37 @@
         <div class="card-media phone-media"><img class="only-light" src="/assets/media/scus/scoring-light.jpg" width="420" height="936" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"><img class="only-dark" src="/assets/media/scus/scoring-dark.jpg" width="420" height="936" loading="lazy" alt="Scoring a live cricket match with large plus and minus buttons"></div>
         <h3>Simple Cricket Umpire Scorer</h3>
         <p>Open-source, offline cricket scorer with tally-counter controls. Rebuilt in Compose Multiplatform with Material 3 Expressive motion and shared-element transitions.</p>
-        <span class="meta">Kotlin · Room</span>
+        <span class="meta" data-repo-meta="SimpleCricketUmpireScorer">Compose Multiplatform · Room</span>
       </a>
       <a class="card reveal" href="/projects/bys/">
         <div class="card-media phone-media"><img class="only-light" src="/assets/media/bys/found-songs-light.jpg" width="420" height="938" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"><img class="only-dark" src="/assets/media/bys/found-songs-dark.jpg" width="420" height="938" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"></div>
         <h3>BulkYoutubeSearch</h3>
         <p>Searches YouTube for a whole list of songs at once and keeps a "found songs" library with search, import, artist filters, sorting and a full-screen player.</p>
-        <span class="meta">Jetpack Compose</span>
+        <span class="meta" data-repo-meta="BulkYoutubeSearch">Compose Multiplatform · Room</span>
       </a>
       <a class="card reveal" href="/projects/camerabutton/">
         <div class="card-media watch-media"><img class="only-light" src="/assets/media/camerabutton/remote-light.jpg" width="450" height="450" loading="lazy" alt="A round watch used as a camera shutter button for the phone"><img class="only-dark" src="/assets/media/camerabutton/remote-dark.jpg" width="450" height="450" loading="lazy" alt="A round watch used as a camera shutter button for the phone"></div>
         <h3>CameraButton</h3>
         <p>A Wear OS app that turns the watch into a Bluetooth camera shutter. It pairs as a keyboard and presses the shutter in the phone's own camera app, so nothing is installed on the phone. Self-timer and a choice of shutter key.</p>
-        <span class="meta">Wear OS · Kotlin</span>
+        <span class="meta" data-repo-meta="CameraButton">Wear OS · Kotlin</span>
       </a>
       <a class="card reveal" href="/projects/androidworld/">
         <div class="card-media"><img class="only-light" src="/assets/media/androidworld/device-light.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"><img class="only-dark" src="/assets/media/androidworld/device-dark.jpg" width="1280" height="812" loading="lazy" alt="AndroidWorld device screen showing a connected emulator and the app in front"></div>
         <h3>AndroidWorld</h3>
-        <p>A desktop app for Android devices and emulators: logcat with filters, app data (shared preferences and SQLite editor), quick device toggles, scrcpy screen share and AVD management. Its MCP server lets Claude Code see and drive the selected device.</p>
-        <span class="meta">Compose Desktop · MCP</span>
+        <p>A desktop app for Android devices and emulators: logcat with filters, app data (shared preferences and SQLite editor), quick device toggles, scrcpy screen share and AVD management. Its MCP server lets coding agents see and drive the selected device.</p>
+        <span class="meta" data-repo-meta="AndroidWorld">Compose Desktop · MCP</span>
       </a>
       <a class="card reveal" href="/projects/phonebackup/">
         <div class="card-media"><img class="only-light" src="/assets/media/phonebackup/backup-light.jpg" width="704" height="396" loading="lazy" alt="PhoneBackup desktop app copying a phone's Music folder, with speed, files done and time left"><img class="only-dark" src="/assets/media/phonebackup/backup-dark.jpg" width="704" height="396" loading="lazy" alt="PhoneBackup desktop app copying a phone's Music folder, with speed, files done and time left"></div>
         <h3>PhoneBackup</h3>
-        <p>Backs up an Android phone to a PC over adb from a desktop app: live speed and time left, pause and resume (even after a dropped cable), checks every copied file and retries the ones that failed. Windows, macOS and Linux.</p>
-        <span class="meta">Compose Desktop · Go · adb</span>
+        <p>Backs up Android folders to your PC over USB or Wi-Fi with pause, resume and file verification, plus private Wi-Fi photo sharing into albums with optional local AI organizing. Desktop server + Android client.</p>
+        <span class="meta" data-repo-meta="PhoneBackup">Compose Multiplatform · Desktop + Android</span>
       </a>
       <a class="card reveal" href="/projects/openplayer/">
         <div class="card-media phone-media"><img class="only-light" src="/assets/media/openplayer/now-playing-light.jpg" width="420" height="933" loading="lazy" alt="OpenPlayer Now Playing screen with a large album cover"><img class="only-dark" src="/assets/media/openplayer/now-playing-dark.jpg" width="420" height="933" loading="lazy" alt="OpenPlayer Now Playing screen with a large album cover"></div>
         <h3>OpenPlayer</h3>
-        <p>A fork of the PixelPlayerOSS music player, kept free of Google services: offline playback, Navidrome and Jellyfin streaming, and online lookups off by default. Now on Koin and Room 3, with shared code moving into Compose Multiplatform ahead of a desktop app.</p>
-        <span class="meta">Kotlin · Media3 · GPLv3</span>
+        <p>A fork of the PixelPlayerOSS music player, kept free of Google services: offline playback, Navidrome and Jellyfin streaming, and online lookups off by default. Built on Compose Multiplatform, Koin and Room 3.</p>
+        <span class="meta" data-repo-meta="OpenPlayer">Compose Multiplatform · Media3 · GPLv3</span>
       </a>
     </div>
   </section>
@@ -220,18 +221,22 @@
     <div class="grid">
       <a class="card reveal" href="/projects/agent-workflow/">
         <div class="card-media"><img class="only-light" src="/assets/media/agent-workflow/console-pipelines-light.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"><img class="only-dark" src="/assets/media/agent-workflow/console-pipelines-dark.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></div>
-        <h3>agent-workflow</h3><p>My whole AI coding setup in one repo, installed with one script: skills, hooks, plugins, MCP servers and agent rules for Claude Code and Gemini. Includes local-model tools, headless Android emulators and the token-saver and plan-keeper plugins.</p>
-        <span class="meta">Shell · JavaScript · Claude Code</span>
+        <h3>agent-workflow</h3><p>My whole AI coding setup in one repo, installed with one script: skills, hooks, plugins, MCP servers and agent rules for Claude Code, Antigravity and T3 Code. Includes local-model tools, headless Android emulators and the token-saver and plan-keeper plugins.</p>
+        <span class="meta" data-repo-meta="agent-workflow">Shell · JavaScript · AI Agents</span>
       </a>
       <a class="card reveal" href="/projects/moreapps/">
         <div class="card-media phone-media"><img class="only-light" src="/assets/media/moreapps/dialog-light.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"><img class="only-dark" src="/assets/media/moreapps/dialog-dark.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></div>
         <h3>MoreApps</h3><p>Compose Multiplatform library (Android and desktop) on Maven Central: a "More apps" showcase plus gentle or required update prompts, all driven by one JSON file you host anywhere.</p>
-        <span class="meta">Kotlin · ★ 4</span>
+        <span class="meta" data-repo-meta="MoreApps">Kotlin · ★ 4</span>
       </a>
       <a class="card reveal" href="/projects/adb-menu/">
         <div class="card-media"><img class="only-light" src="/assets/media/adb-menu/toolwindow-light.jpg" width="1920" height="1080" loading="lazy" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"><img class="only-dark" src="/assets/media/adb-menu/toolwindow-dark.jpg" width="1920" height="1080" loading="lazy" alt="ADB Menu tool window in Android Studio with one-click buttons for all 17 ADB commands next to a Kotlin file"></div>
         <h3>ADB Menu</h3><p>One-click Android chores inside Android Studio and IntelliJ IDEA: clear app data, restart with the debugger, revoke permissions, toggle Wi-Fi or mobile data and open deep links, with no terminal commands. A maintained fork of adb-idea.</p>
-        <span class="meta">JetBrains Plugin · Kotlin</span>
+        <span class="meta" data-jetbrains-downloads="adb-menu">JetBrains Plugin · Kotlin</span>
+      </a>
+      <a class="card reveal" href="https://github.com/raghavsatyadev/DeskDeck">
+        <h3>DeskDeck</h3><p>Zero-dependency Windows server and mobile PWA web deck to open or close desktop apps, control PC power and unlock Windows over your local Wi-Fi.</p>
+        <span class="meta" data-repo-meta="DeskDeck">Node.js · Web PWA · Wi-Fi</span>
       </a>
       <div class="card interactive reveal">
         <h3>Contributions</h3><p>Fixes in <a href="https://github.com/pbreault/adb-idea">adb-idea</a> and <a href="https://github.com/beastx-ro/first2apply">first2apply</a> for issues affecting 2,000+ developers.</p>
@@ -299,7 +304,7 @@
         <p class="skills-label">AI</p>
         <ul class="chips"><li class="chip accent">On-device LLMs</li><li class="chip">LLM evaluation</li><li class="chip">LLM-as-a-judge</li><li class="chip">Synthetic data</li><li class="chip">TTS / ASR</li><li class="chip">TFLite</li></ul>
         <p class="skills-label">Practice</p>
-        <ul class="chips"><li class="chip">Clean Architecture</li><li class="chip">MVVM / MVI</li><li class="chip">Multi-module</li><li class="chip">CI/CD</li><li class="chip">Screenshot tests</li><li class="chip">Claude Code</li><li class="chip">Python</li></ul>
+        <ul class="chips"><li class="chip">Clean Architecture</li><li class="chip">MVVM / MVI</li><li class="chip">Multi-module</li><li class="chip">CI/CD</li><li class="chip">Screenshot tests</li><li class="chip">T3 Code</li><li class="chip">Claude Code</li><li class="chip">Antigravity</li><li class="chip">Python</li></ul>
         <p class="skills-label">Education</p>
         <p>B.E. Computer Science, Gujarat Technological University (2012–2016)</p>
       </aside>
@@ -335,7 +340,7 @@
 
 <footer class="site-footer">
   <div class="page">
-    <span>© 2026 Raghav Satyadev</span>
+    <span>© <span data-current-year>2026</span> Raghav Satyadev</span>
     <nav aria-label="Footer">
       <a href="/blog/">Blog</a>
       <a href="/blog/feed.xml">RSS / Atom</a>
