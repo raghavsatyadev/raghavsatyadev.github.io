@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-13T11:16:29.074Z",
+ "generated": "2026-12-14T03:53:23.592Z",
  "launched": "2026-12-11",
- "total": 12,
+ "total": 16,
  "days": [
   {
    "d": "2026-12-11",
@@ -13,19 +13,28 @@
   },
   {
    "d": "2026-12-13",
-   "n": 4
+   "n": 7
+  },
+  {
+   "d": "2026-12-14",
+   "n": 1
   }
  ],
  "pages": [
   {
    "path": "/stats",
    "title": "Site stats · Raghav Satyadev",
-   "n": 6
+   "n": 7
   },
   {
    "path": "/",
    "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
-   "n": 3
+   "n": 5
+  },
+  {
+   "path": "/projects/deskdeck",
+   "title": "DeskDeck: control your Windows PC from your phone over Wi-Fi · Raghav Satyadev",
+   "n": 1
   },
   {
    "path": "/projects/devexai",
@@ -44,28 +53,28 @@
   }
  ],
  "sources": [],
- "direct": 9,
+ "direct": 10,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 12
+   "n": 16
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 12
+   "n": 16
   }
  ],
  "systems": [
   {
    "name": "Windows",
-   "n": 7
+   "n": 9
   },
   {
    "name": "Android",
-   "n": 5
+   "n": 7
   }
  ],
  "devices": null
