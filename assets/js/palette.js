@@ -11,6 +11,5 @@
   };
   new MutationObserver(sync).observe(meta, { attributes: true, attributeFilter: ["content"] });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
   sync();
 })();

@@ -33,7 +33,7 @@
     "knowsAbout": ["Android", "Kotlin", "Jetpack Compose", "Compose Multiplatform", "On-device LLMs", "LLM evaluation"]
   }
   </script>
-  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -210,6 +210,10 @@
         <p>A fork of the PixelPlayerOSS music player, kept free of Google services: offline playback, Navidrome and Jellyfin streaming, and online lookups off by default. Built on Compose Multiplatform, Koin and Room 3.</p>
         <span class="meta" data-repo-meta="OpenPlayer">CMP · Media3 · GPLv3</span>
       </a>
+      <a class="card reveal" href="https://github.com/raghavsatyadev/WardenPlus">
+        <h3>WardenPlus</h3><p>Banking, payment and ID apps refuse to open while Developer options or USB debugging are on. WardenPlus switches off Developer options, USB and wireless debugging and accessibility services while one of those apps is in front, then puts each setting back exactly as it was. Android app with a small desktop helper for the one-time grant.</p>
+        <span class="meta" data-repo-meta="WardenPlus">CMP · Android + Desktop</span>
+      </a>
     </div>
   </section>
 
@@ -223,6 +227,10 @@
         <div class="card-media"><img class="only-light" src="/assets/media/agent-workflow/console-pipelines-light.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"><img class="only-dark" src="/assets/media/agent-workflow/console-pipelines-dark.png" width="1360" height="900" loading="lazy" alt="Agent Workflow console showing the Plan, Implement and Review pipeline across providers with live quota meters"></div>
         <h3>agent-workflow</h3><p>My whole AI coding setup in one repo, installed with one script: skills, hooks, plugins, MCP servers and agent rules for Claude Code, Antigravity and T3 Code. Includes local-model tools, headless Android emulators and the token-saver and plan-keeper plugins.</p>
         <span class="meta" data-repo-meta="agent-workflow">Shell · JS · AI Agents</span>
+      </a>
+      <a class="card reveal" href="https://github.com/raghavsatyadev/AppKit">
+        <h3>AppKit</h3><p>The shared Compose Multiplatform kit behind my apps: 19 small modules and one Gradle version catalog. Opt-in diagnostics, Dark and Light themes with a circular reveal, a GitHub Releases updater kept out of Play builds, settings transfer, desktop window and tray, LAN discovery, backup encryption, Navigation 3 motion and a sample data mode.</p>
+        <span class="meta" data-repo-meta="AppKit">Kotlin · CMP · JitPack</span>
       </a>
       <a class="card reveal" href="/projects/moreapps/">
         <div class="card-media phone-media"><img class="only-light" src="/assets/media/moreapps/dialog-light.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"><img class="only-dark" src="/assets/media/moreapps/dialog-dark.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></div>

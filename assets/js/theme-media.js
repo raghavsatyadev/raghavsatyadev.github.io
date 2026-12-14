@@ -8,7 +8,6 @@
   if (window.ThemeMedia) return;
 
   var root = document.documentElement;
-  var darkMq = matchMedia("(prefers-color-scheme: dark)");
   var reducedMq = matchMedia("(prefers-reduced-motion: reduce)");
   var LAZY_MARGIN = 320;
   var SWITCH_MARGIN = 220;
@@ -22,7 +21,7 @@
 
   function currentTheme() {
     var t = root.dataset.theme;
-    return t === "dark" || (!t && darkMq.matches) ? "dark" : "light";
+    return t === "light" ? "light" : "dark";
   }
 
   function otherTheme(theme) {
@@ -282,10 +281,6 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-theme-toggle]"), function (btn) {
       ["pointerenter", "focus", "pointerdown"].forEach(function (ev) { btn.addEventListener(ev, warmOther, { passive: true }); });
     });
-
-    var onScheme = function () { if (!root.dataset.theme) prepareSwitch(currentTheme(), { timeoutMs: 500 }); };
-    if (darkMq.addEventListener) darkMq.addEventListener("change", onScheme);
-    else if (darkMq.addListener) darkMq.addListener(onScheme);
   }
 
   function warmup(targetTheme) {

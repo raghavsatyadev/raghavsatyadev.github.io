@@ -18,10 +18,12 @@ const REPOS = [
   "SimpleCricketUmpireScorer",
   "BulkYoutubeSearch",
   "CameraButton",
+  "WardenPlus",
   "agent-workflow",
   "adb-menu",
   "DeskDeck",
   "MoreApps",
+  "AppKit",
   "DevExAI",
 ];
 

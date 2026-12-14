@@ -1,4 +1,4 @@
-// Theme toggle, reveal-on-scroll and pausing off-screen videos.
+// Dark/Light theme toggle, reveal-on-scroll and pausing off-screen videos.
 (function () {
   const root = document.documentElement;
   root.classList.add("js");
@@ -13,14 +13,13 @@
     }
   });
 
-  // Storage can throw (blocked cookies, Safari private mode); then the theme just follows the system setting.
+  // Two themes only, Dark and Light: the saved choice, else Dark. Storage can throw (blocked cookies,
+  // Safari private mode); then the page stays Dark.
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) {}
-  if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+  root.dataset.theme = saved === "light" ? "light" : "dark";
 
-  const isDark = () =>
-    root.dataset.theme ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = () => root.dataset.theme !== "light";
 
   // Theme icons are built as SVG nodes (never parsed from markup strings).
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -168,14 +167,6 @@
       const r = btn.getBoundingClientRect();
       switchTheme(isDark() ? "light" : "dark", r.left + r.width / 2, r.top + r.height / 2);
     });
-  });
-
-  // With no saved choice the page follows the OS setting, so the toggle must re-sync when that changes.
-  const osDarkMq = matchMedia("(prefers-color-scheme: dark)");
-  if (osDarkMq.addEventListener) osDarkMq.addEventListener("change", () => {
-    if (root.dataset.theme) return;
-    syncs.forEach((sync) => sync());
-    syncThemeMeta();
   });
 
   // Reduce-motion can be switched on mid-session: pause autoplay videos then (checked live below too).
