@@ -428,3 +428,39 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
   :root a:not(.btn, .card, .brand, .nav a) { text-decoration-thickness: 2px; }
   :root :focus-visible { outline-width: 4px; }
 }
+
+/* Brand & project logos */
+.brand-mark-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+.proj-title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.proj-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.proj-hero-h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.proj-hero-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
