@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TestBench: multi-platform E2E test orchestrator with blind VLM video audit · Raghav Satyadev</title>
+  <meta name="description" content="TestBench is a multi-platform end-to-end test runner for Android apps, Windows desktop apps, websites and static checks. Modular in-repo .testbench/*.yaml journeys, Mobly/AndroidWorld/Playwright/Desktop CUA drivers, offline blind VLM video review, and date-wise HTML dashboards.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/testbench/">
+  <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
+  <meta name="theme-color" content="#1b5de0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="TestBench: multi-platform E2E test orchestrator">
+  <meta property="og:description" content="Runs modular .testbench/*.yaml journeys across Android, Windows desktop and web, records video and logs, audits recordings with an offline vision model, and builds date-wise HTML dashboards.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/testbench/">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/og-portfolio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TestBench",
+  "description": "Multi-platform end-to-end test orchestrator for Android apps, Windows desktop apps, websites and static checks with modular .testbench/*.yaml journeys, offline blind VLM video audit, and date-wise HTML dashboards.",
+  "operatingSystem": "Windows (Python 3.12+)",
+  "applicationCategory": "DeveloperApplication",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Raghav Satyadev",
+    "url": "https://raghavsatyadev.github.io/"
+  },
+  "url": "https://raghavsatyadev.github.io/projects/testbench/",
+  "codeRepository": "https://github.com/raghavsatyadev/TestBench",
+  "image": "https://raghavsatyadev.github.io/assets/media/og-portfolio.jpg"
+}
+  </script>
+  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/devexai.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+<script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><span class="brand-mark">RS</span><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
+    <span class="eyebrow">✦ Open source · Python · Android · Desktop · Web · Local VLM</span>
+    <h1>TestBench: one E2E runner for Android, desktop and web.</h1>
+    <p class="lede">When you maintain a dozen Android apps, desktop companions and websites, test scripts scatter across repositories and passing assertions still miss visual bugs. TestBench keeps modular YAML user journeys inside each repo's <code>.testbench/</code> folder, runs them across Mobly/AndroidWorld, Playwright, Desktop CUA and Maestro, records video and logs, and audits every recording with an offline vision model that never sees the runner's verdict.</p>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/TestBench">Get it on GitHub</a>
+      <a class="btn btn-tonal" href="#drivers">Drivers &amp; workflow</a>
+      <a class="btn btn-outlined" href="/#open-source">All tools</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>7</b><span>drivers: AndroidWorld, Mobly, Maestro, Artemis, Desktop CUA, Playwright, static</span></div>
+      <div class="stat reveal"><b>200+</b><span>modular YAML journeys across 18 active projects</span></div>
+      <div class="stat reveal"><b>Blind VLM</b><span>offline Ollama vision model checks video keyframes to catch false passes</span></div>
+      <div class="stat reveal"><b>Date-wise</b><span>HTML dashboards with pass-rate trend, flaky watchlist and MP4 seeking</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Runs on Windows with Python 3.12+ and <code>uv</code>. Install only the tools your journeys use (<code>adb</code>, Maestro, <code>scrcpy</code>, Playwright, <code>cua-driver</code>, Ollama, <code>ffmpeg</code>). Includes a ready prompt in the README so your AI coding assistant can review every script before running <code>uv run tb setup</code>.</p></div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">How a run works</span><h2 id="steps-title">Build, drive, record and blind-audit</h2></div></div>
+    <ol class="stage-list">
+      <li><b>Discover in-repo journeys</b><p>Reads all <code>.testbench/*.yaml</code> files inside each project repo, organized into <code>smoke</code>, <code>nightly</code> and <code>full_release</code> tiers.</p></li>
+      <li><b>Build and install safely</b><p>Optionally runs one Gradle build at a time and installs APKs with device-safe guards (destructive fresh-install flows run on emulators only).</p></li>
+      <li><b>Run and capture evidence</b><p>Drives each flow while recording MP4 video, step screenshots, component logs, and on Android, startup time, jank and memory figures. Supervises desktop/web fixtures automatically.</p></li>
+      <li><b>Blind VLM video review</b><p>A local Ollama vision model inspects video keyframe sheets against each flow's <code>visual_expectations</code> and <code>forbidden_visuals</code> without seeing whether the assertions passed, catching false passes.</p></li>
+      <li><b>Build the date-wise dashboard</b><p>Generates <code>reports/index.html</code> grouped by date and project, with pass-rate trends, flaky-flow watchlists, baseline diffs, JUnit XML and Allure results, served locally with phone-friendly MP4 seeking.</p></li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="drivers" aria-labelledby="drivers-title">
+    <div class="section-head"><div><span class="kicker">Drivers &amp; capabilities</span><h2 id="drivers-title">Every surface, one YAML format</h2></div></div>
+    <div class="grid">
+      <div class="card"><h3>AndroidWorld &amp; ADB</h3><p>Executes structured UI steps (relaunch, tap, type, scroll, assert text) through AndroidWorld MCP with automatic fallback to plain ADB.</p></div>
+      <div class="card"><h3>Google Mobly paired suites</h3><p>Runs coordinated Desktop Server + Android Client pairing journeys (for apps like JobFinder and PhoneBackup) with supervised fixtures.</p></div>
+      <div class="card"><h3>Maestro &amp; Artemis</h3><p>Invokes existing Maestro YAML flows or hands open-ended visual goals to the Artemis mobile agent when layout semantics vary.</p></div>
+      <div class="card"><h3>Desktop CUA</h3><p>Drives native Windows desktop applications through <code>cua-driver</code> and records desktop video with <code>ffmpeg</code>.</p></div>
+      <div class="card"><h3>Web &amp; mobile Playwright</h3><p>Tests websites and mobile PWAs in Chrome or Edge at desktop and phone viewports, with reusable <code>tb web-login</code> browser sessions.</p></div>
+      <div class="card"><h3>Static checks</h3><p>Runs build, manifest, and policy validation commands alongside UI journeys so Play-safety and theme rules stay green in the same report.</p></div>
+      <div class="card"><h3>Offline re-audit</h3><p>Run <code>uv run tb audit reports/&lt;date&gt;/&lt;run-id&gt;</code> anytime to re-score saved recordings and screenshots without connecting a device.</p></div>
+      <div class="card"><h3>Privacy blur &amp; redaction</h3><p>Redacts logs automatically and supports <code>--privacy-blur</code> and <code>--privacy-blur-video</code> when generating shareable screenshots or clips.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="privacy" aria-labelledby="privacy-title">
+    <div class="section-head"><div><span class="kicker">Privacy &amp; safety</span><h2 id="privacy-title">Local by default, guarded on real phones</h2></div></div>
+    <ol class="rules">
+      <li>Video review runs locally on your own machine through Ollama (<code>qwen3-vl-artemis:8b</code> by default). Cloud escalation to Gemini happens only if you pass <code>--escalate-cloud</code> and supply your own API key.</li>
+      <li>With the default device config, physical phones are never wiped and apps are never uninstalled from them; <code>fresh_install</code> journeys are routed to emulators.</li>
+      <li>Local configs (<code>config/devices.yaml</code>, saved auth sessions, <code>reports/</code>, <code>baselines/</code> and <code>tmp/</code>) are gitignored so personal device details never enter the repo.</li>
+      <li>The local report server (<code>tb serve --port 8787</code>) has no password and binds on your LAN so you can watch recordings on your phone; run it only on trusted networks and stop it when done.</li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head"><div><span class="kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div></div>
+    <div class="faq-list">
+      <details><summary>Why keep journeys in each app's <code>.testbench/</code> folder?</summary><p>Because UI flows evolve with the app. Keeping modular <code>*.yaml</code> files next to the code means every feature change can update its own journey in the same commit, while TestBench discovers and runs them all.</p></details>
+      <details><summary>What does "blind VLM audit" catch that normal assertions miss?</summary><p>A test can find a text node in the accessibility tree even when the screen is clipped, overlapping, stuck on a spinner, or showing the wrong theme. Evaluating keyframes without knowing the runner's pass/fail status flags those false passes.</p></details>
+      <details><summary>Can I use it on my own projects?</summary><p>Yes. Edit <code>config/projects.yaml</code> or add your projects in the dashboard's <b>E2E Settings</b>, drop a YAML journey in <code>.testbench/</code>, and run <code>uv run tb run -p myapp</code>.</p></details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="contact-card get-card">
+      <h2>Get TestBench</h2>
+      <p>Free and open source. Clone it, review the scripts, and run <code>uv run tb setup</code>.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/TestBench">Get it on GitHub</a>
+        <a class="btn btn-outlined" href="/#open-source" style="color:inherit">Back to portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS / Atom</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
