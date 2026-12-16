@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="stylesheet" href="/assets/css/features.css">
   <script src="/assets/js/site.js" defer></script>
 <script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -66,7 +67,8 @@
     <ul>
       <li><strong>Job boards and company pages.</strong> The app opens the search pages you add (LinkedIn, Indeed, Glassdoor and others) and public company rating and pay pages, using your own sign-ins, the same way your browser does when you search yourself. Those sites' own privacy policies apply to those visits.</li>
       <li><strong>AI.</strong> By default the AI runs on your computer with Ollama; nothing sent to it leaves the computer. The setup downloads Ollama and its model from ollama.com. If you add a key for an online AI service (NVIDIA, Groq, OpenRouter, Hugging Face or Google Gemini) or turn on the OpenCode or Antigravity tools, the job text for the work you assign to them is sent to that service under its own privacy policy. Work that reads your resume stays on your computer unless you choose otherwise. Online AI is off until you add a key, and the app shows which service handles each kind of work.</li>
-      <li><strong>Your phone.</strong> The Android app talks to the Windows app only on your local network, only after you click Allow on the computer, and with a key made when you paired. Nothing between them goes through the internet or through us. To pair by QR code, the Android app uses Google's code scanner from Google Play services, which reads the code on the phone; Google's privacy policy applies to that component.</li>
+      <li><strong>Your phone.</strong> The Android app talks to the Windows app only on your local network, only after you click Allow on the computer, and with a key made when you paired. Nothing between them goes through the internet or through us. To pair by QR code, the Android app uses Google's code scanner from Google Play services, which reads the code on the phone and may send basic scanner diagnostics to Google; Google's privacy policy applies to that component.</li>
+      <li><strong>Reported AI content.</strong> If you choose to report an AI-generated summary or note from the Android app, it opens your email app with a pre-filled report addressed to us; nothing is sent unless you press send in your email app.</li>
       <li><strong>AI agents on your computer.</strong> If you connect an AI agent (for example Claude Code or Gemini CLI) under Settings → AI agents (MCP), that agent can read and change JobFinder's settings and searches through a local connection on your computer. What the agent does with that data is governed by that agent's provider.</li>
     </ul>
     <p>The apps send no analytics, crash reports or usage data to us or anyone else.</p>

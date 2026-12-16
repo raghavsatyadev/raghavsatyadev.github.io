@@ -1,4 +1,4 @@
-/* JobFinder feature pages (/projects/jobfinder/features/): sections, light/dark screenshots, page nav. */
+/* Feature, tour and privacy pages: sections, light/dark screenshots, page nav. */
 .case-section { padding: clamp(2rem, 5vw, 3.5rem) 0 0; }
 .case-section > p, .case-section > ul, .case-section > ol { max-width: 68ch; }
 .case-section li { margin-bottom: 0.4rem; }

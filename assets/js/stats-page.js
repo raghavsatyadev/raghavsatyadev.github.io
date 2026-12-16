@@ -62,9 +62,11 @@
         s.append(p);
         return { x: cx, el: p, ...x };
       });
-      const labels = n > 1 ? [0, Math.floor((n - 1) / 2), n - 1] : [0];
+      // The middle date only fits when it is far enough from both ends.
+      const mid = Math.floor((n - 1) / 2);
+      const labels = n > 1 ? [0, ...(slot * mid >= 72 ? [mid] : []), n - 1] : [0];
       labels.forEach((i, k) => {
-        const t = svg("text", { x: bars[i].x, y: H - 6, class: "tick", "text-anchor": n === 1 ? "middle" : ["start", "middle", "end"][k] });
+        const t = svg("text", { x: bars[i].x, y: H - 6, class: "tick", "text-anchor": n === 1 ? "middle" : k === 0 ? "start" : k === labels.length - 1 ? "end" : "middle" });
         t.textContent = day(d.days[i].d);
         s.append(t);
       });
