@@ -1,0 +1,239 @@
+# Needs internet: live stats (raw.githubusercontent.com), GoatCounter and, on app pages, api.github.com.
+# A failed request is a console error, and the runner keeps console errors for the whole flow, so
+# every assert_no_console_errors sits before the first app page that calls api.github.com.
+# Each flow starts with empty storage, so it starts in the Dark theme.
+
+- id: portfolio_01_desktop_home
+  name: "Desktop — Home, Hero, Projects Grid & Footer"
+  journey: web
+  driver: web_playwright
+  tier: smoke
+  target_surface: web
+  component_tags: ["navigation", "console", "network"]
+  steps:
+    - {action: goto, target: "/", timeout_sec: 30}
+    - {action: assert_attr, target: "html", value: "data-theme=dark", screenshot: false}
+    - {action: assert_visible, target: "section.hero h1"}
+    - {action: assert_text, value: "Android engineer building on-device AI.", screenshot: false}
+    - {action: assert_visible, target: 'nav[aria-label="Main"] a[href="#projects"]', screenshot: false}
+    - {action: assert_visible, target: '[data-theme-toggle][aria-label="Switch to light theme"]', screenshot: false, note: "label is set by site.js"}
+    - {action: scroll_to, target: "#jobfinder .flagship-points"}
+    - {action: wait, value: "1", note: "reveal-on-scroll animation"}
+    - {action: assert_visible, target: "#jobfinder-title", screenshot: false}
+    - {action: scroll_to, target: '#projects a.card[href="/projects/openplayer/"]'}
+    - {action: wait, value: "1"}
+    - {action: assert_visible, target: '#projects a.card[href="/projects/openplayer/"] img.only-dark'}
+    - {action: scroll_to, target: '#open-source a.card[href="/projects/deskdeck/"]'}
+    - {action: wait, value: "1"}
+    - {action: scroll_to, target: "#skills-title"}
+    - {action: wait, value: "1"}
+    - {action: scroll_to, target: 'footer.site-footer a[href="/blog/feed.xml"]'}
+    - {action: wait, value: "1.5"}
+    - {action: assert_no_horizontal_overflow, screenshot: false}
+    - {action: assert_no_console_errors, screenshot: false}
+  visual_expectations:
+    - "Dark desktop home page: app bar with the RS mark, nav links and a sun toggle, and the headline 'Android engineer building on-device AI.'"
+    - "JobFinder flagship block, then project spotlights and a card grid with screenshots"
+    - "Experience timeline beside the Toolbox chips, and a footer at the end"
+  forbidden_visuals:
+    - "Unstyled page (default serif font, bare links) from missing CSS"
+    - "Broken-image icon or an empty media frame where a screenshot or video should be"
+    - "Both the light and dark version of the same screenshot shown"
+    - "Large blank section where cards never faded in"
+    - "Overlapping text or content cut off at the right edge"
+
+- id: portfolio_02_desktop_theme_toggle
+  name: "Desktop — Theme Toggle, Persistence on Reload & Across Pages"
+  journey: settings
+  driver: web_playwright
+  tier: smoke
+  target_surface: web
+  component_tags: ["theme", "console"]
+  steps:
+    - {action: goto, target: "/", timeout_sec: 30}
+    - {action: assert_attr, target: "html", value: "data-theme=dark", screenshot: false}
+    - {action: assert_attr, target: "[data-theme-toggle]", value: "aria-label=Switch to light theme"}
+    - {action: click, target: "[data-theme-toggle]", screenshot: false}
+    - {action: wait, value: "1.5", note: "circular reveal runs about 1 s"}
+    - {action: assert_visible, target: "html:not(.theme-switching)", screenshot: false}
+    - {action: assert_attr, target: "html", value: "data-theme=light", screenshot: false}
+    - {action: assert_attr, target: "[data-theme-toggle]", value: "aria-label=Switch to dark theme"}
+    - {action: assert_attr, target: "#jobfinder video[data-active-theme]", value: "data-active-theme=light", screenshot: false}
+    - {action: scroll_to, target: '#projects a.card[href="/projects/scus/"]'}
+    - {action: wait, value: "1"}
+    - {action: assert_visible, target: '#projects a.card[href="/projects/scus/"] img.only-light'}
+    - {action: assert_hidden, target: '#projects a.card[href="/projects/scus/"] img.only-dark', screenshot: false}
+    - {action: reload, timeout_sec: 45}
+    - {action: assert_attr, target: "html", value: "data-theme=light", screenshot: false}
+    - {action: assert_attr, target: "[data-theme-toggle]", value: "aria-label=Switch to dark theme"}
+    - {action: goto, target: "/blog/", timeout_sec: 30}
+    - {action: assert_attr, target: "html", value: "data-theme=light"}
+    - {action: click, target: "[data-theme-toggle]", screenshot: false}
+    - {action: wait, value: "1.5"}
+    - {action: assert_attr, target: "html", value: "data-theme=dark"}
+    - {action: reload, timeout_sec: 45}
+    - {action: assert_attr, target: "html", value: "data-theme=dark"}
+    - {action: assert_no_console_errors, screenshot: false}
+  visual_expectations:
+    - "Clicking the sun toggle turns the whole page light and the icon becomes a moon"
+    - "Screenshots switch to their light versions and stay light after a reload"
+    - "The blog page opens light, then switches back to dark"
+  forbidden_visuals:
+    - "Page stuck halfway through the circular reveal, part light and part dark"
+    - "Flash of the dark theme left on screen after reload while light is saved"
+    - "Light text on a light background or dark text on a dark background"
+    - "Both the light and dark version of the same image shown"
+
+- id: portfolio_03_desktop_subpages
+  name: "Desktop — Case Study, Blog, JobFinder Guides, Donate & Stats"
+  journey: core
+  driver: web_playwright
+  tier: nightly
+  target_surface: web
+  component_tags: ["navigation", "console", "links"]
+  timeout_sec: 300
+  steps:
+    - {action: goto, target: "/", timeout_sec: 30, screenshot: false}
+    - {action: click, target: '#projects a.stretched[href="/projects/devexai/"]'}
+    - {action: assert_url_contains, value: "/projects/devexai/", screenshot: false}
+    - {action: assert_text, value: "DevExAI: a company's AI toolsmith."}
+    - {action: assert_no_horizontal_overflow, screenshot: false}
+    - {action: goto, target: "/blog/", timeout_sec: 30}
+    - {action: assert_visible, target: "#posts-title", screenshot: false}
+    - {action: click, target: 'a.card[href="/blog/agent-workflow/"]'}
+    - {action: assert_url_contains, value: "/blog/agent-workflow/", screenshot: false}
+    - {action: assert_text, value: "Agent Workflow: One Setup for Claude Code and Antigravity"}
+    - {action: scroll, value: "1600"}
+    - {action: assert_no_horizontal_overflow, screenshot: false}
+    - {action: goto, target: "/projects/jobfinder/features/", timeout_sec: 30}
+    - {action: assert_text, value: "What JobFinder does", screenshot: false}
+    - {action: click, target: 'main a[href="ai-filter/"]'}
+    - {action: assert_url_contains, value: "/features/ai-filter/", screenshot: false}
+    - {action: assert_text, value: "An AI filter in plain words"}
+    - {action: goto, target: "/projects/jobfinder/tour/", timeout_sec: 30}
+    - {action: assert_visible, target: 'video[aria-label^="The desktop app"]'}
+    - {action: scroll_to, target: "#phone-title"}
+    - {action: assert_visible, target: 'video[aria-label^="The phone app"]'}
+    - {action: goto, target: "/projects/jobfinder/privacy/", timeout_sec: 30}
+    - {action: assert_text, value: "JobFinder privacy policy"}
+    - {action: goto, target: "/donate/", timeout_sec: 30}
+    - {action: assert_visible, target: 'img[alt^="UPI QR code"]'}
+    - {action: click, target: "#copy-upi"}
+    - {action: assert_text, value: "Copied|Press Ctrl+C to copy"}
+    - {action: goto, target: "/stats/", timeout_sec: 30}
+    - {action: assert_visible, target: 'main.stats-page:not([data-state="loading"]) h1'}
+    - {action: assert_no_horizontal_overflow, screenshot: false}
+    - {action: assert_no_console_errors, screenshot: false}
+    # From here on, pages call api.github.com (rate limited), so no console assert follows.
+    - {action: goto, target: "/projects/tvfreedom/", timeout_sec: 30}
+    - {action: assert_text, value: "TVFreedom: a cleaner, quicker TV, set up from your phone."}
+    - {action: scroll_to, target: "#faq details:first-of-type summary"}
+    - {action: click, target: "#faq details:first-of-type summary"}
+    - {action: assert_visible, target: "#faq details[open] p"}
+  visual_expectations:
+    - "Each page shows its own title under the shared app bar, with readable body text"
+    - "Blog post has a comfortable reading column; the tour page shows a desktop and a phone video"
+    - "Donate page shows the UPI QR code; stats page shows tiles and charts or a plain status message"
+    - "TVFreedom FAQ answer expands under its question"
+  forbidden_visuals:
+    - "GitHub Pages or Python 404 'File not found' page"
+    - "Unstyled page from missing CSS"
+    - "Broken-image icon or empty media frame"
+    - "Text or cards cut off at the right edge"
+
+- id: portfolio_04_mobile_responsive_and_back
+  name: "Mobile 412px — Wrapped Nav, Back Navigation, Theme & FAQ"
+  journey: web
+  driver: web_playwright
+  tier: smoke
+  target_surface: web
+  component_tags: ["responsive", "a11y", "navigation", "console"]
+  steps:
+    - {action: goto, target: "/", timeout_sec: 30}
+    - {action: assert_visible, target: ".app-bar .brand-name", screenshot: false}
+    - {action: assert_visible, target: 'nav[aria-label="Main"] a[href="#jobfinder"]', screenshot: false}
+    - {action: assert_visible, target: 'nav[aria-label="Main"] a[href="/blog/"]', screenshot: false}
+    - {action: assert_visible, target: "[data-theme-toggle]", screenshot: false}
+    - {action: assert_visible, target: "section.hero h1"}
+    - {action: assert_no_horizontal_overflow, screenshot: false}
+    - {action: scroll, value: "800"}
+    - {action: scroll_to, target: '#projects a.card[href="/projects/scus/"]'}
+    - {action: wait, value: "1"}
+    - {action: assert_no_horizontal_overflow}
+    - {action: click, target: 'nav[aria-label="Main"] a[href="/blog/"]'}
+    - {action: assert_url_contains, value: "/blog/", screenshot: false}
+    - {action: assert_visible, target: "#posts-title"}
+    - {action: assert_no_horizontal_overflow, screenshot: false}
+    - {action: go_back, note: "browser / hardware Back"}
+    - {action: wait, value: "1.5", note: "scroll restore and reveal animation settle"}
+    - {action: assert_hidden, target: "#posts-title", screenshot: false}
+    - {action: assert_visible, target: "#projects-title", screenshot: false}
+    - {action: assert_text, value: "Android engineer building on-device AI."}
+    - {action: click, target: 'nav[aria-label="Main"] a[href="#experience"]'}
+    - {action: wait, value: "1.5", note: "smooth scroll to the section"}
+    - {action: assert_url_contains, value: "#experience"}
+    - {action: click, target: "[data-theme-toggle]", screenshot: false}
+    - {action: wait, value: "1.5"}
+    - {action: assert_attr, target: "html", value: "data-theme=light"}
+    - {action: assert_no_console_errors, screenshot: false}
+    # From here on, the page calls api.github.com (rate limited), so no console assert follows.
+    - {action: goto, target: "/projects/jobfinder/", timeout_sec: 30}
+    - {action: assert_attr, target: "html", value: "data-theme=light", screenshot: false}
+    - {action: scroll_to, target: "#faq details:first-of-type summary"}
+    - {action: wait, value: "0.5", screenshot: false}
+    - {action: assert_hidden, target: "#faq details:first-of-type p", screenshot: false}
+    - {action: click, target: "#faq details:first-of-type summary"}
+    - {action: assert_visible, target: "#faq details[open] p"}
+    - {action: click, target: "#faq details:first-of-type summary"}
+    - {action: assert_hidden, target: "#faq details:first-of-type p"}
+    - {action: assert_no_horizontal_overflow, screenshot: false}
+    - {action: go_back}
+    - {action: wait, value: "1.5", note: "scroll restore and reveal animation settle"}
+    - {action: assert_visible, target: "#jobfinder-title", screenshot: false}
+    - {action: assert_hidden, target: "#faq-title"}
+  visual_expectations:
+    - "412px layout: brand and theme toggle on the first row, nav links wrapped on a second row, single-column content"
+    - "Blog opens from the nav and Back returns to the home page"
+    - "Theme turns light from the toggle and stays light on the JobFinder page"
+    - "FAQ answer opens and closes under its question"
+  forbidden_visuals:
+    - "Text, cards, videos or buttons cut off at the right edge of the 412px screen"
+    - "Theme toggle overlapping the brand name or a nav link"
+    - "Sticky app bar covering the text that was just opened"
+    - "Page stuck halfway through the theme reveal"
+    - "Unstyled page from missing CSS or broken-image icons"
+
+- id: portfolio_06_policy_and_support_pages
+  name: "Desktop — Store-Linked Privacy, Terms & Account Deletion Pages"
+  journey: core
+  driver: web_playwright
+  tier: nightly
+  target_surface: web
+  component_tags: ["links", "legal"]
+  steps:
+    - {action: goto, target: "/projects/bys/privacy/", timeout_sec: 30}
+    - {action: assert_visible, target: "main h1"}
+    - {action: goto, target: "/projects/androidworld/privacy/", timeout_sec: 30}
+    - {action: assert_visible, target: "main h1"}
+    - {action: goto, target: "/projects/phonebackup/privacy/", timeout_sec: 30}
+    - {action: assert_visible, target: "main h1"}
+    - {action: goto, target: "/other-apps/scus/", timeout_sec: 30}
+    - {action: click, target: 'a[href="privacy_policy.html"]'}
+    - {action: assert_text, value: "Privacy Policy"}
+    - {action: go_back}
+    - {action: wait, value: "1.5", note: "scroll restore and reveal animation settle"}
+    - {action: click, target: 'a[href="terms_conditions.html"]'}
+    - {action: assert_text, value: "Terms & Conditions"}
+    - {action: assert_no_console_errors, screenshot: false}
+    - {action: go_back}
+    - {action: wait, value: "1.5", note: "scroll restore and reveal animation settle"}
+    - {action: click, target: 'a[href="delete_account_form.html"]'}
+    - {action: assert_visible, target: "#deleteAccountForm #email", note: "never submit: it sends a real email"}
+    - {action: assert_visible, target: '#deleteAccountForm input[type="submit"]', screenshot: false}
+  visual_expectations:
+    - "Each policy page shows its heading and readable text"
+    - "Account deletion page shows name, email and reason fields with a Submit button"
+  forbidden_visuals:
+    - "404 'File not found' page"
+    - "Empty policy page with only a header"
+    - "Broken-image icon in place of the app logo"

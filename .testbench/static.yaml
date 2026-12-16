@@ -1,0 +1,9 @@
+- id: portfolio_05_static_integrity
+  name: "Static — Links, Sitemap, Robots, Feed & JSON-LD Integrity"
+  journey: static
+  driver: static_cmd
+  tier: smoke
+  target_surface: host
+  component_tags: ["seo", "links"]
+  command: "python .testbench/static_check.py"
+  timeout_sec: 120
