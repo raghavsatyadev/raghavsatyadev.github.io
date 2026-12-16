@@ -77,7 +77,7 @@
     <p class="lede">When you maintain a dozen Android apps, desktop companions and websites, test scripts scatter across repositories and passing assertions still miss visual bugs. TestBench keeps modular YAML user journeys inside each repo's <code>.testbench/</code> folder, runs them across Mobly/AndroidWorld, Playwright, Desktop CUA and Maestro, records video and logs, and audits every recording with an offline vision model that never sees the runner's verdict.</p>
     <div class="btn-row">
       <a class="btn btn-filled" href="https://github.com/raghavsatyadev/TestBench">Get it on GitHub</a>
-      <a class="btn btn-tonal" href="#drivers">Drivers &amp; workflow</a>
+      <a class="btn btn-tonal" href="#watch">Watch the demo</a>
       <a class="btn btn-outlined" href="/#open-source">All tools</a>
     </div>
     <div class="stats">
@@ -87,6 +87,29 @@
       <div class="stat reveal"><b>Date-wise</b><span>HTML dashboards with pass-rate trend, flaky watchlist and MP4 seeking</span></div>
     </div>
     <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Runs on Windows with Python 3.12+ and <code>uv</code>. Install only the tools your journeys use (<code>adb</code>, Maestro, <code>scrcpy</code>, Playwright, <code>cua-driver</code>, Ollama, <code>ffmpeg</code>). Includes a ready prompt in the README so your AI coding assistant can review every script before running <code>uv run tb setup</code>.</p></div>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head">
+      <div><span class="kicker">Watch it in action</span><h2 id="watch-title">A tour of the HTML report dashboard</h2></div>
+      <p>From the multi-project overview and pass-rate trend into a single run's verified flows, recorded MP4 video, step screenshots, and component logs.</p>
+    </div>
+    <figure>
+      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/testbench/demo-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/testbench/demo-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/testbench/demo-light.mp4" data-src-dark="/assets/media/testbench/demo-dark.mp4" data-poster-light="/assets/media/testbench/demo-light-poster.jpg" data-poster-dark="/assets/media/testbench/demo-dark-poster.jpg" aria-label="TestBench HTML report dashboard walkthrough from pass-rate overview into a run's video, screenshot timeline and logs"></video></div></div>
+      <figcaption>Sanitized walkthrough of the TestBench report dashboard in both light and dark themes.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section" id="screens" aria-labelledby="screens-title">
+    <div class="section-head">
+      <div><span class="kicker">Screens</span><h2 id="screens-title">Overview, run details and video proof</h2></div>
+      <p>Every run is archived by date with pass-rate history, a flake watchlist, and per-flow video, screenshots and step logs.</p>
+    </div>
+    <div class="gallery wide">
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/dashboard-light.jpg" alt="TestBench dashboard overview with 100% verified pass rate, pass-rate trend chart and attention flake watchlist" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/dashboard-dark.jpg" alt="TestBench dashboard overview with 100% verified pass rate, pass-rate trend chart and attention flake watchlist" width="1280" height="800" loading="lazy"></div><figcaption>Dashboard overview: latest run summary, pass-rate trend across runs, and the attention &amp; flake watchlist.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/run-detail-light.jpg" alt="TestBench run detail showing verified pass counts, filter chips, step execution trace and component logs" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/run-detail-dark.jpg" alt="TestBench run detail showing verified pass counts, filter chips, step execution trace and component logs" width="1280" height="800" loading="lazy"></div><figcaption>Run detail: filter by status or search journeys, with expandable step execution traces and downloadable logs.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/flow-evidence-light.jpg" alt="TestBench flow evidence card with independent video check verdict, inline MP4 player and 12 step screenshot thumbnails" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/flow-evidence-dark.jpg" alt="TestBench flow evidence card with independent video check verdict, inline MP4 player and 12 step screenshot thumbnails" width="1280" height="800" loading="lazy"></div><figcaption>Flow evidence: independent video check verdict, inline MP4 playback, and clickable per-step screenshot thumbnails.</figcaption></figure>
+    </div>
   </section>
 
   <section class="case-section" id="steps" aria-labelledby="steps-title">
