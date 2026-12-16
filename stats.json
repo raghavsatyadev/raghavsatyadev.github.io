@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14T03:53:23.592Z",
+ "generated": "2026-12-16T17:26:41.022Z",
  "launched": "2026-12-11",
- "total": 16,
+ "total": 34,
  "days": [
   {
    "d": "2026-12-11",
@@ -17,28 +17,46 @@
   },
   {
    "d": "2026-12-14",
-   "n": 1
+   "n": 6
+  },
+  {
+   "d": "2026-12-15",
+   "n": 0
+  },
+  {
+   "d": "2026-12-16",
+   "n": 13
   }
  ],
  "pages": [
   {
-   "path": "/stats",
-   "title": "Site stats · Raghav Satyadev",
-   "n": 7
-  },
-  {
    "path": "/",
    "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
+   "n": 13
+  },
+  {
+   "path": "/stats",
+   "title": "Site stats · Raghav Satyadev",
+   "n": 8
+  },
+  {
+   "path": "/projects/agent-workflow",
+   "title": "agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev",
    "n": 5
   },
   {
    "path": "/projects/deskdeck",
    "title": "DeskDeck: control your Windows PC from your phone over Wi-Fi · Raghav Satyadev",
-   "n": 1
+   "n": 3
   },
   {
    "path": "/projects/devexai",
    "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
+   "n": 2
+  },
+  {
+   "path": "/blog",
+   "title": "Blog · Raghav Satyadev",
    "n": 1
   },
   {
@@ -53,28 +71,36 @@
   }
  ],
  "sources": [],
- "direct": 10,
+ "direct": 19,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 16
+   "n": 34
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 16
+   "n": 34
   }
  ],
  "systems": [
+  {
+   "name": "Android",
+   "n": 16
+  },
   {
    "name": "Windows",
    "n": 9
   },
   {
-   "name": "Android",
-   "n": 7
+   "name": "macOS",
+   "n": 4
+  },
+  {
+   "name": "Chrome OS",
+   "n": 3
   }
  ],
  "devices": null
