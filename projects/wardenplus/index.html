@@ -15,9 +15,9 @@
   <meta property="og:title" content="WardenPlus: pause Developer options while banking apps are open">
   <meta property="og:description" content="Switches off Developer options, USB/wireless debugging and accessibility services while banking, payment or ID apps are open, then restores them on exit. Now with a tile grid, group shortcut and scrollable widget.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/wardenplus/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/og-portfolio.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/wardenplus/protect-light.jpg">
+  <meta property="og:image:width" content="420">
+  <meta property="og:image:height" content="938">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
   },
   "url": "https://raghavsatyadev.github.io/projects/wardenplus/",
   "codeRepository": "https://github.com/raghavsatyadev/WardenPlus",
-  "image": "https://raghavsatyadev.github.io/assets/media/og-portfolio.jpg",
+  "image": "https://raghavsatyadev.github.io/assets/media/wardenplus/protect-light.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/WardenPlus/releases/latest"
 }
   </script>
@@ -78,7 +78,7 @@
     <p class="lede">Many banking, payment, ID and trading apps refuse to open while Developer options, USB debugging or an accessibility service is switched on. WardenPlus turns those settings off for real while a watched app is in front, then puts each one back exactly as it was when you leave—now with a DeskDeck-style <b>Apps to watch</b> tile grid, a home-screen group shortcut, a resizable scrollable group widget, and singular protected-launch shortcuts.</p>
     <div class="btn-row">
       <a class="btn btn-filled" data-release="raghavsatyadev/WardenPlus" data-asset=".apk" href="https://github.com/raghavsatyadev/WardenPlus/releases/latest">Download APK</a>
-      <a class="btn btn-tonal" href="#features">See what's new</a>
+      <a class="btn btn-tonal" href="#watch">Watch the demo</a>
       <a class="btn btn-outlined" href="https://github.com/raghavsatyadev/WardenPlus">Source on GitHub</a>
     </div>
     <div class="stats">
@@ -90,17 +90,39 @@
     <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Free and open source (GPL-3.0) for Android 8.0 or newer, with a small Compose Multiplatform desktop helper for the one-time <code>WRITE_SECURE_SETTINGS</code> grant (or grant directly on Android 11+ via Shizuku with no computer). It cannot bypass apps that also check for root or a modified system.</p></div>
   </section>
 
-  <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">In action</span><h2 id="screens-title">Screens &amp; walkthrough</h2></div></div>
-    <div class="shot-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-      <figure class="card"><img src="/assets/media/wardenplus/protect.jpg" alt="WardenPlus Protect tab with setup checklist" loading="lazy" style="width:100%; border-radius: var(--radius-m);"><figcaption>Protect tab and guided setup checklist</figcaption></figure>
-      <figure class="card"><img src="/assets/media/wardenplus/rules.jpg" alt="WardenPlus Rules tab with setting toggles and Shizuku hiding" loading="lazy" style="width:100%; border-radius: var(--radius-m);"><figcaption>Rules for USB/wireless debugging, Developer options &amp; Shizuku hiding</figcaption></figure>
-      <figure class="card"><img src="/assets/media/wardenplus/activity.jpg" alt="WardenPlus Activity tab showing recent sessions" loading="lazy" style="width:100%; border-radius: var(--radius-m);"><figcaption>Recent session log and exact-restore status</figcaption></figure>
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head">
+      <div><span class="kicker">Watch it in action</span><h2 id="watch-title">A quick tour of all four tabs</h2></div>
+      <p>The live protection shield orb, the dedicated Apps tile grid, protection rules with Shizuku auto-hide, and the Activity log, navigated with a Material 3 Expressive floating tab bar.</p>
     </div>
-    <figure class="card" style="max-width: 340px; margin: 0 auto;">
-      <video src="/assets/media/wardenplus/demo-dark.mp4" poster="/assets/media/wardenplus/protect.jpg" controls muted loop playsinline style="width:100%; border-radius: var(--radius-m);"></video>
-      <figcaption>Walkthrough of Protect, Rules, and Activity tabs</figcaption>
-    </figure>
+    <div class="two-col">
+      <figure>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/wardenplus/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/wardenplus/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/wardenplus/demo-light.mp4" data-src-dark="/assets/media/wardenplus/demo-dark.mp4" data-poster-light="/assets/media/wardenplus/demo-light-poster.jpg" data-poster-dark="/assets/media/wardenplus/demo-dark-poster.jpg" aria-label="WardenPlus walkthrough: animated shield orb on Protect, watched app tiles on Apps, toggles on Rules, and session history on Activity"></video></div></div>
+        <figcaption>Live recording on Android in both light and dark themes.</figcaption>
+      </figure>
+      <div>
+        <h3>What you are looking at</h3>
+        <ol>
+          <li><b>Protect centerpiece.</b> A VPN-style animated shield orb with live sonar rings and one-tap Start, Pause, or Stop controls.</li>
+          <li><b>Dedicated Apps tab.</b> Your DeskDeck-style watched-app tile grid with per-app options menus, plus one-tap home-screen group shortcut, resizable widget, and single-app shortcuts.</li>
+          <li><b>Rules &amp; Shizuku hiding.</b> Pick which settings to pause (USB/wireless debugging, Developer options, accessibility services) and optionally hide apps via Shizuku.</li>
+          <li><b>Activity &amp; setup.</b> Review recent protection sessions, exact-restore outcomes, and setup status at a glance.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" id="screens" aria-labelledby="screens-title">
+    <div class="section-head">
+      <div><span class="kicker">Screens</span><h2 id="screens-title">Protect, Apps, Rules and Activity</h2></div>
+      <p>Four focused tabs in a Material 3 Expressive floating pill, with dark and light themes.</p>
+    </div>
+    <div class="gallery shots">
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/protect-light.jpg" alt="WardenPlus Protect tab with animated shield orb, active protection badge and Stop or Pause buttons" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/protect-dark.jpg" alt="WardenPlus Protect tab with animated shield orb, active protection badge and Stop or Pause buttons" width="420" height="938" loading="lazy"></div><figcaption>Protect tab: live shield orb with status badge and Pause/Stop controls.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/apps-light.jpg" alt="WardenPlus Apps tab with DeskDeck-style watched app tile grid and Home screen group shortcut, widget and single app buttons" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/apps-dark.jpg" alt="WardenPlus Apps tab with DeskDeck-style watched app tile grid and Home screen group shortcut, widget and single app buttons" width="420" height="938" loading="lazy"></div><figcaption>Apps tab: watched-app tile grid, per-app options, and home-screen shortcut tools.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/rules-light.jpg" alt="WardenPlus Rules tab with USB debugging, wireless debugging, Developer options, accessibility and Shizuku auto-hide toggles" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/rules-dark.jpg" alt="WardenPlus Rules tab with USB debugging, wireless debugging, Developer options, accessibility and Shizuku auto-hide toggles" width="420" height="938" loading="lazy"></div><figcaption>Rules tab: choose settings to pause, run the on-device self-test, or enable Shizuku hiding.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/activity-light.jpg" alt="WardenPlus Activity tab showing recent protection sessions and setup checklist" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/activity-dark.jpg" alt="WardenPlus Activity tab showing recent protection sessions and setup checklist" width="420" height="938" loading="lazy"></div><figcaption>Activity tab: recent session log and one-time grant status.</figcaption></figure>
+    </div>
   </section>
 
   <section class="case-section" id="steps" aria-labelledby="steps-title">
