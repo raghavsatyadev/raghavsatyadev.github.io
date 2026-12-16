@@ -93,6 +93,54 @@
   from { opacity: 0.75; translate: -1.2% -1%; }
   to   { opacity: 1; translate: 1.2% 1.5%; }
 }
+/* Free-flowing AI-era luminous energy ribbon (counter-drifting diagonal light-field) */
+.hero-shapes::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background:
+    conic-gradient(from 210deg at 64% 42%,
+      transparent 0deg,
+      color-mix(in oklch, var(--energy-1, var(--md-primary)) 22%, transparent) 55deg,
+      color-mix(in oklch, var(--energy-2, var(--md-tertiary)) 18%, transparent) 125deg,
+      transparent 210deg,
+      color-mix(in oklch, var(--glow-cool, var(--md-secondary)) 16%, transparent) 290deg,
+      transparent 360deg);
+  filter: blur(56px);
+  opacity: 0.65;
+  transform-origin: 60% 45%;
+  animation: energy-flow 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes energy-flow {
+  0%   { transform: translate3d(-2%, -1.5%, 0) rotate(-6deg) scale(1.00); opacity: 0.55; }
+  50%  { transform: translate3d(1.5%, 1%, 0) rotate(4deg) scale(1.06); opacity: 0.78; }
+  100% { transform: translate3d(2.5%, -1%, 0) rotate(10deg) scale(1.02); opacity: 0.62; }
+}
+.spotlight, .flagship {
+  position: relative;
+}
+.spotlight::after, .flagship::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(125deg,
+    color-mix(in oklch, var(--energy-1, var(--md-primary)) 55%, transparent),
+    color-mix(in oklch, var(--energy-2, var(--md-tertiary)) 35%, transparent),
+    transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-effects, ease);
+  pointer-events: none;
+}
+.spotlight:hover::after, .flagship:hover::after { opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-shapes::after { animation: none; }
+}
 @media (max-width: 760px) {
   .hero-shapes::before {
     background:
