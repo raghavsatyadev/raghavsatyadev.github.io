@@ -494,6 +494,11 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
   align-items: center;
   gap: 10px;
 }
+.card h3.proj-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .proj-logo {
   width: 34px;
   height: 34px;
@@ -501,6 +506,16 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
   object-fit: cover;
   flex-shrink: 0;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.card .proj-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.proj-logo--shaped {
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.22));
 }
 .proj-hero-h1 {
   display: flex;
