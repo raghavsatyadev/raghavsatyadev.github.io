@@ -1,109 +1,109 @@
 {
- "generated": "2026-12-18T05:39:34.387Z",
+ "generated": "2026-12-18T13:04:35.509Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2240,
+ "commitsSinceSep2026": 2299,
  "commitsLabel": "2.2k+",
  "totalStars": 10,
- "totalReleaseDownloads": 439,
+ "totalReleaseDownloads": 455,
  "jetbrains": {
   "adb-menu": {
-   "downloads": 1665,
+   "downloads": 1699,
    "name": "ADB Menu"
   }
  },
  "repos": {
   "JobFinder": {
    "stars": 0,
-   "latestRelease": "v0.0.65",
-   "releaseDate": "2026-12-17T05:09:54Z",
-   "releaseDownloads": 65,
-   "pushedAt": "2026-12-17T09:43:55Z"
+   "latestRelease": "v0.0.66",
+   "releaseDate": "2026-12-18T12:10:14Z",
+   "releaseDownloads": 71,
+   "pushedAt": "2026-12-18T11:59:25Z"
   },
   "PhoneBackup": {
    "stars": 0,
    "latestRelease": "v1.1.3",
    "releaseDate": "2026-12-17T05:06:46Z",
    "releaseDownloads": 53,
-   "pushedAt": "2026-12-18T05:00:55Z"
+   "pushedAt": "2026-12-18T12:10:33Z"
   },
   "AndroidWorld": {
    "stars": 0,
-   "latestRelease": "v0.1.5",
-   "releaseDate": "2026-12-17T05:09:43Z",
-   "releaseDownloads": 10,
-   "pushedAt": "2026-12-17T09:42:14Z"
+   "latestRelease": "v0.1.6",
+   "releaseDate": "2026-12-18T12:09:10Z",
+   "releaseDownloads": 20,
+   "pushedAt": "2026-12-18T11:59:39Z"
   },
   "CashbackPicker": {
    "stars": 0,
    "latestRelease": "v0.2.1",
    "releaseDate": "2026-12-17T05:04:53Z",
    "releaseDownloads": 7,
-   "pushedAt": "2026-12-17T22:19:28Z"
+   "pushedAt": "2026-12-18T12:14:14Z"
   },
   "OpenPlayer": {
    "stars": 0,
    "latestRelease": "v0.4.2",
    "releaseDate": "2026-12-17T05:09:13Z",
    "releaseDownloads": 18,
-   "pushedAt": "2026-12-17T09:43:58Z"
+   "pushedAt": "2026-12-18T12:14:24Z"
   },
   "TVFreedom": {
    "stars": 0,
    "latestRelease": "v0.5.4",
    "releaseDate": "2026-12-17T05:11:50Z",
    "releaseDownloads": 61,
-   "pushedAt": "2026-12-17T09:44:45Z"
+   "pushedAt": "2026-12-18T12:06:48Z"
   },
   "GrammarFix": {
    "stars": 1,
    "latestRelease": "v0.0.6",
    "releaseDate": "2026-12-17T05:05:37Z",
    "releaseDownloads": 18,
-   "pushedAt": "2026-12-18T04:31:14Z"
+   "pushedAt": "2026-12-18T11:59:35Z"
   },
   "SimpleCricketUmpireScorer": {
    "stars": 1,
    "latestRelease": "v1.1.3",
    "releaseDate": "2026-12-17T05:02:53Z",
    "releaseDownloads": 10,
-   "pushedAt": "2026-12-17T09:44:43Z"
+   "pushedAt": "2026-12-18T12:00:40Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
    "latestRelease": "v0.0.6",
    "releaseDate": "2026-12-17T05:04:07Z",
    "releaseDownloads": 8,
-   "pushedAt": "2026-12-17T09:42:40Z"
+   "pushedAt": "2026-12-18T11:59:20Z"
   },
   "CameraButton": {
    "stars": 0,
    "latestRelease": "v2.0.4",
    "releaseDate": "2026-12-17T05:01:59Z",
    "releaseDownloads": 20,
-   "pushedAt": "2026-12-17T09:42:43Z"
+   "pushedAt": "2026-12-18T12:12:43Z"
   },
   "WardenPlus": {
    "stars": 0,
    "latestRelease": "v1.4.3",
    "releaseDate": "2026-12-17T05:08:01Z",
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-18T04:30:21Z"
+   "pushedAt": "2026-12-18T11:59:43Z"
   },
   "agent-workflow": {
    "stars": 1,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-16T21:43:19Z"
+   "pushedAt": "2026-12-18T12:40:52Z"
   },
   "adb-menu": {
    "stars": 3,
    "latestRelease": "1.7.7",
    "releaseDate": "2026-12-17T05:05:07Z",
    "releaseDownloads": 13,
-   "pushedAt": "2026-12-17T05:04:05Z"
+   "pushedAt": "2026-12-18T08:48:25Z"
   },
   "DeskDeck": {
    "stars": 0,
@@ -121,17 +121,17 @@
   },
   "AppKit": {
    "stars": 0,
-   "latestRelease": "0.2.6",
-   "releaseDate": "2026-12-18T04:57:04Z",
+   "latestRelease": "0.2.11",
+   "releaseDate": "2026-12-18T11:54:08Z",
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-18T04:56:55Z"
+   "pushedAt": "2026-12-18T11:53:56Z"
   },
   "DevExAI": {
    "stars": 0,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-12T06:09:13Z"
+   "pushedAt": "2026-12-18T11:51:38Z"
   }
  }
 }

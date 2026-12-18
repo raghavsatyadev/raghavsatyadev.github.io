@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-18T05:39:29.829Z",
+ "generated": "2026-12-18T13:04:31.375Z",
  "launched": "2026-12-11",
- "total": 52,
+ "total": 53,
  "days": [
   {
    "d": "2026-12-11",
@@ -33,7 +33,7 @@
   },
   {
    "d": "2026-12-18",
-   "n": 0
+   "n": 1
   }
  ],
  "pages": [
@@ -63,6 +63,11 @@
    "n": 3
   },
   {
+   "path": "/donate",
+   "title": "Support my work · Raghav Satyadev",
+   "n": 2
+  },
+  {
    "path": "/projects/devexai",
    "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
    "n": 2
@@ -71,32 +76,27 @@
    "path": "/projects/dashlink",
    "title": "DashLink: turn a spare Android phone into a car dashcam · Raghav Satyadev",
    "n": 1
-  },
-  {
-   "path": "/projects/moreapps",
-   "title": "MoreApps: show your other apps and ask for updates · Raghav Satyadev",
-   "n": 1
   }
  ],
  "sources": [],
- "direct": 22,
+ "direct": 23,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 52
+   "n": 53
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 52
+   "n": 53
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 31
+   "n": 32
   },
   {
    "name": "Windows",
