@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-19T12:34:48.554Z",
+ "generated": "2026-12-19T21:30:32.512Z",
  "launched": "2026-12-11",
- "total": 53,
+ "total": 62,
  "days": [
   {
    "d": "2026-12-11",
@@ -37,19 +37,19 @@
   },
   {
    "d": "2026-12-19",
-   "n": 0
+   "n": 9
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
-   "n": 21
+   "n": 23
   },
   {
    "path": "/stats",
    "title": "Site stats · Raghav Satyadev",
-   "n": 8
+   "n": 9
   },
   {
    "path": "/projects/agent-workflow",
@@ -62,39 +62,39 @@
    "n": 4
   },
   {
+   "path": "/projects/devexai",
+   "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
+   "n": 4
+  },
+  {
    "path": "/projects/jobfinder",
    "title": "JobFinder: be one of the first to apply · Raghav Satyadev",
-   "n": 3
+   "n": 4
   },
   {
    "path": "/donate",
    "title": "Support my work · Raghav Satyadev",
-   "n": 2
+   "n": 3
   },
   {
-   "path": "/projects/devexai",
-   "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
+   "path": "/sample",
+   "title": "Portfolio design samples · Raghav Satyadev",
    "n": 2
-  },
-  {
-   "path": "/projects/dashlink",
-   "title": "DashLink: turn a spare Android phone into a car dashcam · Raghav Satyadev",
-   "n": 1
   }
  ],
  "sources": [],
- "direct": 23,
+ "direct": 26,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 53
+   "n": 61
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 53
+   "n": 62
   }
  ],
  "systems": [
@@ -103,8 +103,12 @@
    "n": 32
   },
   {
+   "name": "macOS",
+   "n": 12
+  },
+  {
    "name": "Windows",
-   "n": 9
+   "n": 10
   },
   {
    "name": "Chrome OS",
@@ -112,10 +116,6 @@
   },
   {
    "name": "Linux",
-   "n": 4
-  },
-  {
-   "name": "macOS",
    "n": 4
   }
  ],
