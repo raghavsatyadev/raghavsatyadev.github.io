@@ -7,6 +7,10 @@
   const $ = (k) => main.querySelector(`[data-stat="${k}"]`);
   const show = (k) => { $(k).hidden = false; };
   const { fmt, day, sum, svg } = S;
+  const safeHref = (u) => {
+    const s = String(u || "").trim();
+    return s.startsWith("/") || s.startsWith("https://") || s.startsWith("http://") ? s : "#";
+  };
 
   function tiles(d) {
     const last7 = sum(d.days.slice(-7));
@@ -128,10 +132,10 @@
     dayChart(d);
     const list = S.insights(d);
     if (list.length) {
-      $("insights").innerHTML = list.map((i) => `<li>${i.href ? `<a href="${esc(i.href)}">${esc(i.text)}</a>` : esc(i.text)}</li>`).join("");
+      $("insights").innerHTML = list.map((i) => `<li>${i.href ? `<a href="${esc(safeHref(i.href))}">${esc(i.text)}</a>` : esc(i.text)}</li>`).join("");
       show("insights-section");
     }
-    hbars("pages", d.pages, (r) => `<a href="${esc(r.path)}">${esc(S.pageName(r).replace(/^the home page$/, "Home page"))}</a>`);
+    hbars("pages", d.pages, (r) => `<a href="${esc(safeHref(r.path))}">${esc(S.pageName(r).replace(/^the home page$/, "Home page"))}</a>`);
     const sources = d.direct >= 3 ? [...d.sources, { name: "Direct or app links", n: d.direct }].sort((a, b) => b.n - a.n) : d.sources;
     hbars("sources", sources);
     hbars("countries", d.countries);

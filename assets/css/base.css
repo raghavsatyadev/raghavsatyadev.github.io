@@ -1,7 +1,7 @@
 /* Base layout, typography and the top app bar shared by every page. */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; width: 100%; max-width: 100%; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; width: 100%; max-width: 100%; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -76,8 +76,8 @@ h1, h2, h3, h4 {
   overflow-wrap: break-word;
 }
 h1 { font-size: clamp(1.75rem, 0.95rem + 4.4vw, 4.5rem); font-weight: 750; font-variation-settings: "wdth" 110, "ROND" 70, "GRAD" var(--font-grad); letter-spacing: -0.028em; }
-h2 { font-size: clamp(1.35rem, 4.8vw, 2.4rem); font-weight: 700; font-variation-settings: "wdth" 106, "ROND" 60, "GRAD" var(--font-grad); letter-spacing: -0.02em; }
-h3 { font-size: clamp(1.1rem, 3.6vw, 1.35rem); font-weight: 650; font-variation-settings: "wdth" 102, "ROND" 45, "GRAD" var(--font-grad); }
+h2 { font-size: clamp(1.35rem, 1rem + 2.2vw, 2.4rem); font-weight: 700; font-variation-settings: "wdth" 106, "ROND" 60, "GRAD" var(--font-grad); letter-spacing: -0.02em; }
+h3 { font-size: clamp(1.1rem, 0.95rem + 1.2vw, 1.35rem); font-weight: 650; font-variation-settings: "wdth" 102, "ROND" 45, "GRAD" var(--font-grad); }
 p, li { overflow-wrap: break-word; }
 p { margin: 0 0 1em; }
 
@@ -148,6 +148,9 @@ pre:not(.wrap) code { overflow-wrap: normal; }
   display: grid; place-items: center; font-size: 1.2rem;
   -webkit-tap-highlight-color: transparent;
   transition: background var(--dur-short), border-radius var(--dur-medium) var(--ease-spatial);
+}
+@media (pointer: coarse) {
+  .icon-btn { width: 44px; height: 44px; }
 }
 @media (hover: hover) {
   .icon-btn:hover { background: var(--md-surface-container-high); border-radius: var(--shape-md); }

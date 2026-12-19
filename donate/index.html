@@ -94,12 +94,19 @@
   document.getElementById('copy-upi').addEventListener('click', function () {
     var id = document.getElementById('upi-id');
     var status = document.getElementById('copy-status');
-    navigator.clipboard.writeText(id.textContent).then(
-      function () { status.textContent = 'Copied'; },
-      function () {
-        getSelection().selectAllChildren(id);
-        status.textContent = 'Press Ctrl+C to copy';
-      });
+    var fallback = function () {
+      var sel = window.getSelection && window.getSelection();
+      if (sel) sel.selectAllChildren(id);
+      status.textContent = 'Press Ctrl+C to copy';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(id.textContent).then(
+        function () { status.textContent = 'Copied'; },
+        fallback
+      );
+    } else {
+      fallback();
+    }
   });
 </script>
 </body>
