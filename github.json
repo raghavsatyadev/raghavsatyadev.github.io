@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-20T05:22:48.724Z",
+ "generated": "2026-12-20T12:41:13.084Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2556,
+ "commitsSinceSep2026": 2575,
  "commitsLabel": "2.5k+",
  "totalStars": 10,
- "totalReleaseDownloads": 541,
+ "totalReleaseDownloads": 543,
  "jetbrains": {
   "adb-menu": {
-   "downloads": 1720,
+   "downloads": 1729,
    "name": "ADB Menu"
   }
  },
@@ -19,35 +19,35 @@
    "latestRelease": "v0.0.67",
    "releaseDate": "2026-12-20T04:41:01Z",
    "releaseDownloads": 86,
-   "pushedAt": "2026-12-20T04:30:08Z"
+   "pushedAt": "2026-12-20T10:01:33Z"
   },
   "PhoneBackup": {
    "stars": 0,
    "latestRelease": "v1.1.5",
    "releaseDate": "2026-12-19T16:21:51Z",
    "releaseDownloads": 66,
-   "pushedAt": "2026-12-19T16:21:17Z"
+   "pushedAt": "2026-12-20T08:55:08Z"
   },
   "AndroidWorld": {
    "stars": 0,
    "latestRelease": "v0.1.7",
    "releaseDate": "2026-12-19T16:34:49Z",
    "releaseDownloads": 27,
-   "pushedAt": "2026-12-19T16:29:04Z"
+   "pushedAt": "2026-12-20T08:05:44Z"
   },
   "CashbackPicker": {
    "stars": 0,
    "latestRelease": "v0.2.1",
    "releaseDate": "2026-12-17T05:04:53Z",
    "releaseDownloads": 7,
-   "pushedAt": "2026-12-20T05:17:05Z"
+   "pushedAt": "2026-12-20T10:49:48Z"
   },
   "OpenPlayer": {
    "stars": 0,
    "latestRelease": "v0.4.4",
    "releaseDate": "2026-12-19T19:40:56Z",
    "releaseDownloads": 29,
-   "pushedAt": "2026-12-19T19:45:40Z"
+   "pushedAt": "2026-12-20T09:15:15Z"
   },
   "TVFreedom": {
    "stars": 0,
@@ -60,7 +60,7 @@
    "stars": 1,
    "latestRelease": "v0.0.9",
    "releaseDate": "2026-12-20T04:36:23Z",
-   "releaseDownloads": 27,
+   "releaseDownloads": 29,
    "pushedAt": "2026-12-20T04:29:43Z"
   },
   "SimpleCricketUmpireScorer": {
@@ -89,7 +89,7 @@
    "latestRelease": "v1.4.5",
    "releaseDate": "2026-12-19T16:19:46Z",
    "releaseDownloads": 12,
-   "pushedAt": "2026-12-19T16:16:03Z"
+   "pushedAt": "2026-12-20T10:51:17Z"
   },
   "agent-workflow": {
    "stars": 1,
@@ -121,10 +121,10 @@
   },
   "AppKit": {
    "stars": 0,
-   "latestRelease": "0.2.17",
-   "releaseDate": "2026-12-19T21:04:01Z",
+   "latestRelease": "0.2.19",
+   "releaseDate": "2026-12-20T09:55:54Z",
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-19T21:03:48Z"
+   "pushedAt": "2026-12-20T09:55:41Z"
   },
   "DevExAI": {
    "stars": 0,

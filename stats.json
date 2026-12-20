@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-19T21:30:32.512Z",
+ "generated": "2026-12-20T12:41:08.641Z",
  "launched": "2026-12-11",
- "total": 62,
+ "total": 64,
  "days": [
   {
    "d": "2026-12-11",
@@ -38,13 +38,17 @@
   {
    "d": "2026-12-19",
    "n": 9
+  },
+  {
+   "d": "2026-12-20",
+   "n": 2
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
-   "n": 23
+   "n": 25
   },
   {
    "path": "/stats",
@@ -83,24 +87,24 @@
   }
  ],
  "sources": [],
- "direct": 26,
+ "direct": 28,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 61
+   "n": 63
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 62
+   "n": 64
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 32
+   "n": 34
   },
   {
    "name": "macOS",
