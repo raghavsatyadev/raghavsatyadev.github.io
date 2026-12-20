@@ -44,16 +44,16 @@
   <section class="hero case-hero">
     <span class="eyebrow">BulkYoutubeSearch · Privacy</span>
     <h1>BulkYoutubeSearch privacy policy</h1>
-    <p class="lede">Effective 14 December 2026. This policy covers the BulkYoutubeSearch app for Android (package <code>io.github.raghavsatyadev.bys</code>), from Google Play or GitHub Releases. It is made by Raghav Satyadev, called "we" below.</p>
+    <p class="lede">Effective 20 December 2026. This policy covers the BulkYoutubeSearch app for Android (package <code>io.github.raghavsatyadev.bys</code>), from Google Play or GitHub Releases. It is made by Raghav Satyadev, called "we" below.</p>
     <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>In short: there is no account and no sign-up, and we run no server. Your song lists, found songs and YouTube API keys stay on your phone. Searches go to Google's YouTube Data API with your own keys. The app shows ads from Google AdMob and, in release builds, sends crash reports and usage statistics to Google Firebase. The app does not ask for your location, contacts, email or any other personal details.</p></div>
   </section>
 
   <section class="case-section" aria-labelledby="keeps-title">
     <div class="section-head"><div><span class="kicker">On your phone</span><h2 id="keeps-title">What the app keeps, and where</h2></div></div>
     <ul>
-      <li>The song names you paste or import, the search queue and the videos found for them, your review choices and artist filters.</li>
-      <li>The YouTube Data API keys you add. They are stored on your phone only: in the app's private storage and in the settings file described below. You can see and delete them any time in <b>Manage API keys</b>.</li>
-      <li>Your app settings, such as the theme. The app also keeps a copy of its settings, including your API keys, in a <code>settings.current.json</code> file in its own folder (<code>Android/data/io.github.raghavsatyadev.bys/files</code>), so you or an AI agent on your computer can read or change them over USB (adb). On Android 11 and newer, other apps cannot read that folder; on Android 10 and older, apps you have given storage access can.</li>
+      <li>The song names you paste or import, the search queue and the videos found for them, your review choices and artist filters. From version 0.0.9, the found songs are kept in an encrypted database whose key is held by the Android Keystore.</li>
+      <li>The YouTube Data API keys you add. They are stored on your phone only, in the app's private storage. You can see and delete them any time in <b>Manage API keys</b>.</li>
+      <li>Your app settings, such as the theme. From version 0.0.9, the app writes a copy of its settings, including your API keys, only when you or an AI agent on your computer asks for it over USB (adb). The copy is a plain text file, <code>settings.current.json</code>, in the app's own folder (<code>Android/data/io.github.raghavsatyadev.bys/files</code>), and the app deletes it when it leaves the screen, or the next time you open it. Older versions kept this file there all the time; the update removes it. On Android 11 and newer, other apps cannot read that folder; on Android 10 and older, apps you have given storage access can.</li>
     </ul>
     <p>The app turns off Android cloud backup, so none of this is copied to your Google account. Uninstalling the app deletes all of it. JSON exports and backups are made only when you choose to, and go only to the file or folder you pick.</p>
   </section>
