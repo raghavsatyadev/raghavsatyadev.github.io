@@ -97,7 +97,17 @@
     syncThemeMeta();
   };
 
-  const switchTheme = (next, x, y) => {
+  const getCssZoom = (el) => {
+    if (el && typeof el.currentCSSZoom === "number" && el.currentCSSZoom > 0) return el.currentCSSZoom;
+    let z = 1;
+    for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+      const cz = parseFloat(getComputedStyle(node).zoom);
+      if (cz > 0 && cz !== 1) z *= cz;
+    }
+    return z;
+  };
+
+  const switchTheme = (next, x, y, zoom = 1) => {
     const seq = ++switchSeq;
     const isStale = () => seq !== switchSeq;
     clearTimeout(fallbackTimer);
@@ -113,11 +123,14 @@
       return;
     }
 
-    const viewH = Math.max(innerHeight, document.documentElement.clientHeight);
-    const viewW = Math.max(innerWidth, document.documentElement.clientWidth);
-    const radius = Math.ceil(Math.hypot(Math.max(x, viewW - x), Math.max(y, viewH - y)));
-    const cx = Math.round(x);
-    const cy = Math.round(y);
+    const z = zoom > 0 ? zoom : 1;
+    const viewH = Math.max(innerHeight, document.documentElement.clientHeight) / z;
+    const viewW = Math.max(innerWidth, document.documentElement.clientWidth) / z;
+    const ox = x / z;
+    const oy = y / z;
+    const radius = Math.ceil(Math.hypot(Math.max(ox, viewW - ox), Math.max(oy, viewH - oy)));
+    const cx = Math.round(ox);
+    const cy = Math.round(oy);
     let st = document.getElementById("vt-origin");
     if (!st) {
       st = document.createElement("style");
@@ -165,7 +178,7 @@
     sync();
     btn.addEventListener("click", () => {
       const r = btn.getBoundingClientRect();
-      switchTheme(isDark() ? "light" : "dark", r.left + r.width / 2, r.top + r.height / 2);
+      switchTheme(isDark() ? "light" : "dark", r.left + r.width / 2, r.top + r.height / 2, getCssZoom(btn));
     });
   });
 

@@ -33,7 +33,17 @@ body {
   overflow: clip;
 }
 ::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
+::view-transition-new(root) {
+  z-index: 2;
+  -webkit-mask-origin: border-box;
+  mask-origin: border-box;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
 .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
 
 img, video { max-width: 100%; height: auto; display: block; }
