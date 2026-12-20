@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-20T12:41:13.084Z",
+ "generated": "2026-12-20T21:47:35.212Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2575,
+ "commitsSinceSep2026": 2591,
  "commitsLabel": "2.5k+",
  "totalStars": 10,
- "totalReleaseDownloads": 543,
+ "totalReleaseDownloads": 592,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1729,
@@ -16,51 +16,51 @@
  "repos": {
   "JobFinder": {
    "stars": 0,
-   "latestRelease": "v0.0.67",
-   "releaseDate": "2026-12-20T04:41:01Z",
-   "releaseDownloads": 86,
-   "pushedAt": "2026-12-20T10:01:33Z"
+   "latestRelease": "v0.0.68",
+   "releaseDate": "2026-12-20T17:41:24Z",
+   "releaseDownloads": 95,
+   "pushedAt": "2026-12-20T17:30:57Z"
   },
   "PhoneBackup": {
    "stars": 0,
-   "latestRelease": "v1.1.5",
-   "releaseDate": "2026-12-19T16:21:51Z",
-   "releaseDownloads": 66,
-   "pushedAt": "2026-12-20T08:55:08Z"
+   "latestRelease": "v1.1.6",
+   "releaseDate": "2026-12-20T17:16:01Z",
+   "releaseDownloads": 79,
+   "pushedAt": "2026-12-20T17:17:05Z"
   },
   "AndroidWorld": {
    "stars": 0,
-   "latestRelease": "v0.1.7",
-   "releaseDate": "2026-12-19T16:34:49Z",
-   "releaseDownloads": 27,
-   "pushedAt": "2026-12-20T08:05:44Z"
+   "latestRelease": "v0.1.8",
+   "releaseDate": "2026-12-20T17:17:55Z",
+   "releaseDownloads": 32,
+   "pushedAt": "2026-12-20T18:19:19Z"
   },
   "CashbackPicker": {
    "stars": 0,
-   "latestRelease": "v0.2.1",
-   "releaseDate": "2026-12-17T05:04:53Z",
-   "releaseDownloads": 7,
-   "pushedAt": "2026-12-20T10:49:48Z"
+   "latestRelease": "v0.2.3",
+   "releaseDate": "2026-12-20T17:34:34Z",
+   "releaseDownloads": 10,
+   "pushedAt": "2026-12-20T17:29:17Z"
   },
   "OpenPlayer": {
    "stars": 0,
-   "latestRelease": "v0.4.4",
-   "releaseDate": "2026-12-19T19:40:56Z",
-   "releaseDownloads": 29,
-   "pushedAt": "2026-12-20T09:15:15Z"
+   "latestRelease": "v0.4.5",
+   "releaseDate": "2026-12-20T17:19:35Z",
+   "releaseDownloads": 33,
+   "pushedAt": "2026-12-20T17:26:12Z"
   },
   "TVFreedom": {
    "stars": 0,
-   "latestRelease": "v0.5.6",
-   "releaseDate": "2026-12-19T16:23:08Z",
-   "releaseDownloads": 65,
-   "pushedAt": "2026-12-19T16:17:43Z"
+   "latestRelease": "v0.5.7",
+   "releaseDate": "2026-12-20T17:17:50Z",
+   "releaseDownloads": 68,
+   "pushedAt": "2026-12-20T20:12:06Z"
   },
   "GrammarFix": {
    "stars": 1,
    "latestRelease": "v0.0.9",
    "releaseDate": "2026-12-20T04:36:23Z",
-   "releaseDownloads": 29,
+   "releaseDownloads": 30,
    "pushedAt": "2026-12-20T04:29:43Z"
   },
   "SimpleCricketUmpireScorer": {
@@ -79,38 +79,38 @@
   },
   "CameraButton": {
    "stars": 0,
-   "latestRelease": "v2.0.6",
-   "releaseDate": "2026-12-19T16:20:59Z",
-   "releaseDownloads": 22,
-   "pushedAt": "2026-12-19T16:17:03Z"
+   "latestRelease": "v2.0.7",
+   "releaseDate": "2026-12-20T17:16:28Z",
+   "releaseDownloads": 24,
+   "pushedAt": "2026-12-20T17:12:20Z"
   },
   "WardenPlus": {
    "stars": 0,
-   "latestRelease": "v1.4.5",
-   "releaseDate": "2026-12-19T16:19:46Z",
-   "releaseDownloads": 12,
-   "pushedAt": "2026-12-20T10:51:17Z"
+   "latestRelease": "v1.4.6",
+   "releaseDate": "2026-12-20T17:17:21Z",
+   "releaseDownloads": 17,
+   "pushedAt": "2026-12-20T17:12:12Z"
   },
   "agent-workflow": {
    "stars": 1,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-19T09:53:57Z"
+   "pushedAt": "2026-12-20T17:06:22Z"
   },
   "adb-menu": {
    "stars": 3,
-   "latestRelease": "1.7.7",
-   "releaseDate": "2026-12-17T05:05:07Z",
-   "releaseDownloads": 13,
-   "pushedAt": "2026-12-19T07:40:49Z"
+   "latestRelease": "1.7.8",
+   "releaseDate": "2026-12-20T17:16:20Z",
+   "releaseDownloads": 14,
+   "pushedAt": "2026-12-20T17:13:04Z"
   },
   "DeskDeck": {
    "stars": 0,
-   "latestRelease": "v1.0.2",
-   "releaseDate": "2026-12-17T09:45:20Z",
-   "releaseDownloads": 7,
-   "pushedAt": "2026-12-19T07:20:57Z"
+   "latestRelease": "v1.0.3",
+   "releaseDate": "2026-12-20T17:12:57Z",
+   "releaseDownloads": 10,
+   "pushedAt": "2026-12-20T18:38:44Z"
   },
   "MoreApps": {
    "stars": 4,
