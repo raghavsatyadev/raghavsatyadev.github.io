@@ -107,6 +107,21 @@
     return z;
   };
 
+  // Android Chrome sizes ::view-transition to 100lvh (covering the dynamic toolbar area), while
+  // getBoundingClientRect() measures from below the top address bar (crbug.com/390459301).
+  const measureVtMetrics = (viewH, zoom) => {
+    if (!/Android/i.test(navigator.userAgent)) return { vtH: viewH, topOffset: 0 };
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    const lvh = probe.getBoundingClientRect().height / zoom;
+    probe.remove();
+    const extra = lvh - viewH;
+    if (extra <= 2) return { vtH: viewH, topOffset: 0 };
+    // Top + bottom toolbars (~112px) split roughly evenly; a single top bar is all of extra (~56px).
+    return { vtH: lvh, topOffset: extra >= 96 ? extra / 2 : extra };
+  };
+
   const switchTheme = (next, x, y, zoom = 1) => {
     const seq = ++switchSeq;
     const isStale = () => seq !== switchSeq;
@@ -126,9 +141,10 @@
     const z = zoom > 0 ? zoom : 1;
     const viewH = Math.max(innerHeight, document.documentElement.clientHeight) / z;
     const viewW = Math.max(innerWidth, document.documentElement.clientWidth) / z;
+    const { vtH, topOffset } = measureVtMetrics(viewH, z);
     const ox = x / z;
-    const oy = y / z;
-    const radius = Math.ceil(Math.hypot(Math.max(ox, viewW - ox), Math.max(oy, viewH - oy)));
+    const oy = y / z + topOffset;
+    const radius = Math.ceil(Math.hypot(Math.max(ox, viewW - ox), Math.max(oy, vtH - oy)));
     const cx = Math.round(ox);
     const cy = Math.round(oy);
     let st = document.getElementById("vt-origin");
