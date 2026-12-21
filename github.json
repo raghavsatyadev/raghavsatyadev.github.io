@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-20T21:47:35.212Z",
+ "generated": "2026-12-21T05:57:08.247Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2591,
+ "commitsSinceSep2026": 2596,
  "commitsLabel": "2.5k+",
  "totalStars": 10,
  "totalReleaseDownloads": 592,
  "jetbrains": {
   "adb-menu": {
-   "downloads": 1729,
+   "downloads": 1752,
    "name": "ADB Menu"
   }
  },
