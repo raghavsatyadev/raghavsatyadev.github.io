@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-21T05:57:08.247Z",
+ "generated": "2026-12-21T15:51:13.198Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2596,
- "commitsLabel": "2.5k+",
+ "commitsSinceSep2026": 2608,
+ "commitsLabel": "2.6k+",
  "totalStars": 10,
- "totalReleaseDownloads": 592,
+ "totalReleaseDownloads": 594,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1752,
@@ -19,14 +19,14 @@
    "latestRelease": "v0.0.68",
    "releaseDate": "2026-12-20T17:41:24Z",
    "releaseDownloads": 95,
-   "pushedAt": "2026-12-20T17:30:57Z"
+   "pushedAt": "2026-12-21T11:00:13Z"
   },
   "PhoneBackup": {
    "stars": 0,
    "latestRelease": "v1.1.6",
    "releaseDate": "2026-12-20T17:16:01Z",
    "releaseDownloads": 79,
-   "pushedAt": "2026-12-20T17:17:05Z"
+   "pushedAt": "2026-12-21T09:55:58Z"
   },
   "AndroidWorld": {
    "stars": 0,
@@ -37,17 +37,17 @@
   },
   "CashbackPicker": {
    "stars": 0,
-   "latestRelease": "v0.2.3",
-   "releaseDate": "2026-12-20T17:34:34Z",
-   "releaseDownloads": 10,
-   "pushedAt": "2026-12-20T17:29:17Z"
+   "latestRelease": "v0.2.4",
+   "releaseDate": "2026-12-21T14:19:22Z",
+   "releaseDownloads": 12,
+   "pushedAt": "2026-12-21T14:13:54Z"
   },
   "OpenPlayer": {
    "stars": 0,
    "latestRelease": "v0.4.5",
    "releaseDate": "2026-12-20T17:19:35Z",
    "releaseDownloads": 33,
-   "pushedAt": "2026-12-20T17:26:12Z"
+   "pushedAt": "2026-12-21T10:16:59Z"
   },
   "TVFreedom": {
    "stars": 0,
@@ -68,7 +68,7 @@
    "latestRelease": "v1.1.6",
    "releaseDate": "2026-12-20T04:33:55Z",
    "releaseDownloads": 17,
-   "pushedAt": "2026-12-20T04:29:18Z"
+   "pushedAt": "2026-12-21T14:42:43Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
