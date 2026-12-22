@@ -1,102 +1,102 @@
 {
- "generated": "2026-12-22T00:51:32.483Z",
+ "generated": "2026-12-22T14:24:33.422Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2616,
+ "commitsSinceSep2026": 2653,
  "commitsLabel": "2.6k+",
  "totalStars": 10,
- "totalReleaseDownloads": 601,
+ "totalReleaseDownloads": 641,
  "jetbrains": {
   "adb-menu": {
-   "downloads": 1752,
+   "downloads": 1794,
    "name": "ADB Menu"
   }
  },
  "repos": {
   "JobFinder": {
    "stars": 0,
-   "latestRelease": "v0.0.68",
-   "releaseDate": "2026-12-20T17:41:24Z",
-   "releaseDownloads": 95,
-   "pushedAt": "2026-12-21T11:00:13Z"
+   "latestRelease": "v0.0.69",
+   "releaseDate": "2026-12-22T04:52:05Z",
+   "releaseDownloads": 103,
+   "pushedAt": "2026-12-22T08:09:18Z"
   },
   "PhoneBackup": {
    "stars": 0,
-   "latestRelease": "v1.1.6",
-   "releaseDate": "2026-12-20T17:16:01Z",
-   "releaseDownloads": 79,
-   "pushedAt": "2026-12-21T09:55:58Z"
+   "latestRelease": "v1.1.7",
+   "releaseDate": "2026-12-22T04:57:46Z",
+   "releaseDownloads": 90,
+   "pushedAt": "2026-12-22T07:17:57Z"
   },
   "AndroidWorld": {
    "stars": 0,
-   "latestRelease": "v0.1.8",
-   "releaseDate": "2026-12-20T17:17:55Z",
-   "releaseDownloads": 32,
-   "pushedAt": "2026-12-20T18:19:19Z"
+   "latestRelease": "v0.1.9",
+   "releaseDate": "2026-12-22T05:51:36Z",
+   "releaseDownloads": 37,
+   "pushedAt": "2026-12-22T05:45:10Z"
   },
   "CashbackPicker": {
    "stars": 0,
-   "latestRelease": "v0.2.5",
-   "releaseDate": "2026-12-21T18:00:22Z",
-   "releaseDownloads": 14,
-   "pushedAt": "2026-12-21T18:32:35Z"
+   "latestRelease": "v0.2.6",
+   "releaseDate": "2026-12-22T04:46:23Z",
+   "releaseDownloads": 16,
+   "pushedAt": "2026-12-22T13:35:23Z"
   },
   "OpenPlayer": {
    "stars": 0,
-   "latestRelease": "v0.4.5",
-   "releaseDate": "2026-12-20T17:19:35Z",
-   "releaseDownloads": 33,
-   "pushedAt": "2026-12-21T10:16:59Z"
+   "latestRelease": "v0.4.6",
+   "releaseDate": "2026-12-22T04:55:51Z",
+   "releaseDownloads": 36,
+   "pushedAt": "2026-12-22T07:21:45Z"
   },
   "TVFreedom": {
    "stars": 0,
-   "latestRelease": "v0.5.7",
-   "releaseDate": "2026-12-20T17:17:50Z",
-   "releaseDownloads": 71,
-   "pushedAt": "2026-12-20T20:12:06Z"
+   "latestRelease": "v0.5.8",
+   "releaseDate": "2026-12-22T05:41:46Z",
+   "releaseDownloads": 77,
+   "pushedAt": "2026-12-22T07:50:34Z"
   },
   "GrammarFix": {
    "stars": 1,
    "latestRelease": "v0.0.9",
    "releaseDate": "2026-12-20T04:36:23Z",
    "releaseDownloads": 30,
-   "pushedAt": "2026-12-20T04:29:43Z"
+   "pushedAt": "2026-12-22T07:52:12Z"
   },
   "SimpleCricketUmpireScorer": {
    "stars": 1,
    "latestRelease": "v1.1.7",
    "releaseDate": "2026-12-21T16:45:16Z",
-   "releaseDownloads": 19,
-   "pushedAt": "2026-12-21T16:40:52Z"
+   "releaseDownloads": 20,
+   "pushedAt": "2026-12-22T07:53:08Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
    "latestRelease": "v0.0.9",
    "releaseDate": "2026-12-20T04:35:39Z",
    "releaseDownloads": 14,
-   "pushedAt": "2026-12-20T04:28:57Z"
+   "pushedAt": "2026-12-22T07:49:13Z"
   },
   "CameraButton": {
    "stars": 0,
    "latestRelease": "v2.0.7",
    "releaseDate": "2026-12-20T17:16:28Z",
    "releaseDownloads": 24,
-   "pushedAt": "2026-12-20T17:12:20Z"
+   "pushedAt": "2026-12-22T07:49:15Z"
   },
   "WardenPlus": {
    "stars": 0,
    "latestRelease": "v1.4.6",
    "releaseDate": "2026-12-20T17:17:21Z",
-   "releaseDownloads": 17,
-   "pushedAt": "2026-12-20T17:12:12Z"
+   "releaseDownloads": 18,
+   "pushedAt": "2026-12-22T08:40:06Z"
   },
   "agent-workflow": {
    "stars": 1,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-20T17:06:22Z"
+   "pushedAt": "2026-12-22T07:13:56Z"
   },
   "adb-menu": {
    "stars": 3,
@@ -107,17 +107,17 @@
   },
   "DeskDeck": {
    "stars": 0,
-   "latestRelease": "v1.0.3",
-   "releaseDate": "2026-12-20T17:12:57Z",
-   "releaseDownloads": 10,
-   "pushedAt": "2026-12-20T18:38:44Z"
+   "latestRelease": "v1.0.4",
+   "releaseDate": "2026-12-22T04:56:45Z",
+   "releaseDownloads": 13,
+   "pushedAt": "2026-12-22T04:56:16Z"
   },
   "MoreApps": {
    "stars": 4,
    "latestRelease": "2.2.9",
    "releaseDate": "2022-11-09T07:49:39Z",
    "releaseDownloads": 149,
-   "pushedAt": "2026-12-02T22:34:47Z"
+   "pushedAt": "2026-12-22T04:31:56Z"
   },
   "AppKit": {
    "stars": 0,
@@ -131,7 +131,7 @@
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-18T11:51:38Z"
+   "pushedAt": "2026-12-22T04:31:52Z"
   }
  }
 }
