@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-22T00:51:27.946Z",
+ "generated": "2026-12-22T23:22:19.502Z",
  "launched": "2026-12-11",
- "total": 74,
+ "total": 77,
  "days": [
   {
    "d": "2026-12-11",
@@ -49,24 +49,29 @@
   },
   {
    "d": "2026-12-22",
-   "n": 0
+   "n": 3
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
-   "n": 30
+   "n": 31
   },
   {
    "path": "/stats",
    "title": "Site stats · Raghav Satyadev",
-   "n": 12
+   "n": 13
   },
   {
    "path": "/projects/agent-workflow",
    "title": "agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev",
    "n": 6
+  },
+  {
+   "path": "/sample",
+   "title": "Portfolio design samples · Raghav Satyadev",
+   "n": 4
   },
   {
    "path": "/projects/deskdeck",
@@ -87,11 +92,6 @@
    "path": "/donate",
    "title": "Support my work · Raghav Satyadev",
    "n": 3
-  },
-  {
-   "path": "/sample",
-   "title": "Portfolio design samples · Raghav Satyadev",
-   "n": 3
   }
  ],
  "sources": [
@@ -100,24 +100,24 @@
    "n": 3
   }
  ],
- "direct": 30,
+ "direct": 31,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 73
+   "n": 76
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 74
+   "n": 77
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 42
+   "n": 45
   },
   {
    "name": "macOS",
