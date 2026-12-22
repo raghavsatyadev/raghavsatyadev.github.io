@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-21T15:51:13.198Z",
+ "generated": "2026-12-22T00:51:32.483Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2608,
+ "commitsSinceSep2026": 2616,
  "commitsLabel": "2.6k+",
  "totalStars": 10,
- "totalReleaseDownloads": 594,
+ "totalReleaseDownloads": 601,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1752,
@@ -37,10 +37,10 @@
   },
   "CashbackPicker": {
    "stars": 0,
-   "latestRelease": "v0.2.4",
-   "releaseDate": "2026-12-21T14:19:22Z",
-   "releaseDownloads": 12,
-   "pushedAt": "2026-12-21T14:13:54Z"
+   "latestRelease": "v0.2.5",
+   "releaseDate": "2026-12-21T18:00:22Z",
+   "releaseDownloads": 14,
+   "pushedAt": "2026-12-21T18:32:35Z"
   },
   "OpenPlayer": {
    "stars": 0,
@@ -53,7 +53,7 @@
    "stars": 0,
    "latestRelease": "v0.5.7",
    "releaseDate": "2026-12-20T17:17:50Z",
-   "releaseDownloads": 68,
+   "releaseDownloads": 71,
    "pushedAt": "2026-12-20T20:12:06Z"
   },
   "GrammarFix": {
@@ -65,10 +65,10 @@
   },
   "SimpleCricketUmpireScorer": {
    "stars": 1,
-   "latestRelease": "v1.1.6",
-   "releaseDate": "2026-12-20T04:33:55Z",
-   "releaseDownloads": 17,
-   "pushedAt": "2026-12-21T14:42:43Z"
+   "latestRelease": "v1.1.7",
+   "releaseDate": "2026-12-21T16:45:16Z",
+   "releaseDownloads": 19,
+   "pushedAt": "2026-12-21T16:40:52Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
