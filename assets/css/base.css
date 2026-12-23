@@ -1,20 +1,14 @@
 /* Base layout, typography and the top app bar shared by every page. */
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Lock html and scroll body so mobile browser toolbars stay put (prevents Android Chrome
-   view-transition vertical offset and sticky-header jumping, crbug.com/390459301). */
-html { height: 100%; overflow: hidden; -webkit-text-size-adjust: 100%; width: 100%; max-width: 100%; }
+html { height: auto; overflow-x: clip; overflow-y: visible; -webkit-text-size-adjust: 100%; width: 100%; max-width: 100%; scroll-padding-top: 80px; }
 
 body {
   margin: 0;
   width: 100%;
   max-width: 100%;
-  height: 100%;
-  overflow-y: auto;
-  overflow-x: clip;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  height: auto;
+  overflow: visible;
   background: var(--md-surface);
   color: var(--md-on-surface);
   font-family: var(--font-plain);
@@ -74,6 +68,18 @@ img, video { max-width: 100%; height: auto; display: block; }
 .vid-shell > video.vid-twin { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vid-shell > video.is-loading { opacity: 0; }
 .vid-shell > video.is-standby { opacity: 0; z-index: 1; pointer-events: none; transition: none; }
+.vid-toggle {
+  position: absolute; right: 0.6rem; bottom: 0.6rem; z-index: 4;
+  min-width: 36px; min-height: 36px; padding: 0; border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--shape-full); cursor: pointer; display: grid; place-items: center;
+  background: rgb(15 18 25 / 0.78); color: #ffffff; backdrop-filter: blur(8px);
+  transition: background var(--dur-short), transform var(--dur-short);
+}
+.vid-toggle:hover { background: rgb(15 18 25 / 0.92); }
+.vid-toggle:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .vid-toggle { min-width: 44px; min-height: 44px; }
+}
 .watch .vid-shell { width: 100%; height: 100%; }
 .watch .vid-shell > video { height: 100%; object-fit: cover; }
 
@@ -90,12 +96,12 @@ h1, h2, h3, h4 {
   line-height: 1.15;
   margin: 0 0 0.5em;
   letter-spacing: -0.01em;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 h1 { font-size: clamp(1.75rem, 0.95rem + 4.4vw, 4.5rem); font-weight: 750; font-variation-settings: "wdth" 110, "ROND" 70, "GRAD" var(--font-grad); letter-spacing: -0.028em; }
 h2 { font-size: clamp(1.35rem, 1rem + 2.2vw, 2.4rem); font-weight: 700; font-variation-settings: "wdth" 106, "ROND" 60, "GRAD" var(--font-grad); letter-spacing: -0.02em; }
 h3 { font-size: clamp(1.1rem, 0.95rem + 1.2vw, 1.35rem); font-weight: 650; font-variation-settings: "wdth" 102, "ROND" 45, "GRAD" var(--font-grad); }
-p, li { overflow-wrap: break-word; }
+p, li { overflow-wrap: anywhere; }
 p { margin: 0 0 1em; }
 
 code {
@@ -116,6 +122,7 @@ pre:not(.wrap) code { overflow-wrap: normal; }
 .skip-link:focus { top: 1rem; }
 
 .page { width: 100%; max-width: var(--page-width); padding-inline: var(--page-pad); margin-inline: auto; }
+main.page { overflow-x: clip; }
 
 /* Top app bar */
 .app-bar {
@@ -146,10 +153,13 @@ pre:not(.wrap) code { overflow-wrap: normal; }
   font-variation-settings: "wdth" 105, "ROND" 80;
   transition: transform var(--dur-medium) var(--ease-spatial);
 }
+.brand-mark-img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; display: block; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22); }
 .brand:hover .brand-mark { transform: rotate(20deg); }
-.nav { margin-left: auto; display: flex; gap: 0.25rem; align-items: center; min-width: 0; }
-.nav a { white-space: nowrap; }
+.nav { margin-left: auto; display: flex; gap: 0.25rem; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { white-space: nowrap; flex: none; }
 .nav .icon-btn { flex-shrink: 0; }
+:root:not(.js) [data-theme-toggle] { display: none !important; }
 .nav a {
   color: var(--md-on-surface-variant); text-decoration: none; font-weight: 600; font-size: 0.95rem;
   padding: 0.5rem 0.9rem; border-radius: var(--shape-full);
@@ -219,22 +229,25 @@ pre:not(.wrap) code { overflow-wrap: normal; }
   body { font-size: 1rem; }
   .app-bar .page { gap: 0.5rem; }
   .brand-mark { flex-shrink: 0; }
-  .nav { gap: 0; overflow-x: auto; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { padding: 0 0.5rem; font-size: 0.86rem; }
+  .nav { gap: 0; }
+  .nav a { padding: 0 0.4rem; font-size: 0.86rem; }
   .brand-name { display: none; }
 }
 @media (max-width: 440px) {
   .app-bar .page { flex-wrap: wrap; row-gap: 0; padding-block: 0.4rem; }
   .brand { max-width: calc(100% - 52px); min-width: 0; }
   .brand-name { display: inline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .nav { order: 3; width: 100%; max-width: 100%; margin-left: 0; justify-content: space-between; }
+  .nav { order: 3; width: 100%; max-width: 100%; margin-left: 0; justify-content: flex-start; gap: 0.15rem; }
+  .nav a { padding: 0 0.35rem; }
   .nav .icon-btn { position: absolute; top: 0.4rem; right: var(--page-pad); }
+}
+@media (max-width: 360px) {
+  .nav { gap: 0; }
+  .nav a { padding: 0 0.25rem; font-size: 0.82rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   /* Everything holds still: shape rotation, aura, entrance, shimmer and (in site.js) pointer parallax. */
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
   .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
-  html, body { scroll-behavior: auto; }
 }

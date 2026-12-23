@@ -15,7 +15,11 @@
   <meta property="og:title" content="JobFinder privacy policy">
   <meta property="og:description" content="No account, no telemetry, no server. Your searches, jobs, resume and notes stay on your computer.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/jobfinder/privacy/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/jobfinder/desktop-light-poster.jpg">
+  <meta property="og:image:alt" content="JobFinder desktop app screenshot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghavsatyadev.github.io/assets/media/jobfinder/desktop-light-poster.jpg">
+  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -44,7 +48,7 @@
   <section class="hero case-hero">
     <span class="eyebrow">JobFinder · Privacy</span>
     <h1>JobFinder privacy policy</h1>
-    <p class="lede">Effective 19 December 2026. This policy covers the JobFinder app for Windows (from the Microsoft Store or GitHub), the JobFinder app for Android, and the JobFinder Helper extension for Chrome and Edge. They are made by Raghav Satyadev (published as DreamWorldApps), called "we" below.</p>
+    <p class="lede">Effective 23 December 2026. This policy covers the JobFinder app for Windows (from the Microsoft Store or GitHub), the JobFinder app for Android, and the JobFinder Helper extension for Chrome and Edge. They are made by Raghav Satyadev (published as DreamWorldApps), called "we" below.</p>
     <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>In short: there is no account, no sign-up, no ads, no analytics and no server of ours. We never receive, sell or share your data. Everything JobFinder keeps stays on your own computer and phone.</p></div>
   </section>
 
@@ -60,7 +64,7 @@
       <li>any free AI keys you add, locked with Windows data protection; they never go into logs, the database or the phone;</li>
       <li>backups you make, and a daily backup, each locked with your password or with this computer's own key.</li>
     </ul>
-    <p>The Android app keeps a copy of the jobs it last received from your computer, its pairing key and your app settings on the phone. Uninstalling the Android app deletes its data. On Windows the data folder is kept when you uninstall, so a reinstall or update finds your jobs again; delete the folder yourself to remove everything.</p>
+    <p>The Android app keeps a copy of the jobs it last received from your computer, its pairing key and your app settings on the phone. If you turn on optional diagnostics, the apps also keep crash logs on your device (computer or phone); they stay on the device and open a GitHub issue only when you submit one. Uninstalling the Android app deletes its data. On Windows the data folder is kept when you uninstall, so a reinstall or update finds your jobs again; delete the folder yourself to remove everything.</p>
   </section>
 
   <section class="case-section" aria-labelledby="sends-title">
@@ -70,13 +74,14 @@
       <li><strong>AI.</strong> By default the AI runs on your computer with Ollama; nothing sent to it leaves the computer. The setup downloads Ollama and its model from ollama.com. If you add a key for an online AI service (NVIDIA, Groq, OpenRouter, Hugging Face or Google Gemini) or turn on the OpenCode or Antigravity tools, the job text for the work you assign to them is sent to that service under its own privacy policy. Work that reads your resume stays on your computer unless you choose otherwise. Online AI is off until you add a key, and the app shows which service handles each kind of work.</li>
       <li><strong>Your phone.</strong> The Android app talks to the Windows app only on your local network, only after you click Allow on the computer, and with a key made when you paired. Nothing between them goes through the internet or through us. To pair by QR code, the Android app uses Google's code scanner from Google Play services, which reads the code on the phone and may send basic scanner diagnostics to Google; Google's privacy policy applies to that component.</li>
       <li><strong>AI agents on your computer.</strong> If you connect an AI agent (for example Claude Code or Gemini CLI) under Settings → AI agents (MCP), that agent can read and change JobFinder's settings and searches through a local connection on your computer. What the agent does with that data is governed by that agent's provider.</li>
+      <li><strong>Update check (GitHub Android build only).</strong> If you installed the Android app from GitHub Releases, it asks GitHub for the latest release version when you open the app (at most once a day) and when you tap Check for updates under Settings → Updates. GitHub sees your IP address, as with any visit; GitHub's privacy policy applies. The Google Play Android build and the Windows app do not check GitHub for updates.</li>
     </ul>
-    <p>The apps send no analytics, crash reports or usage data to us or anyone else.</p>
+    <p>The apps send no analytics, automatic crash reports or usage data to us or anyone else (optional diagnostics open a GitHub issue only when you submit one).</p>
   </section>
 
   <section class="case-section" aria-labelledby="ext-title">
     <div class="section-head"><div><span class="kicker">Chrome and Edge</span><h2 id="ext-title">The JobFinder Helper extension</h2></div></div>
-    <p>JobFinder Helper is optional. It sends data only to the JobFinder app on the same computer, through the browser's native messaging. It has no server, opens no network ports and makes no network requests of its own. Every feature that reads data is off until you turn it on, and the browser asks you for permission per site.</p>
+    <p>JobFinder Helper is optional. It sends data only to the JobFinder app on the same computer, through the browser's native messaging. It has no server, opens no network ports and, apart from the check described next, makes no network requests of its own. The browser extension has permission to contact 127.0.0.1, which is this computer only, so it can reconnect to the JobFinder desktop app. It does not use this permission to contact any other computer. Every feature that reads data is off until you turn it on, and the browser asks you for permission per site.</p>
     <ul>
       <li><strong>Saved jobs.</strong> On job sites you turned on, it sends the address (URL) of the open page to the app, to show the saved job and its ATS score on the toolbar.</li>
       <li><strong>Form answers.</strong> With "Save my answers" on, on sites you turned on, it sends what you type into job application forms (for example name, email, phone and answers to questions) to the app when you send a form, so Autofill can fill the same answers next time. You can see, edit and delete them in the app (Settings → Form answers). It never saves or fills passwords, card or bank details, or ID numbers (such as passport, Aadhaar, PAN or social security numbers), and never sends a form for you.</li>

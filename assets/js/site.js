@@ -198,9 +198,80 @@
     });
   });
 
-  // Reduce-motion can be switched on mid-session: pause autoplay videos then (checked live below too).
+  // Looping autoplay videos without native controls get a keyboard-accessible pause/play toggle (WCAG 2.2.2).
+  const pauseIcon = () => icon([["rect", { x: "6", y: "5", width: "4", height: "14", rx: "1", fill: "currentColor", stroke: "none" }],
+    ["rect", { x: "14", y: "5", width: "4", height: "14", rx: "1", fill: "currentColor", stroke: "none" }]]);
+  const playIcon = () => icon([["polygon", { points: "7,5 19,12 7,19", fill: "currentColor", stroke: "none" }]]);
+  const vidSyncs = [];
+  document.querySelectorAll("video[data-autoplay]:not([controls])").forEach((v) => {
+    const shell = v.closest(".vid-shell") || v.parentElement;
+    if (!shell || shell.querySelector(".vid-toggle")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vid-toggle";
+    const syncBtn = () => {
+      const paused = v.dataset.userPaused === "true" || (reducedMotion.matches && v.dataset.userPaused !== "false");
+      btn.replaceChildren(paused ? playIcon() : pauseIcon());
+      btn.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+    };
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const currentlyPaused = v.dataset.userPaused === "true" || (reducedMotion.matches && v.dataset.userPaused !== "false");
+      const nextPaused = !currentlyPaused;
+      v.dataset.userPaused = String(nextPaused);
+      if (media && v.hasAttribute("data-theme-video") && media.setUserPaused) {
+        media.setUserPaused(v, nextPaused);
+      } else if (nextPaused) {
+        v.pause();
+      } else {
+        v.play().catch(() => {});
+      }
+      syncBtn();
+    });
+    syncBtn();
+    vidSyncs.push(syncBtn);
+    shell.appendChild(btn);
+  });
+
+  // Reduce-motion can be switched on or off mid-session: pause when enabled, resume in-view unpaused videos when disabled.
+  const inViewVideos = new Set();
   if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) document.querySelectorAll("video[data-autoplay]").forEach((v) => v.pause());
+    if (reducedMotion.matches) {
+      document.querySelectorAll("video[data-autoplay]").forEach((v) => {
+        if (v.dataset.userPaused === "false") delete v.dataset.userPaused;
+        if (media && v.hasAttribute("data-theme-video")) media.setInView(v, false);
+        else v.pause();
+      });
+    } else {
+      inViewVideos.forEach((v) => {
+        if (v.dataset.userPaused === "true") return;
+        if (media && v.hasAttribute("data-theme-video")) media.setInView(v, true);
+        else v.play().catch(() => {});
+      });
+    }
+    vidSyncs.forEach((fn) => fn());
+  });
+
+  // Smooth-scroll same-page #anchor links in JS instead of `html { scroll-behavior: smooth }`,
+  // which causes Chromium to animate Back/Forward scroll restoration from y=0.
+  document.addEventListener("click", (ev) => {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target && ev.target.closest && ev.target.closest("a[href]");
+    if (!a || reducedMotion.matches || a.target || a.hasAttribute("download")) return;
+    const raw = (a.getAttribute("href") || "").trim();
+    if (!raw || raw === "#") return;
+    let url;
+    try { url = new URL(raw, location.href); } catch (e) { return; }
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    let id;
+    try { id = decodeURIComponent(url.hash.slice(1)); } catch (e) { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    if (location.hash !== url.hash) history.pushState(null, "", url.hash);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
   });
 
   if (!("IntersectionObserver" in window)) {
@@ -218,11 +289,15 @@
   const player = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const v = e.target;
+      if (e.isIntersecting) inViewVideos.add(v);
+      else inViewVideos.delete(v);
+      const userPaused = v.dataset.userPaused === "true";
+      const allowPlay = e.isIntersecting && !userPaused && (!reducedMotion.matches || v.dataset.userPaused === "false");
       if (media && v.hasAttribute("data-theme-video")) {
-        media.setInView(v, e.isIntersecting && !reducedMotion.matches);
+        media.setInView(v, allowPlay);
         return;
       }
-      if (e.isIntersecting && !reducedMotion.matches) v.play().catch(() => {});
+      if (allowPlay) v.play().catch(() => {});
       else v.pause();
     });
   }, { threshold: 0.25 });

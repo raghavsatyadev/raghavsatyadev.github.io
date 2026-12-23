@@ -107,6 +107,7 @@
       primary: primary,
       activeTheme: initial,
       wantPlay: false,
+      userPaused: false,
       slots: {},
       token: null
     };
@@ -155,10 +156,11 @@
     delete el.dataset.pendingSrc;
     if (s.poster && el.getAttribute("poster") !== s.poster) el.poster = s.poster;
     if (el.getAttribute("src") === s.src) {
-      if (el.readyState >= 2) el.classList.remove("is-loading");
+      if (el.readyState >= 2 || (el.controls && preload === "none")) el.classList.remove("is-loading");
       return el;
     }
-    el.classList.add("is-loading");
+    if (el.controls && preload === "none") el.classList.remove("is-loading");
+    else el.classList.add("is-loading");
     el.preload = preload;
     el.src = s.src;
     el.load();
@@ -195,6 +197,7 @@
   }
 
   function warmStandby(pair) {
+    if (reducedMq.matches) return;
     var net = slowNet();
     if (net.skip || net.no3g) return;
     var other = otherTheme(pair.activeTheme);
@@ -214,22 +217,35 @@
     return p && p !== "none" ? p : "metadata";
   }
 
-  function playActive(pair) {
+  function playActive(pair, force) {
     var el = pair.slots[pair.activeTheme];
-    if (!el || reducedMq.matches) return;
+    if (!el || pair.userPaused || (reducedMq.matches && !force)) return;
     if (!el.getAttribute("src") || el.dataset.pendingSrc) loadSlot(pair, pair.activeTheme, "auto");
     var pr = el.play();
     if (pr && pr.catch) pr.catch(noop);
   }
 
+  function setUserPaused(v, paused) {
+    var pair = getPair(v);
+    pair.userPaused = !!paused;
+    var el = pair.slots[pair.activeTheme];
+    if (pair.userPaused) {
+      pair.wantPlay = false;
+      if (el) el.pause();
+    } else {
+      pair.wantPlay = true;
+      loadSlot(pair, pair.activeTheme, "auto");
+      playActive(pair, true);
+    }
+  }
+
   function setInView(v, inView) {
     var pair = getPair(v);
-    pair.wantPlay = !!inView;
+    pair.wantPlay = !!inView && !pair.userPaused;
     var el = pair.slots[pair.activeTheme];
-    if (inView) {
+    if (pair.wantPlay) {
       loadSlot(pair, pair.activeTheme, "auto");
-      playActive(pair);
-      warmStandby(pair);
+      playActive(pair, v.dataset.userPaused === "false");
     } else if (el) {
       el.pause();
     }
@@ -240,9 +256,9 @@
     allVideos(container).forEach(function (v) {
       var pair = getPair(v);
       setVisibleSlot(pair, theme);
-      loadSlot(pair, theme, "auto");
-      if (pair.wantPlay) playActive(pair);
-      warmStandby(pair);
+      if (reducedMq.matches && !v.controls) return;
+      loadSlot(pair, theme, reducedMq.matches ? "none" : "auto");
+      if (pair.wantPlay && !pair.userPaused) playActive(pair);
     });
   }
 
@@ -254,13 +270,13 @@
         entries.forEach(function (e) {
           var v = e.target;
           if (!e.isIntersecting) return;
+          if (reducedMq.matches && !v.controls) return;
           if (getComputedStyle(v).visibility === "hidden") return;
           var pair = getPair(v);
           var el = pair.slots[pair.activeTheme];
           if (!el || !el.getAttribute("src") || el.dataset.pendingSrc) {
-            loadSlot(pair, pair.activeTheme, keptPreload(v));
+            loadSlot(pair, pair.activeTheme, reducedMq.matches ? "none" : keptPreload(v));
           }
-          warmStandby(pair);
         });
       }, { rootMargin: LAZY_MARGIN + "px 0px" });
     }
@@ -269,9 +285,11 @@
       var pair = getPair(v);
       setVisibleSlot(pair, theme);
       if (io) io.observe(v);
-      if (!io || isShown(v, LAZY_MARGIN)) {
+      if (reducedMq.matches) {
+        if (v.controls) loadSlot(pair, theme, "none");
+        else parkSlot(pair, theme);
+      } else if (!io || isShown(v, LAZY_MARGIN)) {
         loadSlot(pair, theme, keptPreload(v));
-        warmStandby(pair);
       } else {
         parkSlot(pair, theme);
       }
@@ -289,7 +307,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("img.only-" + targetTheme), function (img) {
       if (isShown(img, SWITCH_MARGIN)) decodeImg(img);
     });
-    if (net.no3g) return;
+    if (net.no3g || reducedMq.matches) return;
     allVideos().forEach(function (v) {
       if (!isShown(v, SWITCH_MARGIN)) return;
       var pair = getPair(v);
@@ -308,7 +326,7 @@
   function swapVisible(pair, targetTheme, isStale) {
     var prevTheme = pair.activeTheme;
     var prevEl = pair.slots[prevTheme];
-    var wasPlaying = (prevEl && !prevEl.paused && !prevEl.ended) || pair.wantPlay;
+    var wasPlaying = !pair.userPaused && ((prevEl && !prevEl.paused && !prevEl.ended) || pair.wantPlay);
     var d0 = prevEl ? prevEl.duration : 0;
     var prevTime = d0 > 0 && isFinite(d0) && !prevEl._tmHold ? prevEl.currentTime : (pair.lastTime || 0);
     var ratio = d0 > 0 && isFinite(d0) && !prevEl._tmHold ? (prevEl.currentTime / d0) : (pair.lastRatio || 0);
@@ -333,7 +351,8 @@
           nextEl._tmHold = false;
           nextEl.classList.remove("is-loading");
           setVisibleSlot(pair, targetTheme);
-          if (wasPlaying && !isStale() && !reducedMq.matches) {
+          var allowReduced = pair.primary.dataset.userPaused === "false" || pair.primary.controls;
+          if (wasPlaying && !isStale() && (!reducedMq.matches || allowReduced)) {
             var pr = nextEl.play();
             if (pr && pr.catch) pr.catch(noop);
           }
@@ -385,9 +404,14 @@
       var s = sources(v, targetTheme);
       if (!s.src) return;
       if (pair.activeTheme === targetTheme && pair.slots[targetTheme] && pair.slots[targetTheme].getAttribute("src") === s.src) return;
-      if (isShown(v, SWITCH_MARGIN)) {
+      var activeEl = pair.slots[pair.activeTheme];
+      var userOptedIn = v.dataset.userPaused === "false" || (v.controls && activeEl && !activeEl.paused && !activeEl.ended);
+      if (isShown(v, SWITCH_MARGIN) && (!reducedMq.matches || userOptedIn)) {
         var p = swapVisible(pair, targetTheme, isStale);
         if (p) tasks.push(p);
+      } else if (reducedMq.matches && v.controls) {
+        loadSlot(pair, targetTheme, "none");
+        setVisibleSlot(pair, targetTheme);
       } else {
         setVisibleSlot(pair, targetTheme);
         parkSlot(pair, targetTheme);
@@ -406,6 +430,7 @@
     warmup: warmup,
     prepareSwitch: prepareSwitch,
     hydrate: hydrate,
-    setInView: setInView
+    setInView: setInView,
+    setUserPaused: setUserPaused
   };
 })();

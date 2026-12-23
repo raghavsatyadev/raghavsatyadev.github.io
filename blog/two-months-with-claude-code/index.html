@@ -17,6 +17,7 @@
   <meta property="og:description" content="Eleven side projects, ~320 commits and the plugins, skills and hooks I built around Claude Code.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/blog/two-months-with-claude-code/">
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/og-blog-two-months.jpg">
+  <meta property="og:image:alt" content="Two Months, 11 Projects, ~320 Commits: What I Built with Claude Code preview">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2026-10-22">
@@ -174,8 +175,8 @@ bash install.sh</code></pre>
         <p><strong>plan-keeper</strong>, also in agent-workflow, is a plugin that keeps a short <code>.claude/PLAN.md</code> in each project. It updates the plan after each turn and re-injects it after <code>/clear</code> or compaction, so a new session picks up where the last one stopped. Any question Claude leaves unanswered is saved to <code>DECISIONS.md</code> so it doesn't get lost.</p>
 
         <h3 id="agent-kit">Android Agent Kit</h3>
-        <p>I pulled the rules, hooks, skills and local CI from one app into a drop-in <strong><a href="https://github.com/raghavsatyadev/Android-Agent-Kit">Android Agent Kit</a></strong>, now rolled into four of my projects. It includes per-project skills for Material 3 Expressive patterns and for testing on devices without leaving them in a messed-up state.</p>
-        <div class="gallery figure" role="list" aria-label="Apps using the Android Agent Kit">
+        <p>I pulled the rules, hooks, skills and local CI from one app into a drop-in <strong><a href="https://github.com/raghavsatyadev/agent-workflow">Android Agent Kit</a></strong> (now part of agent-workflow), rolled into four of my projects. It includes per-project skills for Material 3 Expressive patterns and for testing on devices without leaving them in a messed-up state.</p>
+        <div class="gallery figure" role="list" aria-label="Apps using the Android Agent Kit" tabindex="0">
           <img class="only-light" role="listitem" src="/assets/media/agentkit/scus-list-light.jpg" width="420" height="936" loading="lazy" alt="Cricket scorer match list showing past and running matches with their results"><img class="only-dark" role="listitem" src="/assets/media/agentkit/scus-list-dark.jpg" width="420" height="936" loading="lazy" alt="Cricket scorer match list showing past and running matches with their results">
           <img class="only-light" role="listitem" src="/assets/media/agentkit/bys-found-songs-light.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found"><img class="only-dark" role="listitem" src="/assets/media/agentkit/bys-found-songs-dark.jpg" width="420" height="825" loading="lazy" alt="A searchable library of the songs BulkYoutubeSearch found">
           <img class="only-light" role="listitem" src="/assets/media/grammarfix/insights-light.jpg" width="420" height="910" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied"><img class="only-dark" role="listitem" src="/assets/media/grammarfix/insights-dark.jpg" width="420" height="910" loading="lazy" alt="GrammarFix private insights counting words polished and fixes applied">

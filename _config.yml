@@ -1,0 +1,20 @@
+include:
+  - ".well-known"
+
+exclude:
+  - "agent-kit.env"
+  - "donate/card/render.sh"
+  - "donate/card/card.html"
+  - "SECURITY.md"
+  - "CONTRIBUTING.md"
+  - "CODE_OF_CONDUCT.md"
+  - "AGENTS.md"
+  - "CLAUDE.md"
+  - "GEMINI.md"
+  - "tmp"
+  - ".agents"
+  - ".claude"
+  - ".gemini"
+  - ".github"
+  - ".testbench"
+  - ".gitignore"

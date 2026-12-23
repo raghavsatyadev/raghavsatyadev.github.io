@@ -23,15 +23,18 @@
 .faq-list summary {
   cursor: pointer; font-weight: 700; font-size: 1.02rem; list-style: none;
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  min-height: 44px; padding: 1.05rem 1.3rem;
+  min-height: 44px; padding: 1.05rem 1.3rem; overflow-wrap: anywhere;
 }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary::after { content: "+" / ""; font: 700 1.3rem/1 var(--font-brand); color: var(--md-primary); flex-shrink: 0; }
 .faq-list details[open] summary::after { content: "−" / ""; }
-.faq-list details p { margin: 0; padding: 0 1.3rem 1.15rem; color: var(--md-on-surface-variant); max-width: 68ch; }
+.faq-list details p { margin: 0; padding: 0 1.3rem 1.15rem; color: var(--md-on-surface-variant); max-width: 68ch; overflow-wrap: anywhere; }
 @media (prefers-contrast: more) { :root .faq-list details { border: 1px solid var(--md-outline); } }
 .get-card {
   position: relative; overflow: hidden; width: 100%; max-width: 100%;
   background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); text-align: center;
   padding: clamp(2rem, 6vw, 3.5rem) 1.5rem; border-radius: var(--shape-xxl);
 }
+.proj-hero-h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.proj-hero-h1 > span { min-width: 0; overflow-wrap: anywhere; }
+.proj-hero-logo { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; flex-shrink: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }

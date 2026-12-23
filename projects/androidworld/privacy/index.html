@@ -15,7 +15,11 @@
   <meta property="og:title" content="AndroidWorld privacy policy">
   <meta property="og:description" content="No account, no telemetry, no server. Your settings, screenshots and device data stay on your computer.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/androidworld/privacy/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/androidworld/demo-dark-poster.jpg">
+  <meta property="og:image:alt" content="AndroidWorld desktop app screenshot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghavsatyadev.github.io/assets/media/androidworld/demo-dark-poster.jpg">
+  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -44,7 +48,7 @@
   <section class="hero case-hero">
     <span class="eyebrow"><a href="/projects/androidworld/">AndroidWorld</a> · Privacy</span>
     <h1>AndroidWorld privacy policy</h1>
-    <p class="lede">Effective 27 November 2026. This policy covers the AndroidWorld app for Windows (from the Microsoft Store or GitHub). It is made by Raghav Satyadev (published as DreamWorldApps), called "we" below.</p>
+    <p class="lede">Effective 23 December 2026. This policy covers the AndroidWorld app for Windows (from the Microsoft Store or GitHub). It is made by Raghav Satyadev (published as DreamWorldApps), called "we" below.</p>
     <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>In short: there is no account, no sign-up, no ads, no analytics and no server of ours. We never receive, sell or share your data. AndroidWorld works with the Android devices and emulators you connect, and what it keeps stays on your own computer.</p></div>
   </section>
 
@@ -55,7 +59,7 @@
       <li>your settings: tool paths, theme, screen share quality, the device and app you last selected, pinned apps, recent proxy addresses and deep links you tried;</li>
       <li>the port and access key of the local MCP server, if you turn it on (see below).</li>
     </ul>
-    <p>Screenshots, screen recordings and files you pull from a device are saved where you choose (by default your Desktop). App databases and preference files you open from a device are copied to a temporary folder on your computer while you view or edit them. Uninstalling the app keeps the settings folder; delete it yourself to remove everything.</p>
+    <p>Screenshots, screen recordings and files you pull from a device are saved where you choose (by default your Desktop). App databases and preference files you open from a device are copied to a temporary folder on your computer while you view or edit them. If you turn on optional diagnostics, the app also keeps crash logs on your computer (under <code>%LOCALAPPDATA%\androidworld-data\diagnostics</code>); they stay on your computer and open a GitHub issue only when you submit one. Uninstalling the app keeps the settings folder; delete it yourself to remove everything.</p>
   </section>
 
   <section class="case-section" aria-labelledby="device-title">
@@ -72,7 +76,7 @@
       <li><strong>AI agents on your computer.</strong> AndroidWorld can run an MCP server so coding agents (for example Claude Code) can see and drive the selected device. It is off until you turn it on under Settings → AI agents, listens only on this computer (127.0.0.1), and needs the access key the app makes. A connected agent can take screenshots, read the screen's UI tree, logs, apps and app data, and tap and type on the device. What the agent does with that data, including sending it to its AI provider, is governed by that agent's provider.</li>
       <li><strong>Proxy and wireless debugging.</strong> If you set a device's proxy or pair a device over Wi-Fi, the device and your computer talk over your local network; nothing goes through us.</li>
     </ul>
-    <p>The app sends no analytics, crash reports or usage data to us or anyone else.</p>
+    <p>The app sends no analytics, automatic crash reports or usage data to us or anyone else (optional diagnostics open a GitHub issue only when you submit one).</p>
   </section>
 
   <section class="case-section" aria-labelledby="rights-title">

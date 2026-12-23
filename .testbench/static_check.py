@@ -178,7 +178,7 @@ except (OSError, json.JSONDecodeError) as exc:
 
 for name in FILES:
     # Jekyll drops names starting with "_", so such a file would 404 on GitHub Pages.
-    if any(part.startswith("_") for part in name.split("/")):
+    if name != "_config.yml" and any(part.startswith("_") for part in name.split("/")):
         errors.append(f"{name}: names starting with '_' are not published")
 
 if errors:
