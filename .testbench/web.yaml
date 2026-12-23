@@ -14,7 +14,7 @@
     - {action: goto, target: "/", timeout_sec: 30}
     - {action: assert_attr, target: "html", value: "data-theme=dark", screenshot: false}
     - {action: assert_visible, target: "section.hero h1"}
-    - {action: assert_text, value: "Android engineer building on-device AI.", screenshot: false}
+    - {action: assert_text, value: "AI-first engineer pushing Android beyond Play Store limits.", screenshot: false}
     - {action: assert_visible, target: 'nav[aria-label="Main"] a[href="#projects"]', screenshot: false}
     - {action: assert_visible, target: '[data-theme-toggle][aria-label="Switch to light theme"]', screenshot: false, note: "label is set by site.js"}
     - {action: scroll_to, target: "#jobfinder .flagship-points"}
@@ -32,7 +32,7 @@
     - {action: assert_no_horizontal_overflow, screenshot: false}
     - {action: assert_no_console_errors, screenshot: false}
   visual_expectations:
-    - "Dark desktop home page: app bar with the RS mark, nav links and a sun toggle, and the headline 'Android engineer building on-device AI.'"
+    - "Dark desktop home page: app bar with the RS mark, nav links and a sun toggle, and the headline 'AI-first engineer pushing Android beyond Play Store limits.'"
     - "JobFinder flagship block, then project spotlights and a card grid with screenshots"
     - "Experience timeline beside the Toolbox chips, and a footer at the end"
   forbidden_visuals:
@@ -168,7 +168,7 @@
     - {action: wait, value: "1.5", note: "scroll restore and reveal animation settle"}
     - {action: assert_hidden, target: "#posts-title", screenshot: false}
     - {action: assert_visible, target: "#projects-title", screenshot: false}
-    - {action: assert_text, value: "Android engineer building on-device AI."}
+    - {action: assert_text, value: "AI-first engineer pushing Android beyond Play Store limits."}
     - {action: click, target: 'nav[aria-label="Main"] a[href="#experience"]'}
     - {action: wait, value: "1.5", note: "smooth scroll to the section"}
     - {action: assert_url_contains, value: "#experience"}

@@ -1,14 +1,20 @@
 /* Base layout, typography and the top app bar shared by every page. */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { height: auto; overflow-x: clip; overflow-y: visible; -webkit-text-size-adjust: 100%; width: 100%; max-width: 100%; scroll-padding-top: 80px; }
+/* Lock html and scroll body so mobile browser toolbars stay put. With the page itself scrolling, Android
+   Chrome shifts the content under its address bar during the theme transition (crbug.com/390459301). */
+html { height: 100%; overflow: hidden; -webkit-text-size-adjust: 100%; width: 100%; max-width: 100%; }
 
 body {
   margin: 0;
   width: 100%;
   max-width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
   background: var(--md-surface);
   color: var(--md-on-surface);
   font-family: var(--font-plain);
@@ -250,4 +256,5 @@ main.page { overflow-x: clip; }
   /* Everything holds still: shape rotation, aura, entrance, shimmer and (in site.js) pointer parallax. */
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
   .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  body { scroll-behavior: auto; }
 }
