@@ -22,7 +22,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 /* scroll-padding-bottom keeps focused elements clear of the sticky hero dock + fixed switcher (WCAG 2.4.11). */
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
 body {
   margin: 0; background: var(--bg); color: var(--fg); font: .9375rem/1.6 var(--f-ui);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;

@@ -22,7 +22,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { scroll-behavior: smooth; scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); -webkit-text-size-adjust: 100%; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 1rem/1.55 var(--f-ui); color: var(--stone-ink); background: var(--obsidian); }
 img, video, svg, picture { display: block; max-width: 100%; }
 img, video { height: auto; }

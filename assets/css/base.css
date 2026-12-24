@@ -89,7 +89,7 @@ img, video { max-width: 100%; height: auto; display: block; }
 .watch .vid-shell { width: 100%; height: 100%; }
 .watch .vid-shell > video { height: 100%; object-fit: cover; }
 
-a, button, [role="button"], summary { -webkit-tap-highlight-color: transparent; }
+html { -webkit-tap-highlight-color: transparent; }
 
 a { color: var(--md-primary); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 a:hover { text-decoration-thickness: 3px; }
@@ -169,9 +169,9 @@ main.page { overflow-x: clip; }
 .nav a {
   color: var(--md-on-surface-variant); text-decoration: none; font-weight: 600; font-size: 0.95rem;
   padding: 0.5rem 0.9rem; border-radius: var(--shape-full);
-  transition: background var(--dur-short) var(--ease-effects), color var(--dur-short);
+  transition: background var(--dur-short) var(--ease-effects), color var(--dur-short), scale var(--dur-short) var(--ease-effects);
 }
-.nav a:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
+@media (hover: hover) { .nav a:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); } }
 .nav a[aria-current="page"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
 .icon-btn {
@@ -180,7 +180,7 @@ main.page { overflow-x: clip; }
   background: transparent; color: var(--md-on-surface-variant);
   display: grid; place-items: center; font-size: 1.2rem;
   -webkit-tap-highlight-color: transparent;
-  transition: background var(--dur-short), border-radius var(--dur-medium) var(--ease-spatial);
+  transition: background var(--dur-short), border-radius var(--dur-medium) var(--ease-spatial), scale var(--dur-short) var(--ease-effects);
 }
 @media (pointer: coarse) {
   .icon-btn { width: 44px; height: 44px; }
@@ -188,6 +188,11 @@ main.page { overflow-x: clip; }
 @media (hover: hover) {
   .icon-btn:hover { background: var(--md-surface-container-high); border-radius: var(--shape-md); }
 }
+
+/* Press feedback replaces the browser tap flash. */
+.icon-btn:active { scale: 0.92; }
+.nav a:active { scale: 0.96; }
+.footer-stats-link:active, a.card:active, .card.interactive:active, .spotlight:has(a.stretched:active) { scale: 0.985; }
 
 /* Footer */
 .site-footer {
@@ -206,9 +211,9 @@ main.page { overflow-x: clip; }
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; width: 100%;
   padding: 0.85rem 1rem 0.85rem 1.25rem; border-radius: var(--shape-lg);
   background: var(--md-surface-container); color: var(--md-on-surface-variant); text-decoration: none;
-  transition: border-radius var(--dur-medium) var(--ease-spatial), background-color var(--dur-short);
+  transition: border-radius var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), scale var(--dur-short) var(--ease-effects);
 }
-.footer-stats-link:hover { border-radius: var(--shape-xl); background: var(--md-surface-container-high); }
+@media (hover: hover) { .footer-stats-link:hover { border-radius: var(--shape-xl); background: var(--md-surface-container-high); } }
 .footer-stats-link:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
 .fs-total { font-variant-numeric: lining-nums tabular-nums; }
 .fs-total b { color: var(--md-on-surface); font: 750 1.15rem/1 var(--font-brand); font-variation-settings: "wdth" 108, "ROND" 75; }
@@ -217,7 +222,7 @@ main.page { overflow-x: clip; }
 .spark rect.zero { fill: var(--md-outline-variant); }
 .fs-insight { flex: 1 1 14rem; min-width: 0; color: var(--md-on-surface); }
 .fs-more { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 650; color: var(--md-primary); margin-left: auto; }
-.footer-stats-link:hover .fs-more svg { transform: translateX(3px); }
+@media (hover: hover) { .footer-stats-link:hover .fs-more svg { transform: translateX(3px); } }
 .fs-more svg { transition: transform var(--dur-medium) var(--ease-spatial); }
 @keyframes fs-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .site-footer .footer-stats { animation: none; } }

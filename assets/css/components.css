@@ -219,10 +219,10 @@ a.card::after, .card.interactive::after, .spotlight::after {
   transition: var(--btn-motion);
 }
 /* Variable-font spring: corners and letterforms round together (ROND + GRAD keep the width stable). */
-.btn:hover { border-radius: var(--shape-md); text-decoration: none; font-variation-settings: "wdth" 100, "ROND" 100, "GRAD" calc(var(--font-grad) + 60); }
+@media (hover: hover) { .btn:hover { border-radius: var(--shape-md); text-decoration: none; font-variation-settings: "wdth" 100, "ROND" 100, "GRAD" calc(var(--font-grad) + 60); } }
 .btn:active { transform: scale(0.95); border-radius: var(--shape-sm); }
 .btn-filled { background: var(--md-primary); color: var(--md-on-primary); box-shadow: var(--elev-1); }
-.btn-filled:hover { box-shadow: var(--elev-2); }
+@media (hover: hover) { .btn-filled:hover { box-shadow: var(--elev-2); } }
 .btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .btn-outlined { background: transparent; color: var(--md-primary); box-shadow: inset 0 0 0 1px var(--md-outline); }
 /* Luminous CTAs: a three-hue energy halo painted under the button (corners and label stay crisp) plus the
@@ -294,7 +294,7 @@ a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-stat
 .stat:nth-child(2) { --spot-hue: var(--bento-2-accent); background-color: var(--bento-2-bg); color: var(--bento-2-fg); border-radius: var(--shape-lg) var(--shape-xxl) var(--shape-lg) var(--shape-lg); }
 .stat:nth-child(3) { --spot-hue: var(--bento-3-accent); background-color: var(--bento-3-bg); color: var(--bento-3-fg); }
 .stat:nth-child(4) { --spot-hue: var(--bento-4-accent); background-color: var(--bento-4-bg); color: var(--bento-4-fg); border-radius: var(--shape-lg) var(--shape-xxl) var(--shape-lg) var(--shape-lg); }
-.stat:hover { border-radius: var(--shape-xl); transform: translateY(-2px); }
+@media (hover: hover) { .stat:hover { border-radius: var(--shape-xl); transform: translateY(-2px); } }
 .stat b {
   display: block; font: 750 clamp(1.6rem, 6vw, 2.3rem)/1.08 var(--font-brand); color: var(--bento-1-accent);
   font-variant-numeric: lining-nums tabular-nums;
@@ -312,8 +312,9 @@ a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-stat
   position: relative; display: flex; flex-direction: column; min-width: 0; max-width: 100%;
   background-color: var(--md-surface-container-low); color: inherit; text-decoration: none;
   border-radius: var(--shape-xl); padding: clamp(1.15rem, 4vw, 1.5rem); overflow: clip;
-  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects);
+  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects), scale var(--dur-short) var(--ease-effects);
 }
+@media (hover: hover) {
 a.card:hover, .card.interactive:hover {
   transform: translateY(-3px); border-radius: var(--shape-lg) var(--shape-xxl);
   background-color: var(--md-surface-container); text-decoration: none;
@@ -321,6 +322,7 @@ a.card:hover, .card.interactive:hover {
 /* Full-bleed desktop screenshots sit flush to the top edge: keep top corners tighter on hover so UI isn't clipped */
 a.card:has(.card-media:not(.phone-media, .watch-media)):hover {
   border-radius: var(--shape-lg) var(--shape-lg) var(--shape-lg) var(--shape-xxl);
+}
 }
 .card h3 { margin-bottom: 0.35rem; }
 .card p { color: var(--md-on-surface-variant); margin-bottom: 0.5rem; }
@@ -339,8 +341,8 @@ a.card:has(.card-media:not(.phone-media, .watch-media)):hover {
 .card.featured p, .card.featured .meta, .card.featured .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
 .card-media { margin: calc(clamp(1.15rem, 4vw, 1.5rem) * -1) calc(clamp(1.15rem, 4vw, 1.5rem) * -1) 1.25rem; aspect-ratio: 16 / 9; overflow: hidden; background: var(--md-surface-container-highest); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-long) var(--ease-spatial); }
-a.card:hover .card-media.phone-media img,
-a.card:hover .card-media.watch-media img { transform: scale(1.04); }
+@media (hover: hover) { a.card:hover .card-media.phone-media img,
+a.card:hover .card-media.watch-media img { transform: scale(1.04); } }
 
 /* Project spotlight (text + media side by side) */
 .spotlight {
@@ -348,7 +350,7 @@ a.card:hover .card-media.watch-media img { transform: scale(1.04); }
   width: 100%; max-width: 100%;
   background-color: var(--md-surface-container-low); border-radius: var(--shape-xxl); padding: clamp(1.25rem, 4vw, 3rem);
   margin-bottom: 1.25rem; overflow: clip;
-  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects);
+  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects), scale var(--dur-short) var(--ease-effects);
 }
 .spotlight > * { min-width: 0; max-width: 100%; }
 .spotlight:nth-of-type(even) {
@@ -450,7 +452,7 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
 .spotlight h3 a.stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
 .spotlight:has(a.stretched) > .media-row { z-index: 2; pointer-events: none; }
 .spotlight:has(a.stretched) .vid-toggle { pointer-events: auto; }
-.spotlight:has(a.stretched:hover) { transform: translateY(-3px); background-color: var(--md-surface-container-high); border-radius: var(--shape-xl) var(--shape-xxl); }
+@media (hover: hover) { .spotlight:has(a.stretched:hover) { transform: translateY(-3px); background-color: var(--md-surface-container-high); border-radius: var(--shape-xl) var(--shape-xxl); } }
 
 /* Keyboard focus: dark inverse panels need a light ring, and the scrolling phone nav would clip an outer one. */
 .contact-card :focus-visible, .get-card :focus-visible, .code-card:focus-visible { outline-color: var(--md-inverse-on-surface); }
