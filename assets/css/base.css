@@ -244,12 +244,14 @@ main.page { overflow-x: clip; }
   .nav a { padding: 0 0.4rem; font-size: 0.86rem; }
   .brand-name { display: none; }
 }
+/* Small phones: brand + theme toggle on row one, tabs sharing the full width of row two. */
 @media (max-width: 440px) {
+  html { scroll-padding-top: 116px; }
   .app-bar .page { flex-wrap: wrap; row-gap: 0; padding-block: 0.4rem; }
   .brand { max-width: calc(100% - 52px); min-width: 0; }
   .brand-name { display: inline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .nav { order: 3; width: 100%; max-width: 100%; margin-left: 0; justify-content: flex-start; gap: 0.15rem; }
-  .nav a { padding: 0 0.35rem; }
+  .nav { order: 3; width: 100%; max-width: 100%; margin-left: 0; gap: 0.15rem; }
+  .nav a { flex: 1 0 auto; padding: 0 0.35rem; font-size: 0.9rem; }
   .nav .icon-btn { position: absolute; top: 0.4rem; right: var(--page-pad); }
 }
 @media (max-width: 360px) {

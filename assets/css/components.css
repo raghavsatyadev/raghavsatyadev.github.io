@@ -61,11 +61,11 @@
   from { rotate: 0deg; }
   to   { rotate: 360deg; }
 }
-/* Phones keep two overlapping planes inside the top-right corner, scaled as percentages so nothing clips past 100%. */
+/* Phones have no free space beside the text, so one small plane peeks out of the top-right corner (clipped by
+   .hero-shapes) and ends above the eyebrow. The aura carries the rest of the colour. */
 @media (max-width: 760px) {
-  .shape-a { width: clamp(110px, 42%, 184px); right: 2%; top: 10px; opacity: 0.62; }
-  .shape-b { width: clamp(68px, 24%, 106px); right: 24%; top: 18px; opacity: 0.7; }
-  .shape-c { display: none; }
+  .shape-a { --depth: 0; width: 6rem; right: -1.25rem; top: -4rem; }
+  .shape-b, .shape-c { display: none; }
 }
 
 /* Off-screen sections pause their endless loops (site.js toggles .is-idle), and a hidden tab pauses everything
