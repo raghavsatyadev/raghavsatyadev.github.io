@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-24T06:26:53.919Z",
+ "generated": "2026-12-24T18:59:27.343Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2709,
+ "commitsSinceSep2026": 2760,
  "commitsLabel": "2.7k+",
  "totalStars": 10,
- "totalReleaseDownloads": 697,
+ "totalReleaseDownloads": 713,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1816,
@@ -19,14 +19,14 @@
    "latestRelease": "v0.0.70",
    "releaseDate": "2026-12-23T19:20:44Z",
    "releaseDownloads": 111,
-   "pushedAt": "2026-12-23T19:17:59Z"
+   "pushedAt": "2026-12-24T18:41:56Z"
   },
   "PhoneBackup": {
    "stars": 0,
    "latestRelease": "v1.1.8",
    "releaseDate": "2026-12-23T19:01:18Z",
    "releaseDownloads": 102,
-   "pushedAt": "2026-12-23T19:00:51Z"
+   "pushedAt": "2026-12-24T18:41:58Z"
   },
   "AndroidWorld": {
    "stars": 0,
@@ -37,59 +37,59 @@
   },
   "CashbackPicker": {
    "stars": 0,
-   "latestRelease": "v0.2.9",
-   "releaseDate": "2026-12-23T18:41:15Z",
-   "releaseDownloads": 32,
-   "pushedAt": "2026-12-23T18:43:03Z"
+   "latestRelease": "v0.2.10",
+   "releaseDate": "2026-12-24T18:14:31Z",
+   "releaseDownloads": 36,
+   "pushedAt": "2026-12-24T18:40:20Z"
   },
   "OpenPlayer": {
    "stars": 0,
-   "latestRelease": "v0.4.7",
-   "releaseDate": "2026-12-23T20:37:54Z",
-   "releaseDownloads": 39,
-   "pushedAt": "2026-12-23T20:42:11Z"
+   "latestRelease": "v0.4.8",
+   "releaseDate": "2026-12-24T10:33:04Z",
+   "releaseDownloads": 45,
+   "pushedAt": "2026-12-24T10:32:56Z"
   },
   "TVFreedom": {
    "stars": 0,
    "latestRelease": "v0.5.8",
    "releaseDate": "2026-12-22T05:41:46Z",
    "releaseDownloads": 80,
-   "pushedAt": "2026-12-23T18:55:54Z"
+   "pushedAt": "2026-12-24T18:41:18Z"
   },
   "GrammarFix": {
    "stars": 1,
    "latestRelease": "v0.0.10",
    "releaseDate": "2026-12-23T19:17:05Z",
-   "releaseDownloads": 35,
-   "pushedAt": "2026-12-23T19:43:53Z"
+   "releaseDownloads": 36,
+   "pushedAt": "2026-12-24T18:41:14Z"
   },
   "SimpleCricketUmpireScorer": {
    "stars": 1,
    "latestRelease": "v1.1.8",
    "releaseDate": "2026-12-23T19:07:08Z",
    "releaseDownloads": 22,
-   "pushedAt": "2026-12-23T20:27:35Z"
+   "pushedAt": "2026-12-24T18:40:18Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
    "latestRelease": "v0.0.11",
    "releaseDate": "2026-12-23T17:32:06Z",
    "releaseDownloads": 17,
-   "pushedAt": "2026-12-23T17:33:26Z"
+   "pushedAt": "2026-12-24T18:39:33Z"
   },
   "CameraButton": {
    "stars": 0,
-   "latestRelease": "v2.0.7",
-   "releaseDate": "2026-12-20T17:16:28Z",
-   "releaseDownloads": 24,
-   "pushedAt": "2026-12-23T19:34:14Z"
+   "latestRelease": "v2.0.8",
+   "releaseDate": "2026-12-24T17:49:34Z",
+   "releaseDownloads": 26,
+   "pushedAt": "2026-12-24T18:38:58Z"
   },
   "WardenPlus": {
    "stars": 0,
    "latestRelease": "v1.4.7",
    "releaseDate": "2026-12-23T18:46:39Z",
-   "releaseDownloads": 22,
-   "pushedAt": "2026-12-23T18:49:54Z"
+   "releaseDownloads": 23,
+   "pushedAt": "2026-12-24T18:41:21Z"
   },
   "agent-workflow": {
    "stars": 1,
@@ -100,38 +100,38 @@
   },
   "adb-menu": {
    "stars": 3,
-   "latestRelease": "1.7.8",
-   "releaseDate": "2026-12-20T17:16:20Z",
-   "releaseDownloads": 14,
-   "pushedAt": "2026-12-23T18:57:39Z"
+   "latestRelease": "1.7.9",
+   "releaseDate": "2026-12-24T10:25:51Z",
+   "releaseDownloads": 16,
+   "pushedAt": "2026-12-24T10:25:47Z"
   },
   "DeskDeck": {
    "stars": 0,
    "latestRelease": "v1.0.4",
    "releaseDate": "2026-12-22T04:56:45Z",
    "releaseDownloads": 13,
-   "pushedAt": "2026-12-23T20:41:28Z"
+   "pushedAt": "2026-12-24T09:14:55Z"
   },
   "MoreApps": {
    "stars": 4,
    "latestRelease": "2.2.9",
    "releaseDate": "2022-11-09T07:49:39Z",
    "releaseDownloads": 149,
-   "pushedAt": "2026-12-22T04:31:56Z"
+   "pushedAt": "2026-12-24T09:19:37Z"
   },
   "AppKit": {
    "stars": 0,
-   "latestRelease": "0.2.22",
-   "releaseDate": "2026-12-23T18:44:30Z",
+   "latestRelease": "0.2.27",
+   "releaseDate": "2026-12-24T18:22:25Z",
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-23T18:45:17Z"
+   "pushedAt": "2026-12-24T18:22:12Z"
   },
   "DevExAI": {
    "stars": 0,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-23T18:56:05Z"
+   "pushedAt": "2026-12-24T09:14:57Z"
   }
  }
 }
