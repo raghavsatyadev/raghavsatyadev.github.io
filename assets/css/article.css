@@ -12,7 +12,7 @@
 .breadcrumb { font-size: 0.9rem; margin-bottom: 1.5rem; }
 .breadcrumb a { text-decoration: none; font-weight: 600; }
 
-.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 3rem; align-items: start; }
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 18vw, 280px); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
 .toc {
   position: sticky; top: 88px; font-size: 0.9rem;
   background: var(--md-surface-container-low); border-radius: var(--shape-lg); padding: 1.25rem;
@@ -27,7 +27,8 @@
 .toc a:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
 @media (max-width: 860px) { .post-layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
 
-.prose { width: 100%; max-width: var(--content-width); min-width: 0; }
+.prose { width: 100%; max-width: 100%; min-width: 0; }
+.prose > :is(p, ul, ol, .note) { max-width: 88ch; }
 .prose > p:first-of-type { font-size: 1.2rem; color: var(--md-on-surface); }
 .prose h2 { margin-top: 3.5rem; scroll-margin-top: 90px; }
 .prose h3 { margin-top: 2.5rem; scroll-margin-top: 90px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
@@ -43,7 +44,7 @@
 .prose :not(pre) > code { overflow-wrap: anywhere; }
 .prose li { margin-bottom: 0.45rem; }
 .prose li::marker { color: var(--md-primary); }
-.prose hr { border: 0; height: 2px; margin: 3.5rem auto; width: 120px; border-radius: 2px; background: var(--md-outline-variant); }
+.prose hr { border: 0; height: 2px; margin: 3.5rem 0; width: 120px; border-radius: 2px; background: var(--md-outline-variant); }
 .prose .figure { margin: 1.75rem 0 2.25rem; max-width: none; }
 .prose .media-row { justify-content: flex-start; }
 /* Mixed phone + desktop rows leave empty room beside the shorter shot: set them on a tonal stage, centred,

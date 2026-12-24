@@ -39,7 +39,7 @@
 /* Shapes are crisp vectors: site.js swaps each span for an inline <svg> (own gradient + clipped rim) sized to its
    box; without JS an SVG mask of the same cubic path cuts the tonal fill. The field is isolated so the planes
    blend only with each other and the aura: multiply in light, screen in dark, a third hue where they overlap. */
-.hero-shapes { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; max-width: 100vw; translate: -50% 0; z-index: -1; pointer-events: none; overflow: clip; isolation: isolate; }
+.hero-shapes { position: absolute; inset: 0 calc(var(--page-pad) * -1); z-index: -1; pointer-events: none; overflow: clip; isolation: isolate; }
 .shape {
   position: absolute; color: var(--md-primary-container); background: currentColor; mix-blend-mode: var(--shape-blend);
   -webkit-mask: var(--shape-mask) center / 100% 100% no-repeat; mask: var(--shape-mask) center / 100% 100% no-repeat;
@@ -366,14 +366,15 @@ a.card:hover .card-media.watch-media img { transform: scale(1.04); }
 }
 
 /* Media frames */
-.media-row { display: flex; gap: 1rem; justify-content: center; align-items: flex-start; flex-wrap: wrap; width: 100%; max-width: 100%; }
+.media-row { display: flex; gap: clamp(1rem, 2vw, 1.75rem); justify-content: center; align-items: flex-start; flex-wrap: wrap; width: 100%; max-width: 100%; }
 .media-row > * { min-width: 0; max-width: 100%; }
 /* Frames carry a hairline rim and a soft tinted halo (box-shadow: ink overflow, so it never adds page scroll). */
 .phone {
   width: min(100%, 240px); margin-inline: auto; border-radius: 28px; overflow: hidden; background: var(--md-surface-container-highest);
   box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), var(--shot-glow);
 }
-.phone.sm { width: min(100%, 180px); }
+.media-row > .phone { margin-inline: 0; }
+.phone.sm { width: min(100%, clamp(180px, 12.5vw, 224px)); }
 .phone video, .phone img { width: 100%; }
 .desktop {
   width: 100%; border-radius: var(--shape-lg); overflow: hidden;
