@@ -1,11 +1,11 @@
 /* Portfolio-only layout: phone card media, experience grid, blog teaser, contact. */
-.card-media.phone-media { aspect-ratio: 4 / 3; display: flex; justify-content: center; align-items: flex-start; padding-top: 1.25rem; background: var(--bento-1-bg); --card-glow: var(--bento-1-accent); }
+.card-media.phone-media { display: flex; justify-content: center; align-items: flex-start; padding-top: 1.25rem; background: var(--bento-1-bg); --card-glow: var(--bento-1-accent); }
 .card:nth-child(4n+2) .card-media.phone-media, .card:nth-child(4n+2) .card-media.watch-media { background: var(--bento-2-bg); --card-glow: var(--bento-2-accent); }
 .card:nth-child(4n+3) .card-media.phone-media, .card:nth-child(4n+3) .card-media.watch-media { background: var(--bento-3-bg); --card-glow: var(--bento-3-accent); }
 .card:nth-child(4n+4) .card-media.phone-media, .card:nth-child(4n+4) .card-media.watch-media { background: var(--bento-4-bg); --card-glow: var(--bento-4-accent); }
 .card-media.phone-media img { width: 52%; height: auto; border-radius: 18px 18px 0 0; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), -14px 14px 40px -14px var(--halo-a), 14px 18px 44px -14px var(--halo-b); }
-.card-media.watch-media { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--bento-3-bg); --card-glow: var(--bento-3-accent); }
-.card-media.watch-media img { width: 52%; height: auto; border-radius: 50%; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), -14px 14px 40px -14px var(--halo-a), 14px 18px 44px -14px var(--halo-b); }
+.card-media.watch-media { display: grid; place-items: center; background: var(--bento-3-bg); --card-glow: var(--bento-3-accent); }
+.card-media.watch-media img { width: 46%; height: auto; border-radius: 50%; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), -14px 14px 40px -14px var(--halo-a), 14px 18px 44px -14px var(--halo-b); }
 /* The shot lights its bento space: a lift toward white in light mode, the card's own accent hue in dark (one
    hue family per card, so no mud). The card's cursor light carries on under the media (card-media sits at the
    card's origin, so --mx/--my line up). A pseudo, because the bento rules above use the background shorthand. */
@@ -21,6 +21,12 @@
     radial-gradient(30% 40% at 78% 30%, var(--stage-b), transparent);
   opacity: calc(0.78 + var(--spot) * 0.22);
 }
+/* Project cards share one height: same hero ratio (.card-media), one-line title, room for five lines of text,
+   and equal rows if larger fonts need more. */
+.project-grid { grid-auto-rows: 1fr; }
+.project-grid .proj-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-grid .card > p { min-height: 5lh; }
+.contrib-note { margin: 1.5rem 0 0; color: var(--md-on-surface-variant); }
 .grid + .grid, .spotlight + .grid { margin-top: 1.25rem; }
 
 .exp-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; width: 100%; }
