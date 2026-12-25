@@ -13,11 +13,11 @@
     }
   });
 
-  // Two themes only, Dark and Light: the saved choice, else Dark. Storage can throw (blocked cookies,
-  // Safari private mode); then the page stays Dark.
+  // Respect saved override first, otherwise follow OS prefers-color-scheme: light (defaulting to Dark if unset/dark).
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) {}
-  root.dataset.theme = saved === "light" ? "light" : "dark";
+  const osLightMq = matchMedia("(prefers-color-scheme: light)");
+  root.dataset.theme = (saved === "light" || saved === "dark") ? saved : (osLightMq.matches ? "light" : "dark");
 
   const isDark = () => root.dataset.theme !== "light";
 
@@ -51,12 +51,23 @@
   if (media) media.init();
 
   const syncs = [];
-  const applyTheme = (next, deferMeta) => {
+  const applyTheme = (next, deferMeta, persist = true) => {
     root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
+    if (persist) {
+      saved = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    }
     syncs.forEach((sync) => sync());
     if (!deferMeta) syncThemeMeta();
   };
+  if (osLightMq.addEventListener) {
+    osLightMq.addEventListener("change", (ev) => {
+      if (saved === "light" || saved === "dark") return;
+      const next = ev.matches ? "light" : "dark";
+      applyTheme(next, false, false);
+      if (media) media.prepareSwitch(next, { isStale: () => false, timeoutMs: 250 });
+    });
+  }
 
   // The new theme is uncovered by a soft-edged circle that grows from the toggle on a spring curve; the
   // circle itself is a CSS mask animation on ::view-transition-new(root) driven by --vt-r.
@@ -314,8 +325,11 @@
     target.focus({ preventScroll: true });
   });
 
+  // Progressive reveal: elements stay visible (opacity: 1) by default. Only below-the-fold items
+  // receive .js-reveal for a gentle vertical settle when scrolled into view.
+  const revealEls = [...document.querySelectorAll(".reveal")];
   if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    revealEls.forEach((el) => el.classList.add("is-visible"));
     return;
   }
 
@@ -323,8 +337,17 @@
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("is-visible"); revealer.unobserve(e.target); }
     });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+  }, { rootMargin: "0px 0px -4% 0px" });
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  revealEls.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < vh * 1.05) {
+      el.classList.add("is-visible");
+    } else {
+      el.classList.add("js-reveal");
+      revealer.observe(el);
+    }
+  });
 
   const player = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -344,97 +367,10 @@
   document.querySelectorAll("video[data-autoplay]").forEach((v) => player.observe(v));
 })();
 
-// Hero motion. The rotating shapes become inline SVG drawn from the same cubic path as their CSS mask
-// (tokens.css), so they are rasterised as vectors at the element's own size and stay sharp while rotating.
-// Then: a spring parallax on the shapes, a cursor-tracked light on cards, and pausing off-screen loops.
+// Card cursor-tracked tonal light and pausing off-screen sections.
 (() => {
-  const NS = "http://www.w3.org/2000/svg";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let uid = 0;
-
-  document.querySelectorAll(".hero-shapes .shape").forEach((el) => {
-    const m = /d='([^']+)'/.exec(getComputedStyle(el).getPropertyValue("--shape-mask"));
-    if (!m) return;
-    let d = m[1];
-    try { d = decodeURIComponent(d); } catch (e) {}
-    const id = "m3e-shape-" + ++uid;
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 200 200");
-    svg.setAttribute("shape-rendering", "geometricPrecision");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-    // Each plane gets its own diagonal gradient; the stop colours are CSS (--g0/--g1 per shape, tokens per theme).
-    // The rim is a 2px stroke clipped to the shape, so only its inner 1px shows: a soft edge, never a halo.
-    const defs = document.createElementNS(NS, "defs");
-    const grad = document.createElementNS(NS, "linearGradient");
-    grad.setAttribute("id", id + "-g");
-    grad.setAttribute("x1", "0.1"); grad.setAttribute("y1", "0");
-    grad.setAttribute("x2", "0.9"); grad.setAttribute("y2", "1");
-    ["g0", "g1"].forEach((cls, i) => {
-      const stop = document.createElementNS(NS, "stop");
-      stop.setAttribute("class", cls);
-      stop.setAttribute("offset", String(i));
-      grad.appendChild(stop);
-    });
-    defs.appendChild(grad);
-    const clip = document.createElementNS(NS, "clipPath");
-    clip.setAttribute("id", id);
-    const clipPath = document.createElementNS(NS, "path");
-    clipPath.setAttribute("d", d);
-    clip.appendChild(clipPath);
-    defs.appendChild(clip);
-    const fill = document.createElementNS(NS, "path");
-    fill.setAttribute("class", "shape-fill");
-    fill.setAttribute("d", d);
-    fill.style.fill = "url(#" + id + "-g)";
-    const rim = document.createElementNS(NS, "path");
-    rim.setAttribute("class", "shape-rim");
-    rim.setAttribute("d", d);
-    rim.setAttribute("clip-path", "url(#" + id + ")");
-    svg.append(defs, fill, rim);
-    el.appendChild(svg);
-    el.classList.add("is-vector");
-  });
-
-  // Pointer parallax: a damped spring (mouse only) eases --hx/--hy toward the pointer; each shape moves
-  // by its own --depth. The loop stops once settled, and never runs on touch or with reduced motion.
-  const field = document.querySelector(".hero-shapes");
-  const hero = field && field.parentElement;
-  if (hero) {
-    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, raf = 0, last = 0;
-    const write = () => {
-      field.style.setProperty("--hx", x.toFixed(4));
-      field.style.setProperty("--hy", y.toFixed(4));
-    };
-    const step = (t) => {
-      const dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60;
-      last = t;
-      vx += ((tx - x) * 70 - vx * 14) * dt;
-      vy += ((ty - y) * 70 - vy * 14) * dt;
-      x += vx * dt;
-      y += vy * dt;
-      write();
-      const moving = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) + Math.abs(vy) > 0.0005;
-      raf = moving ? requestAnimationFrame(step) : 0;
-      if (!moving) last = 0;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
-    hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || !fine.matches || reduced.matches) return;
-      const r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-      kick();
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => { tx = ty = 0; if (x || y) kick(); });
-    reduced.addEventListener("change", () => {
-      if (!reduced.matches) return;
-      cancelAnimationFrame(raf);
-      raf = last = tx = ty = x = y = vx = vy = 0;
-      write();
-    });
-  }
 
   // Cursor light: cards, spotlights, bento stats and the flagship read --mx/--my (set once per frame) for a tonal glow.
   let target = null, cx = 0, cy = 0, frame = 0;
@@ -452,22 +388,7 @@
     });
   }, { passive: true });
 
-  // The eyebrow's leading sparkle gets its own span so it can glow in the energy spectrum.
-  document.querySelectorAll(".hero .eyebrow, .gallery-head .eyebrow").forEach((eb) => {
-    const t = eb.firstChild;
-    if (!t || t.nodeType !== 3) return;
-    const m = /^(\s*)✦/.exec(t.nodeValue);
-    if (!m) return;
-    const spark = document.createElement("span");
-    spark.className = "spark";
-    spark.setAttribute("aria-hidden", "true");
-    spark.appendChild(document.createTextNode("✦"));
-    t.nodeValue = t.nodeValue.slice(m[0].length);
-    eb.insertBefore(spark, t);
-  });
-
-  // Pause the endless loops (shapes, aura, blobs, energy ribbons) while their section is off-screen,
-  // and everything while the tab is hidden.
+  // Pause endless loops while their section is off-screen, and everything while the tab is hidden.
   const syncHidden = () => document.documentElement.classList.toggle("is-doc-hidden", document.hidden);
   document.addEventListener("visibilitychange", syncHidden);
   syncHidden();

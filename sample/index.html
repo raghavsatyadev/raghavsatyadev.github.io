@@ -7,7 +7,7 @@
   <meta name="description" content="Hub for Raghav Satyadev's live Google AI Luminous portfolio and five non-Material design prototypes.">
   <meta name="theme-color" content="#1b5de0">
   <meta name="robots" content="noindex, nofollow">
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -42,7 +42,7 @@
 
 <main id="main" class="page">
   <section class="hero">
-    <span class="eyebrow">✦ Design samples · not indexed</span>
+    <span class="eyebrow">Design samples · not indexed</span>
     <h1>Six directions, one portfolio.</h1>
     <p class="lede">The live Google AI Luminous site alongside five non-Material design prototypes exploring 2.5D scroll parallax, Linear/Raycast dark precision, Swiss editorial bento layouts, a mood-shifting studio scroll story, and a dark-studio fusion with an interactive hero. Open any sample and flip between all six from the floating switcher at the bottom.</p>
   </section>

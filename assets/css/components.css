@@ -1,212 +1,101 @@
 /* Shared M3 Expressive components: hero, buttons, chips, cards, media, timeline. */
 
-/* Hero with drifting M3 Expressive shapes. Stays strictly 100% wide inside .page with zero negative
-   inline margins so <main> never exceeds viewport width at any screen size or font scale. */
+/* Hero: compact vertical rhythm so H1 + primary CTA sit cleanly above the fold at 1280x800.
+   Ambient app-seed tonal glow stays strictly inside the clipped box so scrollWidth === clientWidth. */
 .hero {
-  position: relative; width: 100%; max-width: 100%;
-  padding: clamp(2.5rem, 8vw, 6.5rem) 0 clamp(2rem, 6vw, 4rem);
+  position: relative; width: 100%; max-width: 100%; overflow: clip; isolation: isolate;
+  padding: clamp(1.25rem, 2.8vw, 2.4rem) 0 clamp(1.5rem, 3vw, 2.5rem);
   margin-inline: 0;
 }
-:is(.hero, .gallery-head) .eyebrow {
-  position: relative; display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%;
-  background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
-  padding: 0.35rem 0.9rem; border-radius: var(--shape-full);
-  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; margin-bottom: 1.25rem;
-  font-variation-settings: "wdth" 100, "ROND" 15, "GRAD" var(--font-grad);
-  transition: font-variation-settings var(--dur-medium) var(--ease-spatial-fast);
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(48% 68% at 78% 36%, var(--glow-primary), transparent 72%),
+    radial-gradient(36% 52% at 18% 18%, var(--glow-cool), transparent 74%);
+  opacity: 0.9;
 }
-/* Live luminous underglow (Google AI Mode text-field light): a flowing spectrum hairline tucked under the pill.
-   Loops live only on pseudo-elements, so the entrance animations on the hosts are never replaced. */
-:is(.hero, .gallery-head) .eyebrow::after, :is(.hero, .flagship, .contact-card, .get-card) .btn-filled::after {
-  content: ""; position: absolute; top: calc(100% - 2px); left: 18%; right: 18%; height: 3px; border-radius: 3px; pointer-events: none;
-  background: var(--energy-loop);
-  box-shadow: -12px 3px 12px -1px var(--halo-a), 12px 4px 14px -1px var(--halo-b);
-  opacity: 0.9; animation: energy-flow 6s linear infinite;
-  transition: scale var(--dur-medium) var(--ease-spatial), opacity var(--dur-short);
+.hero-split {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem); align-items: center;
+}
+.hero-copy { min-width: 0; max-width: 100%; }
+.hero-split > .stats, .hero-split > .note { grid-column: 1 / -1; }
+:is(.hero, .gallery-head) .eyebrow {
+  position: relative; display: inline-flex; align-items: center; gap: 0.45rem; max-width: 100%;
+  background: color-mix(in oklch, var(--md-primary) 9%, var(--md-surface-container-low));
+  color: var(--md-primary);
+  border: 1px solid color-mix(in oklch, var(--md-primary) 20%, transparent);
+  padding: 0.28rem 0.8rem; border-radius: 12px;
+  font-weight: 650; font-size: 0.8rem; letter-spacing: 0.015em; margin-bottom: 0.85rem;
+  font-variation-settings: "wdth" 100, "ROND" 15, "GRAD" var(--font-grad);
 }
 @keyframes energy-flow { to { background-position: 200% 0; } }
-/* site.js wraps the leading ✦ so it can glow in the spectrum. */
-.spark {
-  display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(135deg, color-mix(in oklch, var(--energy-1), var(--md-on-tertiary-container) 25%), color-mix(in oklch, var(--energy-4), var(--md-on-tertiary-container) 25%));
-  filter: drop-shadow(0 0 5px color-mix(in oklch, var(--energy-1) 70%, transparent));
-  animation: spark 3.2s var(--ease-effects) infinite alternate;
+.hero h1 { max-width: min(100%, 19ch); margin-bottom: 0.42em; }
+.hero .lede {
+  font-size: clamp(0.98rem, 0.92rem + 0.35vw, 1.12rem); line-height: 1.55;
+  color: var(--md-on-surface-variant); max-width: min(100%, 54ch); margin-bottom: 0.25rem;
 }
-@keyframes spark { from { scale: 0.86; rotate: -12deg; } to { scale: 1.14; rotate: 14deg; } }
-.hero h1 { max-width: min(100%, 16ch); }
-.hero .lede { font-size: clamp(1rem, 3.2vw, 1.35rem); color: var(--md-on-surface-variant); max-width: min(100%, 52ch); }
 
-/* Shapes are crisp vectors: site.js swaps each span for an inline <svg> (own gradient + clipped rim) sized to its
-   box; without JS an SVG mask of the same cubic path cuts the tonal fill. The field is isolated so the planes
-   blend only with each other and the aura: multiply in light, screen in dark, a third hue where they overlap. */
-.hero-shapes { position: absolute; inset: 0 calc(var(--page-pad) * -1); z-index: -1; pointer-events: none; overflow: clip; isolation: isolate; }
-.shape {
-  position: absolute; color: var(--md-primary-container); background: currentColor; mix-blend-mode: var(--shape-blend);
-  -webkit-mask: var(--shape-mask) center / 100% 100% no-repeat; mask: var(--shape-mask) center / 100% 100% no-repeat;
-  aspect-ratio: 1;
-  /* Pointer parallax (site.js sets --hx/--hy in -1..1) rides on `translate`, so it never fights the rotation. */
-  translate: calc(var(--hx, 0) * var(--depth, 0) * 1px) calc(var(--hy, 0) * var(--depth, 0) * 1px);
-  animation: drift 60s linear infinite;
-}
-.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; --g0: var(--shape-a-start); --g1: var(--shape-a-end); width: clamp(180px, 32%, 360px); right: 2%; top: 4%; }
-.shape-b { --shape-mask: var(--mask-clover4); --depth: -24; --g0: var(--shape-b-start); --g1: var(--shape-b-end); width: clamp(110px, 18%, 200px); right: 24%; top: 38%; color: var(--md-tertiary-container); animation-direction: reverse; animation-duration: 72s; }
-.shape-c { --shape-mask: var(--mask-burst12); --depth: 34; --g0: var(--shape-c-start); --g1: var(--shape-c-end); width: clamp(72px, 11%, 124px); right: 11%; top: 62%; color: var(--bento-2-bg); animation-duration: 48s; }
-.shape.is-vector { -webkit-mask: none; mask: none; background: none; }
-.shape svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 18px var(--shape-glow)); }
-.shape .shape-fill { fill: currentColor; fill-opacity: var(--shape-fill-opacity); }
-.shape .g0 { stop-color: var(--g0); }
-.shape .g1 { stop-color: var(--g1); }
-.shape .shape-rim { fill: none; stroke: color-mix(in oklch, var(--g1), var(--rim-mix) var(--rim-amount)); stroke-width: 3; vector-effect: non-scaling-stroke; }
+/* Generic floating CSS blobs are retired across all pages in favour of clean app-seed glow & real product visuals. */
+.hero-shapes { display: none !important; }
 @keyframes drift {
   from { rotate: 0deg; }
   to   { rotate: 360deg; }
 }
-/* Phones have no free space beside the text, so one small plane peeks out of the top-right corner (clipped by
-   .hero-shapes) and ends above the eyebrow. The aura carries the rest of the colour. */
-@media (max-width: 760px) {
-  .shape-a { --depth: 0; width: 6rem; right: -1.25rem; top: -4rem; }
-  .shape-b, .shape-c { display: none; }
+@media (max-width: 900px) {
+  .hero-split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
 
 /* Off-screen sections pause their endless loops (site.js toggles .is-idle), and a hidden tab pauses everything
-   (.is-doc-hidden on <html>). The doubled class out-ranks later page-specific `animation:` shorthands. */
+   (.is-doc-hidden on <html>). The doubled class out-ranks later page-specific animation shorthands. */
 .is-idle.is-idle::before, .is-idle.is-idle::after, .is-idle.is-idle *, .is-idle.is-idle *::before, .is-idle.is-idle *::after,
 :root.is-doc-hidden *, :root.is-doc-hidden *::before, :root.is-doc-hidden *::after { animation-play-state: paused !important; }
 
-/* Ambient aura: multi-hue energizing mist behind the headline and shapes. Every pool eases out inside the clipped
-   hero box, and only opacity/translate move (compositor), slowly. */
-.hero-shapes::before {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(26% 40% at 76% 36%, var(--glow-primary), color-mix(in oklch, var(--glow-primary) 40%, transparent) 50%, transparent),
-    radial-gradient(20% 30% at 58% 70%, var(--glow-tertiary), color-mix(in oklch, var(--glow-tertiary) 40%, transparent) 50%, transparent),
-    radial-gradient(18% 30% at 92% 74%, var(--glow-cool), transparent),
-    radial-gradient(20% 34% at 18% 30%, var(--glow-cool), color-mix(in oklch, var(--glow-cool) 40%, transparent) 50%, transparent),
-    radial-gradient(14% 24% at 40% 14%, var(--glow-warm), transparent);
-  /* Feather the field's own edges so no pool is ever cut flat by the hero's clip. */
-  -webkit-mask: linear-gradient(90deg, transparent, #000 10% 86%, transparent), linear-gradient(transparent, #000 14% 82%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 10% 86%, transparent) intersect, linear-gradient(transparent, #000 14% 82%, transparent);
-  animation: aura 16s var(--ease-effects) infinite alternate;
-}
-@keyframes aura {
-  from { opacity: 0.75; translate: -1.2% -1%; }
-  to   { opacity: 1; translate: 1.2% 1.5%; }
-}
-/* Free-flowing AI-era luminous energy ribbon (counter-drifting diagonal light-field, edge-feathered) */
-.hero-shapes::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    conic-gradient(from 210deg at 64% 42%,
-      transparent 0deg,
-      color-mix(in oklch, var(--energy-1, var(--md-primary)) 22%, transparent) 55deg,
-      color-mix(in oklch, var(--energy-2, var(--md-tertiary)) 18%, transparent) 125deg,
-      transparent 210deg,
-      color-mix(in oklch, var(--glow-cool, var(--md-secondary)) 16%, transparent) 290deg,
-      transparent 360deg);
-  filter: blur(56px);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent), linear-gradient(transparent, #000 10% 84%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent) intersect, linear-gradient(transparent, #000 10% 84%, transparent);
-  opacity: 0.65;
-  transform-origin: 60% 45%;
-  animation: hero-energy-drift 22s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-@keyframes hero-energy-drift {
-  0%   { transform: translate3d(-2%, -1.5%, 0) rotate(-5deg) scale(1.00); opacity: 0.52; }
-  50%  { transform: translate3d(1.5%, 1%, 0) rotate(3deg) scale(1.05); opacity: 0.74; }
-  100% { transform: translate3d(2.5%, -1%, 0) rotate(8deg) scale(1.02); opacity: 0.58; }
-}
-.spotlight, .flagship {
-  position: relative;
-}
-.spotlight::after, .flagship::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: linear-gradient(125deg,
-    color-mix(in oklch, var(--energy-1, var(--md-primary)) 55%, transparent),
-    color-mix(in oklch, var(--energy-2, var(--md-tertiary)) 35%, transparent),
-    transparent 65%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 320ms var(--ease-effects, ease);
-  pointer-events: none;
-}
-.spotlight:hover::after, .flagship:hover::after { opacity: 0.85; }
-@media (prefers-reduced-motion: reduce) {
-  .hero-shapes::after { animation: none; }
-}
-@media (max-width: 760px) {
-  .hero-shapes::before {
-    background:
-      radial-gradient(46% 24% at 76% 14%, var(--glow-primary), color-mix(in oklch, var(--glow-primary) 40%, transparent) 50%, transparent),
-      radial-gradient(40% 20% at 20% 42%, var(--glow-cool), transparent),
-      radial-gradient(42% 22% at 74% 64%, var(--glow-tertiary), transparent),
-      radial-gradient(30% 16% at 30% 88%, var(--glow-warm), transparent);
-  }
-}
+.spotlight, .flagship { position: relative; }
 
-/* Staggered spring entrance on first paint (pure CSS, so it runs before site.js and never flickers). Fade uses
-   the effects curve (no overshoot); the rise uses the spatial spring. Delays ride on --rise-delay so the
-   per-element rules don't have to out-rank the shorthand. */
-@keyframes rise-fade { from { opacity: 0; } }
-@keyframes rise-move { from { translate: 0 22px; } }
-:is(.hero, .post-hero) > :is(.eyebrow, .breadcrumb, .kicker, h1, .lede, .post-meta, .btn-row, .note), .hero .stat {
-  animation: rise-fade 480ms var(--ease-effects) var(--rise-delay, 0ms) both, rise-move 820ms var(--ease-spatial) var(--rise-delay, 0ms) both;
+/* Subtle non-blank hero entrance (frame 0 is always visible at opacity: 1, no blank no-JS flash). */
+@keyframes rise-move { from { translate: 0 12px; } to { translate: 0 0; } }
+:is(.hero, .post-hero) .hero-copy > :is(.eyebrow, .breadcrumb, .kicker, h1, .lede, .post-meta, .btn-row),
+:is(.hero, .post-hero) > :is(.eyebrow, .breadcrumb, .kicker, h1, .lede, .post-meta, .btn-row, .note),
+.hero .stat {
+  animation: rise-move 520ms var(--ease-spatial) var(--rise-delay, 0ms) backwards;
 }
-:is(.hero, .post-hero) > h1 { --rise-delay: 60ms; }
-:is(.hero, .post-hero) > :is(.lede, .post-meta) { --rise-delay: 120ms; }
-:is(.hero, .post-hero) > .btn-row { --rise-delay: 180ms; }
-:is(.hero, .post-hero) > .note, .hero .stat:nth-child(1) { --rise-delay: 240ms; }
-.hero .stat:nth-child(2) { --rise-delay: 280ms; }
-.hero .stat:nth-child(3) { --rise-delay: 320ms; }
-.hero .stat:nth-child(4) { --rise-delay: 360ms; }
-/* Hero stats use the entrance above, not reveal-on-scroll. */
-.js .hero .stat.reveal:not(.is-visible) { opacity: 1; transform: none; }
+:is(.hero, .post-hero) h1 { --rise-delay: 40ms; }
+:is(.hero, .post-hero) :is(.lede, .post-meta) { --rise-delay: 80ms; }
+:is(.hero, .post-hero) .btn-row { --rise-delay: 120ms; }
+:is(.hero, .post-hero) > .note, .hero .stat:nth-child(1) { --rise-delay: 140ms; }
+.hero .stat:nth-child(2) { --rise-delay: 180ms; }
+.hero .stat:nth-child(3) { --rise-delay: 220ms; }
+.hero .stat:nth-child(4) { --rise-delay: 260ms; }
 
-/* Specular sweep: one pass on hover-in, then it snaps back unseen (no transition when not hovered).
-   It is a background layer, so nothing gets clipped (the eyebrow link's 44px tap target stays intact). */
-:is(.hero, .gallery-head) .eyebrow, .hero .btn-filled {
+/* Specular sweep on filled hero CTA on hover-in only. */
+.hero .btn-filled {
   background-image: linear-gradient(105deg, transparent 42%, var(--sheen) 50%, transparent 58%);
   background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat;
 }
 @media (hover: hover) {
-  :is(.hero, .gallery-head) .eyebrow:hover {
-    background-position: 0 0;
-    font-variation-settings: "wdth" 100, "ROND" 100, "GRAD" calc(var(--font-grad) + 60);
-    transition: font-variation-settings var(--dur-medium) var(--ease-spatial-fast), background-position 900ms var(--ease-effects);
-  }
   .hero .btn-filled:hover { background-position: 0 0; transition: var(--btn-motion), background-position 900ms var(--ease-effects); }
 }
 
 /* Cursor-tracked tonal light on interactive surfaces and bento stats (site.js sets --mx/--my; --spot fades it in). */
 @property --spot { syntax: "<number>"; inherits: true; initial-value: 0; }
 a.card, .card.interactive, .spotlight, .flagship, .stat {
-  --spot-light: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--spot-hue) calc(var(--spot) * var(--spot-strength)), transparent), transparent 70%);
+  --spot-light: radial-gradient(480px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--spot-hue) calc(var(--spot) * var(--spot-strength)), transparent), transparent 70%);
   background-image: var(--spot-light);
 }
 a.card::after, .card.interactive::after, .spotlight::after {
-  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  /* Energy rim: the spectrum wheels around the pointer and fades with distance, only while --spot is up. */
-  background: conic-gradient(from 210deg at var(--mx, 50%) var(--my, 0%), var(--energy-1), var(--energy-2), var(--energy-3), var(--energy-4), var(--energy-1));
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--md-primary) 42%, transparent), transparent 72%);
   opacity: var(--spot);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), #000 30%, transparent 75%) intersect, linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 @media (hover: hover) and (pointer: fine) {
   a.card:hover, .card.interactive:hover, .spotlight:hover, .flagship:hover, .stat:hover { --spot: 1; }
 }
 
 /* Buttons */
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; max-width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.15rem; max-width: 100%; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; max-width: 100%;
   min-height: 48px; padding: 0.4rem clamp(1rem, 4vw, 1.5rem); text-align: center;
@@ -225,18 +114,14 @@ a.card::after, .card.interactive::after, .spotlight::after {
 @media (hover: hover) { .btn-filled:hover { box-shadow: var(--elev-2); } }
 .btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .btn-outlined { background: transparent; color: var(--md-primary); box-shadow: inset 0 0 0 1px var(--md-outline); }
-/* Luminous CTAs: a three-hue energy halo painted under the button (corners and label stay crisp) plus the
-   flowing ribbon on its flat bottom edge (rule above); both surge on hover and on keyboard focus. */
+/* Single-seed tonal CTA elevation (replaces 4-colour RGBY underglow bars and shadows). */
 @property --lum { syntax: "<number>"; inherits: false; initial-value: 0; }
 :is(.hero, .flagship, .contact-card, .get-card) .btn-filled {
-  position: relative; --lum: 0.5;
+  position: relative; --lum: 0.45;
   box-shadow: var(--elev-1),
-    -14px 10px calc(22px + var(--lum) * 18px) -12px color-mix(in oklch, var(--energy-1) calc(var(--lum) * 100%), transparent),
-    0 14px calc(24px + var(--lum) * 20px) -14px color-mix(in oklch, var(--energy-2) calc(var(--lum) * 90%), transparent),
-    14px 10px calc(22px + var(--lum) * 18px) -12px color-mix(in oklch, var(--energy-3) calc(var(--lum) * 100%), transparent);
+    0 10px calc(18px + var(--lum) * 10px) -10px color-mix(in oklch, var(--md-primary) calc(var(--lum) * 90%), transparent);
 }
-:is(.hero, .flagship, .contact-card, .get-card) .btn-filled:is(:hover, :focus-visible) { --lum: 1; }
-:is(.hero, .flagship, .contact-card, .get-card) .btn-filled:is(:hover, :focus-visible)::after { scale: 1.2 1.5; opacity: 1; }
+:is(.hero, .flagship, .contact-card, .get-card) .btn-filled:is(:hover, :focus-visible) { --lum: 0.85; }
 /* Inverse panels: the filled CTA takes inverse-primary (the other theme's primary) with a panel-coloured label,
    so it clears 3:1 against the panel and 4.5:1 for its text; the tonal one becomes a glassy outline. */
 .contact-card, .get-card { position: relative; overflow: clip; isolation: isolate; }
@@ -247,24 +132,8 @@ a.card::after, .card.interactive::after, .spotlight::after {
 }
 :is(.contact-card, .get-card) .btn-outlined { color: var(--md-inverse-on-surface); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-inverse-on-surface) 62%, transparent); }
 
-/* Surface ribbons: the same spectrum as a bottom-edge light with a colour mist rising from it, faded at both
-   ends. Spotlight, flagship and contact panels idle at a low glow; cards light up only under the pointer. */
+/* Keep clean containment on interactive cards and spotlights (no animated rainbow bottom ribbon). */
 a.card, .card.interactive, .spotlight { isolation: isolate; }
-.spotlight::before, a.card:not(.blog-teaser)::before, .card.interactive:not(.blog-teaser)::before,
-.contact-card::before, .flagship > :last-child::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; z-index: -1; pointer-events: none;
-  background: var(--energy-loop); transform-origin: bottom;
-  -webkit-mask: linear-gradient(to top, #000 2px, rgb(0 0 0 / 0.34) 3px, transparent), linear-gradient(90deg, transparent 4%, #000 28%, #000 72%, transparent 96%);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(to top, #000 2px, rgb(0 0 0 / 0.34) 3px, transparent) intersect, linear-gradient(90deg, transparent 4%, #000 28%, #000 72%, transparent 96%);
-  opacity: calc(0.5 * var(--energy-glow-strength)); animation: energy-flow 16s linear infinite;
-  transition: opacity var(--dur-medium) var(--ease-effects), scale var(--dur-medium) var(--ease-spatial);
-}
-a.card:not(.blog-teaser)::before, .card.interactive:not(.blog-teaser)::before { opacity: 0; animation-play-state: paused; }
-@media (hover: hover) {
-  a.card:not(.blog-teaser):hover::before, .card.interactive:not(.blog-teaser):hover::before, .spotlight:hover::before { opacity: 1; scale: 1 1.6; animation-play-state: running; }
-}
-a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-state: running; }
 
 /* Tags: small, flat labels (no outline, no button height) so they don't read as clickable. */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.75rem 0 0; list-style: none; }
@@ -284,7 +153,7 @@ a.card:not(.blog-teaser):focus-visible::before { opacity: 1; animation-play-stat
 .kicker { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--md-primary); margin-bottom: 0.5rem; display: block; }
 
 /* Stats: 4 harmonized semantic Bento container worlds with tabular numerals */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.85rem; margin-top: 2.5rem; width: 100%; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.85rem; margin-top: 1.5rem; width: 100%; }
 .stat {
   min-width: 0;
   background-color: var(--bento-1-bg); color: var(--bento-1-fg); border-radius: var(--shape-lg); padding: 1.3rem 1.45rem;

@@ -60,7 +60,7 @@
     ]
   }
   </script>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -88,16 +88,27 @@
 </header>
 
 <main id="main" class="page">
-  <section class="hero">
-    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ AI-First Engineer · 10 yrs Android &amp; Cross-Platform · Ahmedabad, India</span>
-    <h1>AI-first engineer pushing Android beyond Play Store limits.</h1>
-    <p class="lede">I'm Raghav, 10 years in Kotlin and Compose, building practical AI-powered tools around how people actually use their phones, desktops, and TVs. I ship outside Play Store restrictions to get the most out of Android hardware, and build the desktop companions, PWAs, IDE plugins, and agentic workflows whenever a problem goes beyond mobile.</p>
-    <div class="btn-row">
-      <a class="btn btn-filled" href="#jobfinder">See my work</a>
-      <a class="btn btn-tonal" href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
-      <a class="btn btn-outlined" href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
-      <a class="btn btn-outlined" href="mailto:raghavsatyadev@gmail.com">Email me</a>
+  <section class="hero hero-split">
+    <div class="hero-copy">
+      <span class="eyebrow">AI-First Engineer · 10 yrs Android &amp; Cross-Platform · Ahmedabad, India</span>
+      <h1>AI-first engineer pushing Android beyond Play Store limits.</h1>
+      <p class="lede">I'm Raghav, 10 years in Kotlin and Compose, building practical AI-powered tools around how people actually use their phones, desktops, and TVs. I ship outside Play Store restrictions to get the most out of Android hardware, and build the desktop companions, PWAs, IDE plugins, and agentic workflows whenever a problem goes beyond mobile.</p>
+      <div class="btn-row">
+        <a class="btn btn-filled" href="#jobfinder">See my work</a>
+        <a class="btn btn-tonal" href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+        <a class="btn btn-outlined" href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+        <a class="btn btn-outlined" href="mailto:raghavsatyadev@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="desktop">
+        <img class="only-light" src="/projects/jobfinder/media/desktop-ats-light.jpg" width="1280" height="800" alt="JobFinder desktop app showing Top Matches and ATS review score breakdown">
+        <img class="only-dark" src="/projects/jobfinder/media/desktop-ats-dark.jpg" width="1280" height="800" alt="JobFinder desktop app showing Top Matches and ATS review score breakdown">
+      </div>
+      <div class="hero-float-phone">
+        <img class="only-light" src="/projects/tvfreedom/media/connect-hero-light.jpg" width="420" height="937" alt="TVFreedom Connect your TV screen">
+        <img class="only-dark" src="/projects/tvfreedom/media/connect-hero-dark.jpg" width="420" height="937" alt="TVFreedom Connect your TV screen">
+      </div>
     </div>
     <div class="stats">
       <div class="stat reveal"><b data-stat="years">10</b><span>years of Android</span></div>

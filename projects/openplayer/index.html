@@ -40,7 +40,7 @@
   "softwareVersion": "0.4.9"
 }
   </script>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -67,15 +67,22 @@
 </header>
 
 <main id="main" class="page">
-  <section class="hero case-hero">
-    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ Free · Android 11 or newer · MIT</span>
-    <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/projects/openplayer/media/logo.png" alt="" width="52" height="52"><span>OpenPlayer: a music player for the files you own, with nothing watching.</span></h1>
-    <p class="lede">If your music lives as MP3 and FLAC files on your phone, or on a home server such as Navidrome, Subsonic or Jellyfin, most players want a login, show ads or hide tracking code. OpenPlayer plays your library quietly, with zero ad or analytics kits and online music lookups off until you switch them on.</p>
-    <div class="btn-row">
-      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/OpenPlayer/releases/latest" data-release="raghavsatyadev/OpenPlayer" data-asset="arm64-v8a.apk">Download latest</a>
-      <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/OpenPlayer">Source on GitHub</a>
-      <a class="btn btn-outlined" href="/#projects">All projects</a>
+  <section class="hero case-hero hero-split">
+    <div class="hero-copy">
+      <span class="eyebrow">Free · Android 11 or newer · MIT</span>
+      <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/projects/openplayer/media/logo.png" alt="" width="46" height="46"><span>OpenPlayer: a music player for the files you own, with nothing watching.</span></h1>
+      <p class="lede">If your music lives as MP3 and FLAC files on your phone, or on a home server such as Navidrome, Subsonic or Jellyfin, most players want a login, show ads or hide tracking code. OpenPlayer plays your library quietly, with zero ad or analytics kits and online music lookups off until you switch them on.</p>
+      <div class="btn-row">
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/OpenPlayer/releases/latest" data-release="raghavsatyadev/OpenPlayer" data-asset="arm64-v8a.apk">Download latest</a>
+        <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/OpenPlayer">Source on GitHub</a>
+        <a class="btn btn-outlined" href="/#projects">All projects</a>
+      </div>
+    </div>
+    <div class="hero-phone-wrap">
+      <div class="phone">
+        <img class="only-light" src="/projects/openplayer/media/now-playing-light.jpg" width="420" height="937" alt="OpenPlayer Now Playing screen in light theme">
+        <img class="only-dark" src="/projects/openplayer/media/now-playing-dark.jpg" width="420" height="937" alt="OpenPlayer Now Playing screen in dark theme">
+      </div>
     </div>
     <div class="stats">
       <div class="stat reveal"><b>6</b><span>file types: MP3, FLAC, AAC, OGG, WAV and M4A</span></div>

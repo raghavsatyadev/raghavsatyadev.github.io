@@ -40,7 +40,7 @@
   "softwareVersion": "2.0.9"
 }
   </script>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -69,7 +69,7 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ Free · Wear OS 3 or newer · MIT license</span>
+    <span class="eyebrow">Free · Wear OS 3 or newer · MIT license</span>
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/projects/camerabutton/media/logo.png" alt="" width="52" height="52"><span>CameraButton: take group photos with a tap on your wrist, in your phone&#x27;s own camera.</span></h1>
     <p class="lede">For tripod and group shots, most remote-shutter solutions ask you to install a camera app on the phone, and that app cannot use Night Mode, Portrait or the 5x lens. CameraButton goes only on your watch. It pretends to be a small Bluetooth shutter remote and presses a key in the camera app you already use.</p>
     <div class="btn-row">

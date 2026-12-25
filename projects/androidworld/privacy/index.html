@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="AndroidWorld desktop app screenshot">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://raghavsatyadev.github.io/projects/androidworld/media/demo-dark-poster.jpg">
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">

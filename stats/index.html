@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Site stats · Raghav Satyadev preview">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -50,7 +50,7 @@
 <main id="main" class="page stats-page" data-state="loading">
   <section class="hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ Open stats</span>
+    <span class="eyebrow">Open stats</span>
     <h1>Who reads this site</h1>
     <p class="lede">Visits, pages and sources for this site, counted by <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data. <span data-stat="updated">Updated every few hours.</span></p>
   </section>

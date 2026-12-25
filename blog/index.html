@@ -43,7 +43,7 @@
     ]
   }
   </script>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -70,7 +70,7 @@
 <main id="main" class="page">
   <section class="hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ The blog</span>
+    <span class="eyebrow">The blog</span>
     <h1>Notes from the build bench</h1>
     <p class="lede">Android, Kotlin, on-device AI, and what I learn building side projects with AI coding tools.</p>
     <div class="btn-row">

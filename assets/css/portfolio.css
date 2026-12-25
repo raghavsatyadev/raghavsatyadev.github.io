@@ -93,9 +93,27 @@
   position: relative; overflow: hidden;
 }
 .contact-card::after {
-  content: ""; position: absolute; width: clamp(120px, 32%, 280px); aspect-ratio: 1; right: -8%; bottom: -14%;
-  background: var(--md-primary); opacity: 0.25; -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat;
-  animation: drift 60s linear infinite;
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(48% 80% at 86% 88%, color-mix(in oklch, var(--md-primary) 22%, transparent), transparent 72%);
+}
+/* Real product showcase inside the homepage hero (replaces generic floating blobs). */
+.hero-visual {
+  position: relative; min-width: 0; max-width: 100%; padding: 0.4rem 0 0.9rem 1.75rem;
+}
+.hero-visual .desktop {
+  border-radius: var(--shape-lg);
+  box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), 0 24px 56px -22px var(--halo-a);
+}
+.hero-visual .hero-float-phone {
+  position: absolute; left: 0; bottom: -0.45rem; width: clamp(92px, 23%, 126px);
+  border-radius: 18px; overflow: hidden;
+  background: var(--md-surface-container-highest);
+  box-shadow: var(--elev-3), 0 0 0 4px var(--md-surface-container-highest), 0 0 0 5px var(--shot-rim), 0 18px 40px -16px var(--shot-ink);
+}
+.hero-visual .hero-float-phone img { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) {
+  .hero-visual { padding: 0.25rem 0 0; max-width: 520px; margin-inline: auto; }
+  .hero-visual .hero-float-phone { display: none; }
 }
 .contact-card h2 { font-size: clamp(1.6rem, 6vw, 3.4rem); }
 .contact-card .btn-row { justify-content: center; position: relative; z-index: 1; }

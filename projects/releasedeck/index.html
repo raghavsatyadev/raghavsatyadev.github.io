@@ -41,7 +41,7 @@
   "softwareVersion": "1.0.0"
 }
   </script>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -70,7 +70,7 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ Free · Android 10+ &amp; Windows · MIT</span>
+    <span class="eyebrow">Free · Android 10+ &amp; Windows · MIT</span>
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/projects/releasedeck/media/logo.png" alt="" width="52" height="52"><span>ReleaseDeck: update your GitHub Releases apps from one list.</span></h1>
     <p class="lede">If you install open-source apps directly from GitHub Releases on Android or Windows, keeping them current means checking each repo by hand. ReleaseDeck tracks your installed apps in one place, checks GitHub once a day, verifies every download before installing, and never installs anything without asking.</p>
     <div class="btn-row">

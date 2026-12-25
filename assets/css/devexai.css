@@ -8,21 +8,13 @@
   transition: --spot var(--dur-medium) var(--ease-effects);
   padding: clamp(1.25rem, 5vw, 3.5rem);
 }
-.flagship::before, .flagship::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none; aspect-ratio: 1;
-  animation: drift 65s linear infinite;
+.flagship::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46% 62% at 88% 18%, color-mix(in oklch, var(--md-primary) 20%, transparent), transparent 72%),
+    radial-gradient(36% 48% at 10% 88%, color-mix(in oklch, var(--energy-4) 14%, transparent), transparent 74%);
 }
-.flagship::before { width: clamp(160px, 40%, 420px); right: -12%; top: -12%; background: var(--md-tertiary-container); opacity: 0.55; -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat; }
-.flagship::after { width: clamp(110px, 24%, 220px); left: -8%; bottom: -10%; background: var(--md-secondary-container); opacity: 0.65; -webkit-mask: var(--mask-clover4) center / 100% 100% no-repeat; mask: var(--mask-clover4) center / 100% 100% no-repeat; animation-direction: reverse; }
-.flagship .kicker { color: var(--md-on-primary-container); opacity: 0.8; }
-/* Badge sheen: one soft specular pass across the "Flagship project" label as the panel scrolls in. */
-.js .flagship .kicker {
-  width: fit-content; color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(105deg, var(--md-on-primary-container) 40%, color-mix(in oklch, var(--md-on-primary-container), var(--md-primary-container) 55%) 50%, var(--md-on-primary-container) 60%);
-  background-size: 300% 100%; background-position: 100% 0;
-}
-.js .flagship.is-visible .kicker { animation: badge-sheen 1.6s var(--ease-effects) 0.5s both; }
-@keyframes badge-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.flagship .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
 /* Hover: the cursor light (components.css) plus one wide, soft sweep across the whole panel. */
 .flagship { background-image: var(--spot-light), linear-gradient(105deg, transparent 40%, var(--sheen-soft) 50%, transparent 60%); background-size: 100% 100%, 300% 100%; background-position: 0 0, 100% 0; background-repeat: no-repeat; }
 @media (hover: hover) and (pointer: fine) {

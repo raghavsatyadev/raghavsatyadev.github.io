@@ -21,7 +21,8 @@
 
   function currentTheme() {
     var t = root.dataset.theme;
-    return t === "light" ? "light" : "dark";
+    if (t === "light" || t === "dark") return t;
+    return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   }
 
   function otherTheme(theme) {

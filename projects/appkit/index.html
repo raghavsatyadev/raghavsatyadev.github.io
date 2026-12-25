@@ -37,7 +37,7 @@
   "version": "0.2.27"
 }
   </script>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -66,7 +66,7 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ Open-source library · KMP · CMP · JitPack</span>
+    <span class="eyebrow">Open-source library · KMP · CMP · JitPack</span>
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/projects/appkit/media/logo.png" alt="" width="52" height="52"><span>AppKit</span></h1>
     <p class="lede">One shared kit behind 15 apps: 20 Kotlin and Compose Multiplatform library modules plus a central Gradle version catalog. Keeps common app plumbing in one place so every Android, desktop and iOS app shares the same theme reveal, typography, motion curves, onboarding flows, diagnostics, updater, desktop shell and encrypted database setup.</p>
     <div class="btn-row">

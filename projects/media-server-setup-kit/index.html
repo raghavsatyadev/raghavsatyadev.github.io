@@ -36,7 +36,7 @@
   "image": "https://raghavsatyadev.github.io/projects/media-server-setup-kit/media/film-dark-poster.jpg"
 }
   </script>
-  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -65,7 +65,7 @@
 <main id="main" class="page">
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
-    <span class="eyebrow">✦ Open source · Windows + Android · MIT</span>
+    <span class="eyebrow">Open source · Windows + Android · MIT</span>
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/projects/media-server-setup-kit/media/logo.png" alt="" width="52" height="52"><span>Media Server Setup Kit: let your AI agent set up a home media server safely.</span></h1>
     <p class="lede">Set up Jellyfin, Moonfin, qBittorrent (LAN-only WebUI with search plugins), and DeskDeck on Windows and Android without putting passwords in scripts or chat. Paste one prompt into Claude Code, Antigravity, T3 Code, or Codex; it reviews the repo first, asks for approval, and pauses at every login screen.</p>
     <div class="btn-row">

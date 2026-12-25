@@ -104,7 +104,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
-h1 { font-size: clamp(1.75rem, 0.95rem + 4.4vw, 4.5rem); font-weight: 750; font-variation-settings: "wdth" 110, "ROND" 70, "GRAD" var(--font-grad); letter-spacing: -0.028em; }
+h1 { font-size: clamp(1.75rem, 1.05rem + 2.6vw, 3.35rem); line-height: 1.08; font-weight: 750; font-variation-settings: "wdth" 108, "ROND" 68, "GRAD" var(--font-grad); letter-spacing: -0.026em; }
 h2 { font-size: clamp(1.35rem, 1rem + 2.2vw, 2.4rem); font-weight: 700; font-variation-settings: "wdth" 106, "ROND" 60, "GRAD" var(--font-grad); letter-spacing: -0.02em; }
 h3 { font-size: clamp(1.1rem, 0.95rem + 1.2vw, 1.35rem); font-weight: 650; font-variation-settings: "wdth" 102, "ROND" 45, "GRAD" var(--font-grad); }
 p, li { overflow-wrap: anywhere; }
@@ -134,16 +134,8 @@ main.page { overflow-x: clip; }
 .app-bar {
   position: sticky; top: 0; z-index: 50; width: 100%; max-width: 100%; overflow-x: clip;
   backdrop-filter: blur(16px) saturate(1.4);
-  background: color-mix(in srgb, var(--md-surface) 78%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
-}
-/* A 2px energy hairline flows along the bar's lower edge, faded at both ends (keyframes in components.css). */
-.app-bar::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; opacity: 0.6;
-  background: var(--energy-loop); animation: energy-flow 18s linear infinite;
-  /* Own GPU layer: its per-frame repaint no longer re-blurs the whole bar's backdrop (dropped frames on scroll). */
-  will-change: transform;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  background: color-mix(in srgb, var(--md-surface) 84%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
 }
 .app-bar .page { display: flex; align-items: center; gap: 0.75rem; min-height: 64px; }
 .brand {
@@ -227,13 +219,14 @@ main.page { overflow-x: clip; }
 @keyframes fs-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .site-footer .footer-stats { animation: none; } }
 
-/* Reveal-on-scroll (enabled by site.js). Uses a one-shot animation at zero specificity so interactive
-   cards/panels keep full ownership of their own `transition`, `transform`, and hero entrance animations. */
-.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(28px) scale(0.98); }
-:where(.js .reveal.is-visible) { animation: reveal-in var(--dur-long) var(--ease-spatial); }
-@keyframes reveal-in {
-  from { opacity: 0; transform: translateY(28px) scale(0.98); }
-  to   { opacity: 1; transform: none; }
+/* Progressive reveal-on-scroll: content is always visible (opacity: 1) so no-JS, crawlers,
+   and full-page captures never see blank sections. JS adds .js-reveal only to below-the-fold
+   items for a subtle vertical settle when scrolled into view. */
+.reveal { opacity: 1; transform: none; }
+.js .reveal.js-reveal:not(.is-visible) { opacity: 1; transform: translateY(14px); }
+:where(.js .reveal.js-reveal.is-visible) {
+  transform: none;
+  transition: transform var(--dur-medium) var(--ease-spatial);
 }
 
 @media (max-width: 640px) {
@@ -262,7 +255,7 @@ main.page { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   /* Everything holds still: shape rotation, aura, entrance, shimmer and (in site.js) pointer parallax. */
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
-  .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  .js .reveal.js-reveal:not(.is-visible) { opacity: 1; transform: none; }
   body { scroll-behavior: auto; }
 }
 /* A round screen cuts its corners off: put the pause button at the bottom centre. */
