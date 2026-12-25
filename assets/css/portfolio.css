@@ -24,8 +24,9 @@
 /* Project cards share one height: same hero ratio (.card-media), one-line title, room for five lines of text,
    and equal rows if larger fonts need more. */
 .project-grid { grid-auto-rows: 1fr; }
+.project-grid .proj-title { font-size: clamp(1.02rem, 0.95rem + 0.25vw, 1.2rem); }
 .project-grid .proj-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.project-grid .card > p { min-height: 5lh; }
+.project-grid .card > p { font-size: 0.96rem; line-height: 1.5; min-height: 5lh; }
 .contrib-note { margin: 1.5rem 0 0; color: var(--md-on-surface-variant); }
 .grid + .grid, .spotlight + .grid, .spotlight-list + .grid { margin-top: 1.25rem; }
 .spotlight-list { display: grid; gap: 1.25rem; grid-auto-rows: 1fr; }
