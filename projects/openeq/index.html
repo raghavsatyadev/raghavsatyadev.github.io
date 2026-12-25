@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenEQ: parametric EQ for IEMs and DACs · Raghav Satyadev</title>
+  <meta name="description" content="Parametric EQ app for IEMs and DACs on Android and desktop. Drag bands on an FR graph, run AutoEQ, get AI taste presets, and push settings over USB, Bluetooth or LAN.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/openeq/">
+  <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
+  <meta name="theme-color" content="#1b5de0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="OpenEQ: parametric EQ for IEMs and DACs">
+  <meta property="og:description" content="Parametric EQ app for IEMs and DACs on Android and desktop. Drag bands on an FR graph, run AutoEQ, get AI taste presets, and push settings over USB, Bluetooth or LAN.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/openeq/">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/openeq/film-dark-poster.jpg">
+  <meta property="og:image:alt" content="OpenEQ parametric EQ studio preview">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OpenEQ",
+  "description": "Parametric EQ app for IEMs and DACs on Android and desktop. Drag bands on an FR graph, run AutoEQ, get AI taste presets, and push settings over USB, Bluetooth or LAN.",
+  "operatingSystem": "Android 10+, Windows, Linux",
+  "applicationCategory": "MultimediaApplication",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
+  "url": "https://raghavsatyadev.github.io/projects/openeq/",
+  "codeRepository": "https://github.com/raghavsatyadev/OpenEQ",
+  "image": "https://raghavsatyadev.github.io/assets/media/openeq/film-dark-poster.jpg",
+  "downloadUrl": "https://github.com/raghavsatyadev/OpenEQ/releases/latest",
+  "softwareVersion": "0.3.2"
+}
+  </script>
+  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/devexai.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+<script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><img class="brand-mark-img" src="/assets/media/logos/portfolio.png" alt="RS" width="32" height="32"><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
+    <span class="eyebrow">✦ Free · Android 10+, Windows &amp; Linux · MIT</span>
+    <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/assets/media/logos/openeq.png" alt="" width="52" height="52"><span>OpenEQ: parametric EQ for IEMs and DACs on Android and desktop.</span></h1>
+    <p class="lede">Shape any in-ear monitor or USB/Bluetooth DAC with a live 20 Hz to 20 kHz frequency response graph, AutoEQ fitting, AI taste presets, and direct hardware linking on Android and desktop. Keeps an encrypted local library, checks every filter before writing to hardware, and works offline.</p>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/OpenEQ/releases/tag/v0.3.2" data-release="raghavsatyadev/OpenEQ" data-asset="arm64-v8a.apk">Download v0.3.2</a>
+      <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/OpenEQ">Source on GitHub</a>
+      <a class="btn btn-outlined" href="/#projects">All projects</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>2,953</b><span>IEM models across 4,291 AutoEq measurements</span></div>
+      <div class="stat reveal"><b>23</b><span>hardware protocol handlers over USB, Bluetooth and LAN</span></div>
+      <div class="stat reveal"><b>0</b><span>browser WebHID limits or cloud accounts needed</span></div>
+      <div class="stat reveal"><b>MIT</b><span>open source for Android 10+, Windows and Linux</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Android 0.3.2 (pick <code>arm64-v8a.apk</code> for most modern phones, <code>armeabi-v7a.apk</code> for older 32-bit phones, or <code>x86_64.apk</code>/<code>x86.apk</code> for emulators). Desktop 1.1.1 ships Windows <code>.msi</code> / <code>.exe</code> and Linux <code>.deb</code>. Checksums in <code>SHA256SUMS.txt</code>.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="true" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See OpenEQ in 29 seconds</h2></div>
+      <p>Light and dark themes switch with the page. Turn sound on to hear the narration from the start.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/openeq/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/openeq/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/openeq/film-light.mp4" data-src-dark="/assets/media/openeq/film-dark.mp4" data-poster-light="/assets/media/openeq/film-light-poster.jpg" data-poster-dark="/assets/media/openeq/film-dark-poster.jpg" aria-label="OpenEQ product demo film showcasing Studio, AI Taste Tuner, live safety guards, AutoEq picker, and QR sharing"></video></div></div>
+      <figcaption>OpenEQ walkthrough covering graph editing, offline AI presets, safety guards, IEM search, and QR sharing.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section" id="watch" aria-labelledby="watch-title">
+    <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">Live drag triggers safety guards</h2></div>
+      <p>About twelve seconds on Android: dragging a band node past safe limits updates auto-preamp, then switches to Devices and Library.</p></div>
+    <div class="two-col">
+      <figure>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/openeq/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/openeq/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/openeq/demo-light.mp4" data-src-dark="/assets/media/openeq/demo-dark.mp4" data-poster-light="/assets/media/openeq/demo-light-poster.jpg" data-poster-dark="/assets/media/openeq/demo-dark-poster.jpg" aria-label="Short phone walkthrough dragging a band node to trigger safety warnings, then switching to Devices and Library"></video></div></div>
+        <figcaption>Live drag triggers the boost warning and updates auto-preamp before switching to Devices and Library.</figcaption>
+      </figure>
+      <div>
+        <h3>What you are looking at</h3>
+        <ol>
+          <li><b>Studio graph.</b> Drag a filter node directly on the 20 Hz to 20 kHz curve.</li>
+          <li><b>Safety guard.</b> Boost warnings and auto-preamp react live as you adjust gain.</li>
+          <li><b>Devices.</b> Scan USB or Bluetooth LE DACs, or connect WiiM and Luxsin X9 over LAN.</li>
+          <li><b>Library.</b> Encrypted Room 3 storage keeps your presets and backups on device.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" id="screens" aria-labelledby="screens-title">
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Desktop studio and Android app</h2></div>
+      <p>Every screen switches cleanly between light and dark themes.</p></div>
+    <figure class="wide-shot"><div class="screen-frame"><img class="only-light" src="/assets/media/openeq/studio-desktop-light.jpg" alt="OpenEQ desktop Studio showing the split frequency response graph and parametric EQ editor" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/openeq/studio-desktop-dark.jpg" alt="OpenEQ desktop Studio showing the split frequency response graph and parametric EQ editor" width="1280" height="800" loading="lazy"></div><figcaption>Wide desktop Studio keeps the 20 Hz to 20 kHz graph beside band, Easy EQ, and AI Taste controls.</figcaption></figure>
+    <div class="gallery shots" tabindex="0" role="region" aria-label="Android screenshots" style="margin-top:1.5rem">
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openeq/studio-phone-light.jpg" alt="OpenEQ Android Studio with a shaped frequency response curve and Band 1 low-shelf editor" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openeq/studio-phone-dark.jpg" alt="OpenEQ Android Studio with a shaped frequency response curve and Band 1 low-shelf editor" width="420" height="937" loading="lazy"></div><figcaption>Shape curves directly in Studio with live target, EQ, and delta overlays plus fine band controls.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openeq/taste-tuner-light.jpg" alt="OpenEQ AI Taste Tuner displaying Subtle, Balanced, and Bold preset cards with mini response charts" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openeq/taste-tuner-dark.jpg" alt="OpenEQ AI Taste Tuner displaying Subtle, Balanced, and Bold preset cards with mini response charts" width="420" height="937" loading="lazy"></div><figcaption>Turn a plain-English description into three safe presets and audition each take live.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openeq/iem-picker-light.jpg" alt="OpenEQ AutoEq IEM picker searching Blessing with attributed Moondrop measurements" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openeq/iem-picker-dark.jpg" alt="OpenEQ AutoEq IEM picker searching Blessing with attributed Moondrop measurements" width="420" height="937" loading="lazy"></div><figcaption>Search 4,291 AutoEq measurements covering 2,953 IEMs with source credit on every entry.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openeq/devices-light.jpg" alt="OpenEQ Devices tab with USB, Bluetooth LE scan buttons, and WiiM or Luxsin X9 LAN connect card" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openeq/devices-dark.jpg" alt="OpenEQ Devices tab with USB, Bluetooth LE scan buttons, and WiiM or Luxsin X9 LAN connect card" width="420" height="937" loading="lazy"></div><figcaption>Link DACs over USB or Bluetooth LE, or connect WiiM and Luxsin X9 streamers on your local network.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openeq/export-qr-light.jpg" alt="OpenEQ Export and Share EQ dialog showing a QR code and openeq link for the active preset" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openeq/export-qr-dark.jpg" alt="OpenEQ Export and Share EQ dialog showing a QR code and openeq link for the active preset" width="420" height="937" loading="lazy"></div><figcaption>Export EqualizerAPO, Wavelet, and Poweramp files, or share any EQ as an openeq:// link and QR code.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="features" aria-labelledby="features-title">
+    <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does</h2></div></div>
+    <div class="grid">
+      <div class="card"><h3>Interactive FR and PEQ graph</h3><p>Drag <code>PK</code>, <code>LSQ</code>, <code>HSQ</code>, <code>LPF</code>, <code>HPF</code>, and <code>NO</code> nodes directly on a logarithmic 20 Hz to 20 kHz canvas. Toggle measured, target, EQ, delta-fill, and L/R overlays, normalize at 500 Hz, 1000 Hz, or midrange, and step frequency, gain, or Q finely. Choose Beginner, Intermediate (Easy EQ), or Advanced controls anytime.</p></div>
+      <div class="card"><h3>AutoEQ and 2,953-model IEM picker</h3><p>Fit any loaded IEM curve to Harman IE 2019v2, tiltable Diffuse Field (ISO 11904-1), IEF-neutral style, or Flat with configurable band count, max frequency, tilt, bass and treble shelves, and ear gain. Search 4,291 AutoEq measurements across 33 sources (Crinacle excluded), download on demand, and keep attribution on every entry.</p></div>
+      <div class="card"><h3>AI Taste Tuner</h3><p>Describe the sound you want in plain English or tap one of six quick pills to generate three safe takes (Subtle, Balanced, Bold) with mini response charts for instant auditioning. Runs with Gemini Nano on supported Android devices, optional encrypted BYOK (Gemini, OpenAI-compatible, Claude) or local Ollama, or a built-in offline acoustic engine.</p></div>
+      <div class="card"><h3>Live A/B Audio Demo player</h3><p>Audition changes using pink noise, a 20 Hz to 16 kHz sine tone, a 12-second log sweep, or a local uncompressed WAV file (up to 100 MB) with an instant EQ bypass switch. Playback starts gently at -18 dBFS behind a soft limiter and clipping indicator.</p></div>
+      <div class="card"><h3>Direct hardware PEQ linking</h3><p>23 protocol handlers talk directly to DACs and streamers over USB HID, USB Serial, Bluetooth SPP, Bluetooth BLE GATT, and LAN HTTP (WiiM and Luxsin X9). Adjust preset slots, reconstruction filters, gain mode, balance, mic settings, and view battery levels on supported hardware. Experimental and write-only devices carry explicit badges and pre-edit warnings.</p></div>
+      <div class="card"><h3>Hardware and hearing safety guards</h3><p>Validates biquad pole stability at 44.1, 48, and 96 kHz, finite bounds, net peak headroom, single-band boosts, extreme cuts, high-Q ringing, and device limits before every write. Auto-preamp prevents digital clipping by default, pre-edit slot snapshots enable one-tap Restore Backup and Clear EQ, and the Room 3 library stays encrypted at rest with platform key storage.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="steps" aria-labelledby="steps-title">
+    <div class="section-head"><div><span class="kicker">How it works</span><h2 id="steps-title">Formats, sharing and updates</h2></div></div>
+    <ol class="stage-list">
+      <li><b>Import and export</b><p>Supports EqualizerAPO / Squiglink <code>.txt</code>, Wavelet 127-band GraphicEQ (auto-fitted to PEQ on import), Poweramp JSON, and FR <code>.txt</code>/<code>.csv</code> files.</p></li>
+      <li><b>Share with links and QR</b><p>Share presets with <code>openeq://eq?...</code> deep links and generated QR codes. Loading or importing opens a before/after review dialog with Undo.</p></li>
+      <li><b>Optional permissions</b><p>USB host for wired DACs; Bluetooth scan/connect (location only on Android 11 and below) for wireless DACs; Internet and Local Network for on-demand AutoEq downloads, optional AI API keys, and WiiM/Luxsin control.</p></li>
+      <li><b>Updates and builds</b><p>Android <code>Git</code> sideload builds self-update from GitHub Releases; Play (<code>Prod</code>) builds keep self-update disabled.</p></li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="stack" aria-labelledby="stack-title">
+    <div class="section-head"><div><span class="kicker">Under the hood</span><h2 id="stack-title">Stack</h2></div></div>
+    <p>Kotlin 2.5 · Compose Multiplatform · Material 3 Expressive · AppKit 0.2.27 · Room 3 + sealite · Ktor CIO · Navigation 3 · hid4java · jSerialComm · usb-serial-for-android · Kable · QRose · AutoEq (MIT) · devicePEQ (0BSD) · MIT License</p>
+  </section>
+
+  <section class="section">
+    <div class="contact-card get-card">
+      <h2>Try OpenEQ</h2>
+      <p>Free and open source on Android, Windows and Linux.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/OpenEQ/releases/tag/v0.3.2" data-release="raghavsatyadev/OpenEQ" data-asset="arm64-v8a.apk">Download v0.3.2</a>
+        <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/OpenEQ">Source on GitHub</a>
+        <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS / Atom</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

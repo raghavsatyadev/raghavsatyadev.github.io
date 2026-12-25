@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppKit: 20 shared Compose Multiplatform modules · Raghav Satyadev</title>
+  <meta name="description" content="20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Nav3 motion, desktop shell and encrypted Room.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://raghavsatyadev.github.io/projects/appkit/">
+  <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
+  <meta name="theme-color" content="#1b5de0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="AppKit: 20 shared Compose Multiplatform modules">
+  <meta property="og:description" content="20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Nav3 motion, desktop shell and encrypted Room.">
+  <meta property="og:url" content="https://raghavsatyadev.github.io/projects/appkit/">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/appkit/module-overview-dark.jpg">
+  <meta property="og:image:alt" content="AppKit 0.2.27 module overview diagram">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "AppKit",
+  "description": "20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Nav3 motion, desktop shell and encrypted Room.",
+  "programmingLanguage": "Kotlin",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
+  "url": "https://raghavsatyadev.github.io/projects/appkit/",
+  "codeRepository": "https://github.com/raghavsatyadev/AppKit",
+  "image": "https://raghavsatyadev.github.io/assets/media/appkit/module-overview-dark.jpg",
+  "version": "0.2.27"
+}
+  </script>
+  <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/devexai.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <script src="/assets/js/theme-media.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+<script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><img class="brand-mark-img" src="/assets/media/logos/portfolio.png" alt="RS" width="32" height="32"><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <section class="hero case-hero">
+    <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
+    <span class="eyebrow">✦ Open-source library · KMP · CMP · JitPack</span>
+    <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/assets/media/logos/appkit.png" alt="" width="52" height="52"><span>AppKit</span></h1>
+    <p class="lede">One shared kit behind 15 apps: 20 Kotlin and Compose Multiplatform library modules plus a central Gradle version catalog. Keeps common app plumbing in one place so every Android, desktop and iOS app shares the same theme reveal, typography, motion curves, onboarding flows, diagnostics, updater, desktop shell and encrypted database setup.</p>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/AppKit">Source on GitHub</a>
+      <a class="btn btn-tonal" href="#modules">Module map</a>
+      <a class="btn btn-outlined" href="#in-apps">See it in apps</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>20</b><span>library modules</span></div>
+      <div class="stat reveal"><b>1</b><span>shared version catalog (137 libraries)</span></div>
+      <div class="stat reveal"><b>15</b><span>apps powered today</span></div>
+      <div class="stat reveal"><b>0</b><span>install permissions in library manifests</span></div>
+    </div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>MIT licensed · Published on JitPack · JDK 21 · Current release <code>v0.2.27</code>. Each module is published separately so an app only pulls in what it uses.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See AppKit in 15 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/appkit/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/appkit/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/appkit/film-light.mp4" data-src-dark="/assets/media/appkit/film-dark.mp4" data-poster-light="/assets/media/appkit/film-light-poster.jpg" data-poster-dark="/assets/media/appkit/film-dark-poster.jpg" aria-label="AppKit overview film showing the 20 module groups and components inside real apps"></video></div></div>
+      <figcaption>Overview of the 20 AppKit modules and shared components running inside live apps.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section" id="in-apps" aria-labelledby="in-apps-title">
+    <div class="section-head"><div><span class="kicker">Module map &amp; apps</span><h2 id="in-apps-title">Built once, running across 15 apps</h2></div></div>
+    <figure class="wide-shot"><div class="screen-frame"><img class="only-light" src="/assets/media/appkit/module-overview-light.jpg" alt="AppKit 0.2.27 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/appkit/module-overview-dark.jpg" alt="AppKit 0.2.27 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog" width="1280" height="800" loading="lazy"></div><figcaption>All 20 AppKit modules and the shared version catalog across Android, JVM, iOS and Linux.</figcaption></figure>
+    <div class="gallery shots" tabindex="0" role="region" aria-label="AppKit components inside apps" style="margin-top:1.5rem">
+      <figure><div class="phone"><img class="only-light" src="/assets/media/appkit/theme-home-light.jpg" alt="ReleaseDeck home screen showing the AppKit circular theme toggle button and Google Sans Flex typography" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/appkit/theme-home-dark.jpg" alt="ReleaseDeck home screen showing the AppKit circular theme toggle button and Google Sans Flex typography" width="420" height="937" loading="lazy"></div><figcaption><code>ExpressiveThemeToggleButton</code> and Google Sans Flex inside ReleaseDeck.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/appkit/update-screen-light.jpg" alt="ReleaseDeck update detail screen showing installed vs newest version, checksum note and release notes" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/appkit/update-screen-dark.jpg" alt="ReleaseDeck update detail screen showing installed vs newest version, checksum note and release notes" width="420" height="937" loading="lazy"></div><figcaption>Update screen with version comparison, SHA-256 note and release notes inside ReleaseDeck.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/appkit/settings-theme-light.jpg" alt="ReleaseDeck Settings screen showing the tonal Appearance Light and Dark switch row" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/appkit/settings-theme-dark.jpg" alt="ReleaseDeck Settings screen showing the tonal Appearance Light and Dark switch row" width="420" height="937" loading="lazy"></div><figcaption><code>ExpressiveThemeSwitchRow</code> with Light and Dark only (no Follow System option).</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/appkit/diagnostics-settings-light.jpg" alt="SCUS Settings screen showing the theme switch row and opt-in Diagnostics and Logs section" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/appkit/diagnostics-settings-dark.jpg" alt="SCUS Settings screen showing the theme switch row and opt-in Diagnostics and Logs section" width="420" height="937" loading="lazy"></div><figcaption><code>DiagnosticsSettingsSection</code> and <code>ExpressiveThemeSwitchRow</code> inside SCUS.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/appkit/floating-tabbar-light.jpg" alt="OpenEQ Studio phone screen showing the floating bottom tab bar and theme toggle button" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/appkit/floating-tabbar-dark.jpg" alt="OpenEQ Studio phone screen showing the floating bottom tab bar and theme toggle button" width="420" height="937" loading="lazy"></div><figcaption><code>FloatingTabBar</code> and <code>ExpressiveThemeToggleButton</code> inside OpenEQ.</figcaption></figure>
+      <figure><div class="watch"><img class="only-light" src="/assets/media/appkit/onboarding-watch-light.jpg" alt="CameraButton Wear OS onboarding step with progress bar and Continue button" width="450" height="450" loading="lazy"><img class="only-dark" src="/assets/media/appkit/onboarding-watch-dark.jpg" alt="CameraButton Wear OS onboarding step with progress bar and Continue button" width="450" height="450" loading="lazy"></div><figcaption>Adaptive watch onboarding flow inside CameraButton.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="modules" aria-labelledby="modules-title">
+    <div class="section-head"><div><span class="kicker">Modules</span><h2 id="modules-title">Six groups, twenty modules</h2></div></div>
+    <div class="grid">
+      <div class="card"><h3>Theme &amp; Motion</h3><p><code>theme-reveal</code>, <code>theme-ui</code>, <code>ui-motion</code>. Light and dark modes only (<code>AppThemeMode</code>), with a 36 dp soft-edged circular reveal starting from the tapped toggle. Bundles Google Sans Flex typography, brand palettes, <code>ExpressiveThemeToggleButton</code> and <code>ExpressiveThemeSwitchRow</code>. Targets: Android, JVM, iOS.</p></div>
+      <div class="card"><h3>UI &amp; Navigation</h3><p><code>ui-components</code>, <code>ui-nav3</code>, <code>sample-mode</code>. Shared widgets (<code>FloatingTabBar</code>, <code>OverflowMenu</code>, <code>AboutSection</code>, <code>CelebrationOverlay</code>, <code>StatusPill</code>, <code>DragToSelect</code>, <code>ExpressiveScrollBar</code>, <code>SegmentedItemShape</code>), seekable Navigation 3 predictive back, and a <code>SampleMode</code> switch for screenshots. Targets: Android, JVM, iOS.</p></div>
+      <div class="card"><h3>Onboarding &amp; Diagnostics</h3><p><code>onboarding</code>, <code>diagnostics-core</code>, <code>diagnostics-ui</code>. Adaptive first-run setup flows with 8 step types across phone, desktop and watch screens, keeping typed secrets in memory only. Opt-in local diagnostics redact PII (paths, tokens, IPs, emails), build GitHub issue URLs within 4,800 chars, and delay consent by 1,500 ms. Targets: Android, JVM, iOS.</p></div>
+      <div class="card"><h3>Updater &amp; Distribution</h3><p><code>updater-core</code>, <code>updater-ui</code>, <code>updater-android-installer</code>. Zero-HTTP-library GitHub Releases client with HTTPS checks, partial resume, SHA-256 checks, and ABI-aware APK selection. Play builds use <code>appkit-updater-play-clean</code>; only Dev and GitHub Releases builds include the Android installer. No library manifest declares <code>REQUEST_INSTALL_PACKAGES</code>.</p></div>
+      <div class="card"><h3>Desktop Shell &amp; Transfer</h3><p><code>desktop-window</code>, <code>desktop-tray</code>, <code>settings-transfer</code>. Custom frameless <code>AppWindowFrame</code> and <code>TitleBar</code> for Compose Desktop, native Windows caption hit-testing, fractional-DPI edge fix, single-instance lock, start-at-sign-in, sleep blocker, and Windows/macOS tray icon with a Compose flyout. JSON import/export with cleanup after agent export.</p></div>
+      <div class="card"><h3>Security, Data &amp; Utilities</h3><p><code>encrypted-database</code>, <code>backup-crypto</code>, <code>lan-discovery</code>, <code>core-utils</code>, <code>benchmark-support</code>. Room encryption via SQLCipher through Sealite with keys in Android Keystore, Windows DPAPI or Linux Secret Service, plus plain-DB migration. AES-256-GCM backup helpers, DNS-SD/NSD local discovery, non-UI utils, and Macrobenchmark helpers.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" id="install" aria-labelledby="install-title">
+    <div class="section-head"><div><span class="kicker">Integration</span><h2 id="install-title">How developers use it</h2></div></div>
+    <ol class="stage-list">
+      <li><b>Add JitPack</b><p>Add <code>maven("https://jitpack.io")</code> inside <code>dependencyResolutionManagement.repositories</code> in <code>settings.gradle.kts</code>.</p></li>
+      <li><b>Attach the shared catalog</b><p>Add <code>create("appkit") { from("com.github.raghavsatyadev.AppKit:catalog:0.2.27") }</code>.</p></li>
+      <li><b>Pick only what you need</b><p>Depend on individual modules or bundles such as <code>appkit.bundles.appkit.theme</code> and <code>appkit.appkit.ui.components</code>.</p></li>
+      <li><b>Separate Play and Git updaters</b><p>Wire <code>appkit-updater-play-clean</code> into Play builds and <code>appkit-updater-git</code> strictly into Dev or GitHub Releases builds.</p></li>
+      <li><b>Track library updates</b><p>Temporarily uncomment <code>appkit.bundles.update.libs</code> inside an Android app module to check dependency updates from one place.</p></li>
+    </ol>
+    <pre class="code-card" style="margin-top:1.25rem"><code><span class="c">// settings.gradle.kts</span>
+dependencyResolutionManagement {
+  repositories {
+    maven("https://jitpack.io")
+  }
+  versionCatalogs {
+    create("appkit") {
+      from("com.github.raghavsatyadev.AppKit:catalog:0.2.27")
+    }
+  }
+}
+
+<span class="c">// build.gradle.kts (module)</span>
+commonMain.dependencies {
+  implementation(appkit.bundles.appkit.theme)
+  implementation(appkit.appkit.ui.components)
+  implementation(appkit.appkit.diagnostics.core)
+}</code></pre>
+  </section>
+
+  <section class="case-section" id="stack" aria-labelledby="stack-title">
+    <div class="section-head"><div><span class="kicker">Under the hood</span><h2 id="stack-title">Stack and adoption</h2></div></div>
+    <p>Kotlin 2.5.0 · Compose Multiplatform 1.13.0 · Material 3 Expressive · AGP 9.6.0-rc01 · Gradle 9.9.4 · Navigation 3 1.2.0 · Room 3 3.1.0-rc01 · Sealite 1.0.2 · Ktor 3.6.3 · Koin 4.3.0-Beta1 · minSdk 24 · compileSdk/targetSdk 37.</p>
+    <p>Used by 15 repos: BulkYoutubeSearch, CameraButton, CashbackPicker, DashLink, GrammarFix, JobFinder, OpenEQ, PhoneBackup, ReleaseDeck, SCUS, TVFreedom, WardenPlus (<code>0.2.27</code>), plus AndroidWorld, OpenPlayer and adb-menu (<code>0.2.21</code>).</p>
+  </section>
+
+  <section class="section">
+    <div class="contact-card get-card">
+      <h2>Explore AppKit</h2>
+      <p>MIT licensed, published on JitPack, and powering 15 apps.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/AppKit">Source on GitHub</a>
+        <a class="btn btn-outlined" href="/#open-source" style="color:inherit">Back to portfolio</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS / Atom</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
