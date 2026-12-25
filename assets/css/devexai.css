@@ -97,6 +97,7 @@
 }
 .stage-list li.human::before { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-radius: 50%; }
 .stage-list b { display: block; margin-bottom: 0.2rem; }
+.stage-list p b { display: inline; margin: 0; }
 .stage-list p { margin: 0; color: var(--md-on-surface-variant); font-size: 0.95rem; }
 .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top: 0.75rem; }
 .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 0.4rem; vertical-align: -1px; border-radius: 4px; background: var(--md-primary-container); }

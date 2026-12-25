@@ -4,6 +4,9 @@
 .card:nth-child(4n+3) .card-media.phone-media, .card:nth-child(4n+3) .card-media.watch-media { background: var(--bento-3-bg); --card-glow: var(--bento-3-accent); }
 .card:nth-child(4n+4) .card-media.phone-media, .card:nth-child(4n+4) .card-media.watch-media { background: var(--bento-4-bg); --card-glow: var(--bento-4-accent); }
 .card-media.phone-media img { width: 52%; height: auto; border-radius: 18px 18px 0 0; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), -14px 14px 40px -14px var(--halo-a), 14px 18px 44px -14px var(--halo-b); }
+/* Round watch in a spotlight: the page that shows it does not load project.css. */
+.watch-spot .watch { aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; border: 8px solid #1c1d23; background: #000; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), var(--shot-glow); }
+.watch-spot .watch img, .watch-spot .watch video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; box-shadow: none; }
 .card-media.watch-media { display: grid; place-items: center; background: var(--bento-3-bg); --card-glow: var(--bento-3-accent); }
 .card-media.watch-media img { width: 46%; height: auto; border-radius: 50%; box-shadow: var(--elev-3), 0 0 0 1px var(--shot-rim), -14px 14px 40px -14px var(--halo-a), 14px 18px 44px -14px var(--halo-b); }
 /* The shot lights its bento space: a lift toward white in light mode, the card's own accent hue in dark (one
@@ -39,8 +42,9 @@
   .spotlight-list .media-row > .phone.sm .vid-shell,
   .spotlight-list .media-row > .phone.sm img,
   .spotlight-list .media-row > .phone.sm video { width: 100%; height: 100%; object-fit: cover; }
-  .spotlight-list .media-row > .watch-spot { width: min(46%, clamp(160px, 12.2vw, 204px)); aspect-ratio: 420 / 937; display: grid; place-items: center; flex: 0 0 auto; border-radius: 28px; padding: 12px; background: var(--bento-3-bg); box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), var(--shot-glow); }
-  .spotlight-list .media-row > .watch-spot .watch { width: 100%; aspect-ratio: 1 / 1; box-shadow: var(--elev-2), 0 0 0 4px var(--md-surface-container-highest); }
+  .spotlight-list .media-row > .watch-spot { width: min(46%, clamp(160px, 12.2vw, 204px)); aspect-ratio: 420 / 937; display: grid; align-content: start; justify-items: end; flex: 0 0 auto; }
+  .spotlight-list .media-row > .watch-spot + .watch-spot { align-content: end; justify-items: start; }
+  .spotlight-list .media-row > .watch-spot .watch { width: 122%; }
 }
 @media (max-width: 860px) {
   .spotlight-list { grid-auto-rows: auto; }

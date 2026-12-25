@@ -265,3 +265,5 @@ main.page { overflow-x: clip; }
   .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
   body { scroll-behavior: auto; }
 }
+/* A round screen cuts its corners off: put the pause button at the bottom centre. */
+.watch .vid-toggle { right: auto; left: 50%; bottom: 0; translate: -50% 0; }
