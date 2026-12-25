@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-24T18:59:22.921Z",
+ "generated": "2026-12-25T18:52:11.844Z",
  "launched": "2026-12-11",
- "total": 88,
+ "total": 112,
  "days": [
   {
    "d": "2026-12-11",
@@ -58,13 +58,17 @@
   {
    "d": "2026-12-24",
    "n": 11
+  },
+  {
+   "d": "2026-12-25",
+   "n": 24
   }
  ],
  "pages": [
   {
    "path": "/",
-   "title": "Raghav Satyadev · Senior Android Engineer, On-Device AI",
-   "n": 37
+   "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
+   "n": 47
   },
   {
    "path": "/stats",
@@ -72,14 +76,24 @@
    "n": 15
   },
   {
+   "path": "/projects/jobfinder",
+   "title": "JobFinder: be one of the first to apply · Raghav Satyadev",
+   "n": 8
+  },
+  {
+   "path": "/projects/devexai",
+   "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
+   "n": 7
+  },
+  {
    "path": "/projects/agent-workflow",
    "title": "agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev",
    "n": 6
   },
   {
-   "path": "/projects/devexai",
-   "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
-   "n": 5
+   "path": "/projects/cashbackpicker",
+   "title": "CashbackPicker: which card pays you back the most · Raghav Satyadev",
+   "n": 4
   },
   {
    "path": "/sample",
@@ -90,16 +104,6 @@
    "path": "/projects/deskdeck",
    "title": "DeskDeck: control your Windows PC from your phone over Wi-Fi · Raghav Satyadev",
    "n": 4
-  },
-  {
-   "path": "/projects/jobfinder",
-   "title": "JobFinder: be one of the first to apply · Raghav Satyadev",
-   "n": 4
-  },
-  {
-   "path": "/donate",
-   "title": "Support my work · Raghav Satyadev",
-   "n": 3
   }
  ],
  "sources": [
@@ -108,32 +112,32 @@
    "n": 3
   }
  ],
- "direct": 36,
+ "direct": 46,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 87
+   "n": 110
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 88
+   "n": 111
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 50
+   "n": 64
   },
   {
    "name": "macOS",
-   "n": 13
+   "n": 17
   },
   {
    "name": "Chrome OS",
-   "n": 10
+   "n": 12
   },
   {
    "name": "Windows",
@@ -141,7 +145,7 @@
   },
   {
    "name": "Linux",
-   "n": 5
+   "n": 8
   }
  ],
  "devices": null

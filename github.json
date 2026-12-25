@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-25T06:33:23.517Z",
+ "generated": "2026-12-25T18:52:16.109Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 2897,
- "commitsLabel": "2.8k+",
+ "commitsSinceSep2026": 2954,
+ "commitsLabel": "2.9k+",
  "totalStars": 10,
- "totalReleaseDownloads": 907,
+ "totalReleaseDownloads": 919,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1842,
@@ -19,14 +19,14 @@
    "latestRelease": "v0.0.71",
    "releaseDate": "2026-12-24T21:16:56Z",
    "releaseDownloads": 122,
-   "pushedAt": "2026-12-25T05:10:11Z"
+   "pushedAt": "2026-12-25T08:45:21Z"
   },
   "PhoneBackup": {
    "stars": 0,
    "latestRelease": "v1.1.9",
    "releaseDate": "2026-12-24T21:07:17Z",
    "releaseDownloads": 118,
-   "pushedAt": "2026-12-25T05:18:32Z"
+   "pushedAt": "2026-12-25T09:45:37Z"
   },
   "AndroidWorld": {
    "stars": 0,
@@ -39,85 +39,85 @@
    "stars": 0,
    "latestRelease": "v0.2.11",
    "releaseDate": "2026-12-24T21:04:38Z",
-   "releaseDownloads": 43,
-   "pushedAt": "2026-12-25T05:21:54Z"
+   "releaseDownloads": 47,
+   "pushedAt": "2026-12-25T17:00:13Z"
   },
   "OpenPlayer": {
    "stars": 0,
    "latestRelease": "v0.4.9",
    "releaseDate": "2026-12-24T21:03:07Z",
    "releaseDownloads": 50,
-   "pushedAt": "2026-12-25T05:10:12Z"
+   "pushedAt": "2026-12-25T11:55:23Z"
   },
   "OpenEQ": {
    "stars": 0,
    "latestRelease": "v0.3.2",
    "releaseDate": "2026-12-24T21:04:43Z",
-   "releaseDownloads": 43,
-   "pushedAt": "2026-12-25T04:40:36Z"
+   "releaseDownloads": 50,
+   "pushedAt": "2026-12-25T08:37:28Z"
   },
   "ReleaseDeck": {
    "stars": 0,
    "latestRelease": "v1.0.1",
    "releaseDate": "2026-12-25T06:03:10Z",
    "releaseDownloads": 17,
-   "pushedAt": "2026-12-25T05:57:41Z"
+   "pushedAt": "2026-12-25T06:43:26Z"
   },
   "DashLink": {
    "stars": 0,
    "latestRelease": "v0.1.6",
    "releaseDate": "2026-12-24T21:04:21Z",
    "releaseDownloads": 26,
-   "pushedAt": "2026-12-25T05:06:26Z"
+   "pushedAt": "2026-12-25T08:58:43Z"
   },
   "TVFreedom": {
    "stars": 0,
    "latestRelease": "v0.5.9",
    "releaseDate": "2026-12-24T21:12:48Z",
    "releaseDownloads": 95,
-   "pushedAt": "2026-12-25T04:57:43Z"
+   "pushedAt": "2026-12-25T08:23:04Z"
   },
   "GrammarFix": {
    "stars": 1,
    "latestRelease": "v0.0.11",
    "releaseDate": "2026-12-24T21:03:43Z",
-   "releaseDownloads": 41,
-   "pushedAt": "2026-12-25T05:05:25Z"
+   "releaseDownloads": 42,
+   "pushedAt": "2026-12-25T08:52:42Z"
   },
   "SimpleCricketUmpireScorer": {
    "stars": 1,
    "latestRelease": "v1.1.9",
    "releaseDate": "2026-12-24T21:04:07Z",
    "releaseDownloads": 31,
-   "pushedAt": "2026-12-25T06:30:39Z"
+   "pushedAt": "2026-12-25T09:57:17Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
    "latestRelease": "v0.0.12",
    "releaseDate": "2026-12-24T21:01:43Z",
    "releaseDownloads": 24,
-   "pushedAt": "2026-12-25T04:53:54Z"
+   "pushedAt": "2026-12-25T09:50:37Z"
   },
   "CameraButton": {
    "stars": 0,
    "latestRelease": "v2.0.9",
    "releaseDate": "2026-12-24T21:01:19Z",
    "releaseDownloads": 35,
-   "pushedAt": "2026-12-25T06:29:28Z"
+   "pushedAt": "2026-12-25T09:43:36Z"
   },
   "WardenPlus": {
    "stars": 0,
    "latestRelease": "v1.4.8",
    "releaseDate": "2026-12-24T21:04:22Z",
    "releaseDownloads": 41,
-   "pushedAt": "2026-12-25T06:23:31Z"
+   "pushedAt": "2026-12-25T08:54:50Z"
   },
   "agent-workflow": {
    "stars": 1,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-25T06:16:57Z"
+   "pushedAt": "2026-12-25T11:55:25Z"
   },
   "TestBench": {
    "stars": 0,
@@ -131,7 +131,7 @@
    "latestRelease": "1.7.9",
    "releaseDate": "2026-12-24T10:25:51Z",
    "releaseDownloads": 14,
-   "pushedAt": "2026-12-25T05:02:46Z"
+   "pushedAt": "2026-12-25T07:03:54Z"
   },
   "DeskDeck": {
    "stars": 0,
@@ -149,10 +149,10 @@
   },
   "AppKit": {
    "stars": 0,
-   "latestRelease": "0.2.27",
-   "releaseDate": "2026-12-24T18:22:25Z",
+   "latestRelease": "0.2.29",
+   "releaseDate": "2026-12-25T16:35:12Z",
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-25T06:14:54Z"
+   "pushedAt": "2026-12-25T16:34:51Z"
   },
   "media-server-setup-kit": {
    "stars": 0,
