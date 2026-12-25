@@ -94,9 +94,9 @@
   timeout_sec: 300
   steps:
     - {action: goto, target: "/", timeout_sec: 30, screenshot: false}
-    - {action: click, target: '#projects a.stretched[href="/projects/devexai/"]'}
+    - {action: click, target: '#open-source a.card[href="/projects/devexai/"]'}
     - {action: assert_url_contains, value: "/projects/devexai/", screenshot: false}
-    - {action: assert_text, value: "DevExAI: a company's AI toolsmith."}
+    - {action: assert_text, value: "DevExAI: self-hosted AI toolsmith."}
     - {action: assert_no_horizontal_overflow, screenshot: false}
     - {action: goto, target: "/blog/", timeout_sec: 30}
     - {action: assert_visible, target: "#posts-title", screenshot: false}

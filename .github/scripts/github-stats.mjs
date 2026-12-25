@@ -13,6 +13,9 @@ const REPOS = [
   "AndroidWorld",
   "CashbackPicker",
   "OpenPlayer",
+  "OpenEQ",
+  "ReleaseDeck",
+  "DashLink",
   "TVFreedom",
   "GrammarFix",
   "SimpleCricketUmpireScorer",
@@ -20,10 +23,12 @@ const REPOS = [
   "CameraButton",
   "WardenPlus",
   "agent-workflow",
+  "TestBench",
   "adb-menu",
   "DeskDeck",
   "MoreApps",
   "AppKit",
+  "media-server-setup-kit",
   "DevExAI",
 ];
 
