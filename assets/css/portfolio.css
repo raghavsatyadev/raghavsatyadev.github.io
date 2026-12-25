@@ -27,7 +27,25 @@
 .project-grid .proj-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .project-grid .card > p { min-height: 5lh; }
 .contrib-note { margin: 1.5rem 0 0; color: var(--md-on-surface-variant); }
-.grid + .grid, .spotlight + .grid { margin-top: 1.25rem; }
+.grid + .grid, .spotlight + .grid, .spotlight-list + .grid { margin-top: 1.25rem; }
+.spotlight-list { display: grid; gap: 1.25rem; grid-auto-rows: 1fr; }
+.spotlight-list .spotlight { margin-bottom: 0; }
+.spotlight-list .media-row { height: 100%; align-items: center; }
+@media (min-width: 861px) {
+  .spotlight-list .spotlight { min-height: clamp(410px, 34vw, 520px); }
+  .spotlight-list .media-row { min-height: clamp(320px, 27vw, 420px); flex-wrap: nowrap; }
+  .spotlight-list .media-row > .phone.sm { width: min(46%, clamp(160px, 12.2vw, 204px)); aspect-ratio: 420 / 937; flex: 0 0 auto; }
+  .spotlight-list .media-row > .phone.sm .vid-shell,
+  .spotlight-list .media-row > .phone.sm img,
+  .spotlight-list .media-row > .phone.sm video { width: 100%; height: 100%; object-fit: cover; }
+  .spotlight-list .media-row > .watch-spot { width: min(46%, clamp(160px, 12.2vw, 204px)); aspect-ratio: 420 / 937; display: grid; place-items: center; flex: 0 0 auto; border-radius: 28px; padding: 12px; background: var(--bento-3-bg); box-shadow: var(--elev-3), 0 0 0 6px var(--md-surface-container-highest), 0 0 0 7px var(--shot-rim), var(--shot-glow); }
+  .spotlight-list .media-row > .watch-spot .watch { width: 100%; aspect-ratio: 1 / 1; box-shadow: var(--elev-2), 0 0 0 4px var(--md-surface-container-highest); }
+}
+@media (max-width: 860px) {
+  .spotlight-list { grid-auto-rows: auto; }
+  .spotlight-list .media-row > .watch-spot { width: min(44%, 190px); aspect-ratio: 1 / 1; display: grid; place-items: center; }
+  .spotlight-list .media-row > .watch-spot .watch { width: 100%; }
+}
 
 .exp-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; width: 100%; }
 .exp-layout > * { min-width: 0; max-width: 100%; }

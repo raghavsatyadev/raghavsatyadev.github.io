@@ -202,6 +202,8 @@
   const pauseIcon = () => icon([["rect", { x: "6", y: "5", width: "4", height: "14", rx: "1", fill: "currentColor", stroke: "none" }],
     ["rect", { x: "14", y: "5", width: "4", height: "14", rx: "1", fill: "currentColor", stroke: "none" }]]);
   const playIcon = () => icon([["polygon", { points: "7,5 19,12 7,19", fill: "currentColor", stroke: "none" }]]);
+  const soundOffIcon = () => icon([["path", { d: "M11 5L6 9H2v6h4l5 4V5z" }], ["line", { x1: "23", y1: "9", x2: "17", y2: "15" }], ["line", { x1: "17", y1: "9", x2: "23", y2: "15" }]]);
+  const soundOnIcon = () => icon([["path", { d: "M11 5L6 9H2v6h4l5 4V5z" }], ["path", { d: "M15.5 8.5a5 5 0 0 1 0 7" }], ["path", { d: "M19 5a9.5 9.5 0 0 1 0 14" }]]);
   const vidSyncs = [];
   document.querySelectorAll("video[data-autoplay]:not([controls])").forEach((v) => {
     const shell = v.closest(".vid-shell") || v.parentElement;
@@ -231,6 +233,44 @@
     syncBtn();
     vidSyncs.push(syncBtn);
     shell.appendChild(btn);
+
+    const voiceHost = v.closest('[data-voice="true"]');
+    if (voiceHost && !shell.querySelector(".vid-sound")) {
+      const sBtn = document.createElement("button");
+      sBtn.type = "button";
+      sBtn.className = "vid-sound";
+      let soundOn = false;
+      let startedOnce = false;
+      const syncSound = () => {
+        sBtn.setAttribute("aria-pressed", String(soundOn));
+        sBtn.setAttribute("aria-label", soundOn ? "Mute film sound" : "Turn film sound on and play from start");
+        const txt = document.createElement("span");
+        txt.textContent = soundOn ? "Sound on" : "Sound off";
+        sBtn.replaceChildren(soundOn ? soundOnIcon() : soundOffIcon(), txt);
+      };
+      sBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        soundOn = !soundOn;
+        const restart = soundOn && !startedOnce;
+        if (soundOn) startedOnce = true;
+        if (media && v.hasAttribute("data-theme-video") && media.setSound) {
+          media.setSound(v, soundOn, restart);
+        } else {
+          if (restart) {
+            try { v.currentTime = 0; } catch (e) {}
+          }
+          v.muted = !soundOn;
+          if (soundOn) {
+            v.dataset.userPaused = "false";
+            v.play().catch(() => {});
+          }
+        }
+        syncSound();
+        vidSyncs.forEach((fn) => fn());
+      });
+      syncSound();
+      shell.appendChild(sBtn);
+    }
   });
 
   // Reduce-motion can be switched on or off mid-session: pause when enabled, resume in-view unpaused videos when disabled.

@@ -108,6 +108,7 @@
       activeTheme: initial,
       wantPlay: false,
       userPaused: false,
+      soundOn: false,
       slots: {},
       token: null
     };
@@ -186,10 +187,12 @@
       var el = pair.slots[k];
       if (!el) return;
       if (k === theme) {
+        el.muted = !pair.soundOn;
         el.classList.remove("is-standby");
         el.removeAttribute("aria-hidden");
       } else {
         el.pause();
+        el.muted = true;
         el.classList.add("is-standby");
         el.setAttribute("aria-hidden", "true");
       }
@@ -236,6 +239,34 @@
       pair.wantPlay = true;
       loadSlot(pair, pair.activeTheme, "auto");
       playActive(pair, true);
+    }
+  }
+
+  function setSound(v, on, restart) {
+    var pair = getPair(v);
+    pair.soundOn = !!on;
+    ["light", "dark"].forEach(function (k) {
+      var s = pair.slots[k];
+      if (s && k !== pair.activeTheme) s.muted = true;
+    });
+    var el = pair.slots[pair.activeTheme];
+    if (pair.soundOn) {
+      pair.userPaused = false;
+      pair.wantPlay = true;
+      v.dataset.userPaused = "false";
+      if (!el || !el.getAttribute("src") || el.dataset.pendingSrc) {
+        el = loadSlot(pair, pair.activeTheme, "auto");
+      }
+      if (el) {
+        if (restart) {
+          try { el.currentTime = 0; } catch (e) {}
+        }
+        el.muted = false;
+        var pr = el.play();
+        if (pr && pr.catch) pr.catch(noop);
+      }
+    } else if (el) {
+      el.muted = true;
     }
   }
 
@@ -327,6 +358,7 @@
     var prevTheme = pair.activeTheme;
     var prevEl = pair.slots[prevTheme];
     var wasPlaying = !pair.userPaused && ((prevEl && !prevEl.paused && !prevEl.ended) || pair.wantPlay);
+    if (prevEl) prevEl.muted = true;
     var d0 = prevEl ? prevEl.duration : 0;
     var prevTime = d0 > 0 && isFinite(d0) && !prevEl._tmHold ? prevEl.currentTime : (pair.lastTime || 0);
     var ratio = d0 > 0 && isFinite(d0) && !prevEl._tmHold ? (prevEl.currentTime / d0) : (pair.lastRatio || 0);
@@ -431,6 +463,8 @@
     prepareSwitch: prepareSwitch,
     hydrate: hydrate,
     setInView: setInView,
-    setUserPaused: setUserPaused
+    setUserPaused: setUserPaused,
+    setSound: setSound,
+    isSoundOn: function (v) { return !!getPair(v).soundOn; }
   };
 })();
