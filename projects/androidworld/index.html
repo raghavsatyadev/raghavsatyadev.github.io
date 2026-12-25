@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/androidworld/demo-dark-poster.jpg">
   <meta property="og:image:alt" content="AndroidWorld: every Android device tool in one desktop app preview">
   <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -90,22 +90,32 @@
       <div class="stat reveal"><b>3</b><span>desktop systems: Windows, macOS and Linux</span></div>
       <div class="stat reveal"><b>1 click</b><span>for dark mode, font size, fake GPS or a slow network</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Windows: an MSI installer from GitHub Releases, per user, no admin prompt. It needs <b>adb</b> on your PATH, and <b>scrcpy</b> for screen share. macOS and Linux: build from source with JDK 21. Read the <a href="/projects/androidworld/privacy/">privacy policy</a>.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Windows: <code>.exe</code>, <code>.msi</code>, or <code>.msix</code> installer from GitHub Releases (per user, no admin prompt). Needs <b>adb</b> on your PATH, and <b>scrcpy</b> for screen share. Linux: <code>amd64.deb</code> installer from GitHub Releases (checksums in <code>SHA256SUMS.txt</code>). macOS: build from source with JDK 21. Read the <a href="/projects/androidworld/privacy/">privacy policy</a>.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See AndroidWorld in 17 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/androidworld/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/androidworld/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/androidworld/film-light.mp4" data-src-dark="/assets/media/androidworld/film-dark.mp4" data-poster-light="/assets/media/androidworld/film-light-poster.jpg" data-poster-dark="/assets/media/androidworld/film-dark-poster.jpg" aria-label="AndroidWorld product demo film showing Home, Screen Share, Layout Inspector, Logcat, Commands, and MCP Settings"></video></div></div>
+      <figcaption>AndroidWorld overview: Home, Screen Share, Layout Inspector, Logcat, Commands, and MCP Settings.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">A tour of the desktop app</h2></div>
       <p>A short recording that moves through the pages in the left-hand menu. You can watch it without installing anything.</p></div>
-    <figure>
-      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/androidworld/demo-light-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/androidworld/demo-dark-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="1280" height="720" data-src-light="/assets/media/androidworld/demo-light.mp4" data-src-dark="/assets/media/androidworld/demo-dark.mp4" data-poster-light="/assets/media/androidworld/demo-light-poster.jpg" data-poster-dark="/assets/media/androidworld/demo-dark-poster.jpg" aria-label="AndroidWorld desktop tour through the Device, Logcat, Commands, System and Screen Share pages"></video></div></div>
-      <figcaption>A desktop tour: Device, Logcat, Commands, System and Screen Share.</figcaption>
+    <figure class="wide-shot">
+      <div class="screen-frame"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/androidworld/demo-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/androidworld/demo-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/androidworld/demo-light.mp4" data-src-dark="/assets/media/androidworld/demo-dark.mp4" data-poster-light="/assets/media/androidworld/demo-light-poster.jpg" data-poster-dark="/assets/media/androidworld/demo-dark-poster.jpg" aria-label="AndroidWorld desktop tour through Home, Screen Share, Layout Inspector, Logcat, Commands and Settings"></video></div></div>
+      <figcaption>A desktop tour: Home, Screen Share, Layout Inspector, Logcat, Commands and Settings (MCP server).</figcaption>
     </figure>
     <ul style="max-width:68ch">
-        <li><b>Device</b>: facts about the phone or emulator, the app in front, and an on-screen remote.</li>
-        <li><b>Logcat</b>: the phone's live system messages, with filters.</li>
-        <li><b>Commands</b>: a searchable list of ready-made adb commands, so nobody has to remember them.</li>
-        <li><b>System</b>: the phone's system settings and services.</li>
-        <li><b>Screen Share</b>: the phone's screen on your computer, which you can click and drag to tap and swipe.</li>
+        <li><b>Home</b>: connected device specs, foreground app, quick screenshot, live mirror launch, and MCP status.</li>
+        <li><b>Screen Share</b>: mirror, control, and record the device screen with scrcpy.</li>
+        <li><b>Layout Inspector</b>: UI tree, bounds overlay, and TalkBack accessibility checks.</li>
+        <li><b>Logcat</b>: live logs filtered by severity, text, tag, or package.</li>
+        <li><b>Commands</b>: ready-made ADB commands with inline output, a shell terminal, and a dumpsys viewer.</li>
+        <li><b>Settings (MCP server)</b>: local MCP server with 21 tools, masked token, 7 one-click agent buttons, and call history.</li>
     </ul>
   </section>
 
@@ -113,11 +123,12 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">The pages you will use most</h2></div>
       <p>Swipe sideways to look at each page. These were taken on an Android emulator.</p></div>
     <div class="gallery wide" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/device-light.jpg" alt="AndroidWorld Device page with Android version, screen size, battery, the app in front and an on-screen remote control" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/device-dark.jpg" alt="AndroidWorld Device page with Android version, screen size, battery, the app in front and an on-screen remote control" width="1280" height="812" loading="lazy"></div><figcaption>Device: Android version, screen size, battery, the app in front, and a remote control.</figcaption></figure>
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/logcat-light.jpg" alt="AndroidWorld Logcat page showing live system messages with level buttons and a text filter" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/logcat-dark.jpg" alt="AndroidWorld Logcat page showing live system messages with level buttons and a text filter" width="1280" height="812" loading="lazy"></div><figcaption>Logcat: live system messages. Filter by text, tag, level or app.</figcaption></figure>
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/commands-light.jpg" alt="AndroidWorld Commands page with a searchable list of adb commands grouped by Display, System, Input and Battery" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/commands-dark.jpg" alt="AndroidWorld Commands page with a searchable list of adb commands grouped by Display, System, Input and Battery" width="1280" height="812" loading="lazy"></div><figcaption>Commands: ready-made adb commands in groups. Risky ones are marked Asks first.</figcaption></figure>
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/system-light.jpg" alt="AndroidWorld Data page with tabs for contacts, text messages, call log and calendar" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/system-dark.jpg" alt="AndroidWorld Data page with tabs for contacts, text messages, call log and calendar" width="1280" height="812" loading="lazy"></div><figcaption>Data: contacts, texts, call log and calendar from the device. This emulator is brand new, so it is empty.</figcaption></figure>
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/screen-light.jpg" alt="AndroidWorld Screen page with Share screen, Record and Screenshot buttons and resolution, frame rate and bitrate choices" width="1280" height="812" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/screen-dark.jpg" alt="AndroidWorld Screen page with Share screen, Record and Screenshot buttons and resolution, frame rate and bitrate choices" width="1280" height="812" loading="lazy"></div><figcaption>Screen: share and record the phone screen, and choose resolution, frame rate and quality.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/home-light.jpg" alt="AndroidWorld Home screen showing a connected Android emulator, foreground app details, MCP status pill, and quick workspace jumps" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/home-dark.jpg" alt="AndroidWorld Home screen showing a connected Android emulator, foreground app details, MCP status pill, and quick workspace jumps" width="1280" height="800" loading="lazy"></div><figcaption>Home: connected device specs, foreground app, quick screenshot, live mirror launch, and MCP status.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/screen-light.jpg" alt="AndroidWorld Screen Share view displaying a live mirrored Android app with recording, screenshot, rotate, and stream quality controls" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/screen-dark.jpg" alt="AndroidWorld Screen Share view displaying a live mirrored Android app with recording, screenshot, rotate, and stream quality controls" width="1280" height="800" loading="lazy"></div><figcaption>Screen Share: mirror, control, and record the device screen with scrcpy.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/inspector-light.jpg" alt="AndroidWorld Layout Inspector showing a captured app screenshot with UI bounds overlay, hierarchy tree, and accessibility issue highlighting" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/inspector-dark.jpg" alt="AndroidWorld Layout Inspector showing a captured app screenshot with UI bounds overlay, hierarchy tree, and accessibility issue highlighting" width="1280" height="800" loading="lazy"></div><figcaption>Layout Inspector: UI tree, bounds overlay, and TalkBack accessibility checks.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/logcat-light.jpg" alt="AndroidWorld Logcat viewer showing filtered live entries for Sample Shop with severity chips and a search box" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/logcat-dark.jpg" alt="AndroidWorld Logcat viewer showing filtered live entries for Sample Shop with severity chips and a search box" width="1280" height="800" loading="lazy"></div><figcaption>Logcat: live logs filtered by severity, text, tag, or package.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/commands-light.jpg" alt="AndroidWorld Commands catalog showing searchable ADB commands grouped by category with an expanded command output" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/commands-dark.jpg" alt="AndroidWorld Commands catalog showing searchable ADB commands grouped by category with an expanded command output" width="1280" height="800" loading="lazy"></div><figcaption>Commands: ready-made ADB commands with inline output, a shell terminal, and a dumpsys viewer.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/androidworld/settings-light.jpg" alt="AndroidWorld Settings screen showing the MCP server card with Full control selected, masked token, 7 agent connect buttons, and connected agent sessions" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/androidworld/settings-dark.jpg" alt="AndroidWorld Settings screen showing the MCP server card with Full control selected, masked token, 7 agent connect buttons, and connected agent sessions" width="1280" height="800" loading="lazy"></div><figcaption>Settings: local MCP server with 21 tools, masked token, 7 one-click agent buttons, and call history.</figcaption></figure>
     </div>
   </section>
 
@@ -129,9 +140,9 @@
       <li><b>Get adb</b><p>Install Android's platform-tools so <b>adb</b> is on your PATH. Add <b>scrcpy</b> if you want screen share. Google's <code>android</code> command-line tool is optional and handles emulators.</p></li>
       <li><b>Connect a device</b><p>Plug in a phone with USB debugging on, pair one over Wi-Fi, or start an emulator from inside AndroidWorld.</p></li>
       <li><b>Pick the device</b><p>Use the device menu at the top right. Every page now shows that device.</p></li>
-      <li><b>Look around</b><p>The left menu has Device, Screen, Apps, Files, Data, Logcat, Controls, System and Commands.</p></li>
+      <li><b>Look around</b><p>The left menu keeps Home, Screen, Apps, and Logcat up front, with Files, Data, Controls, System, Commands, and Emulators under More.</p></li>
       <li><b>Try the quick controls</b><p>Under Controls, switch dark mode, font size, screen density, language, fake GPS, a proxy or a slow network on and off.</p></li>
-      <li><b>Optional: connect an AI assistant</b><p>Open <b>Settings, AI agents</b> and turn the MCP server on. The app can connect Claude Code in one click. Then ask your assistant to look at the screen or test a fix.</p></li>
+      <li><b>Optional: connect an AI assistant</b><p>Open <b>Settings</b> and turn on the MCP server. One-click connect supports Claude Code, Antigravity, Cursor, VS Code, Gemini CLI, Codex, and Windsurf.</p></li>
     </ol>
   </section>
 
@@ -144,7 +155,7 @@
       <div class="card"><h3>Apps and their data</h3><p>Edit an app's saved settings and SQLite databases in place, switch app permissions, and test deep links.</p></div>
       <div class="card"><h3>One-click device controls</h3><p>Dark mode, font scale, screen density, language and right-to-left layout, emulator GPS, an HTTP proxy and network speed limits.</p></div>
       <div class="card"><h3>Commands and a shell</h3><p>A searchable catalog of adb commands, a built-in terminal, and your own saved commands.</p></div>
-      <div class="card"><h3>A local MCP server for AI</h3><p>Claude Code, Antigravity, Codex or Cursor can read the screen in about 20 ms, tap, swipe, type, run TalkBack accessibility checks and inspect crashes. It also runs alone with <code>--mcp</code>.</p></div>
+      <div class="card"><h3>A local MCP server for AI</h3><p>Claude Code, Antigravity, Cursor, VS Code, Gemini CLI, Codex, or Windsurf can use 21 MCP tools (Read only or Full control) to read the screen in about 20 ms, tap, swipe, type, run TalkBack accessibility checks, and inspect crashes or WorkManager jobs. Also runs alone with <code>--mcp</code>.</p></div>
       <div class="card"><h3>Files and phone data</h3><p>Browse and copy device files, and view contacts, texts, call log and calendar.</p></div>
     </div>
   </section>
@@ -167,9 +178,9 @@
     <div class="faq-list">
       <details><summary>Do I need Android Studio?</summary><p>Not for these tools. AndroidWorld is its own app, not an Android Studio plugin. You do need adb. It can manage emulators for you through Google's android command-line tool.</p></details>
       <details><summary>Do I have to use the AI part?</summary><p>No. The MCP server is off until you turn it on. Everything else works without any AI assistant.</p></details>
-      <details><summary>Which AI assistants can connect?</summary><p>Claude Code, Antigravity, Codex and Cursor can all use the MCP server. Claude Code has a one-click connection.</p></details>
+      <details><summary>Which AI assistants can connect?</summary><p>All 7 listed agents (Claude Code, Antigravity, Cursor, VS Code, Gemini CLI, Codex, and Windsurf) have one-click setup, plus Copy JSON for any other MCP client.</p></details>
       <details><summary>Is it safe to let an AI tap my phone?</summary><p>The server has an access setting and an access key, and only listens on your own computer. While you are trying it out, use an emulator or a spare phone rather than your main one.</p></details>
-      <details><summary>What about macOS and Linux?</summary><p>There is no installer for those yet. Build it from source with JDK 21 by running <code>./gradlew :desktop:run</code>.</p></details>
+      <details><summary>What about macOS and Linux?</summary><p>Linux has an <code>amd64.deb</code> installer on GitHub Releases. On macOS, build it from source with JDK 21 by running <code>./gradlew :desktop:run</code>.</p></details>
     </div>
   </section>
 

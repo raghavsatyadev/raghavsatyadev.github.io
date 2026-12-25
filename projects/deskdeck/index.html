@@ -19,8 +19,8 @@
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/deskdeck/">
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/deskdeck/launcher-light.jpg">
   <meta property="og:image:alt" content="DeskDeck: control your Windows PC from your phone over Wi-Fi preview">
-  <meta property="og:image:width" content="840">
-  <meta property="og:image:height" content="1820">
+  <meta property="og:image:width" content="420">
+  <meta property="og:image:height" content="933">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
@@ -38,11 +38,8 @@
   "url": "https://raghavsatyadev.github.io/projects/deskdeck/",
   "codeRepository": "https://github.com/raghavsatyadev/DeskDeck",
   "image": "https://raghavsatyadev.github.io/assets/media/deskdeck/launcher-light.jpg",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "downloadUrl": "https://github.com/raghavsatyadev/DeskDeck/releases/latest",
+  "softwareVersion": "1.0.5"
 }
   </script>
   <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
@@ -78,27 +75,37 @@
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/assets/media/logos/deskdeck.png" alt="" width="52" height="52"><span>DeskDeck: your Windows PC remote, right on your phone.</span></h1>
     <p class="lede">Sometimes your PC is connected to a TV or sitting across the room, and you just want to open Plex, close a stuck app, put the machine to sleep, or unlock Windows without walking over to the keyboard. DeskDeck runs a tiny, zero-dependency server on your Windows PC and serves a fast launcher web app over your home Wi-Fi: real desktop app icons, live running status, long-press close or force kill, PC power controls, and biometric passkey login.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/DeskDeck">Get it on GitHub</a>
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/DeskDeck/releases/latest">Download v1.0.5</a>
+      <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/DeskDeck">Source on GitHub</a>
       <a class="btn btn-outlined" href="#watch">Watch the demo</a>
     </div>
     <div class="stats">
-      <div class="stat reveal"><b>0</b><span>npm runtime dependencies: plain Node.js 20+ and a small native Windows helper</span></div>
+      <div class="stat reveal"><b>0</b><span>npm runtime dependencies: plain Node.js 22+ and a small native Windows helper</span></div>
       <div class="stat reveal"><b>1</b><span>hot-reloaded JSON file lists your apps, icons and custom order</span></div>
       <div class="stat reveal"><b>5</b><span>PC controls from your phone: unlock with PIN, lock, sleep, restart, shut down</span></div>
-      <div class="stat reveal"><b>Wi-Fi</b><span>binds strictly to your local Wi-Fi adapter and subnet, never the internet</span></div>
+      <div class="stat reveal"><b>Wi-Fi</b><span>binds to your LAN adapter or 127.0.0.1 behind Caddy in HTTPS mode</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Runs on Windows 10 and 11 with Node.js 20+. Open the local Wi-Fi address in Chrome or Safari on your phone and tap "Add to Home Screen" to use it like a native app. No cloud relay, no account, and no Play Store or App Store install needed.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Runs on Windows 10 and 11 with Node.js 22+. Portable release <code>v1.0.5</code> ships <code>DeskDeck-1.0.5-windows-x64.zip</code>, <code>DeskHelper-1.0.5-x64.exe</code>, and <code>SHA256SUMS.txt</code>. Open the address in Chrome or Safari on your phone and tap "Add to Home Screen" to use it like a native app.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="true" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See DeskDeck in 28 seconds</h2></div>
+      <p>Light and dark themes switch with the page. Turn sound on to hear the narration from the start.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/deskdeck/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/deskdeck/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/deskdeck/film-light.mp4" data-src-dark="/assets/media/deskdeck/film-dark.mp4" data-poster-light="/assets/media/deskdeck/film-light-poster.jpg" data-poster-dark="/assets/media/deskdeck/film-dark-poster.jpg" aria-label="DeskDeck product demo film showcasing the launcher, action sheet, live recording, and Settings sheet"></video></div></div>
+      <figcaption>Launcher, action sheet, live fixture recording, and Settings sheet.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head">
       <div><span class="kicker">Watch it in action</span><h2 id="watch-title">A tour of the mobile deck</h2></div>
-      <p>About fifteen seconds on the phone: filtering apps, long-pressing to close or force kill, rearranging the grid, and opening PC Controls and PIN unlock.</p>
+      <p>Sixteen-second phone walkthrough recorded against the local fixture server (<code>127.0.0.1:8499</code>): filtering apps, inspecting Chrome actions, opening Settings, and toggling theme.</p>
     </div>
     <div class="two-col">
       <figure>
-        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/deskdeck/demo-light-poster.jpg" width="420" height="910" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/deskdeck/demo-dark-poster.jpg" width="420" height="910" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="420" height="910" data-src-light="/assets/media/deskdeck/demo-light.mp4" data-src-dark="/assets/media/deskdeck/demo-dark.mp4" data-poster-light="/assets/media/deskdeck/demo-light-poster.jpg" data-poster-dark="/assets/media/deskdeck/demo-dark-poster.jpg" aria-label="DeskDeck mobile tour: category filters, long-press app action sheet, drag reorder mode, PC controls and Windows PIN unlock"></video></div></div>
-        <figcaption>The mobile PWA in sample mode over local Wi-Fi, with real extracted Windows app icons.</figcaption>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/deskdeck/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/deskdeck/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/deskdeck/demo-light.mp4" data-src-dark="/assets/media/deskdeck/demo-dark.mp4" data-poster-light="/assets/media/deskdeck/demo-light-poster.jpg" data-poster-dark="/assets/media/deskdeck/demo-dark-poster.jpg" aria-label="DeskDeck mobile walkthrough filtering apps, inspecting Chrome actions, opening Settings, and toggling theme"></video></div></div>
+        <figcaption>The mobile PWA running against a local fixture server (127.0.0.1:8499) with real extracted Windows app icons.</figcaption>
       </figure>
       <div>
         <h3>What you are looking at</h3>
@@ -118,14 +125,14 @@
       <p>Built as a minimal phone launcher on small screens and a wider live-status card grid in a desktop browser, in both light and dark themes.</p>
     </div>
     <div class="gallery shots" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/launcher-light.jpg" alt="DeskDeck phone launcher on Android showing real Windows app icons with green borders on running apps, an awake counter and category filter chips" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/launcher-dark.jpg" alt="DeskDeck phone launcher on Android showing real Windows app icons with green borders on running apps, an awake counter and category filter chips" width="420" height="910" loading="lazy"></div><figcaption>The launcher on Android: real app icons, green borders on running apps, and category filters.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/action-sheet-light.jpg" alt="DeskDeck long-press action sheet for Chrome with Open, Close and Force kill buttons" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/action-sheet-dark.jpg" alt="DeskDeck long-press action sheet for Chrome with Open, Close and Force kill buttons" width="420" height="910" loading="lazy"></div><figcaption>Long-press any icon to open, close gracefully, or force kill the app.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/power-sheet-light.jpg" alt="DeskDeck PC Controls sheet with Unlock Windows with PIN, Lock PC, Sleep, Restart, Shut down and Face or Fingerprint passkey controls" width="420" height="910" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/power-sheet-dark.jpg" alt="DeskDeck PC Controls sheet with Unlock Windows with PIN, Lock PC, Sleep, Restart, Shut down and Face or Fingerprint passkey controls" width="420" height="910" loading="lazy"></div><figcaption>PC Controls: unlock Windows with your PIN, lock, sleep, restart, shut down, or manage passkeys.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/login-light.jpg" alt="DeskDeck Wi-Fi LAN login screen with ID, password and Unlock with Face or Fingerprint button" width="420" height="932" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/login-dark.jpg" alt="DeskDeck Wi-Fi LAN login screen with ID, password and Unlock with Face or Fingerprint button" width="420" height="932" loading="lazy"></div><figcaption>Sign in with your ID and password, or unlock with Face or Fingerprint over local HTTPS.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/launcher-light.jpg" alt="DeskDeck phone launcher showing 12 standard Windows apps, 5 running with green borders, and category filter chips" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/launcher-dark.jpg" alt="DeskDeck phone launcher showing 12 standard Windows apps, 5 running with green borders, and category filter chips" width="420" height="933" loading="lazy"></div><figcaption>All Apps launcher with real extracted Windows icons, live running borders, and category filters.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/action-sheet-light.jpg" alt="DeskDeck action sheet for Chrome with Open, Close, and Force kill buttons" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/action-sheet-dark.jpg" alt="DeskDeck action sheet for Chrome with Open, Close, and Force kill buttons" width="420" height="933" loading="lazy"></div><figcaption>Hold any app tile to open, close gracefully, or force kill the process.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/settings-light.jpg" alt="DeskDeck Settings sheet showing Appearance toggles, Setup guide, passkey enrollment, 127.0.0.1:8499 status, Ping PC, and bug reports" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/settings-dark.jpg" alt="DeskDeck Settings sheet showing Appearance toggles, Setup guide, passkey enrollment, 127.0.0.1:8499 status, Ping PC, and bug reports" width="420" height="933" loading="lazy"></div><figcaption>Settings sheet with theme, wake lock, vibration, passkeys, connection check, and redacted bug reports.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/deskdeck/login-light.jpg" alt="DeskDeck login screen with the app emblem, Unlock your desk heading, Wi-Fi 127.0.0.1:8499 badge, ID, and password fields" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/login-dark.jpg" alt="DeskDeck login screen with the app emblem, Unlock your desk heading, Wi-Fi 127.0.0.1:8499 badge, ID, and password fields" width="420" height="933" loading="lazy"></div><figcaption>Sign in with your ID and password (or an enrolled Face or Fingerprint passkey over HTTPS).</figcaption></figure>
     </div>
     <div class="gallery wide" style="margin-top:1.5rem" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><img class="only-light" src="/assets/media/deskdeck/desktop-light.jpg" alt="DeskDeck desktop web view showing a four-column grid of Windows apps with Running and Idle badges and Open or Close buttons" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/desktop-dark.jpg" alt="DeskDeck desktop web view showing a four-column grid of Windows apps with Running and Idle badges and Open or Close buttons" width="1280" height="800" loading="lazy"><figcaption>Desktop view: live running cards with one-click Open and Close buttons across categories.</figcaption></figure>
-      <figure><img class="only-light" src="/assets/media/deskdeck/desktop-power-light.jpg" alt="DeskDeck desktop view with the PC Controls modal open over the app grid" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/desktop-power-dark.jpg" alt="DeskDeck desktop view with the PC Controls modal open over the app grid" width="1280" height="800" loading="lazy"><figcaption>PC Controls on desktop: lock, sleep, restart, shut down, Windows PIN unlock and passkeys.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/deskdeck/desktop-light.jpg" alt="DeskDeck desktop web view showing a four-column grid of 12 Windows apps with Running and Idle badges and Open or Close buttons" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/desktop-dark.jpg" alt="DeskDeck desktop web view showing a four-column grid of 12 Windows apps with Running and Idle badges and Open or Close buttons" width="1280" height="800" loading="lazy"><figcaption>Desktop grid with live status badges and one-click Open and Close controls.</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/deskdeck/desktop-settings-light.jpg" alt="DeskDeck desktop view with the Settings modal open over the app grid" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/deskdeck/desktop-settings-dark.jpg" alt="DeskDeck desktop view with the Settings modal open over the app grid" width="1280" height="800" loading="lazy"><figcaption>Settings modal on desktop with Appearance, Setup, and Diagnostics &amp; Connection controls.</figcaption></figure>
     </div>
   </section>
 
@@ -149,11 +156,12 @@
       <div class="card"><h3>Open, close, or force kill</h3><p>Tap to open any app. Long-press to bring up an action sheet with Open, graceful Close, and Force kill for stubborn processes.</p></div>
       <div class="card"><h3>Hold and drag to reorder</h3><p>Rearrange tiles directly on mobile or desktop with hold-and-drag. Your order saves straight back to <code>config.json</code>.</p></div>
       <div class="card"><h3>PC power &amp; PIN unlock</h3><p>Lock, sleep, restart, or shut down Windows from your phone. With the optional SYSTEM boot task, <code>DeskHelper.exe</code> can also unlock the lock screen with your PIN.</p></div>
-      <div class="card"><h3>Adaptive onboarding &amp; All Apps view</h3><p>First-run setup guides you through server pairing and passkey login, and the mobile PWA includes an All Apps filter alongside Running, Dev, Games, Media and PC Control.</p></div>
-      <div class="card"><h3>Biometric WebAuthn unlock</h3><p>Enrol Face or Fingerprint login (WebAuthn) on your phone over local HTTPS, with automatic biometric prompt on devices you enrolled.</p></div>
-      <div class="card"><h3>Wi-Fi only by design</h3><p>Binds exclusively to your Windows Wi-Fi IPv4 address (never <code>0.0.0.0</code>, Ethernet, WSL, or VPN) and checks every request against the Wi-Fi subnet mask.</p></div>
-      <div class="card"><h3>Hot-reloaded config &amp; CLI</h3><p>Add apps by editing <code>config.json</code> or running <code>npm run apps -- discover / add / remove</code>. Supports <code>.exe</code>, <code>.lnk</code>, PATH commands, and Windows URIs.</p></div>
-      <div class="card"><h3>Zero dependencies</h3><p>Pure Node.js 20+ server, hand-written web app with light/dark circular theme reveal, and a tiny C# helper. No packages to audit and no cloud server.</p></div>
+      <div class="card"><h3>Adaptive onboarding &amp; All Apps view</h3><p>First-run setup guides you through server pairing and passkey login, and the mobile PWA switches between All Apps and PC Control home modes (for users with power or unlock permission), with category filters for All, Running, and configured app categories.</p></div>
+      <div class="card"><h3>Biometric WebAuthn unlock</h3><p>Enrol Face or Fingerprint login (WebAuthn) on your phone over local HTTPS, or use optional Caddy + DuckDNS public-domain HTTPS mode (<code>server.publicDomain</code>) with a publicly trusted Let's Encrypt certificate and no CA install needed on the phone.</p></div>
+      <div class="card"><h3>Hardened broker &amp; LAN binding</h3><p>Prefers your Windows Wi-Fi IPv4 address and falls back to Ethernet if no Wi-Fi adapter is active (never <code>0.0.0.0</code>, WSL, or VPN), checks every request against the LAN subnet mask, and binds strictly to <code>127.0.0.1</code> behind Caddy in public-domain HTTPS mode. <code>DeskDeck</code> runs restricted (Medium integrity) while <code>DeskDeck Broker</code> runs a locked <code>DeskHelper.exe</code> as <code>SYSTEM</code> over a named pipe.</p></div>
+      <div class="card"><h3>LAN reverse proxy (<code>httpsProxies</code>)</h3><p>Proxies local web apps with DeskDeck login handover, optional <code>public: true</code>, per-proxy <code>users</code> allowlist, <code>upstreamCookie</code> JSON token injection, <code>Via: 1.1 deskdeck</code> header, WebSocket upgrades, and automatic PWA manifest/service-worker injection.</p></div>
+      <div class="card"><h3>Hot-reloaded config &amp; offline shell</h3><p>Edit <code>config.json</code> or run <code>npm run apps -- discover / add / remove</code>. Includes an offline shell (<code>offline.html</code>) and unreachable-PC banner without caching <code>/api/*</code>.</p></div>
+      <div class="card"><h3>Zero dependencies</h3><p>Pure Node.js 22+ server, hand-written web app with light/dark circular theme reveal, Appearance/Setup/Diagnostics Settings sheet, and a tiny C# helper. No packages to audit and no cloud server.</p></div>
     </div>
   </section>
 

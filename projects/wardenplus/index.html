@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WardenPlus: pause Developer options while banking apps are open · Raghav Satyadev</title>
-  <meta name="description" content="WardenPlus is a free Android app that switches off Developer options, USB/wireless debugging and accessibility services while banking, payment or ID apps are open, then restores every setting on exit. Includes a DeskDeck-style Apps to watch tile grid, group shortcut, scrollable home-screen widget and singular protected shortcuts.">
+  <meta name="description" content="WardenPlus is a free Android app that switches off Developer options, USB/wireless debugging and accessibility services while banking, payment or ID apps are open, then restores every setting on exit. Includes an Apps to watch icon tile grid, group shortcut, scrollable home-screen widget and singular protected shortcuts.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/wardenplus/protect-light.jpg">
   <meta property="og:image:alt" content="WardenPlus: pause Developer options while banking apps are open preview">
   <meta property="og:image:width" content="420">
-  <meta property="og:image:height" content="938">
+  <meta property="og:image:height" content="937">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
@@ -44,7 +44,8 @@
   "url": "https://raghavsatyadev.github.io/projects/wardenplus/",
   "codeRepository": "https://github.com/raghavsatyadev/WardenPlus",
   "image": "https://raghavsatyadev.github.io/assets/media/wardenplus/protect-light.jpg",
-  "downloadUrl": "https://github.com/raghavsatyadev/WardenPlus/releases/latest"
+  "downloadUrl": "https://github.com/raghavsatyadev/WardenPlus/releases/latest",
+  "softwareVersion": "1.4.8"
 }
   </script>
   <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
@@ -78,19 +79,28 @@
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
     <span class="eyebrow"><img src="/assets/media/logos/wardenplus.png" alt="" width="24" height="24"> Android 8.0+ · MIT</span>
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/assets/media/logos/wardenplus.png" alt="" width="52" height="52"><span>WardenPlus: use banking apps without giving up Developer options.</span></h1>
-    <p class="lede">Many banking, payment, ID and trading apps refuse to open while Developer options, USB debugging or an accessibility service is switched on. WardenPlus turns those settings off for real while a watched app is in front, then puts each one back exactly as it was when you leave—now with a DeskDeck-style <b>Apps to watch</b> tile grid, a home-screen group shortcut, a resizable scrollable group widget, and singular protected-launch shortcuts.</p>
+    <p class="lede">Many banking, payment, ID and trading apps refuse to open while Developer options, USB debugging or an accessibility service is switched on. WardenPlus turns those settings off for real while a watched app is in front, then puts each one back exactly as it was when you leave, with an <b>Apps to watch</b> icon tile grid, a home-screen group shortcut, a resizable scrollable group widget, and singular protected-launch shortcuts.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" data-release="raghavsatyadev/WardenPlus" data-asset=".apk" href="https://github.com/raghavsatyadev/WardenPlus/releases/latest">Download APK</a>
+      <a class="btn btn-filled" data-release="raghavsatyadev/WardenPlus" data-asset="arm64-v8a.apk" href="https://github.com/raghavsatyadev/WardenPlus/releases/latest">Download APK (arm64-v8a)</a>
       <a class="btn btn-tonal" href="#watch">Watch the demo</a>
       <a class="btn btn-outlined" href="https://github.com/raghavsatyadev/WardenPlus">Source on GitHub</a>
     </div>
     <div class="stats">
-      <div class="stat reveal"><b>Real toggle</b><span>switches settings off for real—nothing is spoofed</span></div>
+      <div class="stat reveal"><b>Real toggle</b><span>switches settings off for real, nothing is spoofed</span></div>
       <div class="stat reveal"><b>Exact restore</b><span>puts back the same accessibility services in the same order</span></div>
       <div class="stat reveal"><b>3 ways</b><span>tile grid, group shortcut/widget, or singular app shortcuts</span></div>
       <div class="stat reveal"><b>1 grant</b><span>one-time ADB or Shizuku grant that survives reboots &amp; updates</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Free and open source (MIT) for Android 8.0 or newer. The one-time <code>WRITE_SECURE_SETTINGS</code> grant takes one adb command from a computer, or Shizuku on Android 11+ with no computer. It cannot bypass apps that also check for root or a modified system.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Free and open source (MIT) for Android 8.0 or newer. Release builds ship ABI-split APKs (~5.3 MB) with R8 strict shrinking and a baseline profile. The one-time <code>WRITE_SECURE_SETTINGS</code> grant takes one adb command from a computer, or Shizuku on Android 11+ with no computer. It cannot bypass apps that also check for root or a modified system.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See WardenPlus in 17 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/wardenplus/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/wardenplus/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/wardenplus/film-light.mp4" data-src-dark="/assets/media/wardenplus/film-dark.mp4" data-poster-light="/assets/media/wardenplus/film-light-poster.jpg" data-poster-dark="/assets/media/wardenplus/film-dark-poster.jpg" aria-label="WardenPlus 16-second product demo film featuring the Protect shield orb, Apps tile grid, live walkthrough clip, Rules and Custom settings, and Settings"></video></div></div>
+      <figcaption>Shield orb, watched-app tile grid, rules, custom overrides, and Settings.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
@@ -100,16 +110,16 @@
     </div>
     <div class="two-col">
       <figure>
-        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/wardenplus/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/wardenplus/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/wardenplus/demo-light.mp4" data-src-dark="/assets/media/wardenplus/demo-dark.mp4" data-poster-light="/assets/media/wardenplus/demo-light-poster.jpg" data-poster-dark="/assets/media/wardenplus/demo-dark-poster.jpg" aria-label="WardenPlus walkthrough: animated shield orb on Protect, watched app tiles on Apps, toggles on Rules, and session history on Activity"></video></div></div>
-        <figcaption>Live recording on Android in both light and dark themes.</figcaption>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/wardenplus/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/wardenplus/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/wardenplus/demo-light.mp4" data-src-dark="/assets/media/wardenplus/demo-dark.mp4" data-poster-light="/assets/media/wardenplus/demo-light-poster.jpg" data-poster-dark="/assets/media/wardenplus/demo-dark-poster.jpg" aria-label="WardenPlus Android walkthrough moving across Protect, Apps, Rules, Custom settings, Activity, Settings, and the Dark/Light circular theme reveal"></video></div></div>
+        <figcaption>Live Android recording across all four tabs, Settings, and the Dark/Light theme reveal.</figcaption>
       </figure>
       <div>
         <h3>What you are looking at</h3>
         <ol>
-          <li><b>Protect centerpiece.</b> A VPN-style animated shield orb with live sonar rings and one-tap Start, Pause, or Stop controls.</li>
-          <li><b>Dedicated Apps tab.</b> Your DeskDeck-style watched-app tile grid with per-app options menus, plus one-tap home-screen group shortcut, resizable widget, and single-app shortcuts.</li>
-          <li><b>Rules &amp; Shizuku hiding.</b> Pick which settings to pause (USB/wireless debugging, Developer options, accessibility services) and optionally hide apps via Shizuku.</li>
-          <li><b>Activity &amp; setup.</b> Review recent protection sessions, exact-restore outcomes, and setup status at a glance.</li>
+          <li><b>Protect centerpiece.</b> A VPN-style animated shield orb with sonar rings and Turn on background monitor, Turn off, and Pause controls. The background monitor is optional; shortcuts and widgets work with it off.</li>
+          <li><b>Dedicated Apps tab.</b> Your watched-app icon tile grid with per-app options menus, plus one-tap home-screen group shortcut, resizable widget, and single-app shortcuts.</li>
+          <li><b>Rules &amp; Shizuku hiding.</b> Pick which settings to pause (USB/wireless debugging, Developer options, accessibility services), configure custom overrides, and optionally hide apps via Shizuku.</li>
+          <li><b>Activity &amp; setup.</b> Review recent protection sessions, exact-restore outcomes, and setup status at a glance. Top bar keeps the Theme toggle and a 3-dot overflow menu (Help, Settings).</li>
         </ol>
       </div>
     </div>
@@ -121,21 +131,23 @@
       <p>Four focused tabs in a Material 3 Expressive floating pill, with dark and light themes.</p>
     </div>
     <div class="gallery shots" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/protect-light.jpg" alt="WardenPlus Protect tab with animated shield orb, active protection badge and Stop or Pause buttons" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/protect-dark.jpg" alt="WardenPlus Protect tab with animated shield orb, active protection badge and Stop or Pause buttons" width="420" height="938" loading="lazy"></div><figcaption>Protect tab: live shield orb with status badge and Pause/Stop controls.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/apps-light.jpg" alt="WardenPlus Apps tab with DeskDeck-style watched app tile grid and Home screen group shortcut, widget and single app buttons" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/apps-dark.jpg" alt="WardenPlus Apps tab with DeskDeck-style watched app tile grid and Home screen group shortcut, widget and single app buttons" width="420" height="938" loading="lazy"></div><figcaption>Apps tab: watched-app tile grid, per-app options, and home-screen shortcut tools.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/rules-light.jpg" alt="WardenPlus Rules tab with USB debugging, wireless debugging, Developer options, accessibility and Shizuku auto-hide toggles" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/rules-dark.jpg" alt="WardenPlus Rules tab with USB debugging, wireless debugging, Developer options, accessibility and Shizuku auto-hide toggles" width="420" height="938" loading="lazy"></div><figcaption>Rules tab: choose settings to pause, run the on-device self-test, or enable Shizuku hiding.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/activity-light.jpg" alt="WardenPlus Activity tab showing recent protection sessions and setup checklist" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/activity-dark.jpg" alt="WardenPlus Activity tab showing recent protection sessions and setup checklist" width="420" height="938" loading="lazy"></div><figcaption>Activity tab: recent session log and one-time grant status.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/protect-light.jpg" alt="WardenPlus Protect tab showing the shield orb, SETUP NEEDED badge, Finish setup checklist, Setup progress card, and four-tab floating pill" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/protect-dark.jpg" alt="WardenPlus Protect tab showing the shield orb, SETUP NEEDED badge, Finish setup checklist, Setup progress card, and four-tab floating pill" width="420" height="937" loading="lazy"></div><figcaption>Protect tab with shield orb, Finish setup checklist, disabled background monitor control, and four-tab pill.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/apps-light.jpg" alt="WardenPlus Apps tab with six stock apps in an icon tile grid and Group shortcut, Group widget, and Single app buttons" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/apps-dark.jpg" alt="WardenPlus Apps tab with six stock apps in an icon tile grid and Group shortcut, Group widget, and Single app buttons" width="420" height="937" loading="lazy"></div><figcaption>Apps tab with the watched-app icon tile grid and one-tap home-screen shortcut and widget buttons.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/rules-light.jpg" alt="WardenPlus Rules tab with USB debugging, Wireless debugging, Developer options, Accessibility services toggles, and Apps to hide (Shizuku)" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/rules-dark.jpg" alt="WardenPlus Rules tab with USB debugging, Wireless debugging, Developer options, Accessibility services toggles, and Apps to hide (Shizuku)" width="420" height="937" loading="lazy"></div><figcaption>Rules tab to pick which settings switch off and configure optional Shizuku app hiding.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/custom-settings-light.jpg" alt="WardenPlus Rules tab scrolled to Custom settings showing quick presets and active Global/Secure overrides" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/custom-settings-dark.jpg" alt="WardenPlus Rules tab scrolled to Custom settings showing quick presets and active Global/Secure overrides" width="420" height="937" loading="lazy"></div><figcaption>Custom settings card for Global and Secure key overrides with four quick presets.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/activity-light.jpg" alt="WardenPlus Activity tab showing recent protection sessions and Setup checklist" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/activity-dark.jpg" alt="WardenPlus Activity tab showing recent protection sessions and Setup checklist" width="420" height="937" loading="lazy"></div><figcaption>Activity tab with recent session history and the live setup status checklist.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/wardenplus/settings-light.jpg" alt="WardenPlus Settings screen with Light/Dark theme switch, Re-run Setup Guide, Diagnostics &amp; Logs, Updates, and About MIT version 1.4.8" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/wardenplus/settings-dark.jpg" alt="WardenPlus Settings screen with Light/Dark theme switch, Re-run Setup Guide, Diagnostics &amp; Logs, Updates, and About MIT version 1.4.8" width="420" height="937" loading="lazy"></div><figcaption>Settings screen with Dark/Light appearance, Re-run Setup Guide, diagnostics, updates, and About.</figcaption></figure>
     </div>
   </section>
 
   <section class="case-section" id="steps" aria-labelledby="steps-title">
     <div class="section-head"><div><span class="kicker">Step by step</span><h2 id="steps-title">How you set it up</h2></div></div>
     <ol class="stage-list">
-      <li><b>Install the APK</b><p>Download <code>WardenPlus-&lt;version&gt;.apk</code> from GitHub Releases and open it on your phone. The GitHub build checks for updates in-app while preserving your grant and settings.</p></li>
-      <li class="human"><b>Do the one-time grant</b><p>Grant <code>WRITE_SECURE_SETTINGS</code> once using <code>adb</code> or on Android 11+ directly via Shizuku—then you can turn USB debugging off or uninstall Shizuku.</p></li>
+      <li><b>Install the APK</b><p>Download the matching ABI-split APK from GitHub Releases: <code>WardenPlus-&lt;version&gt;-arm64-v8a.apk</code> for most modern phones, <code>armeabi-v7a.apk</code> for older 32-bit phones, or <code>x86_64.apk</code> / <code>x86.apk</code> for emulators. The GitHub build checks for updates in-app while preserving your grant and settings.</p></li>
+      <li class="human"><b>Do the one-time grant</b><p>First-launch onboarding walks through permissions and the <code>WRITE_SECURE_SETTINGS</code> grant via <code>adb</code> or Shizuku (replay it anytime from Settings &gt; Setup Guide &gt; Re-run Setup Guide).</p></li>
       <li><b>Allow Usage access &amp; battery exemption</b><p>The Setup card walks you through Usage access (to detect the foreground app without needing an accessibility service), battery optimization exemption, and OEM-specific tips.</p></li>
-      <li><b>Pick your Apps to watch</b><p>Select your banking, UPI, trading and ID apps in the DeskDeck-style <b>Apps to watch</b> tile grid and choose which settings to pause.</p></li>
-      <li><b>Start monitor &amp; run self-test</b><p>Tap <b>Start monitor</b>, then <b>Test on this device</b> to verify every setting toggles off and restores cleanly on your phone. Pin a group widget or singular shortcuts for apps that check the instant they launch.</p></li>
+      <li><b>Pick your Apps to watch</b><p>Select your banking, UPI, trading and ID apps via <b>Choose apps</b> and manage them in the <b>Apps to watch</b> icon tile grid, then choose which settings to pause.</p></li>
+      <li><b>Test &amp; pin shortcuts</b><p>Run <b>Test on this device</b> to confirm each setting toggles off and restores cleanly. Pin a group shortcut, group widget, or single-app shortcut so you can keep the background monitor off.</p></li>
     </ol>
     <div class="legend"><span>WardenPlus handles it</span><span class="human">One-time grant</span></div>
   </section>
@@ -143,14 +155,15 @@
   <section class="case-section" id="features" aria-labelledby="features-title">
     <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">Every key feature, simply</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>DeskDeck-style Apps to watch grid</h3><p>Visual icon tile grid for your watched apps so you can scan, manage, and launch protected apps quickly without hunting through long lists.</p></div>
+      <div class="card"><h3>Apps to watch icon tile grid</h3><p>Visual icon tile grid for your watched apps so you can scan, manage, and launch protected apps quickly without hunting through long lists.</p></div>
       <div class="card"><h3>Home-screen group shortcut &amp; widget</h3><p>Pin all your protected apps together as a single home-screen group shortcut, or place a resizable, scrollable home-screen group widget for one-tap protected launch.</p></div>
       <div class="card"><h3>Singular protected-launch shortcuts</h3><p>Some banking apps check the exact millisecond they start. Pin a dedicated shortcut for any individual app so WardenPlus turns off the settings first, then opens the app.</p></div>
-      <div class="card"><h3>Exact state restore</h3><p>Saves your exact configuration before changing anything—including every enabled accessibility service in order—and restores it ~15 seconds after you leave, on screen-off, or even after a crash or reboot.</p></div>
+      <div class="card"><h3>Custom settings overrides</h3><p>Apply custom Global or Secure setting overrides while a watched app is open, then restore exact pre-session values on exit. Includes 4 quick presets (Stay awake off, Verify ADB installs on, Animator scale 1x, Transition scale 1x) and blocks reserved debugging keys.</p></div>
+      <div class="card"><h3>Exact state restore</h3><p>Saves your exact configuration before changing anything, including every enabled accessibility service in order, and restores it ~15 seconds after you leave, on screen-off, or even after a crash or reboot.</p></div>
       <div class="card"><h3>Optional app hiding (Shizuku)</h3><p>With Shizuku enabled, WardenPlus can also hide selected apps while a watched app is in the foreground and unhide them when you exit.</p></div>
       <div class="card"><h3>Pause &amp; Quick Settings tile</h3><p>Pause monitoring for 15 minutes, 1 hour (one tap on the notification), or until screen-off, or toggle the monitor from Android's Quick Settings shade.</p></div>
       <div class="card"><h3>On-device self-test &amp; activity log</h3><p>Verify your phone cooperates after Android updates with the built-in self-test, and inspect the last 20 protection sessions (including any failures) in the Activity tab.</p></div>
-      <div class="card"><h3>Dark &amp; Light themes</h3><p>Expressive Dark and Light themes with a top-bar toggle.</p></div>
+      <div class="card"><h3>Dark &amp; Light themes</h3><p>Expressive Dark and Light themes with a circular reveal toggle in the top bar and Settings.</p></div>
     </div>
   </section>
 
@@ -160,17 +173,19 @@
       <li>The Play build has zero internet access. The GitHub Releases build uses the internet only to check for updates and, if you opt in, to send a redacted diagnostics report you reviewed first.</li>
       <li>App data is excluded from cloud backup so your watched-app list and activity log stay strictly on your phone.</li>
       <li>Uses <code>PACKAGE_USAGE_STATS</code> rather than an accessibility service to detect the foreground app, so WardenPlus itself never trips accessibility checks.</li>
-      <li><b>Report a problem</b> in Help pre-fills a GitHub issue with your phone model and setup status—never your installed apps or activity history.</li>
+      <li><b>Report a problem</b> in Help pre-fills a GitHub issue with your phone model and setup status, never your installed apps or activity history.</li>
     </ol>
   </section>
 
   <section class="case-section" id="faq" aria-labelledby="faq-title">
     <div class="section-head"><div><span class="kicker">FAQ</span><h2 id="faq-title">Common questions</h2></div></div>
     <div class="faq-list">
-      <details><summary>Do I need a computer for the one-time grant?</summary><p>No—on Android 11 or newer you can grant <code>WRITE_SECURE_SETTINGS</code> directly on the phone using Shizuku with Wireless debugging, and uninstall Shizuku afterward.</p></details>
+      <details><summary>Do I need a computer for the one-time grant?</summary><p>No. On Android 11 or newer you can grant <code>WRITE_SECURE_SETTINGS</code> directly on the phone using Shizuku with Wireless debugging, and uninstall Shizuku afterward.</p></details>
+      <details><summary>Does turning off Wireless debugging stop Shizuku on Samsung One UI?</summary><p>Turning off Wireless debugging or Developer options stops Wireless-ADB Shizuku until restarted. Start Shizuku over USB or use manual Hide/Restore for hidden apps.</p></details>
+      <details><summary>Why does Android 17+ say "Off, or hidden from apps by Android"?</summary><p>On Android 17+, the system may hide debugging status from apps, so toggles report that phrasing honestly instead of guessing.</p></details>
       <details><summary>What if a banking app still complains when I open it normally?</summary><p>That app checks the instant it launches. Pin a Protected launch shortcut (singular or via the group widget), force-stop the banking app once, and open it from that shortcut so WardenPlus pauses the settings before launch.</p></details>
       <details><summary>Will I lose my settings if my phone reboots mid-session?</summary><p>No. WardenPlus writes a snapshot of your exact settings before changing anything and restores them automatically on the next boot.</p></details>
-      <details><summary>Does Play Protect warn on install?</summary><p>Because WardenPlus changes system settings and lists installed apps, Play Protect may show a warning on sideloaded APKs. Tap <b>More details → Install anyway</b>, or verify the APK against <code>SHA256SUMS.txt</code> in the release.</p></details>
+      <details><summary>Does Play Protect warn on install?</summary><p>Because WardenPlus changes system settings and lists installed apps, Play Protect may show a warning on sideloaded APKs. Tap <b>More details, then Install anyway</b>, or verify the APK against <code>SHA256SUMS.txt</code> in the release.</p></details>
     </div>
   </section>
 
@@ -179,7 +194,7 @@
       <h2>Get WardenPlus</h2>
       <p>Free and open source (MIT) for Android 8.0+.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-filled" data-release="raghavsatyadev/WardenPlus" data-asset=".apk" href="https://github.com/raghavsatyadev/WardenPlus/releases/latest">Download APK</a>
+        <a class="btn btn-filled" data-release="raghavsatyadev/WardenPlus" data-asset="arm64-v8a.apk" href="https://github.com/raghavsatyadev/WardenPlus/releases/latest">Download APK (arm64-v8a)</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/WardenPlus">Source on GitHub</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>

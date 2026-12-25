@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/dashlink/sample-dashcams-light.jpg">
   <meta property="og:image:alt" content="DashLink: turn a spare Android phone into a car dashcam preview">
   <meta property="og:image:width" content="420">
-  <meta property="og:image:height" content="938">
+  <meta property="og:image:height" content="937">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 {
@@ -80,7 +80,7 @@
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/assets/media/logos/dashlink.png" alt="" width="52" height="52"><span>DashLink: turn a spare phone into a windshield dashcam.</span></h1>
     <p class="lede">Most old phones sit in a drawer even though their cameras, GPS and storage are better than budget dashcams. DashLink ships two roles in one app: mount the spare phone on the windshield as the Dashcam, and use the Companion viewer on your daily Android phone, your desktop PC, or Android Auto over encrypted local Wi-Fi and Bluetooth LE.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" data-release="raghavsatyadev/DashLink" data-asset=".apk" href="https://github.com/raghavsatyadev/DashLink/releases/latest">Download latest</a>
+      <a class="btn btn-filled" data-release="raghavsatyadev/DashLink" data-asset="arm64-v8a.apk" href="https://github.com/raghavsatyadev/DashLink/releases/latest">Download Android APK (arm64-v8a)</a>
       <a class="btn btn-tonal" href="#watch">Watch the demo</a>
       <a class="btn btn-outlined" href="https://github.com/raghavsatyadev/DashLink">Source on GitHub</a>
     </div>
@@ -90,13 +90,22 @@
       <div class="stat reveal"><b>SHA-256</b><span>every clip hashed and verified before clearing the dashcam</span></div>
       <div class="stat reveal"><b>4-tier</b><span>thermal step-down and OLED blackout to keep old phones cool</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Android 10 or newer for the Dashcam and Android Companion, plus Windows, macOS and Linux builds for the Desktop Companion. Distributed via GitHub Releases with no account or cloud service required. Includes a sample dashcams mode so you can explore the Companion UI before pairing hardware.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Android 10 or newer for the Dashcam and Android Companion, distributed via GitHub Releases as ABI-split APKs (pick <code>arm64-v8a</code> for almost all modern phones; <code>armeabi-v7a</code> for older 32-bit phones; <code>x86_64</code>/<code>x86</code> and <code>SHA256SUMS.txt</code> also on the release page). Desktop Companion (Windows, macOS, Linux) is currently built from source; exporting edited copies on Desktop needs <code>ffmpeg</code> on PATH. Includes a sample dashcams mode to explore the Companion UI before pairing hardware.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See DashLink in 17 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/dashlink/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/dashlink/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/dashlink/film-light.mp4" data-src-dark="/assets/media/dashlink/film-dark.mp4" data-poster-light="/assets/media/dashlink/film-light-poster.jpg" data-poster-dark="/assets/media/dashlink/film-dark-poster.jpg" aria-label="DashLink product demo film showing multi-dashcam tabs, telemetry, offload queue, and copy-only editor"></video></div></div>
+      <figcaption>Multi-dashcam tabs, live telemetry, SHA-256 offload queue, and copy-only clip editor.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head">
       <div><span class="kicker">Watch it in action</span><h2 id="watch-title">A quick tour of the Companion app</h2></div>
-      <p>Exploring paired dashcams in sample mode—live recording status, latest loop and impact clips, parked rear-window feed, and Settings for Android Auto, Immich/WebDAV sync and Wi-Fi APK updates.</p>
+      <p>Exploring paired dashcams in sample mode: live recording status, multi-dashcam tabs, latest loop and impact clips, remote Park now control, and Settings for Android Auto, Immich/WebDAV sync, and Wi-Fi APK updates.</p>
     </div>
     <div class="two-col">
       <figure>
@@ -120,9 +129,12 @@
       <p>Choose this device's role once during onboarding and switch anytime in Settings. Sample dashcams let you try the Companion without a mounted phone, in both light and dark themes.</p>
     </div>
     <div class="gallery shots" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/onboarding-role-light.jpg" alt="DashLink adaptive role selection screen choosing between Dashcam on a spare phone and Companion viewer on a daily phone or desktop" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/onboarding-role-dark.jpg" alt="DashLink adaptive role selection screen choosing between Dashcam on a spare phone and Companion viewer on a daily phone or desktop" width="420" height="938" loading="lazy"></div><figcaption>Adaptive onboarding: pick Dashcam or Companion, and setup adapts to that role.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/sample-dashcams-light.jpg" alt="DashLink Companion dashboard showing live Front windshield dashcam, storage and temperature, latest loop and impact event clips, and Rear window parked camera" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/sample-dashcams-dark.jpg" alt="DashLink Companion dashboard showing live Front windshield dashcam, storage and temperature, latest loop and impact event clips, and Rear window parked camera" width="420" height="938" loading="lazy"></div><figcaption>Companion dashboard: live telemetry, latest loop and event clips, and multi-camera support.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/settings-light.jpg" alt="DashLink Settings screen showing role switch, Android Auto live preview toggle, Immich and WebDAV self-hosted sync, Dashcam APK push and Dark theme switch" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/settings-dark.jpg" alt="DashLink Settings screen showing role switch, Android Auto live preview toggle, Immich and WebDAV self-hosted sync, Dashcam APK push and Dark theme switch" width="420" height="938" loading="lazy"></div><figcaption>Settings: Android Auto live preview, self-hosted Immich/WebDAV sync, and Wi-Fi APK push.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/onboarding-role-light.jpg" alt="DashLink adaptive role selection screen choosing between Dashcam and Companion" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/onboarding-role-dark.jpg" alt="DashLink adaptive role selection screen choosing between Dashcam and Companion" width="420" height="937" loading="lazy"></div><figcaption>Onboarding: pick Dashcam for the spare phone or Companion for your daily phone.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/sample-dashcams-light.jpg" alt="DashLink Companion home screen with Front windshield and Rear window pill tabs, live telemetry, and latest clips" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/sample-dashcams-dark.jpg" alt="DashLink Companion home screen with Front windshield and Rear window pill tabs, live telemetry, and latest clips" width="420" height="937" loading="lazy"></div><figcaption>Companion Home: pill tabs switch between multiple paired dashcams with live status and latest clips.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/dashcam-detail-light.jpg" alt="DashLink dashcam detail overview showing Park now control, storage, thermal, and battery telemetry" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/dashcam-detail-dark.jpg" alt="DashLink dashcam detail overview showing Park now control, storage, thermal, and battery telemetry" width="420" height="937" loading="lazy"></div><figcaption>Dashcam overview: remote Park now control, telemetry deck, and Download all &amp; clear.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/offload-queue-light.jpg" alt="DashLink Download all &amp; clear queue showing SHA-256 verification progress and kept locked clip" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/offload-queue-dark.jpg" alt="DashLink Download all &amp; clear queue showing SHA-256 verification progress and kept locked clip" width="420" height="937" loading="lazy"></div><figcaption>Verified offload: checks SHA-256 hashes before clearing clips, keeping locked events by default.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/clip-editor-light.jpg" alt="DashLink non-destructive video editor trimming a copy while keeping the original clip read-only" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/clip-editor-dark.jpg" alt="DashLink non-destructive video editor trimming a copy while keeping the original clip read-only" width="420" height="937" loading="lazy"></div><figcaption>Copy-only editor: trim, crop, and mask clips into a separate file so originals stay untouched.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/dashlink/settings-light.jpg" alt="DashLink Settings screen showing Companion role, Android Auto live preview toggle, Immich and WebDAV sync, and Light/Dark theme switch" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/dashlink/settings-dark.jpg" alt="DashLink Settings screen showing Companion role, Android Auto live preview toggle, Immich and WebDAV sync, and Light/Dark theme switch" width="420" height="937" loading="lazy"></div><figcaption>Settings: role switch, Android Auto preview, self-hosted sync, and Light/Dark theme pill.</figcaption></figure>
     </div>
   </section>
 
@@ -142,7 +154,10 @@
     <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">Every key feature, simply</h2></div></div>
     <div class="grid">
       <div class="card"><h3>Crash-safe loop recording</h3><p>Writes fragmented MP4 segments with periodic <code>fsync</code> and SHA-256 sidecars, salvaging interrupted clips automatically after a power loss or reboot.</p></div>
-      <div class="card"><h3>Buffered pre-event locking</h3><p>Keeps 10–15 seconds in memory and locks pre + post event clips on G-sensor impact, parked motion (4×4 customizable zones), or a manual tap.</p></div>
+      <div class="card"><h3>Buffered pre-event locking</h3><p>Keeps 10-15 seconds in memory and locks pre + post event clips on G-sensor impact, parked motion (4x4 customizable zones), or a manual tap.</p></div>
+      <div class="card"><h3>Multi-dashcam tabs</h3><p>Connects to multiple paired dashcams at once. A scrollable pill tab bar switches between paired cameras on the Companion Home screen.</p></div>
+      <div class="card"><h3>Remote Park now / Resume</h3><p>Manually park or resume a connected dashcam from the Companion detail screen, useful for cars whose USB ports stay powered.</p></div>
+      <div class="card"><h3>Encrypted Room 3 clip index</h3><p>Stores the Dashcam segment ledger in Room 3 encrypted at rest with a key held in Android Keystore.</p></div>
       <div class="card"><h3>Dual-camera recording</h3><p>On Android 11+ phones with concurrent cameras, records a 720p 24 fps cabin stream alongside the road feed and turns it off automatically if the phone warms up.</p></div>
       <div class="card"><h3>Old-phone survival suite</h3><p>Pure-black OLED blackout mode, 4-tier thermal step-down (bitrate, FPS, resolution, cool-down pause), low-battery cutoffs, OEM survival guide, and optional HOME launcher mode.</p></div>
       <div class="card"><h3>Android Auto live preview</h3><p>Shows the live road view on your car display while driving, with a toggle for a dark status-only HUD while moving. Clip browsing and settings stay parked-only.</p></div>
@@ -159,6 +174,7 @@
       <li>Links use P-256 Noise handshakes (<code>Noise_KXpsk2</code> on pairing, <code>Noise_KK</code> on reconnect), AES-256-GCM framing, and ECDSA-signed admin commands.</li>
       <li>Device keys and optional Immich/WebDAV credentials live strictly in Android Keystore or OS credential storage (Windows DPAPI / macOS Keychain).</li>
       <li>Original clips and their <code>.sha256</code> sidecars are never modified by the video editor; exports always write a separate file.</li>
+      <li>The Dashcam segment index is stored in Room 3 encrypted at rest, with the key held in Android Keystore.</li>
       <li>Optional diagnostics logs are redacted on-device and never uploaded automatically.</li>
     </ol>
   </section>
@@ -176,9 +192,9 @@
   <section class="section">
     <div class="contact-card get-card">
       <h2>Get DashLink</h2>
-      <p>Free and open source for Android 10+ and Desktop. Install the APK or desktop build, or build from source.</p>
+      <p>Free and open source for Android 10+ and Desktop. Install the Android APK from GitHub Releases (<code>arm64-v8a</code> for most modern phones), or build Android and Desktop from source.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-filled" data-release="raghavsatyadev/DashLink" data-asset=".apk" href="https://github.com/raghavsatyadev/DashLink/releases/latest">Download latest</a>
+        <a class="btn btn-filled" data-release="raghavsatyadev/DashLink" data-asset="arm64-v8a.apk" href="https://github.com/raghavsatyadev/DashLink/releases/latest">Download Android APK (arm64-v8a)</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/DashLink">Source on GitHub</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>

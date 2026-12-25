@@ -37,7 +37,7 @@
   "codeRepository": "https://github.com/raghavsatyadev/OpenPlayer",
   "image": "https://raghavsatyadev.github.io/assets/media/openplayer/demo-dark-poster.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/OpenPlayer/releases/latest",
-  "softwareVersion": "0.4.0"
+  "softwareVersion": "0.4.9"
 }
   </script>
   <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
@@ -83,24 +83,33 @@
       <div class="stat reveal"><b>Off</b><span>online lookups until you switch them on</span></div>
       <div class="stat reveal"><b>11+</b><span>Android version it needs</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: an Android APK (arm64-v8a fits almost every modern phone). Still in beta and not on Google Play.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: an Android APK (<code>arm64-v8a</code> fits almost every modern phone). Still in beta and not on Google Play.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See OpenPlayer in 16 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/openplayer/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/openplayer/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/openplayer/film-light.mp4" data-src-dark="/assets/media/openplayer/film-dark.mp4" data-poster-light="/assets/media/openplayer/film-light-poster.jpg" data-poster-dark="/assets/media/openplayer/film-dark-poster.jpg" aria-label="OpenPlayer product demo film showing library, Now Playing, Settings, and Appearance"></video></div></div>
+      <figcaption>Local library, cover-tinted Now Playing, and Light/Dark Appearance settings.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">Settings that grow out of the button you tapped</h2></div>
-      <p>About fourteen seconds in the settings: each screen opens from the card you pressed and shrinks back when you go back.</p></div>
+      <p>About twelve seconds across the app: Home to Library (Songs and Albums), Now Playing, and Settings to Appearance container transforms.</p></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/openplayer/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/openplayer/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/openplayer/demo-light.mp4" data-src-dark="/assets/media/openplayer/demo-dark.mp4" data-poster-light="/assets/media/openplayer/demo-light-poster.jpg" data-poster-dark="/assets/media/openplayer/demo-dark-poster.jpg" aria-label="OpenPlayer tour of Settings, Appearance, Playback and Accounts screens"></video></div></div>
-        <figcaption>OpenPlayer&#x27;s settings, recorded on a real phone.</figcaption>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/openplayer/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/openplayer/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/openplayer/demo-light.mp4" data-src-dark="/assets/media/openplayer/demo-dark.mp4" data-poster-light="/assets/media/openplayer/demo-light-poster.jpg" data-poster-dark="/assets/media/openplayer/demo-dark-poster.jpg" aria-label="OpenPlayer tour of Home, Songs, Albums, Now Playing, Settings and Appearance"></video></div></div>
+        <figcaption>OpenPlayer v0.4.9, recorded on an Android emulator with sample tracks.</figcaption>
       </figure>
       <div>
         <h3>What you are looking at</h3>
         <ol>
-        <li><b>Settings.</b> A list of areas. Tap one and its screen grows out of that card, so you always know where you are.</li>
-        <li><b>Appearance.</b> Language, light or dark theme and colors that can follow the song playing.</li>
-        <li><b>Playback.</b> The choices that shape how songs play.</li>
-        <li><b>Accounts.</b> Where you connect your own music server. The screen says No linked accounts yet until you do.</li>
+        <li><b>Songs and Albums.</b> Browse local tracks with embedded covers and cover-tinted album cards.</li>
+        <li><b>Now Playing.</b> Expand the mini player to open the cover-tinted player with seek bar, lyrics and queue controls.</li>
+        <li><b>Settings.</b> Areas grouped by topic, with a Light / Dark switcher at the top (no Follow System).</li>
+        <li><b>Appearance.</b> Opens out of the card you tapped and shrinks back when you go back.</li>
         </ol>
       </div>
     </div>
@@ -110,14 +119,13 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Your library, the player and the settings</h2></div>
       <p>Cover colors tint each screen, so the app looks different for every album you play.</p></div>
     <div class="gallery shots" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/welcome-light.jpg" alt="Welcome screen with a Let&#x27;s Go button" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/welcome-dark.jpg" alt="Welcome screen with a Let&#x27;s Go button" width="420" height="933" loading="lazy"></div><figcaption>The first screen you see after installing</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/songs-light.jpg" alt="Songs list with album covers and the mini player" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/songs-dark.jpg" alt="Songs list with album covers and the mini player" width="420" height="933" loading="lazy"></div><figcaption>Songs, with a mini player at the bottom</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/albums-light.jpg" alt="Albums grid with cover colors behind each name" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/albums-dark.jpg" alt="Albums grid with cover colors behind each name" width="420" height="933" loading="lazy"></div><figcaption>Albums, tinted by their cover art</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/now-playing-light.jpg" alt="Now Playing screen with large cover, seek bar and controls" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/now-playing-dark.jpg" alt="Now Playing screen with large cover, seek bar and controls" width="420" height="933" loading="lazy"></div><figcaption>Now Playing: big cover, seek bar, controls</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/online-services-light.jpg" alt="Music Management settings with online lookups switched off" width="420" height="933" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/online-services-dark.jpg" alt="Music Management settings with online lookups switched off" width="420" height="933" loading="lazy"></div><figcaption>Online lookups, all switched off</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/settings-light.jpg" alt="Settings home screen" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/settings-dark.jpg" alt="Settings home screen" width="420" height="936" loading="lazy"></div><figcaption>Settings, grouped by topic</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/appearance-light.jpg" alt="Appearance settings with language, app theme and theme preset" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/appearance-dark.jpg" alt="Appearance settings with language, app theme and theme preset" width="420" height="936" loading="lazy"></div><figcaption>Appearance: language, theme and colors</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/accounts-light.jpg" alt="Accounts screen with Connect Subsonic, Connect Jellyfin and Connect ListenBrainz buttons" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/accounts-dark.jpg" alt="Accounts screen with Connect Subsonic, Connect Jellyfin and Connect ListenBrainz buttons" width="420" height="936" loading="lazy"></div><figcaption>Accounts: nothing linked until you connect it</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/setup-light.jpg" alt="OpenPlayer 7-step setup guide welcome screen with backup restore option" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/setup-dark.jpg" alt="OpenPlayer 7-step setup guide welcome screen with backup restore option" width="420" height="937" loading="lazy"></div><figcaption>7-step setup guide, with direct backup restore</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/songs-light.jpg" alt="Songs list with generated album covers and the mini player at the bottom" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/songs-dark.jpg" alt="Songs list with generated album covers and the mini player at the bottom" width="420" height="937" loading="lazy"></div><figcaption>Songs, with a mini player at the bottom</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/albums-light.jpg" alt="Albums grid tinted by each generated album cover" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/albums-dark.jpg" alt="Albums grid tinted by each generated album cover" width="420" height="937" loading="lazy"></div><figcaption>Albums, tinted by their cover art</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/now-playing-light.jpg" alt="Now Playing screen with large cover art, dynamic teal palette, seek bar and playback controls" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/now-playing-dark.jpg" alt="Now Playing screen with large cover art, dynamic teal palette, seek bar and playback controls" width="420" height="937" loading="lazy"></div><figcaption>Now Playing: cover-tinted palette, seek bar, controls</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/online-services-light.jpg" alt="Music Management settings showing Duplicate tracks, Automatic M3U sync, Smart Mix history, and LRCLIB and Deezer toggles switched off" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/online-services-dark.jpg" alt="Music Management settings showing Duplicate tracks, Automatic M3U sync, Smart Mix history, and LRCLIB and Deezer toggles switched off" width="420" height="937" loading="lazy"></div><figcaption>Library tools and optional online services, all switched off by default</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/settings-light.jpg" alt="Settings home screen listing Music Management, Appearance, Playback, Lyrics, Equalizer, Downloads, Device Capabilities, Accounts and Updates" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/settings-dark.jpg" alt="Settings home screen listing Music Management, Appearance, Playback, Lyrics, Equalizer, Downloads, Device Capabilities, Accounts and Updates" width="420" height="937" loading="lazy"></div><figcaption>Settings, grouped by topic</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/openplayer/appearance-light.jpg" alt="Appearance settings with Light and Dark theme options and no Follow System option" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/openplayer/appearance-dark.jpg" alt="Appearance settings with Light and Dark theme options and no Follow System option" width="420" height="937" loading="lazy"></div><figcaption>Appearance: Light or Dark theme, language and colors</figcaption></figure>
     </div>
   </section>
 
@@ -126,12 +134,12 @@
       <p>From the APK file to your first song takes a couple of minutes.</p></div>
     <ol class="stage-list">
       <li><b>Download and install</b><p>Open GitHub Releases on your phone and download the APK: <code>arm64-v8a</code> for almost all phones, <code>armeabi-v7a</code> for older 32-bit ones. Open the file to install. You need Android 11 or newer.</p></li>
-      <li><b>Adaptive onboarding or backup restore</b><p>First-run setup adapts to whether you play local files or stream from a home server, and lets you restore an existing backup right away. Online lookups stay off by default.</p></li>
+      <li><b>7-step setup guide and backup restore</b><p>First-run setup walks through local files or home servers, and lets you restore an existing backup right away. Online lookups stay off by default.</p></li>
       <li><b>Let it find your music</b><p>Allow access to your music files. OpenPlayer scans for MP3, FLAC, AAC, OGG, WAV and M4A and sorts them by song, album, artist, genre or folder.</p></li>
       <li><b>Press play</b><p>Open any song for Now Playing. Gapless playback, crossfade, shuffle, repeat, a sleep timer and queue controls are all there.</p></li>
       <li><b>Make it yours</b><p>Under Settings, then Appearance, pick light or dark and let the colors follow your album art.</p></li>
       <li><b>Optional: add a server</b><p>Under Accounts, connect your own Subsonic (Navidrome) or Jellyfin server to stream, or download tracks for offline listening.</p></li>
-      <li><b>Optional: turn on lookups</b><p>Under Settings, Music Management, Optional online services you can switch on LRCLIB for lyrics and Deezer for artist photos. MusicBrainz runs only when you tap Lookup.</p></li>
+      <li><b>Optional: turn on lookups</b><p>Under Settings, Music Management, Optional online services you can switch on LRCLIB for lyrics, Deezer for artist photos, missing covers, or missing genres, and iTunes Search for missing covers and genres (Wi-Fi only default on, rate-limited to 1 call per 3.2 s). MusicBrainz runs only when you tap Lookup; optional ListenBrainz scrobbling has per-source toggles in Accounts.</p></li>
       <li><b>Stay up to date</b><p>Under Settings, Updates you can follow stable releases or preview builds. They share one signing key, so switching never needs an uninstall.</p></li>
     </ol>
   </section>
@@ -144,8 +152,9 @@
       <div class="card"><h3>Your own server</h3><p>Sign in to Navidrome, Subsonic or Jellyfin to sync, stream, see cover art and keep downloads private to the app.</p></div>
       <div class="card"><h3>Lyrics that work</h3><p>Reads lyrics stored in the song and local <code>.lrc</code> files. You can import or edit lyrics, and optionally search LRCLIB.</p></div>
       <div class="card"><h3>Colors from the cover</h3><p>Each screen picks its accent colors from the album art. Missing artist photos can come from Deezer if you allow it.</p></div>
-      <div class="card"><h3>Adaptive onboarding &amp; backup restore</h3><p>Tailors first-run setup to local folders or home servers, and lets you export and restore settings, playlists, favorites, lyrics and listening history right from setup or Settings.</p></div>
-      <div class="card"><h3>Quick to open and move around</h3><p>Cards for albums, playlists, artists and genres grow into their screens. A bundled startup profile helps the app launch faster.</p></div>
+      <div class="card"><h3>7-step setup guide &amp; backup restore</h3><p>Walks through local folders or home servers, and lets you export and restore settings, playlists, favorites, lyrics and listening history right from setup or Settings. Encrypted local database (Room 3 / Sealite SQLCipher with Keystore key) migrates automatically from older plain databases.</p></div>
+      <div class="card"><h3>EQ, Smart Mix &amp; video</h3><p>Graphic + Parametric EQ with AutoEQ import/export, offline Smart Mix (static Wikidata CC0 labels, no AI model or network), optional music videos with Picture-in-Picture, Duplicate tracks, Audio Bookmarks, and DJ Mashup.</p></div>
+      <div class="card"><h3>Quick, expressive &amp; everywhere</h3><p>Android Auto, 4 Glance home-screen widgets, 13 languages, Light/Dark-only theme with 1000 ms circular reveal, opt-in local diagnostics, and R8 strict shrinking with baseline/startup profiles.</p></div>
       <div class="card"><h3>Two release channels</h3><p>Stable builds and preview builds, switchable inside the app. The package name is <code>io.github.raghavsatyadev.openplayer</code> for update tools such as Obtainium.</p></div>
     </div>
   </section>
@@ -156,7 +165,7 @@
     <ol class="rules">
       <li>You can play your own files without making an account.</li>
       <li>No Google Play Services, Firebase, Crashlytics, Play Store billing or other proprietary cloud and tracking kits are inside the app.</li>
-      <li>Online lookups stay off until you switch them on in setup or Settings. MusicBrainz only runs when you tap Lookup, and LRCLIB and Deezer can be turned off again at any time.</li>
+      <li>Online lookups stay off until you switch them on in setup or Settings. MusicBrainz only runs when you tap Lookup; LRCLIB, Deezer, iTunes Search (Wi-Fi only default on, 1 call per 3.2 s), and ListenBrainz scrobbling can be turned off again at any time.</li>
       <li>A server is contacted only after you sign in to your own, and downloads are stored privately by the app.</li>
       <li>Android asks for access to your music files so the app can find your songs, and for notifications so you get playback controls. The internet permission lets OpenPlayer check GitHub Releases once a day for app updates (which you can switch off in Settings, Updates), plus reach your own server or optional lookups once you turn those on.</li>
       <li>It is open source under MIT, forked from PixelPlayerOSS, and credits the people who started it.</li>

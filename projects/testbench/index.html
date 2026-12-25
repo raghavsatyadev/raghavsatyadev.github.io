@@ -28,7 +28,7 @@
   "@type": "SoftwareApplication",
   "name": "TestBench",
   "description": "Multi-platform end-to-end test orchestrator for Android apps, Windows desktop apps, websites and static checks with modular .testbench/*.yaml journeys, offline blind VLM video audit, and date-wise HTML dashboards.",
-  "operatingSystem": "Windows (Python 3.12+)",
+  "operatingSystem": "Windows (Python 3.14+)",
   "applicationCategory": "DeveloperApplication",
   "isAccessibleForFree": true,
   "offers": {
@@ -85,20 +85,29 @@
     </div>
     <div class="stats">
       <div class="stat reveal"><b>7</b><span>drivers: AndroidWorld, Mobly, Maestro, Artemis, Desktop CUA, Playwright, static</span></div>
-      <div class="stat reveal"><b>200+</b><span>modular YAML journeys across 18 active projects</span></div>
-      <div class="stat reveal"><b>Blind VLM</b><span>offline Ollama vision model checks video keyframes to catch false passes</span></div>
+      <div class="stat reveal"><b>210</b><span>modular YAML journeys across 18 configured projects</span></div>
+      <div class="stat reveal"><b>Blind VLM</b><span>local Ollama vision model catches false passes; offline model fails instead of showing verified</span></div>
       <div class="stat reveal"><b>Date-wise</b><span>HTML dashboards with pass-rate trend, flaky watchlist and MP4 seeking</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Runs on Windows with Python 3.12+ and <code>uv</code>. Install only the tools your journeys use (<code>adb</code>, Maestro, <code>scrcpy</code>, Playwright, <code>cua-driver</code>, Ollama, <code>ffmpeg</code>). Includes a ready prompt in the README so your AI coding assistant can review every script before running <code>uv run tb setup</code>.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Runs on Windows with Python 3.14+ and <code>uv</code>. Install only the tools your journeys use (<code>adb</code>, Maestro, <code>scrcpy</code>, Playwright, <code>cua-driver</code>, Ollama, <code>ffmpeg</code>). Includes a ready prompt in the README so your AI coding assistant can review every script before running <code>uv run tb setup</code>.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See TestBench in 17 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/testbench/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/testbench/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/testbench/film-light.mp4" data-src-dark="/assets/media/testbench/film-dark.mp4" data-poster-light="/assets/media/testbench/film-light-poster.jpg" data-poster-dark="/assets/media/testbench/film-dark-poster.jpg" aria-label="TestBench product demo film showcasing dashboard, failure clusters, blind VLM verdicts, and engineering drawer"></video></div></div>
+      <figcaption>Pass-rate dashboard, failure clusters, auto-healed selectors, blind VLM check, and details drawer.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head">
       <div><span class="kicker">Watch it in action</span><h2 id="watch-title">A tour of the HTML report dashboard</h2></div>
-      <p>From the multi-project overview and pass-rate trend into a single run's verified flows, recorded MP4 video, step screenshots, and component logs.</p>
+      <p>From the multi-project overview and pass-rate trend into a single run's failure clusters, false-green detection, step thumbnails and circular theme reveal.</p>
     </div>
-    <figure>
-      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/testbench/demo-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/testbench/demo-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/testbench/demo-light.mp4" data-src-dark="/assets/media/testbench/demo-dark.mp4" data-poster-light="/assets/media/testbench/demo-light-poster.jpg" data-poster-dark="/assets/media/testbench/demo-dark-poster.jpg" aria-label="TestBench HTML report dashboard walkthrough from pass-rate overview into a run's video, screenshot timeline and logs"></video></div></div>
+    <figure class="wide-shot">
+      <div class="screen-frame"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/testbench/demo-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/testbench/demo-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/testbench/demo-light.mp4" data-src-dark="/assets/media/testbench/demo-dark.mp4" data-poster-light="/assets/media/testbench/demo-light-poster.jpg" data-poster-dark="/assets/media/testbench/demo-dark-poster.jpg" aria-label="TestBench HTML report dashboard walkthrough showing pass-rate trend, failure clusters, false-green detection, step thumbnails and circular theme reveal"></video></div></div>
       <figcaption>Sanitized walkthrough of the TestBench report dashboard in both light and dark themes.</figcaption>
     </figure>
   </section>
@@ -109,9 +118,11 @@
       <p>Every run is archived by date with pass-rate history, a flake watchlist, and per-flow video, screenshots and step logs.</p>
     </div>
     <div class="gallery wide" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/dashboard-light.jpg" alt="TestBench dashboard overview with 100% verified pass rate, pass-rate trend chart and attention flake watchlist" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/dashboard-dark.jpg" alt="TestBench dashboard overview with 100% verified pass rate, pass-rate trend chart and attention flake watchlist" width="1280" height="800" loading="lazy"></div><figcaption>Dashboard overview: latest run summary, pass-rate trend across runs, and the attention &amp; flake watchlist.</figcaption></figure>
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/run-detail-light.jpg" alt="TestBench run detail showing verified pass counts, filter chips, step execution trace and component logs" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/run-detail-dark.jpg" alt="TestBench run detail showing verified pass counts, filter chips, step execution trace and component logs" width="1280" height="800" loading="lazy"></div><figcaption>Run detail: filter by status or search journeys, with expandable step execution traces and downloadable logs.</figcaption></figure>
-      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/flow-evidence-light.jpg" alt="TestBench flow evidence card with independent video check verdict, inline MP4 player and 12 step screenshot thumbnails" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/flow-evidence-dark.jpg" alt="TestBench flow evidence card with independent video check verdict, inline MP4 player and 12 step screenshot thumbnails" width="1280" height="800" loading="lazy"></div><figcaption>Flow evidence: independent video check verdict, inline MP4 playback, and clickable per-step screenshot thumbnails.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/dashboard-light.jpg" alt="TestBench dashboard overview showing 83.3% verified pass rate, trend chart and flake watchlist" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/dashboard-dark.jpg" alt="TestBench dashboard overview showing 83.3% verified pass rate, trend chart and flake watchlist" width="1280" height="800" loading="lazy"></div><figcaption>Dashboard overview: latest run summary, pass-rate trend across runs, and the attention and flake watchlist.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/run-detail-light.jpg" alt="TestBench run detail showing Delete run button, failure clusters, App Bug triage pills, Copy for Agent button and DashLink video evidence" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/run-detail-dark.jpg" alt="TestBench run detail showing Delete run button, failure clusters, App Bug triage pills, Copy for Agent button and DashLink video evidence" width="1280" height="800" loading="lazy"></div><figcaption>Run detail: failure clusters with triage tags, one-click Copy for Agent fix briefs, and verified video proof.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/flow-evidence-light.jpg" alt="TestBench flow evidence card showing auto-healed YAML selector suggestions, independent video check verdict, MP4 player and step thumbnails" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/flow-evidence-dark.jpg" alt="TestBench flow evidence card showing auto-healed YAML selector suggestions, independent video check verdict, MP4 player and step thumbnails" width="1280" height="800" loading="lazy"></div><figcaption>Flow evidence: auto-healed selector suggestions, blind VLM verdict, inline MP4 playback, and step screenshot thumbnails.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/details-light.jpg" alt="TestBench expanded details drawer showing launch time, jank, p95 frame time, RAM chips, visual expectations audit, step trace and logs" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/details-dark.jpg" alt="TestBench expanded details drawer showing launch time, jank, p95 frame time, RAM chips, visual expectations audit, step trace and logs" width="1280" height="800" loading="lazy"></div><figcaption>Engineering details drawer: startup, jank, p95 frame and memory metrics, visual audit, step execution trace, and component logs.</figcaption></figure>
+      <figure><div class="desktop"><img class="only-light" src="/assets/media/testbench/settings-light.jpg" alt="TestBench E2E Settings modal showing workspace root folder and project folder configuration in a sanitized example" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/testbench/settings-dark.jpg" alt="TestBench E2E Settings modal showing workspace root folder and project folder configuration in a sanitized example" width="1280" height="800" loading="lazy"></div><figcaption>E2E Settings modal: manage local project folder paths, devices, and Ollama model settings without editing YAML by hand.</figcaption></figure>
     </div>
   </section>
 
@@ -120,9 +131,9 @@
     <ol class="stage-list">
       <li><b>Discover in-repo journeys</b><p>Reads all <code>.testbench/*.yaml</code> files inside each project repo, organized into <code>smoke</code>, <code>nightly</code> and <code>full_release</code> tiers.</p></li>
       <li><b>Build and install safely</b><p>Optionally runs one Gradle build at a time and installs APKs with device-safe guards (destructive fresh-install flows run on emulators only).</p></li>
-      <li><b>Run and capture evidence</b><p>Drives each flow while recording MP4 video, step screenshots, component logs, and on Android, startup time, jank and memory figures. Supervises desktop/web fixtures automatically.</p></li>
-      <li><b>Blind VLM video review</b><p>A local Ollama vision model inspects video keyframe sheets against each flow's <code>visual_expectations</code> and <code>forbidden_visuals</code> without seeing whether the assertions passed, catching false passes.</p></li>
-      <li><b>Build the date-wise dashboard</b><p>Generates <code>reports/index.html</code> grouped by date and project, with pass-rate trends, flaky-flow watchlists, baseline diffs, JUnit XML and Allure results, served locally with phone-friendly MP4 seeking.</p></li>
+      <li><b>Run and capture evidence</b><p>Drives each flow with 2-pass artifact validation (<code>capture_retries=2</code>), <code>tap_visual</code> with VLM selector auto-heal suggestions, automatic Android/web accessibility audits (plus optional <code>axe-core</code>), and performance regression alerts (<code>jank_pct</code>, <code>frame_p95_ms</code>, <code>mem_pss_mb</code>). Supervises desktop/web fixtures automatically.</p></li>
+      <li><b>Blind VLM video review</b><p>A local Ollama vision model inspects video keyframe sheets against each flow's <code>visual_expectations</code> and <code>forbidden_visuals</code> without seeing whether the assertions passed. An offline model fails the flow instead of showing verified; <code>--no-audit-video</code> marks it <code>Not verified</code>.</p></li>
+      <li><b>Build the date-wise dashboard</b><p>Generates <code>reports/index.html</code> grouped by date and project, with failure triage (<code>App Bug</code> / <code>Outdated Test</code> / <code>Device Hiccup</code>) and clustering, <b>Copy for Agent</b> markdown fix briefs, thumbnail video scrubbing, <b>Delete run</b> / <b>Delete date</b> to Recycle Bin, and <code>--export-showcase</code> media export.</p></li>
     </ol>
   </section>
 
@@ -136,7 +147,7 @@
       <div class="card"><h3>Web &amp; mobile Playwright</h3><p>Tests websites and mobile PWAs in Chrome or Edge at desktop and phone viewports, with reusable <code>tb web-login</code> browser sessions.</p></div>
       <div class="card"><h3>Static checks</h3><p>Runs build, manifest, and policy validation commands alongside UI journeys so Play-safety and theme rules stay green in the same report.</p></div>
       <div class="card"><h3>Offline re-audit</h3><p>Run <code>uv run tb audit reports/&lt;date&gt;/&lt;run-id&gt;</code> anytime to re-score saved recordings and screenshots without connecting a device.</p></div>
-      <div class="card"><h3>Privacy blur &amp; redaction</h3><p>Redacts logs automatically and supports <code>--privacy-blur</code> and <code>--privacy-blur-video</code> when generating shareable screenshots or clips.</p></div>
+      <div class="card"><h3>Privacy blur &amp; release gate</h3><p>Redacts logs automatically, supports <code>--privacy-blur</code> and <code>--privacy-blur-video</code>, <code>--export-showcase</code>, and <code>tb release-check</code> (build Dev+Release, smoke emulator, install phones only when green).</p></div>
     </div>
   </section>
 
@@ -146,7 +157,7 @@
       <li>Video review runs locally on your own machine through Ollama (<code>qwen3-vl-artemis:8b</code> by default). Cloud escalation to Gemini happens only if you pass <code>--escalate-cloud</code> and supply your own API key.</li>
       <li>With the default device config, physical phones are never wiped and apps are never uninstalled from them; <code>fresh_install</code> journeys are routed to emulators.</li>
       <li>Local configs (<code>config/devices.yaml</code>, saved auth sessions, <code>reports/</code>, <code>baselines/</code> and <code>tmp/</code>) are gitignored so personal device details never enter the repo.</li>
-      <li>The local report server (<code>tb serve --port 8787</code>) has no password and binds on your LAN so you can watch recordings on your phone; run it only on trusted networks and stop it when done.</li>
+      <li>The LAN report server (<code>tb serve --port 8787</code>) has no password on your Wi-Fi, while <code>POST /api/settings/*</code> and <code>POST /api/runs/delete</code> are local-only and blocked whenever proxy headers are present. Behind an HTTPS proxy, run <code>tb serve --host 127.0.0.1</code> so reports open only through the proxy login. Note that <code>tb run --serve</code> and <code>tb setup</code> currently bind <code>0.0.0.0</code> and do not accept <code>--host</code>.</li>
     </ol>
   </section>
 

@@ -19,8 +19,8 @@
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/bys/">
   <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/bys/demo-dark-poster.jpg">
   <meta property="og:image:alt" content="BulkYoutubeSearch: find a whole song list on YouTube preview">
-  <meta property="og:image:width" content="480">
-  <meta property="og:image:height" content="934">
+  <meta property="og:image:width" content="380">
+  <meta property="og:image:height" content="854">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
@@ -45,7 +45,7 @@
     "codeRepository": "https://github.com/raghavsatyadev/BulkYoutubeSearch",
     "image": "https://raghavsatyadev.github.io/assets/media/bys/demo-dark-poster.jpg",
     "downloadUrl": "https://github.com/raghavsatyadev/BulkYoutubeSearch/releases/latest",
-    "softwareVersion": "0.0.3"
+    "softwareVersion": "0.0.12"
   }
   </script>
   <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
@@ -91,22 +91,31 @@
       <div class="stat reveal"><b>50 at a time</b><span>release dates for older finds are filled in, one request per 50 songs</span></div>
       <div class="stat reveal"><b>Free</b><span>open source (MIT license) and Android only</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Download the APK from GitHub Releases. BulkYoutubeSearch is not on Google Play. You need at least one free YouTube Data API key of your own, and the steps below show how to get one.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>Download the APK from GitHub Releases (pick <code>arm64-v8a</code> for most modern phones, or <code>armeabi-v7a</code> for older 32-bit phones). BulkYoutubeSearch is not on Google Play. You need at least one free YouTube Data API v3 key of your own, and the steps below show how to get one.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See BulkYoutubeSearch in 17 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/bys/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/bys/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/bys/film-light.mp4" data-src-dark="/assets/media/bys/film-dark.mp4" data-poster-light="/assets/media/bys/film-light-poster.jpg" data-poster-dark="/assets/media/bys/film-dark-poster.jpg" aria-label="BulkYoutubeSearch product demo film showcasing Home, Found Songs, artist filters, Queue, and API key rotation"></video></div></div>
+      <figcaption>BulkYoutubeSearch overview: song chips, Found Songs library, artist filter, Queue, and key rotation.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">From a pile of songs to a library you can play</h2></div></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/bys/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/bys/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="380" height="854" data-src-light="/assets/media/bys/demo-light.mp4" data-src-dark="/assets/media/bys/demo-dark.mp4" data-poster-light="/assets/media/bys/demo-light-poster.jpg" data-poster-dark="/assets/media/bys/demo-dark-poster.jpg" aria-label="BulkYoutubeSearch opening the found songs library and playing a song"></video></div></div>
-        <figcaption>A walkthrough of the found-songs library and the in-app player.</figcaption>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/bys/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/bys/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls data-autoplay muted loop playsinline preload="none" width="380" height="854" data-src-light="/assets/media/bys/demo-light.mp4" data-src-dark="/assets/media/bys/demo-dark.mp4" data-poster-light="/assets/media/bys/demo-light-poster.jpg" data-poster-dark="/assets/media/bys/demo-dark-poster.jpg" aria-label="BulkYoutubeSearch moving from Home into Found Songs, scrolling thumbnails, filtering by artist, and opening Manage API keys"></video></div></div>
+        <figcaption>Real app walkthrough: open Found Songs, filter by artist, and check Manage API keys.</figcaption>
       </figure>
       <div>
-        <p>This short clip shows the finished result: a library of songs the app already found, opened and played on the phone.</p>
+        <p>This short clip moves from Home into Found Songs, scrolls video thumbnails, filters by artist, and opens Manage API keys.</p>
         <ul>
-        <li>The app opens on the home screen, with counts for songs found and songs still to find.</li>
-        <li>Found Songs opens as a searchable library. Each row has the video thumbnail, the artist and the release date.</li>
-        <li>Tapping a song plays the video right inside the app, with a button for full screen.</li>
+        <li>The app opens on the home screen with editable song chips, library counts, and tiles for Queue, Review, and API keys.</li>
+        <li>Found Songs opens as a searchable library with video thumbnails, channel names, release dates, sort options, and artist filters.</li>
+        <li>Manage API keys lists each key's status and rotates between them when daily quota resets.</li>
         </ul>
       </div>
     </div>
@@ -116,13 +125,12 @@
     <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Screens you will use</h2></div>
       <p>Swipe sideways to see each screen. Every one of them is a real screenshot from the app.</p></div>
     <div class="gallery shots" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/dashboard-light.jpg" alt="BulkYoutubeSearch home screen with songs found and still to find, and shortcuts to the library, review and API keys" width="420" height="825" loading="lazy"><img class="only-dark" src="/assets/media/bys/dashboard-dark.jpg" alt="BulkYoutubeSearch home screen with songs found and still to find, and shortcuts to the library, review and API keys" width="420" height="825" loading="lazy"></div><figcaption>Home: how many songs are found and how many are still waiting, with shortcuts to your library, review and API keys.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/home-light.jpg" alt="BulkYoutubeSearch home screen with a box to paste song names and an Import JSON button" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/bys/home-dark.jpg" alt="BulkYoutubeSearch home screen with a box to paste song names and an Import JSON button" width="420" height="938" loading="lazy"></div><figcaption>The home screen: paste a list of song names or tap Import JSON.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/found-songs-light.jpg" alt="Searchable library of found songs, each with its video thumbnail, artist, release date and a delete button" width="420" height="938" loading="lazy"><img class="only-dark" src="/assets/media/bys/found-songs-dark.jpg" alt="Searchable library of found songs, each with its video thumbnail, artist, release date and a delete button" width="420" height="938" loading="lazy"></div><figcaption>Found Songs: your searchable library, with a thumbnail, artist and release date on every row.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/artist-filter-light.jpg" alt="Found songs narrowed to two artists by tapping their filter chips" width="420" height="836" loading="lazy"><img class="only-dark" src="/assets/media/bys/artist-filter-dark.jpg" alt="Found songs narrowed to two artists by tapping their filter chips" width="420" height="836" loading="lazy"></div><figcaption>Filter by artist: tap one or more artist chips to narrow the list.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/sort-menu-light.jpg" alt="Sort menu open over the found songs list with song name, artist and release date options, ascending or descending" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/bys/sort-menu-dark.jpg" alt="Sort menu open over the found songs list with song name, artist and release date options, ascending or descending" width="420" height="936" loading="lazy"></div><figcaption>Sort by song name, artist or release date, in either direction.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/player-light.jpg" alt="A found song video playing inside the app with a full screen button" width="420" height="836" loading="lazy"><img class="only-dark" src="/assets/media/bys/player-dark.jpg" alt="A found song video playing inside the app with a full screen button" width="420" height="836" loading="lazy"></div><figcaption>The player: watch any match without leaving the app.</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/api-keys-light.jpg" alt="Manage API keys screen listing five keys that are ready to search, with an Add Key button" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/bys/api-keys-dark.jpg" alt="Manage API keys screen listing five keys that are ready to search, with an Add Key button" width="420" height="936" loading="lazy"></div><figcaption>Manage API keys: add as many as you like. The app moves to the next key when one runs out.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/home-light.jpg" alt="BulkYoutubeSearch home screen with two song chips ready to search, library counts, and Queue, Review and API keys tiles" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/bys/home-dark.jpg" alt="BulkYoutubeSearch home screen with two song chips ready to search, library counts, and Queue, Review and API keys tiles" width="420" height="937" loading="lazy"></div><figcaption>Home: paste song names into editable chips, track found counts, and jump to Queue, Review, or API keys.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/found-songs-light.jpg" alt="Found Songs library showing official video thumbnails, channel names, release dates, search bar, sort button, and Artists filter chip" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/bys/found-songs-dark.jpg" alt="Found Songs library showing official video thumbnails, channel names, release dates, search bar, sort button, and Artists filter chip" width="420" height="937" loading="lazy"></div><figcaption>Found Songs: search by title or channel, filter by artist, sort by date, and play any match.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/artist-filter-light.jpg" alt="Filter by artist bottom sheet with two artists selected, song counts per artist, search box, Clear all and Done buttons" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/bys/artist-filter-dark.jpg" alt="Filter by artist bottom sheet with two artists selected, song counts per artist, search box, Clear all and Done buttons" width="420" height="937" loading="lazy"></div><figcaption>Artist filter: select one or more artists at once to narrow a large library.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/queue-light.jpg" alt="Three-step Queue screen showing Pick the song list, Search YouTube with API key count, and Share the results as JSON" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/bys/queue-dark.jpg" alt="Three-step Queue screen showing Pick the song list, Search YouTube with API key count, and Share the results as JSON" width="420" height="937" loading="lazy"></div><figcaption>Queue: pick a JSON list, run or resume YouTube searches, and export matched links.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/api-keys-light.jpg" alt="Manage API keys screen listing Demo Key 1 and Backup Key marked Ready to search, with copy, delete, and Add Key buttons" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/bys/api-keys-dark.jpg" alt="Manage API keys screen listing Demo Key 1 and Backup Key marked Ready to search, with copy, delete, and Add Key buttons" width="420" height="937" loading="lazy"></div><figcaption>Manage API keys: add multiple keys and let the app rotate automatically as daily quota resets.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/bys/onboarding-light.jpg" alt="Step 2 of the four-step setup guide showing live chip splitting for lines, commas, semicolons, and bullet markers" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/bys/onboarding-dark.jpg" alt="Step 2 of the four-step setup guide showing live chip splitting for lines, commas, semicolons, and bullet markers" width="420" height="937" loading="lazy"></div><figcaption>Setup guide: pick how pasted lists split into songs, with a live example preview.</figcaption></figure>
     </div>
     <figure class="wide-shot"><div class="screen-frame"><img src="/assets/media/bys/player-fullscreen.jpg" alt="Found song video playing full screen in landscape inside BulkYoutubeSearch" width="960" height="430" loading="lazy"></div><figcaption>Full-screen landscape player. You can also shrink the video to picture-in-picture and keep using your phone.</figcaption></figure>
   </section>
@@ -133,8 +141,8 @@
     <ol class="stage-list">
       <li><b>Install the app</b><p>Download the APK from the latest release and open it. Android may ask you to allow installs from your browser, because the app is not on Google Play.</p></li>
       <li><b>Get a YouTube key</b><p>In Google Cloud Console, make a project, switch on <b>YouTube Data API v3</b> and create an API key. It is free up to a daily limit. A long list is easier with a few keys.</p></li>
-      <li><b>Add your keys</b><p>On the home screen, open <b>Manage API keys</b> and tap <b>Add Key</b>. Add every key you have. The app uses them one after another.</p></li>
-      <li><b>Add your songs</b><p>Paste song names, one per line, or tap <b>Import JSON</b> and pick a JSON list of titles. A links file you exported earlier works too.</p></li>
+      <li><b>Add your keys</b><p>On the home screen, tap <b>API keys</b> and then <b>Add Key</b>. Add every key you have. The app rotates between them when one runs out.</p></li>
+      <li><b>Add your songs</b><p>Paste song names into chips on the home screen (separated by lines, commas, semicolons, or bullet marks), or open <b>Queue</b> to pick a JSON list of titles or an exported links file.</p></li>
       <li><b>Let it run</b><p>The search runs in the background. When a key hits its daily limit the app moves to the next one. If every key is used up, it carries on the next day when the limit resets.</p></li>
       <li><b>Browse, play and share</b><p>Open <b>Found Songs</b> to search, filter and sort. Play any song, check matches against a folder of videos on your phone, or export the matched links as a JSON file.</p></li>
     </ol>
@@ -150,7 +158,9 @@
       <div class="card"><h3>Artist filters and sorting</h3><p>Filter by one artist or several at once. Sort by song name, artist or release date.</p></div>
       <div class="card"><h3>Real release dates</h3><p>Dates come from YouTube. Older finds get theirs filled in later, 50 songs per request.</p></div>
       <div class="card"><h3>A player built in</h3><p>Watch inside the app, shrink the video to picture-in-picture, or go full-screen in landscape.</p></div>
-      <div class="card"><h3>Compare and export</h3><p>Compare YouTube matches with a folder of videos on your phone, and export matched links as JSON to share or back up.</p></div>
+      <div class="card"><h3>Compare and export</h3><p>Compare YouTube matches with a folder of videos on your phone, and export matched links as JSON to share or back up. Daily review backup writes <code>bys_backup.json</code> to the picked videos folder and restores reviews when you re-pick it.</p></div>
+      <div class="card"><h3>Encrypted database &amp; retries</h3><p>Found songs and reviews live in an encrypted Room database (<code>bys_encrypted.db</code>). Stops retrying after 3 empty searches with a one-tap Retry banner on Home and Queue.</p></div>
+      <div class="card"><h3>Tap actions &amp; updates</h3><p>Choose In-app YouTube player, Open in YouTube app, or Side-by-side review in the settings menu. Optional crash logs stay local unless shared; GitHub Release builds check for updates.</p></div>
     </div>
   </section>
 
@@ -161,7 +171,7 @@
       <li>Your YouTube API keys are stored in the app on your phone. You can see and delete them any time in <b>Manage API keys</b>.</li>
       <li>Searches use your own keys, so the quota and the Google account behind them are yours, not mine.</li>
       <li>Your song list and your found songs are kept on your phone. Nothing is shared unless you choose to export a JSON file.</li>
-      <li>The app is free and shows a small banner ad from Google AdMob at the bottom of some screens. Release builds also use Firebase Crashlytics, Firebase Analytics and Play Integrity for crash reporting and app checks.</li>
+      <li>The app is free and shows Google AdMob banner ads and full-screen interstitial ads on some Queue actions. Release builds also use Firebase Crashlytics, Firebase Analytics and Play Integrity for crash reporting and app checks.</li>
       <li>It is not on Google Play. Install it only from the GitHub Releases page. The code is open, so anyone can read it.</li>
     </ol>
     <p>Read the full <a href="/projects/bys/privacy/">BulkYoutubeSearch privacy policy</a>.</p>
@@ -183,7 +193,7 @@
       <h2>Try BulkYoutubeSearch</h2>
       <p>Free and open source. Install it from the latest release, or read and build the code.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/BulkYoutubeSearch/releases/latest" data-release="raghavsatyadev/BulkYoutubeSearch" data-asset=".apk">Download latest</a>
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/BulkYoutubeSearch/releases/latest" data-release="raghavsatyadev/BulkYoutubeSearch" data-asset="arm64-v8a.apk">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/BulkYoutubeSearch">Source on GitHub</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>

@@ -37,7 +37,7 @@
   "codeRepository": "https://github.com/raghavsatyadev/SimpleCricketUmpireScorer",
   "image": "https://raghavsatyadev.github.io/assets/media/scus/demo-light-poster.jpg",
   "downloadUrl": "https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest",
-  "softwareVersion": "1.1.1"
+  "softwareVersion": "1.1.9"
 }
   </script>
   <script>(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();</script>
@@ -73,7 +73,7 @@
     <h1 class="proj-hero-h1"><img class="proj-hero-logo" src="/assets/media/logos/scus.png" alt="" width="52" height="52"><span>SCUS: a rock-solid tally counter for the umpire, not a full scorebook.</span></h1>
     <p class="lede">At a weekend gully, turf or club match, nobody has time to type 22 player names and every bowling spell. The umpire just needs the balls in the over, the runs, the wickets and the second-innings chase to stay right. SCUS is built for exactly that, with big buttons you can press while still watching the game.</p>
     <div class="btn-row">
-      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest" data-release="raghavsatyadev/SimpleCricketUmpireScorer" data-asset=".apk">Download latest</a>
+      <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest" data-release="raghavsatyadev/SimpleCricketUmpireScorer" data-asset="arm64-v8a.apk">Download latest</a>
       <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer">Source on GitHub</a>
       <a class="btn btn-outlined" href="/#projects">All projects</a>
     </div>
@@ -83,36 +83,47 @@
       <div class="stat reveal"><b>50</b><span>run milestones get a small celebration</span></div>
       <div class="stat reveal"><b>Offline</b><span>matches are saved on your phone</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: an Android APK. The iOS version comes from the same code. Free, and not on Google Play.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>From GitHub Releases: ABI-split Android APKs (pick <code>arm64-v8a</code> for most phones). The iOS version builds from the same shared code. Free and open source.</p></div>
+  </section>
+
+  <section class="case-section film-section" id="film" data-voice="false" aria-labelledby="film-title">
+    <div class="section-head"><div><span class="kicker">Quick film</span><h2 id="film-title">See SCUS in 18 seconds</h2></div>
+      <p>Light and dark themes switch with the page.</p></div>
+    <figure class="film-frame">
+      <div class="screen-frame film-player"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/scus/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/scus/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/scus/film-light.mp4" data-src-dark="/assets/media/scus/film-dark.mp4" data-poster-light="/assets/media/scus/film-light-poster.jpg" data-poster-dark="/assets/media/scus/film-dark-poster.jpg" aria-label="SCUS product demo film covering Home hero, chase scoring, live run rates, scorecard sharing, and umpire presets"></video></div></div>
+      <figcaption>Quick Resume, one-thumb chase scoring, run rates, results, and settings.</figcaption>
+    </figure>
   </section>
 
   <section class="case-section" id="watch" aria-labelledby="watch-title">
     <div class="section-head"><div><span class="kicker">Watch it in action</span><h2 id="watch-title">From a new match to a live score</h2></div>
-      <p>About twelve seconds: start a match, open it and score a few balls.</p></div>
+      <p>About ten seconds: score a second-innings chase with live CRR and RRR updates, then return to Home.</p></div>
     <div class="two-col">
       <figure>
-        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/scus/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/scus/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/scus/demo-light.mp4" data-src-dark="/assets/media/scus/demo-dark.mp4" data-poster-light="/assets/media/scus/demo-light-poster.jpg" data-poster-dark="/assets/media/scus/demo-dark-poster.jpg" aria-label="SCUS tour: creating a match, opening a match card and live scoring"></video></div></div>
-        <figcaption>SCUS on a real phone, scoring a made-up match.</figcaption>
+        <div class="phone"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/scus/demo-light-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/scus/demo-dark-poster.jpg" width="380" height="854" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline controls preload="none" width="380" height="854" data-src-light="/assets/media/scus/demo-light.mp4" data-src-dark="/assets/media/scus/demo-dark.mp4" data-poster-light="/assets/media/scus/demo-light-poster.jpg" data-poster-dark="/assets/media/scus/demo-dark-poster.jpg" aria-label="SCUS scoring a second-innings chase live from 24-2 to 29-3 before returning to the Home hero card"></video></div></div>
+        <figcaption>Live scoring tour: runs, ball, wicket, extras, run-rate updates, and return to Home.</figcaption>
       </figure>
       <div>
         <h3>What you are looking at</h3>
         <ol>
-        <li><b>Create match.</b> Tap Add Match and the setup screen grows out of the button, ready for team names, overs and the toss.</li>
-        <li><b>Open a match.</b> A match card opens into its scoring screen, and shrinks back when you leave.</li>
-        <li><b>Live scoring.</b> Runs, overs and wickets move with each tap, and the run rate updates by itself.</li>
+        <li><b>Chase scoring.</b> Score runs, legal balls, and wickets with large thumb buttons.</li>
+        <li><b>Live run rates.</b> CRR, RRR, and required runs/balls update after every tap.</li>
+        <li><b>Back to Home.</b> Return to the Home hero card with the live score synced.</li>
         </ol>
       </div>
     </div>
   </section>
 
   <section class="case-section" id="screens" aria-labelledby="screens-title">
-    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Four screens that do the whole job</h2></div>
-      <p>Most of the time you will live on the scoring screen. The other three only matter at the start and the end.</p></div>
+    <div class="section-head"><div><span class="kicker">Screens</span><h2 id="screens-title">Home, scoring, results and presets</h2></div>
+      <p>Most of the time you will live on the scoring screen. The other screens stay fast and out of the way.</p></div>
     <div class="gallery shots" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/dashboard-light.jpg" alt="Match list with one in-progress match and an Add Match button" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/scus/dashboard-dark.jpg" alt="Match list with one in-progress match and an Add Match button" width="420" height="936" loading="lazy"></div><figcaption>Your matches, with Add Match at the bottom</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/create-match-light.jpg" alt="Create match form with team names, overs and toss" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/scus/create-match-dark.jpg" alt="Create match form with team names, overs and toss" width="420" height="936" loading="lazy"></div><figcaption>Set up a match in a few taps</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/scoring-light.jpg" alt="Live scoring screen with score, run rate and large plus and minus buttons" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/scus/scoring-dark.jpg" alt="Live scoring screen with score, run rate and large plus and minus buttons" width="420" height="936" loading="lazy"></div><figcaption>Live scoring: score, run rate, big buttons</figcaption></figure>
-      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/match-complete-light.jpg" alt="Match details showing Won, run rate and the final score with a switch between the two teams" width="420" height="936" loading="lazy"><img class="only-dark" src="/assets/media/scus/match-complete-dark.jpg" alt="Match details showing Won, run rate and the final score with a switch between the two teams" width="420" height="936" loading="lazy"></div><figcaption>Match details: result, run rate and score, one team at a time</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/dashboard-light.jpg" alt="SCUS Home screen with an active Team A vs Team B match hero card and two recent finished results" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/scus/dashboard-dark.jpg" alt="SCUS Home screen with an active Team A vs Team B match hero card and two recent finished results" width="420" height="937" loading="lazy"></div><figcaption>Resume the live match from the hero card or review recent finished results.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/quick-start-light.jpg" alt="SCUS empty Home Quick Start card showing 6 overs, Re-ball + 1 run, Start 6-Over Match, and Quick Toss" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/scus/quick-start-dark.jpg" alt="SCUS empty Home Quick Start card showing 6 overs, Re-ball + 1 run, Start 6-Over Match, and Quick Toss" width="420" height="937" loading="lazy"></div><figcaption>Start scoring from your saved preset or launch Team A vs Team B in one tap with Quick Toss.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/create-match-light.jpg" alt="SCUS Create Match form filled with Team A, Team B, 6 overs, toss toggles, and Local Ground" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/scus/create-match-dark.jpg" alt="SCUS Create Match form filled with Team A, Team B, 6 overs, toss toggles, and Local Ground" width="420" height="937" loading="lazy"></div><figcaption>Set teams, overs per innings, toss winner, batting order, and venue before saving.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/scoring-light.jpg" alt="SCUS live second-innings chase showing Team B at 24-2 off 3.2 overs, CRR 7.20, RRR 12.75, extras button, and bottom tally buttons" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/scus/scoring-dark.jpg" alt="SCUS live second-innings chase showing Team B at 24-2 off 3.2 overs, CRR 7.20, RRR 12.75, extras button, and bottom tally buttons" width="420" height="937" loading="lazy"></div><figcaption>Live chase tracking with big thumb buttons, extras rule switcher, and required runs pill.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/match-complete-light.jpg" alt="SCUS Match Details screen showing Team B WON at 58-2 off 5.4 overs, CRR 10.24, RRR at start 9.67, and Share button" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/scus/match-complete-dark.jpg" alt="SCUS Match Details screen showing Team B WON at 58-2 off 5.4 overs, CRR 10.24, RRR at start 9.67, and Share button" width="420" height="937" loading="lazy"></div><figcaption>Finished match summary with team switch, run rates, and one-tap scorecard sharing.</figcaption></figure>
+      <figure><div class="phone"><img class="only-light" src="/assets/media/scus/settings-light.jpg" alt="SCUS Umpire Presets and Settings sheet showing default overs chips, wide/no-ball rule, switches, theme toggle, and diagnostics" width="420" height="937" loading="lazy"><img class="only-dark" src="/assets/media/scus/settings-dark.jpg" alt="SCUS Umpire Presets and Settings sheet showing default overs chips, wide/no-ball rule, switches, theme toggle, and diagnostics" width="420" height="937" loading="lazy"></div><figcaption>Configure default overs, wide/no-ball rules, haptics, keep screen on, theme, and local crash logs.</figcaption></figure>
     </div>
   </section>
 
@@ -125,7 +136,7 @@
       <li><b>Open the match</b><p>Tap the match card on the list to reach the scoring screen.</p></li>
       <li><b>Score as you watch</b><p>Use the big plus buttons for Runs, Overs (legal balls) and Wickets. Tapped wrongly? The small minus buttons put it right.</p></li>
       <li><b>Read the numbers</b><p>The Current Run Rate updates as you score. In the second innings you also see the Required Run Rate for the chase.</p></li>
-      <li><b>Spot the chase</b><p>The progress bar turns wavy and shifts to amber, then red, as the chasing side falls behind the rate it needs.</p></li>
+      <li><b>Spot the chase</b><p>With animations enabled, the innings progress bar stays wavy and turns crimson when the chasing side falls behind the required run rate.</p></li>
       <li><b>Finish and look back</b><p>End the innings, then end the match. It is saved in your history. Copy it any time to start a quick rematch.</p></li>
     </ol>
   </section>
@@ -133,9 +144,10 @@
   <section class="case-section" id="features" aria-labelledby="features-title">
     <div class="section-head"><div><span class="kicker">Features</span><h2 id="features-title">What it does, in plain words</h2></div></div>
     <div class="grid">
-      <div class="card"><h3>Quick Toss &amp; setup</h3><p>Flip a built-in Quick Toss coin right on the match form, set team names, overs per innings and batting order in a few taps.</p></div>
+      <div class="card"><h3>Quick Toss &amp; setup</h3><p>Start a Team A vs Team B match in one tap from the Home hero card with Quick Toss using your saved default overs, or fill team names, overs (1-100), toss, batting order, and venue.</p></div>
       <div class="card"><h3>Big thumb buttons &amp; extras rules</h3><p>Large plus and minus buttons for runs, legal balls and wickets sit at the bottom of the screen, with configurable extras rules for wides and no-balls.</p></div>
-      <div class="card"><h3>Easy to correct</h3><p>A small minus button beside each count undoes a mis-tap instantly.</p></div>
+      <div class="card"><h3>Easy to correct</h3><p>A small minus button beside each count undoes a mis-tap with haptic feedback. Edit total overs mid-first-innings or reset the innings or full match.</p></div>
+      <div class="card"><h3>Setup guide, presets &amp; landscape</h3><p>Includes a two-page setup guide (replayable in Settings), Umpire Presets sheet (default overs, wide/no-ball rule, haptics, keep screen on, dark/light toggle), and a compact two-pane landscape layout (&lt; 480 dp height).</p></div>
       <div class="card"><h3>Overs counted for you</h3><p>Legal balls roll over to the next over by themselves, so you never lose count.</p></div>
       <div class="card"><h3>Run rates done</h3><p>Current Run Rate always, Required Run Rate during the chase.</p></div>
       <div class="card"><h3>A chase you can feel</h3><p>The innings progress bar changes color when the chasing side falls behind, and wickets and every 50 runs get a small animation.</p></div>
@@ -151,7 +163,8 @@
       <li>No accounts and no sign-in. You open the app and start a match.</li>
       <li>No ads, ever.</li>
       <li>Matches are stored on your phone, and scoring works with no connection.</li>
-      <li>There are no analytics or crash-reporting libraries in the app. Android lists the basic internet permission for it, but nothing in scoring needs it.</li>
+      <li>There are no ads or analytics. Optional crash logs stay local on your device (off by default). GitHub Release APKs include internet and install permissions only to check for and install updates.</li>
+      <li>Uses an encrypted database on Android (with Auto Backup JSON snapshot) and on-device SQLite on iOS.</li>
       <li>You are asked to confirm before a match is deleted, so a stray tap cannot wipe a result.</li>
       <li>It is free and open source under the MIT license.</li>
     </ol>
@@ -164,7 +177,7 @@
       <details><summary>I pressed the wrong button. Can I fix it?</summary><p>Yes. Every count has a small minus button next to the big plus button.</p></details>
       <details><summary>Can I choose how many overs?</summary><p>Yes. You set overs per innings when you create the match, so it suits a short or a long format.</p></details>
       <details><summary>Does it work without internet?</summary><p>Yes. Scoring and your match history do not need a connection.</p></details>
-      <details><summary>Is there an iPhone version?</summary><p>The code is shared with an iOS app, but the downloads on GitHub Releases are the Android APK.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>The code is shared with an iOS app (built from source in Xcode). GitHub Releases ship four ABI-split Android APKs (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86_64</code>, <code>x86</code>) plus <code>SHA256SUMS.txt</code>.</p></details>
     </div>
   </section>
 
@@ -173,7 +186,7 @@
       <h2>Try SCUS</h2>
       <p>Free and open source. Download the APK, or read the code on GitHub.</p>
       <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest" data-release="raghavsatyadev/SimpleCricketUmpireScorer" data-asset=".apk">Download latest</a>
+        <a class="btn btn-filled" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer/releases/latest" data-release="raghavsatyadev/SimpleCricketUmpireScorer" data-asset="arm64-v8a.apk">Download latest</a>
         <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/SimpleCricketUmpireScorer">Source on GitHub</a>
         <a class="btn btn-outlined" href="/#projects" style="color:inherit">Back to portfolio</a>
       </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev</title>
+  <title>DevExAI: self-hosted AI toolsmith · Case study · Raghav Satyadev</title>
   <meta name="description" content="DevExAI turns tool ideas posted in Slack into safety-checked, AI-built, AI-reviewed and human-approved tools for Claude Code, Gemini CLI and Codex, installed with one command.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="icon" href="/favicon.png" type="image/png">
@@ -14,13 +14,13 @@
   <meta name="theme-color" content="#1b5de0">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Raghav Satyadev">
-  <meta property="og:title" content="DevExAI: a company's AI toolsmith">
+  <meta property="og:title" content="DevExAI: self-hosted AI toolsmith">
   <meta property="og:description" content="From an idea in Slack to a reviewed, installable AI coding tool: safety check, Claude Opus plan, AI build, Opus review, human approval, one-command install.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/devexai/">
-  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/devexai/flow-dark-poster.jpg">
-  <meta property="og:image:alt" content="DevExAI: a company&#x27;s AI toolsmith preview">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/assets/media/devexai/film-dark-poster.jpg">
+  <meta property="og:image:alt" content="DevExAI: self-hosted AI toolsmith preview">
   <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -30,7 +30,9 @@
     "description": "A self-hosted AI toolsmith: ideas posted in team chat become safety-checked, AI-built, AI-reviewed and human-approved tools for AI coding assistants.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, Linux",
-    "image": "https://raghavsatyadev.github.io/assets/media/devexai/flow-dark-poster.jpg",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/raghavsatyadev/DevExAI",
+    "image": "https://raghavsatyadev.github.io/assets/media/devexai/film-dark-poster.jpg",
     "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
     "url": "https://raghavsatyadev.github.io/projects/devexai/"
   }
@@ -64,7 +66,7 @@
   <section class="hero case-hero">
     <div class="hero-shapes" aria-hidden="true"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span></div>
     <span class="eyebrow"><img src="/assets/media/devexai/devexai-logo-256.png" alt="" width="256" height="256"> Case study · Python · Slack · Claude Opus</span>
-    <h1>DevExAI: a company's AI toolsmith.</h1>
+    <h1>DevExAI: self-hosted AI toolsmith.</h1>
     <p class="lede">Every week someone finds a trick that makes AI coding better: a prompt, a skill, an MCP server, a GitHub project. It usually stays with one person. DevExAI turns that idea into a tool the whole company can install with one command, and credits the person who had it.</p>
     <div class="btn-row">
       <a class="btn btn-filled" href="#flow">Watch it work</a>
@@ -73,18 +75,18 @@
     </div>
     <div class="stats">
       <div class="stat reveal"><b>3 days</b><span>from PRD and slide deck to a working pipeline</span></div>
-      <div class="stat reveal"><b>38</b><span>commits, paired with Claude Code</span></div>
-      <div class="stat reveal"><b>164</b><span>automated tests</span></div>
+      <div class="stat reveal"><b>45</b><span>commits, paired with Claude Code</span></div>
+      <div class="stat reveal"><b>172</b><span>automated tests</span></div>
       <div class="stat reveal"><b>3</b><span>AI assistants targeted: Claude Code, Gemini CLI, Codex</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>DevExAI is a private project and not released yet. It is designed as a self-hosted product that each company runs on its own network. The recordings below use a test Slack workspace, and the AI answers are saved replays, so no live model calls were made.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>DevExAI is open source (MIT) on GitHub, with no tagged release yet. It is designed as a self-hosted server that each team runs on its own network. The recordings and screenshots below use a temporary demo home with replay mode and fake personas, so no live model calls or real workspace data were used.</p></div>
   </section>
 
   <section class="case-section" id="flow" aria-labelledby="flow-title">
     <div class="section-head"><div><span class="kicker">End to end</span><h2 id="flow-title">From idea to installed tool</h2></div></div>
-    <figure>
-      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/flow-light-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/flow-dark-poster.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls muted playsinline preload="none" width="1280" height="720" data-src-light="/assets/media/devexai/flow-light.mp4" data-src-dark="/assets/media/devexai/flow-dark.mp4" data-poster-light="/assets/media/devexai/flow-light-poster.jpg" data-poster-dark="/assets/media/devexai/flow-dark-poster.jpg" aria-label="DevExAI end-to-end flow, 58 seconds, captioned"></video></div></div>
-      <figcaption>58 seconds, captioned. A developer posts an idea in #ai-ideas; the bot plans it, a maintainer approves, the bot builds and reviews it, publishes a post, and the tool gets installed.</figcaption>
+    <figure class="wide-shot">
+      <div class="screen-frame"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/film-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/film-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video controls muted playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/devexai/film-light.mp4" data-src-dark="/assets/media/devexai/film-dark.mp4" data-poster-light="/assets/media/devexai/film-light-poster.jpg" data-poster-dark="/assets/media/devexai/film-dark-poster.jpg" aria-label="DevExAI overview film from idea to published and installed tool"></video></div></div>
+      <figcaption>From an idea in team chat to a reviewed, published, and one-command installable tool.</figcaption>
     </figure>
   </section>
 
@@ -111,14 +113,15 @@
     <div class="section-head"><div><span class="kicker">The product</span><h2 id="screens-title">Dashboard, plans and the blog</h2></div>
       <p>Maintainers sign in to a web dashboard to see every idea and act on it. Anything they can do there, they can also do in chat.</p></div>
     <div class="gallery wide" tabindex="0" role="region" aria-label="Screenshots">
-      <figure><img class="only-light" src="/assets/media/devexai/ideas-light.jpg" alt="DevExAI dashboard listing ideas with their stage" width="941" height="457" loading="lazy"><img class="only-dark" src="/assets/media/devexai/ideas-dark.jpg" alt="DevExAI dashboard listing ideas with their stage" width="941" height="457" loading="lazy"><figcaption>Every idea and its stage</figcaption></figure>
-      <figure><img class="only-light" src="/assets/media/devexai/idea-plan-ready-light.jpg" alt="An idea page with the plan ready for approval" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/idea-plan-ready-dark.jpg" alt="An idea page with the plan ready for approval" width="1568" height="761" loading="lazy"><figcaption>An idea waiting for plan approval</figcaption></figure>
-      <figure><img class="only-light" src="/assets/media/devexai/plan-light.jpg" alt="The plan written by Claude Opus" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/plan-dark.jpg" alt="The plan written by Claude Opus" width="1568" height="761" loading="lazy"><figcaption>The plan, in plain words</figcaption></figure>
-      <figure><img class="only-light" src="/assets/media/devexai/history-light.jpg" alt="The idea's history of every step" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/history-dark.jpg" alt="The idea's history of every step" width="1568" height="761" loading="lazy"><figcaption>A full history of every step</figcaption></figure>
-      <figure><img class="only-light" src="/assets/media/devexai/blog-post-light.jpg" alt="The published blog post with install steps" width="1568" height="761" loading="lazy"><img class="only-dark" src="/assets/media/devexai/blog-post-dark.jpg" alt="The published blog post with install steps" width="1568" height="761" loading="lazy"><figcaption>The published post with install steps</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/ideas-light.jpg" alt="DevExAI dashboard listing four demo ideas across stages" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/devexai/ideas-dark.jpg" alt="DevExAI dashboard listing four demo ideas across stages" width="1280" height="800" loading="lazy"><figcaption>Every idea and its stage, from safety check to published</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/idea-plan-ready-light.jpg" alt="DevExAI idea detail page showing facts and maintainer action cards" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/devexai/idea-plan-ready-dark.jpg" alt="DevExAI idea detail page showing facts and maintainer action cards" width="1280" height="800" loading="lazy"><figcaption>An idea waiting for plan approval, with inline action cards</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/plan-light.jpg" alt="Safety check pass verdict and Claude Opus plan card on an idea page" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/devexai/plan-dark.jpg" alt="Safety check pass verdict and Claude Opus plan card on an idea page" width="1280" height="800" loading="lazy"><figcaption>Safety check results and the plain-language plan</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/built-tool-light.jpg" alt="Built tool review card showing a 1-round Opus review and generated files" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/devexai/built-tool-dark.jpg" alt="Built tool review card showing a 1-round Opus review and generated files" width="1280" height="800" loading="lazy"><figcaption>Second-AI review and inspectable files before publishing</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/blog-post-light.jpg" alt="DevExAI built-in blog post with hero card, description, and sticky Install it panel" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/devexai/blog-post-dark.jpg" alt="DevExAI built-in blog post with hero card, description, and sticky Install it panel" width="1280" height="800" loading="lazy"><figcaption>Published blog post with author credit and one-command install</figcaption></figure>
+      <figure><img class="only-light" src="/assets/media/devexai/cli-install-light.jpg" alt="Terminal output of devexai list and devexai install --dry-run for a status-line tool" width="1280" height="800" loading="lazy"><img class="only-dark" src="/assets/media/devexai/cli-install-dark.jpg" alt="Terminal output of devexai list and devexai install --dry-run for a status-line tool" width="1280" height="800" loading="lazy"><figcaption>Dry-run install showing automatic statusLine placement without touching files</figcaption></figure>
     </div>
     <figure style="margin-top:1.5rem">
-      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/demo-light-poster.jpg" width="1280" height="620" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/demo-dark-poster.jpg" width="1280" height="620" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="620" data-src-light="/assets/media/devexai/demo-light.mp4" data-src-dark="/assets/media/devexai/demo-dark.mp4" data-poster-light="/assets/media/devexai/demo-light-poster.jpg" data-poster-dark="/assets/media/devexai/demo-dark-poster.jpg" aria-label="DevExAI dashboard walkthrough with demo data"></video></div></div>
+      <div class="desktop"><div class="vid-shell"><img class="vid-poster only-light" src="/assets/media/devexai/demo-light-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><img class="vid-poster only-dark" src="/assets/media/devexai/demo-dark-poster.jpg" width="1280" height="800" alt="" aria-hidden="true" loading="lazy"><video data-theme-video data-autoplay muted loop playsinline preload="none" width="1280" height="800" data-src-light="/assets/media/devexai/demo-light.mp4" data-src-dark="/assets/media/devexai/demo-dark.mp4" data-poster-light="/assets/media/devexai/demo-light-poster.jpg" data-poster-dark="/assets/media/devexai/demo-dark-poster.jpg" aria-label="DevExAI dashboard walkthrough with demo data"></video></div></div>
       <figcaption>The dashboard side of the same journey, with demo users.</figcaption>
     </figure>
   </section>
@@ -139,7 +142,7 @@ devexai install &lt;tool&gt;
 devexai install &lt;tool&gt; --global
 <span class="c"># remove it cleanly</span>
 devexai uninstall &lt;tool&gt;</pre>
-        <p>The installer shows exactly what it will add and asks first. It never runs the tool's code, never edits settings files, and keeps files you changed when you uninstall. Developers get it from a Windows setup exe with no Python or admin rights, a one-line Linux script, or a single Python file.</p>
+        <p>The installer shows exactly what it will add and asks first. It never runs the tool's code, backs up existing settings before merging assistant keys (<code>.claude/settings.json</code>, <code>.claude/settings.local.json</code>, <code>.gemini/settings.json</code>, <code>.codex/hooks.json</code>, <code>.codex/config.toml</code>) with a local AI check and explicit confirmation, auto-manages <code>statusLine</code> entries, supports <code>--dry-run</code>, and keeps files you changed when you uninstall. Developers get it from a Windows setup exe with no Python or admin rights, a one-line Linux script, or a single Python file.</p>
       </div>
     </div>
   </section>
@@ -164,10 +167,10 @@ devexai uninstall &lt;tool&gt;</pre>
       <table class="data-table">
         <thead><tr><th>Job</th><th>Model</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>Safety check</td><td>Claude Opus</td><td>Safety mistakes are expensive.</td></tr>
-          <tr><td>Research and planning</td><td>Claude Opus</td><td>Careful thinking, not bulk typing.</td></tr>
-          <tr><td>Writing the code</td><td>Claude Opus today, a cheaper model later</td><td>Following a clear plan is a simpler job.</td></tr>
-          <tr><td>Reviewing the code</td><td>Claude Opus only</td><td>A cheaper model never reviews, and no model reviews its own work.</td></tr>
+          <tr><td>Safety check</td><td><code>claude-opus-5-6</code></td><td>Safety mistakes are expensive.</td></tr>
+          <tr><td>Research and planning</td><td><code>claude-opus-5-6</code></td><td>Careful thinking, not bulk typing.</td></tr>
+          <tr><td>Writing the code</td><td><code>claude-opus-5-6</code></td><td>Default for all four roles; swappable in config.</td></tr>
+          <tr><td>Reviewing the code</td><td><code>claude-opus-5-6</code></td><td>A cheaper model never reviews, and no model reviews its own work.</td></tr>
           <tr><td>The blog post</td><td>No extra AI</td><td>Generated from the approved plan.</td></tr>
         </tbody>
       </table>
@@ -180,9 +183,9 @@ devexai uninstall &lt;tool&gt;</pre>
       <div class="card"><h3>Lean Python core</h3><p>Two runtime dependencies (<code>slack-sdk</code> and <code>cryptography</code>). The dashboard, blog and auth are served by DevExAI itself.</p></div>
       <div class="card"><h3>Swappable parts</h3><p>Chat app, AI provider, code host, secret store and blog are behind interfaces chosen in one settings file. Slack and Claude today.</p></div>
       <div class="card"><h3>Isolated link fetching</h3><p>A separate worker reads links as plain text with no access to keys, so a poisoned page can't reach secrets.</p></div>
-      <div class="card"><h3>Installers and updates</h3><p>Admin and developer setup exes for Windows, a Linux developer command, a tray app, and a self-updater that verifies Ed25519-signed update manifests.</p></div>
+      <div class="card"><h3>Installers and updates</h3><p>Admin and developer setup exes for Windows, a Linux developer command, a tray app, <code>[web] public_url</code> tunnel support, <code>devexai install --dry-run</code> with local <code>claude -p</code> redacted diff review (<code>agentcheck.py</code>), and Ed25519-signed self-updates.</p></div>
       <div class="card"><h3>Replay mode</h3><p>Model calls can be recorded and replayed, which powers the demos; tests use replays and a stub model, so they run fast and cost nothing.</p></div>
-      <div class="card"><h3>Built with Claude Code</h3><p>Written in three days with Claude Code as pair programmer, from the PRD and slide deck to installers. <a href="/blog/two-months-with-claude-code/#devexai">More in the blog post</a>.</p></div>
+      <div class="card"><h3>Built with Claude Code</h3><p>Initial pipeline built in three days (Oct 20-23), then extended through Dec 24 with format-preserving settings merges, local AI install checks, updated branding, and an MIT license. <a href="/blog/two-months-with-claude-code/#devexai">More in the blog post</a>.</p></div>
     </div>
   </section>
 
@@ -208,8 +211,10 @@ devexai uninstall &lt;tool&gt;</pre>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-filled" href="mailto:raghavsatyadev@gmail.com?subject=DevExAI">Email me</a>
         <a class="btn btn-tonal" href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+        <a class="btn btn-outlined" href="https://github.com/raghavsatyadev/DevExAI" style="color:inherit">Source on GitHub</a>
         <a class="btn btn-outlined" href="/" style="color:inherit">Back to portfolio</a>
       </div>
+      <p style="margin-top:1rem;font-size:0.88rem;opacity:0.8"><a href="https://github.com/raghavsatyadev/DevExAI/blob/master/LICENSE" style="color:inherit">MIT License</a></p>
     </div>
   </section>
 </main>
