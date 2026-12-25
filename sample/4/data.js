@@ -57,7 +57,7 @@
       gh: "https://github.com/raghavsatyadev/PhoneBackup",
       thumb: img("phonebackup/library.jpg", 420, 840, ""),
       views: [
-        { label: "Overview", items: [{ kind: "desk", m: img("phonebackup/backup.jpg", 704, 396, "PhoneBackup desktop app copying a phone’s Music folder, with speed, files done and time left") }, { kind: "phone", m: img("phonebackup/pairing.jpg", 420, 840, "PhoneBackup pairing with a PC over Wi-Fi") }] },
+        { label: "Overview", items: [{ kind: "desk", m: img("phonebackup/backup.jpg", 1280, 800, "PhoneBackup desktop app with a button to connect a phone over Wi-Fi") }, { kind: "phone", m: img("phonebackup/pairing.jpg", 420, 840, "PhoneBackup pairing with a PC over Wi-Fi") }] },
         { label: "Library", items: [{ kind: "phone", m: img("phonebackup/library.jpg", 420, 840, "PhoneBackup library grid of photos stored on the PC") }, { kind: "phone", m: img("phonebackup/categories.jpg", 420, 840, "PhoneBackup categories screen") }] },
         { label: "Video", items: [{ kind: "phone", m: vid("phonebackup/demo.mp4", "phonebackup/demo-poster.jpg", 380, 854, "PhoneBackup Android app tour") }] }
       ]
