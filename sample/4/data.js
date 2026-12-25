@@ -1,11 +1,11 @@
 /* Sample 4 content. Every fact here mirrors the live portfolio (/ and /projects/<slug>/). */
 (function () {
   "use strict";
-  var M = "/assets/media/";
+  var M = "/projects/"; // each project keeps its files in /projects/<slug>/media/
   // Media comes as -light / -dark pairs (posters as -light-poster / -dark-poster). This sample has no theme toggle:
   // the hero worlds sit on dark moods, so src is the dark copy; bench shots also carry srcLight for the white cards.
   // Logos are single files with no theme pair.
-  function th(path, t) { return M + (/-logo-/.test(path) ? path : path.replace(/(-poster)?(\.\w+)$/, "-" + t + "$1$2")); }
+  function th(path, t) { path = path.replace("/", "/media/"); return M + (/-logo-|\/tv-/.test(path) ? path : path.replace(/(-poster)?(\.\w+)$/, "-" + t + "$1$2")); }
   function img(path, w, h, alt) { return { src: th(path, "dark"), srcLight: th(path, "light"), w: w, h: h, alt: alt }; }
   function vid(path, poster, w, h, label) { return { video: true, src: th(path, "dark"), poster: th(poster, "dark"), w: w, h: h, alt: label }; }
 

@@ -113,6 +113,9 @@
       token: null
     };
     pair.slots[initial] = primary;
+    // One film for both themes: both slots are the same element, so it keeps playing through a theme switch.
+    pair.single = !!primary.dataset.srcLight && primary.dataset.srcLight === primary.dataset.srcDark;
+    if (pair.single) pair.slots.light = pair.slots.dark = primary;
     primary._tmPair = pair;
     trackEl(primary);
     return pair;
@@ -183,6 +186,7 @@
   function setVisibleSlot(pair, theme) {
     pair.activeTheme = theme;
     pair.primary.dataset.activeTheme = theme;
+    if (pair.single) { pair.primary.muted = !pair.soundOn; return; }
     ["light", "dark"].forEach(function (k) {
       var el = pair.slots[k];
       if (!el) return;
@@ -355,6 +359,11 @@
   }
 
   function swapVisible(pair, targetTheme, isStale) {
+    if (pair.single) {
+      setVisibleSlot(pair, targetTheme);
+      if (pair.wantPlay && !pair.userPaused) playActive(pair);
+      return null;
+    }
     var prevTheme = pair.activeTheme;
     var prevEl = pair.slots[prevTheme];
     var wasPlaying = !pair.userPaused && ((prevEl && !prevEl.paused && !prevEl.ended) || pair.wantPlay);
