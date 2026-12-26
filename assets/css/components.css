@@ -12,6 +12,8 @@
   background:
     radial-gradient(48% 68% at 78% 36%, var(--glow-primary), transparent 72%),
     radial-gradient(36% 52% at 18% 18%, var(--glow-cool), transparent 74%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   opacity: 0.9;
 }
 .hero-split {
@@ -131,6 +133,8 @@ a.card::after, .card.interactive::after, .spotlight::after {
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-inverse-on-surface) 62%, transparent);
 }
 :is(.contact-card, .get-card) .btn-outlined { color: var(--md-inverse-on-surface); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-inverse-on-surface) 62%, transparent); }
+.code-card code { background: none; color: inherit; padding: 0; font-size: inherit; }
+:is(.contact-card, .get-card) code { background: color-mix(in oklch, var(--md-inverse-on-surface) 14%, transparent); color: inherit; }
 
 /* Keep clean containment on interactive cards and spotlights (no animated rainbow bottom ribbon). */
 a.card, .card.interactive, .spotlight { isolation: isolate; }

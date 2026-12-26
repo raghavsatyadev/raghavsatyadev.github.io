@@ -89,14 +89,30 @@
     requestAnimationFrame(function () { requestAnimationFrame(done); });
   }
 
-  function trackEl(el) {
+  function pauseScripted(el) {
+    if (!el) return;
+    if (!el.paused) el._tmScriptPause = (el._tmScriptPause || 0) + 1;
+    el.pause();
+  }
+
+  function trackEl(el, pair) {
     if (el._tmTracked) return;
     el._tmTracked = true;
-    var reveal = function () {
-      if (!el._tmHold && el.getAttribute("src")) el.classList.remove("is-loading");
-    };
+    var reveal = function () { if (!el._tmHold && el.getAttribute("src")) el.classList.remove("is-loading"); };
     READY_EVENTS.forEach(function (ev) { el.addEventListener(ev, reveal); });
     el.addEventListener("loadedmetadata", function () { if (el.controls) reveal(); });
+    if (!pair || !pair.primary.controls) return;
+    el.addEventListener("pause", function () {
+      if (el._tmScriptPause > 0) { el._tmScriptPause--; return; }
+      if (el.ended || el !== pair.slots[pair.activeTheme]) return;
+      pair.userPaused = true; pair.wantPlay = false; pair.primary.dataset.userPaused = "true";
+    });
+    el.addEventListener("play", function () {
+      if (el.paused) return;
+      el._tmScriptPause = 0;
+      if (el !== pair.slots[pair.activeTheme]) return;
+      if (pair.userPaused || reducedMq.matches) { pair.userPaused = false; pair.wantPlay = true; pair.primary.dataset.userPaused = "false"; }
+    });
   }
 
   // Each <video data-theme-video> owns a pair: primary (initial theme) + lazy twin (opposite theme).
@@ -118,7 +134,7 @@
     pair.single = !!primary.dataset.srcLight && primary.dataset.srcLight === primary.dataset.srcDark;
     if (pair.single) pair.slots.light = pair.slots.dark = primary;
     primary._tmPair = pair;
-    trackEl(primary);
+    trackEl(primary, pair);
     return pair;
   }
 
@@ -143,10 +159,11 @@
     var label = p.getAttribute("aria-label");
     if (label) twin.setAttribute("aria-label", label);
     twin.setAttribute("aria-hidden", "true");
+    twin.inert = true;
     if (s.poster) twin.poster = s.poster;
     twin.preload = "none";
     twin.dataset.slotTheme = theme;
-    trackEl(twin);
+    trackEl(twin, pair);
     var shell = p.parentElement;
     if (shell) shell.appendChild(twin);
     pair.slots[theme] = twin;
@@ -177,7 +194,7 @@
     if (!el) return;
     var s = sources(pair.primary, theme);
     if (!s.src) return;
-    el.pause();
+    pauseScripted(el);
     el.classList.add("is-loading");
     el.dataset.pendingSrc = s.src;
     el.preload = "none";
@@ -195,11 +212,13 @@
         el.muted = !pair.soundOn;
         el.classList.remove("is-standby");
         el.removeAttribute("aria-hidden");
+        el.inert = false;
       } else {
-        el.pause();
+        pauseScripted(el);
         el.muted = true;
         el.classList.add("is-standby");
         el.setAttribute("aria-hidden", "true");
+        el.inert = true;
       }
     });
   }
@@ -239,7 +258,7 @@
     var el = pair.slots[pair.activeTheme];
     if (pair.userPaused) {
       pair.wantPlay = false;
-      if (el) el.pause();
+      if (el) pauseScripted(el);
     } else {
       pair.wantPlay = true;
       loadSlot(pair, pair.activeTheme, "auto");
@@ -283,7 +302,7 @@
       loadSlot(pair, pair.activeTheme, "auto");
       playActive(pair, v.dataset.userPaused === "false");
     } else if (el) {
-      el.pause();
+      pauseScripted(el);
     }
   }
 
