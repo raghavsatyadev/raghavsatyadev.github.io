@@ -110,8 +110,8 @@
 
   function devices(d) {
     const el = $("devices");
-    if (!d.devices) { el.innerHTML = '<p class="empty">Not enough visits yet.</p>'; return; }
-    const all = d.devices.phone + d.devices.tablet + d.devices.desktop;
+    const all = d.devices ? d.devices.phone + d.devices.tablet + d.devices.desktop : 0;
+    if (!all) { el.innerHTML = '<p class="empty">Not enough visits yet.</p>'; return; }
     const parts = [["phone", "Phone"], ["tablet", "Tablet"], ["desktop", "Computer"]].filter(([k]) => d.devices[k] > 0);
     const pct = (k) => Math.round((d.devices[k] / all) * 100);
     el.innerHTML = `<div class="seg" role="img" aria-label="${parts.map(([k, l]) => `${l} ${pct(k)}%`).join(", ")}">${parts.map(([k]) => `<span class="seg-${k}" style="flex-grow:${d.devices[k]}"></span>`).join("")}</div>

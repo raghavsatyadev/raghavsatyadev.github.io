@@ -34,12 +34,10 @@
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;
       padding: clamp(1.5rem, 6vw, 3rem) 1.25rem; border-radius: var(--shape-xxl);
       background: var(--md-surface-container-low);
+      background-image: radial-gradient(70% 55% at 100% 0%, var(--md-primary-container), transparent), radial-gradient(60% 45% at 0% 100%, var(--md-tertiary-container), transparent);
     }
     .donate-card h1, .donate-card p { margin: 0; }
     .donate-card h1 { font-size: clamp(2rem, 7vw, 3rem); }
-    .donate-blob { position: absolute; z-index: -1; opacity: 0.7; animation: drift 65s linear infinite; }
-    .donate-blob.a { width: 260px; height: 260px; right: -110px; top: -110px; background: var(--md-primary-container); -webkit-mask: var(--mask-cookie9) center / 100% 100% no-repeat; mask: var(--mask-cookie9) center / 100% 100% no-repeat; }
-    .donate-blob.b { width: 170px; height: 170px; left: -80px; bottom: -80px; background: var(--md-tertiary-container); -webkit-mask: var(--mask-clover4) center / 100% 100% no-repeat; mask: var(--mask-clover4) center / 100% 100% no-repeat; animation-direction: reverse; }
     .donate-qr { padding: 14px; border-radius: var(--shape-lg); background: #fff; box-shadow: var(--elev-3); line-height: 0; }
     .donate-qr img { width: min(260px, 60vw); height: auto; }
     .donate-card .btn-row { justify-content: center; margin: 0; }
@@ -67,7 +65,6 @@
 <main id="main" class="page">
   <section class="donate-hero" aria-labelledby="donate-title">
     <div class="donate-card">
-      <span class="donate-blob a" aria-hidden="true"></span><span class="donate-blob b" aria-hidden="true"></span>
       <h1 id="donate-title">Support my work</h1>
       <p>My apps are free. If one of them helps you, you can chip in.</p>
       <div class="donate-qr"><img src="/donate/upi-qr.png" width="260" height="260" alt="UPI QR code to pay Raghav Satyadev at satyadev@goaxb"></div>

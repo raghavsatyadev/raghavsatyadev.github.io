@@ -202,14 +202,15 @@
   }
 
   function setVisibleSlot(pair, theme) {
-    pair.activeTheme = theme;
+    pair.activeTheme = theme; pair.token = null; // supersedes a swap still waiting on its frame
     pair.primary.dataset.activeTheme = theme;
     if (pair.single) { pair.primary.muted = !pair.soundOn; return; }
+    ensureSlot(pair, theme); // never stand the old slot down before the new one exists
     ["light", "dark"].forEach(function (k) {
       var el = pair.slots[k];
       if (!el) return;
       if (k === theme) {
-        el.muted = !pair.soundOn;
+        el.muted = !pair.soundOn; el._tmHold = false;
         el.classList.remove("is-standby");
         el.removeAttribute("aria-hidden");
         el.inert = false;
@@ -464,13 +465,13 @@
       var pair = getPair(v);
       var s = sources(v, targetTheme);
       if (!s.src) return;
-      if (pair.activeTheme === targetTheme && pair.slots[targetTheme] && pair.slots[targetTheme].getAttribute("src") === s.src) return;
+      if (pair.activeTheme === targetTheme && pair.slots[targetTheme] && pair.slots[targetTheme].getAttribute("src") === s.src) return setVisibleSlot(pair, targetTheme);
       var activeEl = pair.slots[pair.activeTheme];
       var userOptedIn = v.dataset.userPaused === "false" || (v.controls && activeEl && !activeEl.paused && !activeEl.ended);
       if (isShown(v, SWITCH_MARGIN) && (!reducedMq.matches || userOptedIn)) {
         var p = swapVisible(pair, targetTheme, isStale);
         if (p) tasks.push(p);
-      } else if (reducedMq.matches && v.controls) {
+      } else if (v.controls) {
         loadSlot(pair, targetTheme, "none");
         setVisibleSlot(pair, targetTheme);
       } else {

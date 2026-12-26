@@ -28,6 +28,7 @@
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   min-height: 44px; padding: 1.05rem 1.3rem; overflow-wrap: anywhere;
 }
+.faq-list summary:focus-visible { outline-offset: -3px; border-radius: inherit; }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary::after { content: "+" / ""; font: 700 1.3rem/1 var(--font-brand); color: var(--md-primary); flex-shrink: 0; }
 .faq-list details[open] summary::after { content: "−" / ""; }

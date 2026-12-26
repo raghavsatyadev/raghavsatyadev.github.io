@@ -46,6 +46,7 @@
 .hbars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; align-items: baseline; }
 .hb-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--md-on-surface); }
 .hb-label a { color: inherit; }
+.hb-label a:focus-visible { outline-offset: -2px; }
 .hb-value { color: var(--md-on-surface-variant); font-variant-numeric: lining-nums tabular-nums; }
 .hb-track { grid-column: 1 / -1; height: 8px; border-radius: var(--shape-full); background: var(--md-surface-container-highest); overflow: hidden; }
 .hb-track span { display: block; height: 100%; border-radius: var(--shape-full); background: var(--md-primary); }
@@ -53,12 +54,12 @@
 .hbars.compact .hb-track { height: 6px; }
 .chart-card .empty { color: var(--md-on-surface-variant); margin: 0; }
 
-/* Screen split: ordered small to large, so one hue from light to deep (not three unrelated colours). */
+/* Screen split: three tones that each keep 3:1 against the card. */
 .seg { display: flex; gap: 2px; height: 28px; border-radius: var(--shape-sm); overflow: hidden; }
 .seg span { min-width: 4px; }
 .seg-phone { background: var(--md-primary); }
-.seg-tablet { background: color-mix(in oklch, var(--md-primary) 62%, var(--md-surface)); }
-.seg-desktop { background: color-mix(in oklch, var(--md-primary) 32%, var(--md-surface)); }
+.seg-tablet { background: var(--md-tertiary); }
+.seg-desktop { background: var(--md-outline); }
 .seg-legend { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--md-on-surface-variant); }
 .seg-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .seg-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }

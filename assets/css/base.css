@@ -239,7 +239,7 @@ main.page { overflow-x: clip; }
 }
 /* Small phones: brand + theme toggle on row one, tabs sharing the full width of row two. */
 @media (max-width: 440px) {
-  html { scroll-padding-top: 116px; }
+  body { scroll-padding-top: 116px; }
   .app-bar .page { flex-wrap: wrap; row-gap: 0; padding-block: 0.4rem; }
   .brand { max-width: calc(100% - 52px); min-width: 0; }
   .brand-name { display: inline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

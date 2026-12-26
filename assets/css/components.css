@@ -338,7 +338,10 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
 
 /* Keyboard focus: dark inverse panels need a light ring, and the scrolling phone nav would clip an outer one. */
 .contact-card :focus-visible, .get-card :focus-visible, .code-card:focus-visible { outline-color: var(--md-inverse-on-surface); }
-.nav a:focus-visible { outline-offset: -3px; }
+.nav :is(a, .icon-btn):focus-visible { outline-offset: -3px; }
+/* Clipping frames: draw the ring inside the child, or on the frame itself. */
+.vid-shell > video:focus-visible { outline-offset: -3px; }
+.desktop:has(> a:focus-visible) { outline: 3px solid var(--md-primary); outline-offset: 3px; }
 .spotlight:has(a.stretched:focus-visible) { outline: 3px solid var(--md-primary); outline-offset: 3px; }
 
 /* Touch screens and phones: every standalone control is at least 44px (links inside sentences stay inline). */
