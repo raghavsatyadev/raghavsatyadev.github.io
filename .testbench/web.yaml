@@ -1,7 +1,9 @@
 # Needs internet: live stats (raw.githubusercontent.com), GoatCounter and, on app pages, api.github.com.
 # A failed request is a console error, and the runner keeps console errors for the whole flow, so
 # every assert_no_console_errors sits before the first app page that calls api.github.com.
-# Each flow starts with empty storage, so it starts in the Dark theme.
+# Each flow starts with empty storage. With no saved theme, site.js and inline <head> scripts follow
+# prefers-color-scheme: light (else dark); Playwright defaults to light, so flows that require dark
+# (or test a dark->light toggle) switch to dark first with click_optional.
 
 - id: portfolio_01_desktop_home
   name: "Desktop — Home, Hero, Projects Grid & Footer"
@@ -11,7 +13,10 @@
   target_surface: web
   component_tags: ["navigation", "console", "network"]
   steps:
-    - {action: goto, target: "/", timeout_sec: 30}
+    - {action: goto, target: "/", timeout_sec: 30, screenshot: false}
+    - {action: click_optional, target: '[data-theme-toggle][aria-label="Switch to dark theme"]', screenshot: false, note: "ensure dark theme regardless of default/OS scheme"}
+    - {action: wait, value: "1.5", screenshot: false, note: "circular reveal runs about 1 s"}
+    - {action: assert_visible, target: "html:not(.theme-switching)", screenshot: false}
     - {action: assert_attr, target: "html", value: "data-theme=dark", screenshot: false}
     - {action: assert_visible, target: "section.hero h1"}
     - {action: assert_text, value: "AI-first engineer pushing Android beyond Play Store limits.", screenshot: false}
@@ -50,7 +55,10 @@
   target_surface: web
   component_tags: ["theme", "console"]
   steps:
-    - {action: goto, target: "/", timeout_sec: 30}
+    - {action: goto, target: "/", timeout_sec: 30, screenshot: false}
+    - {action: click_optional, target: '[data-theme-toggle][aria-label="Switch to dark theme"]', screenshot: false, note: "ensure dark theme before testing dark -> light -> dark"}
+    - {action: wait, value: "1.5", screenshot: false, note: "circular reveal runs about 1 s"}
+    - {action: assert_visible, target: "html:not(.theme-switching)", screenshot: false}
     - {action: assert_attr, target: "html", value: "data-theme=dark", screenshot: false}
     - {action: assert_attr, target: "[data-theme-toggle]", value: "aria-label=Switch to light theme"}
     - {action: click, target: "[data-theme-toggle]", screenshot: false}
@@ -172,6 +180,9 @@
     - {action: click, target: 'nav[aria-label="Main"] a[href="#experience"]'}
     - {action: wait, value: "1.5", note: "smooth scroll to the section"}
     - {action: assert_url_contains, value: "#experience"}
+    - {action: click_optional, target: '[data-theme-toggle][aria-label="Switch to dark theme"]', screenshot: false, note: "ensure dark theme so the next click switches dark -> light"}
+    - {action: wait, value: "1.5", screenshot: false, note: "circular reveal runs about 1 s"}
+    - {action: assert_visible, target: "html:not(.theme-switching)", screenshot: false}
     - {action: click, target: "[data-theme-toggle]", screenshot: false}
     - {action: wait, value: "1.5"}
     - {action: assert_attr, target: "html", value: "data-theme=light"}
