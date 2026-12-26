@@ -89,12 +89,18 @@
   --energy-loop: linear-gradient(90deg, var(--energy-1), var(--energy-2), var(--energy-4), var(--energy-1)) 0 0 / 200% 100% repeat-x;
   --md-inverse-primary: #9bc2ff;
 
-  /* Hero aura + surface lighting: restrained app-seed tonal glow. */
+  /* Layered hero / flagship washes. Stops come from the @lutzvis Gradient Archive: Ocean Cyan (key), Periwinkle Slate
+     (key on project pages, veil), Midnight Ice (deep, mist). Light uses the pale stops, dark the deep ones.
+     Alphas are capped so text on top keeps WCAG AA. /color/ previews remap these in switcher.css. */
+  --wash-key: rgb(135 211 242 / 0.25);
+  --wash-key-alt: rgb(103 143 238 / 0.12);
+  --wash-veil: rgb(184 221 250 / 0.26);
+  --wash-deep: rgb(160 177 206 / 0.12);
+  --wash-mist: rgb(207 232 245 / 0.34);
+
+  /* Surface lighting: restrained app-seed tonal glow. */
   --glow-amt: calc(var(--energy-glow-strength) * 16%);
-  --glow-primary: color-mix(in oklch, var(--energy-1) var(--glow-amt), transparent);
-  --glow-tertiary: color-mix(in oklch, var(--energy-4) calc(var(--glow-amt) * 0.8), transparent);
   --glow-warm: color-mix(in oklch, var(--energy-2) calc(var(--glow-amt) * 0.5), transparent);
-  --glow-cool: color-mix(in oklch, var(--energy-4) calc(var(--glow-amt) * 0.65), transparent);
   --spot-hue: var(--md-primary);
   --spot-strength: 7%;
   --sheen: rgb(255 255 255 / 0.28);
@@ -200,6 +206,11 @@
     --energy-3: #4b8dff;
     --energy-4: #9bc2ff;
     --energy-glow-strength: 0.85;
+    --wash-key: rgb(43 125 194 / 0.34);
+    --wash-key-alt: rgb(103 143 238 / 0.24);
+    --wash-veil: rgb(59 51 98 / 0.62);
+    --wash-deep: rgb(17 35 105 / 0.62);
+    --wash-mist: rgb(13 26 61 / 0.8);
     --md-inverse-primary: #1b5de0;
     --spot-strength: 9%;
     --sheen: rgb(255 255 255 / 0.2);
@@ -264,6 +275,11 @@
   --energy-3: #4b8dff;
   --energy-4: #9bc2ff;
   --energy-glow-strength: 0.85;
+  --wash-key: rgb(43 125 194 / 0.34);
+  --wash-key-alt: rgb(103 143 238 / 0.24);
+  --wash-veil: rgb(59 51 98 / 0.62);
+  --wash-deep: rgb(17 35 105 / 0.62);
+  --wash-mist: rgb(13 26 61 / 0.8);
   --md-inverse-primary: #1b5de0;
   --spot-strength: 9%;
   --sheen: rgb(255 255 255 / 0.2);

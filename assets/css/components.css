@@ -1,7 +1,7 @@
 /* Shared M3 Expressive components: hero, buttons, chips, cards, media, timeline. */
 
 /* Hero: compact vertical rhythm so H1 + primary CTA sit cleanly above the fold at 1280x800.
-   Ambient app-seed tonal glow stays strictly inside the clipped box so scrollWidth === clientWidth. */
+   Ambient tonal wash stays strictly inside the clipped box so scrollWidth === clientWidth. */
 .hero {
   position: relative; width: 100%; max-width: 100%; overflow: clip; isolation: isolate;
   padding: clamp(1.25rem, 2.8vw, 2.4rem) 0 clamp(1.5rem, 3vw, 2.5rem);
@@ -9,13 +9,20 @@
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* Bright key pool behind the visual, veil and deep pools around it, one wide mist under everything. The 45% stop
+     eases each falloff so no ellipse shows a rim; the two masks fade all four sides of the box. */
   background:
-    radial-gradient(48% 68% at 78% 36%, var(--glow-primary), transparent 72%),
-    radial-gradient(36% 52% at 18% 18%, var(--glow-cool), transparent 74%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  opacity: 0.9;
+    radial-gradient(34% 58% at var(--wash-x) var(--wash-y), var(--wash-key), color-mix(in srgb, var(--wash-key) 40%, transparent) 45%, transparent),
+    radial-gradient(46% 62% at 58% 74%, var(--wash-veil), color-mix(in srgb, var(--wash-veil) 40%, transparent) 45%, transparent),
+    radial-gradient(44% 66% at 16% 30%, var(--wash-deep), color-mix(in srgb, var(--wash-deep) 40%, transparent) 45%, transparent),
+    radial-gradient(76% 92% at 54% 46%, var(--wash-mist), color-mix(in srgb, var(--wash-mist) 40%, transparent) 45%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, rgb(0 0 0 / 0.3) 14%, #000 42%, #000 58%, rgb(0 0 0 / 0.3) 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, rgb(0 0 0 / 0.3) 14%, #000 42%, #000 58%, rgb(0 0 0 / 0.3) 86%, transparent);
+  mask-composite: intersect;
 }
+.hero { --wash-x: 78%; --wash-y: 42%; }
+.case-hero { --wash-key: var(--wash-key-alt); }
 .hero-split {
   display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: clamp(1.5rem, 3vw, 2.75rem); align-items: center;
@@ -38,7 +45,7 @@
   color: var(--md-on-surface-variant); max-width: min(100%, 54ch); margin-bottom: 0.25rem;
 }
 
-/* Generic floating CSS blobs are retired across all pages in favour of clean app-seed glow & real product visuals. */
+/* Generic floating CSS blobs are retired across all pages in favour of clean tonal washes & real product visuals. */
 .hero-shapes { display: none !important; }
 @keyframes drift {
   from { rotate: 0deg; }
@@ -46,6 +53,8 @@
 }
 @media (max-width: 900px) {
   .hero-split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  /* Stacked: the visual sits below the copy, so the key pool moves down with it. */
+  .hero-split { --wash-x: 56%; --wash-y: 66%; }
 }
 
 /* Off-screen sections pause their endless loops (site.js toggles .is-idle), and a hidden tab pauses everything

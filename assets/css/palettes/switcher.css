@@ -9,6 +9,15 @@
 .sw-6 { --sw-a: #1b5de0; --sw-b: #c43159; }
 .sw-forest { --sw-a: #1b6b46; --sw-b: #9c4422; }
 
+/* Hero washes follow the previewed palette instead of the live site's blue stops (:root:root ties the dark selectors). */
+:root:root {
+  --wash-key: color-mix(in oklch, var(--energy-1) 14%, transparent);
+  --wash-key-alt: var(--wash-key);
+  --wash-veil: color-mix(in oklch, var(--energy-4) 8%, transparent);
+  --wash-deep: color-mix(in oklch, var(--energy-4) 8%, transparent);
+  --wash-mist: transparent;
+}
+
 /* Room under the footer so the bar never covers it (two rows on phones, one row from 560px). */
 body { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
 

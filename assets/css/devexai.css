@@ -11,8 +11,9 @@
 .flagship::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(46% 62% at 88% 18%, color-mix(in oklch, var(--md-primary) 20%, transparent), transparent 72%),
-    radial-gradient(36% 48% at 10% 88%, color-mix(in oklch, var(--energy-4) 14%, transparent), transparent 74%);
+    radial-gradient(54% 66% at 88% 14%, var(--wash-key), color-mix(in srgb, var(--wash-key) 40%, transparent) 45%, transparent),
+    radial-gradient(48% 60% at 8% 92%, var(--wash-veil), color-mix(in srgb, var(--wash-veil) 40%, transparent) 45%, transparent),
+    radial-gradient(60% 70% at 56% 62%, var(--wash-deep), color-mix(in srgb, var(--wash-deep) 40%, transparent) 45%, transparent);
 }
 .flagship .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
 /* Hover: the cursor light (components.css) plus one wide, soft sweep across the whole panel. */
