@@ -86,7 +86,7 @@
 }
 
 .contact-card {
-  text-align: center; padding: clamp(2rem, 7vw, 4.5rem) clamp(1rem, 4vw, 1.5rem);
+  text-align: center; padding: clamp(2rem, 7vw, 4.5rem) clamp(16px, 4vw, 1.5rem);
   width: 100%; max-width: 100%;
   background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
   border-radius: var(--shape-xxl) var(--shape-xxl) var(--shape-xxl) var(--shape-md);
@@ -118,4 +118,4 @@
 .contact-card h2 { font-size: clamp(1.6rem, 6vw, 3.4rem); }
 .contact-card .btn-row { justify-content: center; position: relative; z-index: 1; }
 .contact-card .btn { max-width: 100%; overflow-wrap: anywhere; }
-@media (max-width: 400px) { .contact-card .btn { padding: 0 1rem; } }
+@media (max-width: 400px) { .contact-card .btn { padding: 8px 16px; } }

@@ -46,7 +46,7 @@ body { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
 }
 .palette-all {
   grid-area: all;
-  display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 44px; padding: 0 0.9rem;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 44px; padding: 12px min(0.9rem, 14.4px);
   border-radius: var(--shape-full); text-decoration: none;
   background: var(--md-secondary-container); color: var(--md-on-secondary-container);
   font: 750 0.82rem/1 var(--font-brand);
@@ -85,6 +85,15 @@ body { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom)); }
   .palette-bar { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name chips all"; gap: 4px; padding: 2px 6px; border-radius: var(--shape-full); }
   .palette-chips { gap: 5px; overflow-x: visible; }
   .palette-name { max-width: 300px; }
+}
+@media (max-width: 559px) {
+  .palette-chips a { width: 44px; height: 44px; font-size: min(0.85rem, 16px); }
+  .palette-chips a .now { font-size: min(0.7rem, 12px); white-space: nowrap; }
+}
+@media (max-width: 340px) {
+  body { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); }
+  .palette-bar { padding: 6px 6px 8px; gap: 4px; }
+  .palette-chips { flex-wrap: wrap; justify-content: center; overflow-x: visible; gap: 6px; padding: 4px 28px 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .palette-chips a { transition: none; }

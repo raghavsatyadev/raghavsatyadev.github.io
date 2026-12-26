@@ -157,7 +157,7 @@
 
   --content-width: 72ch;
   --page-width: 100%;
-  --page-pad: clamp(1rem, 3.5%, 3rem);
+  --page-pad: clamp(16px, 3.5%, 3rem);
 }
 
 @media (prefers-color-scheme: dark) {

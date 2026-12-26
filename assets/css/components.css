@@ -109,7 +109,7 @@ a.card::after, .card.interactive::after, .spotlight::after {
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.15rem; max-width: 100%; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; max-width: 100%;
-  min-height: 48px; padding: 0.4rem clamp(1rem, 4vw, 1.5rem); text-align: center;
+  min-height: 48px; padding: 0.5rem clamp(16px, 4vw, 1.5rem); text-align: center; overflow-wrap: anywhere;
   /* Half of min-height, not 999px: the spring easing overshoots, and from 999px it dips below 0 (square flash). */
   border-radius: 24px; border: 0; cursor: pointer;
   font: 700 1rem var(--font-brand); text-decoration: none;
@@ -349,7 +349,8 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
   .icon-btn { width: 44px; height: 44px; border-radius: 22px; }
   .brand, .nav a, .site-footer nav a, .breadcrumb a, .toc a, figcaption a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
   .nav a { justify-content: center; }
-  .eyebrow a { padding-block: 11px; margin-block: -11px; }
+  .eyebrow a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 11px; margin-block: -11px; }
+  :is(.get-card, .contact-card) > p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
   .toc a { display: flex; }
   .prose h2, .prose h3 { scroll-margin-top: 112px; }
 }

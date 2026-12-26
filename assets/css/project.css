@@ -39,6 +39,9 @@
   background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); text-align: center;
   padding: clamp(2rem, 6vw, 3.5rem) 1.5rem; border-radius: var(--shape-xxl);
 }
+@media (max-width: 360px) {
+  .get-card { padding-inline: min(1.5rem, 20px); }
+}
 .proj-hero-h1 { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 14px; }
 .proj-hero-h1 > span { min-width: 0; overflow-wrap: anywhere; }
 .proj-hero-logo { width: 46px; height: 46px; margin-top: 0.08em; border-radius: 13px; object-fit: cover; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
@@ -61,13 +64,34 @@
 .film-player .vid-toggle { min-width: 44px; min-height: 44px; }
 .vid-sound {
   position: absolute; left: 0.6rem; bottom: 0.6rem; z-index: 4;
-  min-width: 44px; min-height: 44px; padding: 0 0.95rem;
+  min-width: 44px; min-height: 44px; padding: 8px min(0.95rem, 15.2px);
   border: 1px solid rgb(255 255 255 / 0.28);
   border-radius: var(--shape-full); cursor: pointer;
   display: inline-flex; align-items: center; gap: 0.45rem;
-  font: 600 0.88rem/1 var(--font-brand);
+  font: 600 0.88rem/1.1 var(--font-brand);
   background: rgb(15 18 25 / 0.82); color: #ffffff; backdrop-filter: blur(8px);
   transition: background var(--dur-short), transform var(--dur-short);
+}
+@media (max-width: 360px) {
+  .film-player { aspect-ratio: auto; }
+  .film-player .vid-shell {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto;
+    align-items: center; gap: 8px; padding-bottom: 8px;
+  }
+  :root:root .film-player .vid-shell > img.vid-poster {
+    position: relative; inset: auto; grid-area: 1 / 1 / 2 / -1;
+    width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 0;
+  }
+  .film-player .vid-shell > video,
+  .film-player .vid-shell > video.vid-twin {
+    position: relative; inset: auto; grid-area: 1 / 1 / 2 / -1;
+    width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+  }
+  .film-player .vid-sound {
+    position: static; grid-area: 2 / 1; justify-self: start; margin-left: 8px; padding: 10px 14px;
+    max-width: calc(100% - 8px); white-space: normal; text-align: left;
+  }
+  .film-player .vid-toggle { position: static; grid-area: 2 / 2; margin-right: 8px; }
 }
 .vid-sound:hover { background: rgb(15 18 25 / 0.94); }
 .vid-sound:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
