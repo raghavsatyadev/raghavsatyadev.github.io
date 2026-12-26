@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-26T13:29:42.075Z",
+ "generated": "2026-12-26T22:07:58.819Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 3059,
+ "commitsSinceSep2026": 3063,
  "commitsLabel": "3k+",
  "totalStars": 10,
- "totalReleaseDownloads": 1056,
+ "totalReleaseDownloads": 1064,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1856,
@@ -19,7 +19,7 @@
    "latestRelease": "v0.0.72",
    "releaseDate": "2026-12-26T04:34:53Z",
    "releaseDownloads": 131,
-   "pushedAt": "2026-12-26T10:02:09Z"
+   "pushedAt": "2026-12-26T20:12:10Z"
   },
   "PhoneBackup": {
    "stars": 0,
@@ -40,13 +40,13 @@
    "latestRelease": "v0.2.12",
    "releaseDate": "2026-12-26T04:19:54Z",
    "releaseDownloads": 52,
-   "pushedAt": "2026-12-26T09:28:04Z"
+   "pushedAt": "2026-12-26T16:11:16Z"
   },
   "OpenPlayer": {
    "stars": 0,
    "latestRelease": "v0.4.11",
    "releaseDate": "2026-12-26T05:24:34Z",
-   "releaseDownloads": 57,
+   "releaseDownloads": 59,
    "pushedAt": "2026-12-26T09:37:47Z"
   },
   "OpenEQ": {
@@ -54,7 +54,7 @@
    "latestRelease": "v0.3.3",
    "releaseDate": "2026-12-26T04:22:20Z",
    "releaseDownloads": 59,
-   "pushedAt": "2026-12-26T08:54:06Z"
+   "pushedAt": "2026-12-26T14:09:35Z"
   },
   "ReleaseDeck": {
    "stars": 0,
@@ -67,7 +67,7 @@
    "stars": 0,
    "latestRelease": "v0.1.8",
    "releaseDate": "2026-12-26T05:18:08Z",
-   "releaseDownloads": 37,
+   "releaseDownloads": 38,
    "pushedAt": "2026-12-26T08:57:44Z"
   },
   "TVFreedom": {
@@ -81,7 +81,7 @@
    "stars": 1,
    "latestRelease": "v0.0.13",
    "releaseDate": "2026-12-26T05:18:35Z",
-   "releaseDownloads": 49,
+   "releaseDownloads": 52,
    "pushedAt": "2026-12-26T09:59:06Z"
   },
   "SimpleCricketUmpireScorer": {
@@ -95,7 +95,7 @@
    "stars": 0,
    "latestRelease": "v0.0.14",
    "releaseDate": "2026-12-26T05:15:49Z",
-   "releaseDownloads": 31,
+   "releaseDownloads": 32,
    "pushedAt": "2026-12-26T09:22:26Z"
   },
   "CameraButton": {
@@ -117,20 +117,20 @@
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-26T10:01:11Z"
+   "pushedAt": "2026-12-26T21:11:26Z"
   },
   "TestBench": {
    "stars": 0,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-25T06:15:17Z"
+   "pushedAt": "2026-12-26T19:39:49Z"
   },
   "adb-menu": {
    "stars": 3,
    "latestRelease": "1.7.9",
    "releaseDate": "2026-12-24T10:25:51Z",
-   "releaseDownloads": 14,
+   "releaseDownloads": 15,
    "pushedAt": "2026-12-25T07:03:54Z"
   },
   "DeskDeck": {
@@ -138,7 +138,7 @@
    "latestRelease": "v1.0.6",
    "releaseDate": "2026-12-26T04:15:36Z",
    "releaseDownloads": 19,
-   "pushedAt": "2026-12-26T09:27:57Z"
+   "pushedAt": "2026-12-26T19:51:42Z"
   },
   "MoreApps": {
    "stars": 4,
