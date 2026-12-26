@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-26T06:18:55.432Z",
+ "generated": "2026-12-26T13:29:42.075Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 3037,
+ "commitsSinceSep2026": 3059,
  "commitsLabel": "3k+",
  "totalStars": 10,
- "totalReleaseDownloads": 1045,
+ "totalReleaseDownloads": 1056,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1856,
@@ -19,105 +19,105 @@
    "latestRelease": "v0.0.72",
    "releaseDate": "2026-12-26T04:34:53Z",
    "releaseDownloads": 131,
-   "pushedAt": "2026-12-26T05:15:17Z"
+   "pushedAt": "2026-12-26T10:02:09Z"
   },
   "PhoneBackup": {
    "stars": 0,
    "latestRelease": "v1.1.10",
    "releaseDate": "2026-12-26T04:27:00Z",
    "releaseDownloads": 133,
-   "pushedAt": "2026-12-26T05:14:16Z"
+   "pushedAt": "2026-12-26T09:17:19Z"
   },
   "AndroidWorld": {
    "stars": 0,
    "latestRelease": "v0.1.11",
    "releaseDate": "2026-12-26T04:20:50Z",
    "releaseDownloads": 47,
-   "pushedAt": "2026-12-26T05:16:31Z"
+   "pushedAt": "2026-12-26T08:57:35Z"
   },
   "CashbackPicker": {
    "stars": 0,
    "latestRelease": "v0.2.12",
    "releaseDate": "2026-12-26T04:19:54Z",
    "releaseDownloads": 52,
-   "pushedAt": "2026-12-26T04:42:06Z"
+   "pushedAt": "2026-12-26T09:28:04Z"
   },
   "OpenPlayer": {
    "stars": 0,
    "latestRelease": "v0.4.11",
    "releaseDate": "2026-12-26T05:24:34Z",
    "releaseDownloads": 57,
-   "pushedAt": "2026-12-26T06:03:55Z"
+   "pushedAt": "2026-12-26T09:37:47Z"
   },
   "OpenEQ": {
    "stars": 0,
    "latestRelease": "v0.3.3",
    "releaseDate": "2026-12-26T04:22:20Z",
    "releaseDownloads": 59,
-   "pushedAt": "2026-12-26T06:04:51Z"
+   "pushedAt": "2026-12-26T08:54:06Z"
   },
   "ReleaseDeck": {
    "stars": 0,
    "latestRelease": "v1.0.2",
    "releaseDate": "2026-12-26T04:17:34Z",
    "releaseDownloads": 42,
-   "pushedAt": "2026-12-26T05:13:02Z"
+   "pushedAt": "2026-12-26T09:09:50Z"
   },
   "DashLink": {
    "stars": 0,
    "latestRelease": "v0.1.8",
    "releaseDate": "2026-12-26T05:18:08Z",
    "releaseDownloads": 37,
-   "pushedAt": "2026-12-26T05:10:40Z"
+   "pushedAt": "2026-12-26T08:57:44Z"
   },
   "TVFreedom": {
    "stars": 0,
    "latestRelease": "v0.5.10",
    "releaseDate": "2026-12-26T04:24:00Z",
    "releaseDownloads": 101,
-   "pushedAt": "2026-12-26T06:05:51Z"
+   "pushedAt": "2026-12-26T08:54:10Z"
   },
   "GrammarFix": {
    "stars": 1,
    "latestRelease": "v0.0.13",
    "releaseDate": "2026-12-26T05:18:35Z",
    "releaseDownloads": 49,
-   "pushedAt": "2026-12-26T05:19:58Z"
+   "pushedAt": "2026-12-26T09:59:06Z"
   },
   "SimpleCricketUmpireScorer": {
    "stars": 1,
    "latestRelease": "v1.1.10",
    "releaseDate": "2026-12-26T04:17:48Z",
    "releaseDownloads": 37,
-   "pushedAt": "2026-12-26T05:20:23Z"
+   "pushedAt": "2026-12-26T09:29:32Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
    "latestRelease": "v0.0.14",
    "releaseDate": "2026-12-26T05:15:49Z",
    "releaseDownloads": 31,
-   "pushedAt": "2026-12-26T05:15:16Z"
+   "pushedAt": "2026-12-26T09:22:26Z"
   },
   "CameraButton": {
    "stars": 0,
    "latestRelease": "v2.0.10",
    "releaseDate": "2026-12-26T04:20:41Z",
-   "releaseDownloads": 40,
-   "pushedAt": "2026-12-26T05:13:21Z"
+   "releaseDownloads": 43,
+   "pushedAt": "2026-12-26T09:15:49Z"
   },
   "WardenPlus": {
    "stars": 0,
    "latestRelease": "v1.4.9",
    "releaseDate": "2026-12-26T04:19:49Z",
-   "releaseDownloads": 47,
-   "pushedAt": "2026-12-26T05:13:40Z"
+   "releaseDownloads": 55,
+   "pushedAt": "2026-12-26T08:57:53Z"
   },
   "agent-workflow": {
    "stars": 1,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-25T19:47:19Z"
+   "pushedAt": "2026-12-26T10:01:11Z"
   },
   "TestBench": {
    "stars": 0,
@@ -138,7 +138,7 @@
    "latestRelease": "v1.0.6",
    "releaseDate": "2026-12-26T04:15:36Z",
    "releaseDownloads": 19,
-   "pushedAt": "2026-12-26T06:00:13Z"
+   "pushedAt": "2026-12-26T09:27:57Z"
   },
   "MoreApps": {
    "stars": 4,
