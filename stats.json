@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-27T06:06:05.460Z",
+ "generated": "2026-12-27T22:31:20.823Z",
  "launched": "2026-12-11",
- "total": 112,
+ "total": 113,
  "days": [
   {
    "d": "2026-12-11",
@@ -69,14 +69,14 @@
   },
   {
    "d": "2026-12-27",
-   "n": 0
+   "n": 1
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
-   "n": 47
+   "n": 48
   },
   {
    "path": "/stats",
@@ -120,7 +120,7 @@
    "n": 3
   }
  ],
- "direct": 46,
+ "direct": 47,
  "search": 0,
  "countries": [
   {
@@ -131,7 +131,7 @@
  "browsers": [
   {
    "name": "Chrome",
-   "n": 111
+   "n": 112
   }
  ],
  "systems": [
@@ -149,7 +149,7 @@
   },
   {
    "name": "Windows",
-   "n": 10
+   "n": 11
   },
   {
    "name": "Linux",
