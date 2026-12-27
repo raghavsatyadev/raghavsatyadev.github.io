@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-27T06:06:09.331Z",
+ "generated": "2026-12-27T13:41:49.041Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 3081,
+ "commitsSinceSep2026": 3098,
  "commitsLabel": "3k+",
  "totalStars": 10,
- "totalReleaseDownloads": 1066,
+ "totalReleaseDownloads": 1090,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1859,
@@ -19,7 +19,7 @@
    "latestRelease": "v0.0.72",
    "releaseDate": "2026-12-26T04:34:53Z",
    "releaseDownloads": 131,
-   "pushedAt": "2026-12-26T20:12:10Z"
+   "pushedAt": "2026-12-27T08:23:11Z"
   },
   "PhoneBackup": {
    "stars": 0,
@@ -40,7 +40,7 @@
    "latestRelease": "v0.2.12",
    "releaseDate": "2026-12-26T04:19:54Z",
    "releaseDownloads": 52,
-   "pushedAt": "2026-12-26T16:11:16Z"
+   "pushedAt": "2026-12-27T08:02:54Z"
   },
   "OpenPlayer": {
    "stars": 0,
@@ -51,10 +51,10 @@
   },
   "OpenEQ": {
    "stars": 0,
-   "latestRelease": "v0.3.3",
-   "releaseDate": "2026-12-26T04:22:20Z",
-   "releaseDownloads": 61,
-   "pushedAt": "2026-12-26T14:09:35Z"
+   "latestRelease": "v0.3.5",
+   "releaseDate": "2026-12-27T06:26:06Z",
+   "releaseDownloads": 72,
+   "pushedAt": "2026-12-27T10:49:30Z"
   },
   "ReleaseDeck": {
    "stars": 0,
@@ -65,24 +65,24 @@
   },
   "DashLink": {
    "stars": 0,
-   "latestRelease": "v0.1.8",
-   "releaseDate": "2026-12-26T05:18:08Z",
-   "releaseDownloads": 38,
-   "pushedAt": "2026-12-26T08:57:44Z"
+   "latestRelease": "face-detect-v1",
+   "releaseDate": "2026-12-27T11:45:56Z",
+   "releaseDownloads": 51,
+   "pushedAt": "2026-12-27T11:45:55Z"
   },
   "TVFreedom": {
    "stars": 0,
    "latestRelease": "v0.5.10",
    "releaseDate": "2026-12-26T04:24:00Z",
    "releaseDownloads": 101,
-   "pushedAt": "2026-12-26T08:54:10Z"
+   "pushedAt": "2026-12-27T08:00:09Z"
   },
   "GrammarFix": {
    "stars": 1,
    "latestRelease": "v0.0.13",
    "releaseDate": "2026-12-26T05:18:35Z",
    "releaseDownloads": 52,
-   "pushedAt": "2026-12-26T09:59:06Z"
+   "pushedAt": "2026-12-27T10:38:44Z"
   },
   "SimpleCricketUmpireScorer": {
    "stars": 1,
@@ -110,14 +110,14 @@
    "latestRelease": "v1.4.9",
    "releaseDate": "2026-12-26T04:19:49Z",
    "releaseDownloads": 55,
-   "pushedAt": "2026-12-26T08:57:53Z"
+   "pushedAt": "2026-12-27T08:34:08Z"
   },
   "agent-workflow": {
    "stars": 1,
    "latestRelease": null,
    "releaseDate": null,
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-27T05:55:01Z"
+   "pushedAt": "2026-12-27T12:29:56Z"
   },
   "TestBench": {
    "stars": 0,
