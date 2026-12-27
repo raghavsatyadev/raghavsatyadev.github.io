@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared EQ · OpenEQ</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="See the curve and every band of an EQ shared from OpenEQ, then open it in the app.">
+  <meta name="author" content="Raghav Satyadev">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1b5de0">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raghav Satyadev">
+  <meta property="og:title" content="An EQ shared from OpenEQ">
+  <meta property="og:description" content="See the curve and every band of an EQ shared from OpenEQ, then open it in the app.">
+  <meta property="og:image" content="https://raghavsatyadev.github.io/projects/openeq/media/film-dark-poster.jpg">
+  <meta property="og:image:alt" content="OpenEQ parametric EQ studio preview">
+  <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+  <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/project.css">
+  <link rel="stylesheet" href="/openeq/eq/share.css">
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/openeq/eq/share.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-bar">
+  <div class="page">
+    <a class="brand" href="/"><img class="brand-mark-img" src="/assets/media/logos/portfolio.png" alt="RS" width="32" height="32"><span class="brand-name">Raghav Satyadev</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#jobfinder">JobFinder</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/">Blog</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page eq-page" tabindex="-1">
+  <noscript><p class="eq-message">This page needs JavaScript to read the EQ in the link. Nothing is sent to a server.</p></noscript>
+
+  <section id="eq-view" hidden>
+    <div class="eq-head"><img class="proj-hero-logo" src="/projects/openeq/media/logo.png" alt="" width="52" height="52">
+      <div><h1 id="eq-name">Shared EQ</h1><p id="eq-summary"></p></div>
+    </div>
+    <div class="eq-layout">
+      <div>
+        <figure class="eq-plot">
+          <svg id="eq-chart" role="img" aria-label="EQ curve"></svg>
+          <figcaption>Change in dB from 20 Hz to 20 kHz, before the preamp.</figcaption>
+        </figure>
+        <div class="btn-row">
+          <a class="btn btn-filled" id="eq-open" href="#" hidden>Open in OpenEQ</a>
+          <button class="btn" id="eq-copy" type="button">Copy link</button>
+          <span class="eq-status" id="eq-status" role="status"></span>
+        </div>
+        <p class="eq-hint" id="eq-hint-android" hidden>No OpenEQ on this phone yet? The button takes you to the download.</p>
+        <p class="eq-hint" id="eq-hint-other">On a computer, copy the link and paste it in OpenEQ under Library, Import. The bands also work by hand in any parametric EQ.</p>
+      </div>
+      <div class="eq-list">
+        <h2>Bands</h2>
+        <p id="eq-note" hidden></p>
+        <p id="eq-flat" hidden>This EQ is flat. It has no bands.</p>
+        <table id="eq-table">
+          <thead><tr><th scope="col">Type</th><th scope="col">Frequency</th><th scope="col">Gain</th><th scope="col">Q</th></tr></thead>
+          <tbody id="eq-bands"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="eq-empty" class="eq-message" hidden>
+    <div class="eq-head"><img class="proj-hero-logo" src="/projects/openeq/media/logo.png" alt="" width="52" height="52"><div><h1>No EQ in this link</h1></div></div>
+    <p>This page shows an EQ that someone shared from OpenEQ. To share yours, tap Export in the app, choose Link + QR, then copy the link or let a friend scan the code.</p>
+  </section>
+
+  <section id="eq-broken" class="eq-message" hidden>
+    <div class="eq-head"><img class="proj-hero-logo" src="/projects/openeq/media/logo.png" alt="" width="52" height="52"><div><h1>This EQ link is incomplete</h1></div></div>
+    <p>Part of it is missing or changed, so there are no bands to show. Ask for the link again, and copy all of it.</p>
+  </section>
+
+  <section class="eq-get">
+    <h2>Get OpenEQ</h2>
+    <p>A free parametric EQ for IEMs and DACs on Android, Windows and Linux.</p>
+    <div class="btn-row">
+      <a class="btn btn-tonal" href="https://github.com/raghavsatyadev/OpenEQ/releases/latest">Download the latest version</a>
+      <a class="btn btn-outlined" href="/projects/openeq/">About OpenEQ</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page">
+    <span>© 2026 Raghav Satyadev</span>
+    <nav aria-label="Footer">
+      <a href="/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS / Atom</a>
+      <a href="https://github.com/raghavsatyadev" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/rjsatyadev/" rel="me">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

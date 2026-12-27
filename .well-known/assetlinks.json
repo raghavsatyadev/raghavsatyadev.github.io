@@ -14,5 +14,17 @@
         "CF:70:43:23:11:91:B7:44:86:39:A6:F6:B2:81:AE:42:FC:5A:95:24:D5:4B:2A:41:04:D0:C6:C7:9F:06:89:19"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.raghavsatyadev.openeq",
+      "sha256_cert_fingerprints": [
+        "98:15:94:CC:5B:5E:6F:9F:35:CB:6A:D5:7C:E4:38:9F:A7:63:35:F4:65:8F:48:7C:BB:87:69:60:96:23:A7:C7"
+      ]
+    }
   }
 ]
