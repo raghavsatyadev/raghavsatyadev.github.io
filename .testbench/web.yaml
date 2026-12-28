@@ -25,10 +25,10 @@
     - {action: scroll_to, target: "#jobfinder .flagship-points"}
     - {action: wait, value: "1", note: "reveal-on-scroll animation"}
     - {action: assert_visible, target: "#jobfinder-title", screenshot: false}
-    - {action: scroll_to, target: '#projects a.card[href="/projects/openplayer/"]'}
+    - {action: scroll_to, target: '#projects .card[data-project="openplayer"]'}
     - {action: wait, value: "1"}
-    - {action: assert_visible, target: '#projects a.card[href="/projects/openplayer/"] img.only-dark'}
-    - {action: scroll_to, target: '#open-source a.card[href="/projects/deskdeck/"]'}
+    - {action: assert_visible, target: '#projects .card[data-project="openplayer"] img.only-dark'}
+    - {action: scroll_to, target: '#open-source .card[data-project="deskdeck"]'}
     - {action: wait, value: "1"}
     - {action: scroll_to, target: "#skills-title"}
     - {action: wait, value: "1"}
@@ -67,10 +67,10 @@
     - {action: assert_attr, target: "html", value: "data-theme=light", screenshot: false}
     - {action: assert_attr, target: "[data-theme-toggle]", value: "aria-label=Switch to dark theme"}
     - {action: assert_attr, target: "#jobfinder video[data-active-theme]", value: "data-active-theme=light", screenshot: false}
-    - {action: scroll_to, target: '#projects a.card[href="/projects/scus/"]'}
+    - {action: scroll_to, target: '#projects .card[data-project="scus"]'}
     - {action: wait, value: "1"}
-    - {action: assert_visible, target: '#projects a.card[href="/projects/scus/"] img.only-light'}
-    - {action: assert_hidden, target: '#projects a.card[href="/projects/scus/"] img.only-dark', screenshot: false}
+    - {action: assert_visible, target: '#projects .card[data-project="scus"] img.only-light'}
+    - {action: assert_hidden, target: '#projects .card[data-project="scus"] img.only-dark', screenshot: false}
     - {action: reload, timeout_sec: 45}
     - {action: assert_attr, target: "html", value: "data-theme=light", screenshot: false}
     - {action: assert_attr, target: "[data-theme-toggle]", value: "aria-label=Switch to dark theme"}
@@ -102,7 +102,7 @@
   timeout_sec: 300
   steps:
     - {action: goto, target: "/", timeout_sec: 30, screenshot: false}
-    - {action: click, target: '#open-source a.card[href="/projects/devexai/"]'}
+    - {action: click, target: '#open-source .card[data-project="devexai"] a.stretched'}
     - {action: assert_url_contains, value: "/projects/devexai/", screenshot: false}
     - {action: assert_text, value: "DevExAI: self-hosted AI toolsmith."}
     - {action: assert_no_horizontal_overflow, screenshot: false}
@@ -165,7 +165,7 @@
     - {action: assert_visible, target: "section.hero h1"}
     - {action: assert_no_horizontal_overflow, screenshot: false}
     - {action: scroll, value: "800"}
-    - {action: scroll_to, target: '#projects a.card[href="/projects/scus/"]'}
+    - {action: scroll_to, target: '#projects .card[data-project="scus"]'}
     - {action: wait, value: "1"}
     - {action: assert_no_horizontal_overflow}
     - {action: click, target: 'nav[aria-label="Main"] a[href="/blog/"]'}

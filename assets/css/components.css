@@ -227,7 +227,7 @@ a.card:hover, .card.interactive:hover {
   background-color: var(--md-surface-container); text-decoration: none;
 }
 /* Full-bleed desktop screenshots sit flush to the top edge: keep top corners tighter on hover so UI isn't clipped */
-a.card:has(.card-media:not(.phone-media, .watch-media)):hover {
+:is(a.card, .card.interactive):has(.card-media:not(.phone-media, .watch-media)):hover {
   border-radius: var(--shape-lg) var(--shape-lg) var(--shape-lg) var(--shape-xxl);
 }
 }
@@ -248,8 +248,8 @@ a.card:has(.card-media:not(.phone-media, .watch-media)):hover {
 .card.featured p, .card.featured .meta, .card.featured .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
 .card-media { margin: calc(clamp(1.15rem, 4vw, 1.5rem) * -1) calc(clamp(1.15rem, 4vw, 1.5rem) * -1) 1.25rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--md-surface-container-highest); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--dur-long) var(--ease-spatial); }
-@media (hover: hover) { a.card:hover .card-media.phone-media img,
-a.card:hover .card-media.watch-media img { transform: scale(1.04); } }
+@media (hover: hover) { :is(a.card, .card.interactive):hover .card-media.phone-media img,
+:is(a.card, .card.interactive):hover .card-media.watch-media img { transform: scale(1.04); } }
 
 /* Project spotlight (text + media side by side) */
 .spotlight {

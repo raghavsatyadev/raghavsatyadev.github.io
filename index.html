@@ -69,6 +69,7 @@
   <link rel="stylesheet" href="/assets/css/devexai.css">
   <script src="/assets/js/theme-media.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/ecosystems.js" defer></script>
   <script src="/assets/js/live-stats.js" defer></script>
 <script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -120,7 +121,7 @@
   </section>
 
   <section class="section" id="jobfinder" aria-labelledby="jobfinder-title">
-    <div class="flagship reveal">
+    <div class="flagship reveal" id="proj-jobfinder" data-project="jobfinder" data-ecosystem="local-first">
       <span class="kicker" data-repo-meta="JobFinder">Flagship project</span>
       <div class="flagship-head">
         <img src="/projects/jobfinder/media/jobfinder-logo-256.png" alt="" width="256" height="256">
@@ -162,11 +163,21 @@
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="section-head">
       <div><span class="kicker">Selected work</span><h2 id="projects-title">Projects</h2></div>
-      <p>22 personal projects built over the last few months with Claude Code, Antigravity and T3 Code. Open one for screens, features, the latest release download and the source; none is on Google Play yet. <a href="/blog/two-months-with-claude-code/">Read the story</a>.</p>
+      <p>22 personal projects built over the last few months with Claude Code, Antigravity and T3 Code. Filter by ecosystem or use the "Pairs with" chips on each card to see how sibling apps work together. <a href="/blog/two-months-with-claude-code/">Read the story</a>.</p>
     </div>
 
+    <div class="eco-bar" role="group" aria-label="Filter projects by ecosystem">
+      <button class="eco-pill" type="button" data-eco-filter="all" aria-pressed="true">All <span class="eco-count">22</span></button>
+      <button class="eco-pill" type="button" data-eco-filter="audio-media" aria-pressed="false">Audio &amp; Media <span class="eco-count">5</span></button>
+      <button class="eco-pill" type="button" data-eco-filter="local-first" aria-pressed="false">Phone &amp; PC Local-First <span class="eco-count">4</span></button>
+      <button class="eco-pill" type="button" data-eco-filter="android-tools" aria-pressed="false">Android Power Tools <span class="eco-count">4</span></button>
+      <button class="eco-pill" type="button" data-eco-filter="ai-dev" aria-pressed="false">AI Dev Tooling <span class="eco-count">3</span></button>
+      <button class="eco-pill" type="button" data-eco-filter="shared-utils" aria-pressed="false">Shared Library &amp; Utilities <span class="eco-count">6</span></button>
+    </div>
+    <p class="eco-summary" id="eco-summary" aria-live="polite" hidden></p>
+
     <div class="spotlight-list">
-      <article class="spotlight reveal">
+      <article class="spotlight reveal" id="proj-tvfreedom" data-project="tvfreedom" data-ecosystem="audio-media">
         <div>
           <div class="badges" data-repo-badges="TVFreedom"><span class="chip accent">Android</span><span class="chip">adb</span><span class="chip">mDNS</span></div>
           <h3><a class="stretched proj-title-link" href="/projects/tvfreedom/"><img class="proj-logo" src="/projects/tvfreedom/media/logo.png" alt="" width="34" height="34" loading="lazy"><span>TVFreedom</span></a></h3>
@@ -178,7 +189,7 @@
         </div>
       </article>
 
-      <article class="spotlight reveal">
+      <article class="spotlight reveal" id="proj-grammarfix" data-project="grammarfix" data-ecosystem="shared-utils">
         <div>
           <div class="badges" data-repo-badges="GrammarFix"><span class="chip accent">On-device LLM</span><span class="chip">llama.cpp</span><span class="chip">Qwen3</span></div>
           <h3><a class="stretched proj-title-link" href="/projects/grammarfix/"><img class="proj-logo" src="/projects/grammarfix/media/logo.png" alt="" width="34" height="34" loading="lazy"><span>GrammarFix</span></a></h3>
@@ -190,7 +201,7 @@
         </div>
       </article>
 
-      <article class="spotlight reveal">
+      <article class="spotlight reveal" id="proj-cashbackpicker" data-project="cashbackpicker" data-ecosystem="shared-utils">
         <div>
           <div class="badges" data-repo-badges="CashbackPicker"><span class="chip accent">Android</span><span class="chip">UPI</span><span class="chip">RuPay</span></div>
           <h3><a class="stretched proj-title-link" href="/projects/cashbackpicker/"><img class="proj-logo" src="/projects/cashbackpicker/media/logo.png" alt="" width="34" height="34" loading="lazy"><span>CashbackPicker</span></a></h3>
@@ -202,7 +213,7 @@
         </div>
       </article>
 
-      <article class="spotlight reveal">
+      <article class="spotlight reveal" id="proj-camerabutton" data-project="camerabutton" data-ecosystem="shared-utils">
         <div>
           <div class="badges" data-repo-badges="CameraButton"><span class="chip accent">Wear OS</span><span class="chip">Bluetooth</span><span class="chip">Kotlin</span></div>
           <h3><a class="stretched proj-title-link" href="/projects/camerabutton/"><img class="proj-logo" src="/projects/camerabutton/media/logo.png" alt="" width="34" height="34" loading="lazy"><span>CameraButton</span></a></h3>
@@ -216,60 +227,60 @@
     </div>
 
     <div class="grid project-grid">
-      <a class="card reveal" href="/projects/openeq/">
+      <article class="card interactive reveal" id="proj-openeq" data-project="openeq" data-ecosystem="audio-media">
         <div class="card-media"><img class="only-light" src="/projects/openeq/media/studio-desktop-light.jpg" width="1280" height="800" loading="lazy" alt="OpenEQ desktop Studio showing the split frequency response graph and parametric EQ editor"><img class="only-dark" src="/projects/openeq/media/studio-desktop-dark.jpg" width="1280" height="800" loading="lazy" alt="OpenEQ desktop Studio showing the split frequency response graph and parametric EQ editor"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/openeq/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>OpenEQ</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/openeq/"><img class="proj-logo" src="/projects/openeq/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>OpenEQ</span></a></h3>
         <p>Parametric EQ app for IEMs and DACs on Android and desktop. Drag bands on an FR graph, run AutoEQ, get AI taste presets, and push settings over USB, Bluetooth or LAN.</p>
         <span class="meta" data-repo-meta="OpenEQ">Kotlin · CMP · Android · Desktop</span>
-      </a>
-      <a class="card reveal" href="/projects/releasedeck/">
+      </article>
+      <article class="card interactive reveal" id="proj-releasedeck" data-project="releasedeck" data-ecosystem="android-tools">
         <div class="card-media phone-media"><img class="only-light" src="/projects/releasedeck/media/home-light.jpg" width="420" height="937" loading="lazy" alt="ReleaseDeck Home screen showing pending updates, up-to-date apps, Update all, and the 24-hour check gate"><img class="only-dark" src="/projects/releasedeck/media/home-dark.jpg" width="420" height="937" loading="lazy" alt="ReleaseDeck Home screen showing pending updates, up-to-date apps, Update all, and the 24-hour check gate"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/releasedeck/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>ReleaseDeck</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/releasedeck/"><img class="proj-logo" src="/projects/releasedeck/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>ReleaseDeck</span></a></h3>
         <p>Finds and installs GitHub Releases updates for Android and Windows apps in one list. Checks SHA-256 and APK signatures, runs once a day, stores tokens encrypted.</p>
         <span class="meta" data-repo-meta="ReleaseDeck">CMP · Android + Windows</span>
-      </a>
-      <a class="card reveal" href="/projects/dashlink/">
+      </article>
+      <article class="card interactive reveal" id="proj-dashlink" data-project="dashlink" data-ecosystem="local-first">
         <div class="card-media phone-media"><img class="only-light" src="/projects/dashlink/media/sample-dashcams-light.jpg" width="420" height="937" loading="lazy" alt="DashLink Companion home screen with Front windshield and Rear window pill tabs, live telemetry, and latest clips"><img class="only-dark" src="/projects/dashlink/media/sample-dashcams-dark.jpg" width="420" height="937" loading="lazy" alt="DashLink Companion home screen with Front windshield and Rear window pill tabs, live telemetry, and latest clips"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/dashlink/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>DashLink</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/dashlink/"><img class="proj-logo" src="/projects/dashlink/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>DashLink</span></a></h3>
         <p>Turns a spare Android phone into a windshield dashcam controlled from your phone, PC, or Android Auto over an encrypted local link. Multi-dashcam tabs, zero cloud.</p>
         <span class="meta" data-repo-meta="DashLink">CMP · Android + Desktop</span>
-      </a>
-      <a class="card reveal" href="/projects/scus/">
+      </article>
+      <article class="card interactive reveal" id="proj-scus" data-project="scus" data-ecosystem="shared-utils">
         <div class="card-media phone-media"><img class="only-light" src="/projects/scus/media/scoring-light.jpg" width="420" height="937" loading="lazy" alt="SCUS live second-innings chase showing Team B at 24-2 off 3.2 overs, CRR 7.20, RRR 12.75, extras button, and bottom tally buttons"><img class="only-dark" src="/projects/scus/media/scoring-dark.jpg" width="420" height="937" loading="lazy" alt="SCUS live second-innings chase showing Team B at 24-2 off 3.2 overs, CRR 7.20, RRR 12.75, extras button, and bottom tally buttons"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/scus/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>Cricket Umpire Scorer</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/scus/"><img class="proj-logo" src="/projects/scus/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>Cricket Umpire Scorer</span></a></h3>
         <p>Offline cricket umpire scorer for Android and iOS with big thumb buttons, Quick Toss, live run rates, chase tracking, extras rules, scorecard sharing, and history.</p>
         <span class="meta" data-repo-meta="SimpleCricketUmpireScorer">CMP · Room</span>
-      </a>
-      <a class="card reveal" href="/projects/bys/">
+      </article>
+      <article class="card interactive reveal" id="proj-bys" data-project="bys" data-ecosystem="audio-media">
         <div class="card-media phone-media"><img class="only-light" src="/projects/bys/media/found-songs-light.jpg" width="420" height="937" loading="lazy" alt="Found Songs library in BulkYoutubeSearch showing video thumbnails, channels and release dates"><img class="only-dark" src="/projects/bys/media/found-songs-dark.jpg" width="420" height="937" loading="lazy" alt="Found Songs library in BulkYoutubeSearch showing video thumbnails, channels and release dates"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/bys/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>BulkYoutubeSearch</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/bys/"><img class="proj-logo" src="/projects/bys/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>BulkYoutubeSearch</span></a></h3>
         <p>Paste or import a song list and find matching YouTube videos in the background. Rotates your API keys, saves matches locally, and includes filters, review and a player.</p>
         <span class="meta" data-repo-meta="BulkYoutubeSearch">Android · Compose · Room</span>
-      </a>
-      <a class="card reveal" href="/projects/androidworld/">
+      </article>
+      <article class="card interactive reveal" id="proj-androidworld" data-project="androidworld" data-ecosystem="android-tools">
         <div class="card-media"><img class="only-light" src="/projects/androidworld/media/home-light.jpg" width="1280" height="800" loading="lazy" alt="AndroidWorld Home screen showing a connected Android emulator, foreground app details, MCP status pill, and quick workspace jumps"><img class="only-dark" src="/projects/androidworld/media/home-dark.jpg" width="1280" height="800" loading="lazy" alt="AndroidWorld Home screen showing a connected Android emulator, foreground app details, MCP status pill, and quick workspace jumps"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/androidworld/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>AndroidWorld</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/androidworld/"><img class="proj-logo" src="/projects/androidworld/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>AndroidWorld</span></a></h3>
         <p>Desktop app for Android phones and emulators: mirroring, logcat, app data editors, device controls, AVDs, and a local MCP server for coding agents.</p>
         <span class="meta" data-repo-meta="AndroidWorld">CMP Desktop · MCP</span>
-      </a>
-      <a class="card reveal" href="/projects/phonebackup/">
+      </article>
+      <article class="card interactive reveal" id="proj-phonebackup" data-project="phonebackup" data-ecosystem="local-first">
         <div class="card-media"><img class="only-light" src="/projects/phonebackup/media/backup-light.jpg" width="1280" height="800" loading="lazy" alt="PhoneBackup desktop app Backup tab with setup hero card, device status pills, and navigation rail"><img class="only-dark" src="/projects/phonebackup/media/backup-dark.jpg" width="1280" height="800" loading="lazy" alt="PhoneBackup desktop app Backup tab with setup hero card, device status pills, and navigation rail"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/phonebackup/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>PhoneBackup</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/phonebackup/"><img class="proj-logo" src="/projects/phonebackup/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>PhoneBackup</span></a></h3>
         <p>Copies Android folders to your PC over USB or Wi-Fi with pause, resume, and hash checks. Also shares photos into local albums with optional Ollama AI tagging.</p>
         <span class="meta" data-repo-meta="PhoneBackup">CMP · Go · Desktop + Android</span>
-      </a>
-      <a class="card reveal" href="/projects/openplayer/">
+      </article>
+      <article class="card interactive reveal" id="proj-openplayer" data-project="openplayer" data-ecosystem="audio-media">
         <div class="card-media phone-media"><img class="only-light" src="/projects/openplayer/media/now-playing-light.jpg" width="420" height="937" loading="lazy" alt="OpenPlayer Now Playing screen with large cover art, dynamic teal palette, seek bar and playback controls"><img class="only-dark" src="/projects/openplayer/media/now-playing-dark.jpg" width="420" height="937" loading="lazy" alt="OpenPlayer Now Playing screen with large cover art, dynamic teal palette, seek bar and playback controls"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/openplayer/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>OpenPlayer</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/openplayer/"><img class="proj-logo" src="/projects/openplayer/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>OpenPlayer</span></a></h3>
         <p>Android music player forked from PixelPlayerOSS with no Google services. Plays local files or Navidrome, Subsonic and Jellyfin; online lookups stay off by default.</p>
         <span class="meta" data-repo-meta="OpenPlayer">CMP · Media3 · MIT</span>
-      </a>
-      <a class="card reveal" href="/projects/wardenplus/">
+      </article>
+      <article class="card interactive reveal" id="proj-wardenplus" data-project="wardenplus" data-ecosystem="android-tools">
         <div class="card-media phone-media"><img class="only-light" src="/projects/wardenplus/media/protect-light.jpg" width="420" height="937" loading="lazy" alt="WardenPlus Protect tab showing the shield orb, status badge, battery tip and four-tab floating pill"><img class="only-dark" src="/projects/wardenplus/media/protect-dark.jpg" width="420" height="937" loading="lazy" alt="WardenPlus Protect tab showing the shield orb, status badge, battery tip and four-tab floating pill"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/wardenplus/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>WardenPlus</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/wardenplus/"><img class="proj-logo" src="/projects/wardenplus/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>WardenPlus</span></a></h3>
         <p>Turns off Developer options, USB/wireless debugging and accessibility services while chosen apps are open, then restores them on exit. Tile grid, shortcuts and widget.</p>
         <span class="meta" data-repo-meta="WardenPlus">Kotlin · CMP · Android · MIT</span>
-      </a>
+      </article>
     </div>
   </section>
 
@@ -279,54 +290,54 @@
       <p>More on <a href="https://github.com/raghavsatyadev?tab=repositories">GitHub</a>.</p>
     </div>
     <div class="grid project-grid">
-      <a class="card reveal" href="/projects/agent-workflow/">
+      <article class="card interactive reveal" id="proj-agent-workflow" data-project="agent-workflow" data-ecosystem="ai-dev">
         <div class="card-media"><img class="only-light" src="/projects/agent-workflow/media/pipelines-light.jpg" width="1280" height="800" loading="lazy" alt="Agent Workflow Pipelines tab with Antigravity leading and Hard tasks delegated to Claude Opus 5.6"><img class="only-dark" src="/projects/agent-workflow/media/pipelines-dark.jpg" width="1280" height="800" loading="lazy" alt="Agent Workflow Pipelines tab with Antigravity leading and Hard tasks delegated to Claude Opus 5.6"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/agent-workflow/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>agent-workflow</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/agent-workflow/"><img class="proj-logo" src="/projects/agent-workflow/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>agent-workflow</span></a></h3>
         <p>Shared rules, 18 skills, hooks, a unified plugin, local Ollama tools, headless emulators, and a routing console for Claude Code, Antigravity, and T3 Code.</p>
         <span class="meta" data-repo-meta="agent-workflow">Shell · JS · AI Agents</span>
-      </a>
-      <a class="card reveal" href="/projects/testbench/">
+      </article>
+      <article class="card interactive reveal" id="proj-testbench" data-project="testbench" data-ecosystem="ai-dev">
         <div class="card-media"><img class="only-light" src="/projects/testbench/media/dashboard-light.jpg" width="1280" height="800" loading="lazy" alt="TestBench HTML report dashboard showing 83.3% verified pass rate, trend chart and flake watchlist"><img class="only-dark" src="/projects/testbench/media/dashboard-dark.jpg" width="1280" height="800" loading="lazy" alt="TestBench HTML report dashboard showing 83.3% verified pass rate, trend chart and flake watchlist"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/testbench/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>TestBench</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/testbench/"><img class="proj-logo" src="/projects/testbench/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>TestBench</span></a></h3>
         <p>E2E test runner for Android, Windows and web. Runs in-repo YAML journeys across 7 drivers, checks video with a local AI model, and builds HTML dashboards.</p>
         <span class="meta" data-repo-meta="TestBench">Python · Mobly · Playwright · VLM</span>
-      </a>
-      <a class="card reveal" href="/projects/appkit/">
+      </article>
+      <article class="card interactive reveal" id="proj-appkit" data-project="appkit" data-ecosystem="shared-utils">
         <div class="card-media"><img class="only-light" src="/projects/appkit/media/module-overview-light.jpg" width="1280" height="800" loading="lazy" alt="AppKit 0.2.27 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog"><img class="only-dark" src="/projects/appkit/media/module-overview-dark.jpg" width="1280" height="800" loading="lazy" alt="AppKit 0.2.27 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/appkit/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>AppKit</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/appkit/"><img class="proj-logo" src="/projects/appkit/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>AppKit</span></a></h3>
         <p>20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Nav3 motion, desktop shell and encrypted Room.</p>
         <span class="meta" data-repo-meta="AppKit">Kotlin · CMP · JitPack</span>
-      </a>
-      <a class="card reveal" href="/projects/moreapps/">
+      </article>
+      <article class="card interactive reveal" id="proj-moreapps" data-project="moreapps" data-ecosystem="shared-utils">
         <div class="card-media phone-media"><img class="only-light" src="/projects/moreapps/media/dialog-light.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"><img class="only-dark" src="/projects/moreapps/media/dialog-dark.jpg" width="420" height="780" loading="lazy" alt="MoreApps dialog listing three apps with icons, descriptions and star ratings"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/moreapps/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>MoreApps</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/moreapps/"><img class="proj-logo" src="/projects/moreapps/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>MoreApps</span></a></h3>
         <p>Compose Multiplatform library (Android and desktop) on Maven Central: a "More apps" showcase and gentle or required update prompts driven by one JSON file.</p>
         <span class="meta" data-repo-meta="MoreApps">Kotlin · ★ 4</span>
-      </a>
-      <a class="card reveal" href="/projects/adb-menu/">
+      </article>
+      <article class="card interactive reveal" id="proj-adb-menu" data-project="adb-menu" data-ecosystem="android-tools">
         <div class="card-media"><img class="only-light" src="/projects/adb-menu/media/toolwindow-light.jpg" width="1280" height="800" loading="lazy" alt="ADB Menu tool window in Android Studio with 19 one-click buttons next to a Kotlin file"><img class="only-dark" src="/projects/adb-menu/media/toolwindow-dark.jpg" width="1280" height="800" loading="lazy" alt="ADB Menu tool window in Android Studio with 19 one-click buttons next to a Kotlin file"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/adb-menu/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>ADB Menu</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/adb-menu/"><img class="proj-logo" src="/projects/adb-menu/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>ADB Menu</span></a></h3>
         <p>One-click ADB actions in Android Studio and IntelliJ IDEA: clear data, restart with debugger, toggle Wi-Fi or data, permissions, and deep links. Fork of adb-idea.</p>
         <span class="meta" data-repo-meta="adb-menu" data-jetbrains-downloads="adb-menu">JetBrains · Kotlin</span>
-      </a>
-      <a class="card reveal" href="/projects/deskdeck/">
+      </article>
+      <article class="card interactive reveal" id="proj-deskdeck" data-project="deskdeck" data-ecosystem="local-first">
         <div class="card-media phone-media"><img class="only-light" src="/projects/deskdeck/media/launcher-light.jpg" width="420" height="933" loading="lazy" alt="DeskDeck phone launcher showing 12 standard Windows apps, 5 running with green borders, and category filter chips"><img class="only-dark" src="/projects/deskdeck/media/launcher-dark.jpg" width="420" height="933" loading="lazy" alt="DeskDeck phone launcher showing 12 standard Windows apps, 5 running with green borders, and category filter chips"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/deskdeck/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>DeskDeck</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/deskdeck/"><img class="proj-logo" src="/projects/deskdeck/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>DeskDeck</span></a></h3>
         <p>Windows server and phone web app to launch or close desktop apps, reorder tiles, control PC power, unlock with a PIN, and proxy local web apps over HTTPS.</p>
         <span class="meta" data-repo-meta="DeskDeck">Node.js · Web PWA · Wi-Fi</span>
-      </a>
-      <a class="card reveal" href="/projects/media-server-setup-kit/">
+      </article>
+      <article class="card interactive reveal" id="proj-media-server-setup-kit" data-project="media-server-setup-kit" data-ecosystem="audio-media">
         <div class="card-media"><img class="only-light" src="/projects/media-server-setup-kit/media/static-checks-light.jpg" width="1280" height="800" loading="lazy" alt="Terminal running the four read-only TestBench static checks, all passing with exit code 0"><img class="only-dark" src="/projects/media-server-setup-kit/media/static-checks-dark.jpg" width="1280" height="800" loading="lazy" alt="Terminal running the four read-only TestBench static checks, all passing with exit code 0"></div>
-        <h3 class="proj-title"><img class="proj-logo" src="/projects/media-server-setup-kit/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>media-server-setup-kit</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/media-server-setup-kit/"><img class="proj-logo" src="/projects/media-server-setup-kit/media/logo.png" alt="" width="30" height="30" loading="lazy"><span>media-server-setup-kit</span></a></h3>
         <p>Agent-ready Windows and Android setup kit for Jellyfin, Moonfin, qBittorrent (LAN-only WebUI and search plugins) and DeskDeck. No passwords stored; safe to run with AI.</p>
         <span class="meta" data-repo-meta="media-server-setup-kit">PowerShell · JSON · Python · MIT</span>
-      </a>
-      <a class="card reveal" href="/projects/devexai/">
+      </article>
+      <article class="card interactive reveal" id="proj-devexai" data-project="devexai" data-ecosystem="ai-dev">
         <div class="card-media"><img class="only-light" src="/projects/devexai/media/ideas-light.jpg" width="1280" height="800" loading="lazy" alt="DevExAI dashboard listing four demo ideas across stages"><img class="only-dark" src="/projects/devexai/media/ideas-dark.jpg" width="1280" height="800" loading="lazy" alt="DevExAI dashboard listing four demo ideas across stages"></div>
-        <h3 class="proj-title"><img class="proj-logo proj-logo--shaped" src="/projects/devexai/media/devexai-logo-256.png" alt="" width="30" height="30" loading="lazy"><span>DevExAI</span></h3>
+        <h3 class="proj-title"><a class="stretched proj-title-link" href="/projects/devexai/"><img class="proj-logo proj-logo--shaped" src="/projects/devexai/media/devexai-logo-256.png" alt="" width="30" height="30" loading="lazy"><span>DevExAI</span></a></h3>
         <p>Self-hosted AI toolsmith. Post an idea in Slack; DevExAI runs a safety check, plans with Claude Opus, builds and reviews the tool, and publishes one-command installs.</p>
         <span class="meta" data-repo-meta="DevExAI">Python · Slack · MIT</span>
-      </a>
+      </article>
     </div>
     <p class="contrib-note"><b>Contributions:</b> Fixes in <a href="https://github.com/pbreault/adb-idea">adb-idea</a> and <a href="https://github.com/beastx-ro/first2apply">first2apply</a> for issues affecting 2,000+ developers.</p>
   </section>
