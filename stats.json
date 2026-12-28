@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-27T22:31:20.823Z",
+ "generated": "2026-12-28T07:01:46.139Z",
  "launched": "2026-12-11",
- "total": 113,
+ "total": 116,
  "days": [
   {
    "d": "2026-12-11",
@@ -70,13 +70,17 @@
   {
    "d": "2026-12-27",
    "n": 1
+  },
+  {
+   "d": "2026-12-28",
+   "n": 3
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
-   "n": 48
+   "n": 50
   },
   {
    "path": "/stats",
@@ -109,8 +113,8 @@
    "n": 4
   },
   {
-   "path": "/projects/deskdeck",
-   "title": "DeskDeck: control your Windows PC from your phone over Wi-Fi · Raghav Satyadev",
+   "path": "/blog",
+   "title": "Blog · Raghav Satyadev",
    "n": 4
   }
  ],
@@ -120,24 +124,24 @@
    "n": 3
   }
  ],
- "direct": 47,
+ "direct": 48,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 110
+   "n": 113
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 112
+   "n": 115
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 64
+   "n": 66
   },
   {
    "name": "macOS",
@@ -153,7 +157,7 @@
   },
   {
    "name": "Linux",
-   "n": 8
+   "n": 9
   }
  ],
  "devices": null
