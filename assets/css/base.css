@@ -161,10 +161,11 @@ main.page { overflow-x: clip; }
 .nav a {
   color: var(--md-on-surface-variant); text-decoration: none; font-weight: 600; font-size: 0.95rem;
   padding: 0.5rem 0.9rem; border-radius: var(--shape-full);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   transition: background var(--dur-short) var(--ease-effects), color var(--dur-short), scale var(--dur-short) var(--ease-effects);
 }
 @media (hover: hover) { .nav a:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); } }
-.nav a[aria-current="page"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.nav a[aria-current="page"], .nav a[aria-current="location"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
 .icon-btn {
   width: 40px; height: 40px; border: 0; cursor: pointer;
@@ -182,8 +183,8 @@ main.page { overflow-x: clip; }
 }
 
 /* Press feedback replaces the browser tap flash. */
-.icon-btn:active { scale: 0.92; }
-.nav a:active { scale: 0.96; }
+.icon-btn:active { background: var(--md-surface-container-high); scale: 0.92; }
+.nav a:active { background: var(--md-surface-container-high); color: var(--md-on-surface); scale: 0.96; }
 .footer-stats-link:active, a.card:active, .card.interactive:active, .spotlight:has(a.stretched:active) { scale: 0.985; }
 
 /* Footer */
@@ -243,9 +244,9 @@ main.page { overflow-x: clip; }
   .app-bar .page { flex-wrap: wrap; row-gap: 0; padding-block: 0.4rem; }
   .brand { max-width: calc(100% - 52px); min-width: 0; }
   .brand-name { display: inline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .nav { order: 3; width: 100%; max-width: 100%; margin-left: 0; gap: 0.15rem; }
+  .nav { order: 3; width: 100%; max-width: 100%; margin-left: 0; gap: 0.15rem; overflow-x: visible; touch-action: manipulation; }
   .nav a { flex: 1 0 auto; padding: 8px 0.35rem; font-size: 0.9rem; }
-  .nav .icon-btn { position: absolute; top: 0.4rem; right: var(--page-pad); }
+  .nav .icon-btn { position: absolute; top: 0.4rem; right: var(--page-pad); touch-action: manipulation; }
 }
 @media (max-width: 360px) {
   .nav { gap: 0; }

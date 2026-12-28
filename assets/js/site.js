@@ -303,12 +303,28 @@
     vidSyncs.forEach((fn) => fn());
   });
 
-  // Smooth-scroll same-page #anchor links in JS instead of `html { scroll-behavior: smooth }`,
-  // which causes Chromium to animate Back/Forward scroll restoration from y=0.
+  // Smooth-scroll same-page #anchor links directly on the active scroll container (body on this site)
+  // so taps in the sticky app-bar respond immediately even during momentum scroll on mobile Chrome.
+  const hashNavLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const setActiveNav = (hash) => {
+    hashNavLinks.forEach((link) => {
+      if (hash && link.getAttribute("href") === hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  let navLockUntil = 0;
+  const getScroller = () => (document.body.scrollHeight > document.body.clientHeight ? document.body : document.documentElement);
+  const scrollToTarget = (target, smooth) => {
+    const scroller = getScroller();
+    const bar = document.querySelector(".app-bar");
+    const offset = (bar ? bar.getBoundingClientRect().height : 64) + 8;
+    const top = Math.max(0, scroller.scrollTop + target.getBoundingClientRect().top - offset);
+    scroller.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+  };
   document.addEventListener("click", (ev) => {
     if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     const a = ev.target && ev.target.closest && ev.target.closest("a[href]");
-    if (!a || reducedMotion.matches || a.target || a.hasAttribute("download")) return;
+    if (!a || a.target || a.hasAttribute("download")) return;
     const raw = (a.getAttribute("href") || "").trim();
     if (!raw || raw === "#") return;
     let url;
@@ -320,10 +336,36 @@
     if (!target) return;
     ev.preventDefault();
     if (location.hash !== url.hash) history.pushState(null, "", url.hash);
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (a.closest(".nav")) {
+      navLockUntil = Date.now() + 900;
+      setActiveNav(url.hash);
+    }
+    scrollToTarget(target, !reducedMotion.matches);
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
   });
+  if (hashNavLinks.length) {
+    const sections = hashNavLinks
+      .map((a) => ({ hash: a.getAttribute("href"), el: document.getElementById(a.getAttribute("href").slice(1)) }))
+      .filter((s) => s.el);
+    let spyRaf = 0;
+    const syncNav = () => {
+      spyRaf = 0;
+      if (Date.now() < navLockUntil) return;
+      const scroller = getScroller();
+      if (scroller.scrollTop < 120) { setActiveNav(null); return; }
+      const bar = document.querySelector(".app-bar");
+      const cutoff = (bar ? bar.getBoundingClientRect().height : 64) + 48;
+      let active = null;
+      for (const s of sections) {
+        if (s.el.getBoundingClientRect().top <= cutoff) active = s.hash;
+      }
+      setActiveNav(active);
+    };
+    const onScroll = () => { if (!spyRaf) spyRaf = requestAnimationFrame(syncNav); };
+    document.body.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
   // Progressive reveal: elements stay visible (opacity: 1) by default. Only below-the-fold items
   // receive .js-reveal for a gentle vertical settle when scrolled into view.

@@ -70,11 +70,11 @@
   from { rotate: 0deg; }
   to   { rotate: 360deg; }
 }
-/* Phones have no free space beside the text, so one small plane peeks out of the top-right corner (clipped by
-   .hero-shapes) and ends above the eyebrow. The tonal wash carries the rest of the colour. */
+/* On phones, frame the top-right and lower hero with generous M3E shapes at softer opacity so text contrast stays high. */
 @media (max-width: 760px) {
-  .shape-a { --depth: 0; width: 6rem; right: -1.25rem; top: -4rem; }
-  .shape-b, .shape-c { display: none; }
+  .shape-a { --depth: 0; width: clamp(148px, 44vw, 200px); right: -2.25rem; top: -1.5rem; opacity: 0.56; }
+  .shape-b { --depth: 0; width: clamp(104px, 30vw, 144px); left: -2.25rem; top: auto; right: auto; bottom: 16%; opacity: 0.48; }
+  .shape-c { --depth: 0; width: clamp(76px, 22vw, 108px); right: -1.25rem; top: auto; bottom: 6%; opacity: 0.52; }
 }
 @media (max-width: 900px) {
   .hero-split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
