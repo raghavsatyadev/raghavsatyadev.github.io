@@ -128,7 +128,8 @@ pre:not(.wrap) code { overflow-wrap: normal; }
 .skip-link:focus { top: 1rem; }
 
 .page { width: 100%; max-width: var(--page-width); padding-inline: var(--page-pad); margin-inline: auto; }
-main.page { overflow-x: clip; }
+/* body already clips overflow-x at the full viewport edge so shadows, halos and full-bleed hero backdrops
+   bleed smoothly into the side gutters instead of cutting flat at --page-width. */
 
 /* Top app bar */
 .app-bar {

@@ -3,12 +3,12 @@
 /* Hero: compact vertical rhythm so H1 + primary CTA sit cleanly above the fold at 1280x800.
    Ambient tonal wash stays strictly inside the clipped box so scrollWidth === clientWidth. */
 .hero {
-  position: relative; width: 100%; max-width: 100%; overflow: clip; isolation: isolate;
+  position: relative; width: 100%; max-width: 100%; isolation: isolate;
   padding: clamp(2.25rem, 6vw, 4.75rem) 0 clamp(2rem, 5vw, 3.5rem);
   margin-inline: 0;
 }
 .hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; max-width: 100vw; translate: -50% 0; z-index: -1; pointer-events: none;
   /* Bright key pool behind the visual, veil and deep pools around it, one wide mist under everything. The 45% stop
      eases each falloff so no ellipse shows a rim; the two masks fade all four sides of the box. */
   background:
@@ -48,7 +48,7 @@
 /* Material 3 Expressive shapes: site.js swaps each span for an inline <svg> (own gradient + clipped rim) sized to its
    box; without JS an SVG mask of the same cubic path cuts the tonal fill. The field is isolated so the planes
    blend only with each other: multiply in light, screen in dark, a third hue where they overlap. */
-.hero-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; isolation: isolate; }
+.hero-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; isolation: isolate; }
 .shape {
   position: absolute; color: var(--md-primary-container); background: currentColor; mix-blend-mode: var(--shape-blend);
   -webkit-mask: var(--shape-mask) center / 100% 100% no-repeat; mask: var(--shape-mask) center / 100% 100% no-repeat;
@@ -57,7 +57,7 @@
   translate: calc(var(--hx, 0) * var(--depth, 0) * 1px) calc(var(--hy, 0) * var(--depth, 0) * 1px);
   animation: drift 60s linear infinite;
 }
-.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; --g0: var(--shape-a-start); --g1: var(--shape-a-end); width: clamp(180px, 32%, 360px); right: 2%; top: 4%; }
+.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; --g0: var(--shape-a-start); --g1: var(--shape-a-end); width: clamp(180px, 32%, 360px); right: -3%; top: 2%; }
 .shape-b { --shape-mask: var(--mask-clover4); --depth: -24; --g0: var(--shape-b-start); --g1: var(--shape-b-end); width: clamp(110px, 18%, 200px); right: 24%; top: 38%; color: var(--md-tertiary-container); animation-direction: reverse; animation-duration: 72s; }
 .shape-c { --shape-mask: var(--mask-burst12); --depth: 34; --g0: var(--shape-c-start); --g1: var(--shape-c-end); width: clamp(72px, 11%, 124px); right: 11%; top: 62%; color: var(--bento-2-bg); animation-duration: 48s; }
 .shape.is-vector { -webkit-mask: none; mask: none; background: none; }
