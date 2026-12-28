@@ -4,7 +4,7 @@
    Ambient tonal wash stays strictly inside the clipped box so scrollWidth === clientWidth. */
 .hero {
   position: relative; width: 100%; max-width: 100%; overflow: clip; isolation: isolate;
-  padding: clamp(1.25rem, 2.8vw, 2.4rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(2.25rem, 6vw, 4.75rem) 0 clamp(2rem, 5vw, 3.5rem);
   margin-inline: 0;
 }
 .hero::before {
@@ -191,7 +191,7 @@ a.card, .card.interactive, .spotlight { isolation: isolate; }
 .kicker { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--md-primary); margin-bottom: 0.5rem; display: block; }
 
 /* Stats: 4 harmonized semantic Bento container worlds with tabular numerals */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.85rem; margin-top: 1.5rem; width: 100%; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.85rem; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); width: 100%; }
 .stat {
   min-width: 0;
   background-color: var(--bento-1-bg); color: var(--bento-1-fg); border-radius: var(--shape-lg); padding: 1.3rem 1.45rem;
