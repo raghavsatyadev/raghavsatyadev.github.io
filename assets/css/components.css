@@ -45,11 +45,36 @@
   color: var(--md-on-surface-variant); max-width: min(100%, 54ch); margin-bottom: 0.25rem;
 }
 
-/* Generic floating CSS blobs are retired across all pages in favour of clean tonal washes & real product visuals. */
-.hero-shapes { display: none !important; }
+/* Material 3 Expressive shapes: site.js swaps each span for an inline <svg> (own gradient + clipped rim) sized to its
+   box; without JS an SVG mask of the same cubic path cuts the tonal fill. The field is isolated so the planes
+   blend only with each other: multiply in light, screen in dark, a third hue where they overlap. */
+.hero-shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; isolation: isolate; }
+.shape {
+  position: absolute; color: var(--md-primary-container); background: currentColor; mix-blend-mode: var(--shape-blend);
+  -webkit-mask: var(--shape-mask) center / 100% 100% no-repeat; mask: var(--shape-mask) center / 100% 100% no-repeat;
+  aspect-ratio: 1;
+  /* Pointer parallax (site.js sets --hx/--hy in -1..1) rides on `translate`, so it never fights the rotation. */
+  translate: calc(var(--hx, 0) * var(--depth, 0) * 1px) calc(var(--hy, 0) * var(--depth, 0) * 1px);
+  animation: drift 60s linear infinite;
+}
+.shape-a { --shape-mask: var(--mask-cookie9); --depth: 16; --g0: var(--shape-a-start); --g1: var(--shape-a-end); width: clamp(180px, 32%, 360px); right: 2%; top: 4%; }
+.shape-b { --shape-mask: var(--mask-clover4); --depth: -24; --g0: var(--shape-b-start); --g1: var(--shape-b-end); width: clamp(110px, 18%, 200px); right: 24%; top: 38%; color: var(--md-tertiary-container); animation-direction: reverse; animation-duration: 72s; }
+.shape-c { --shape-mask: var(--mask-burst12); --depth: 34; --g0: var(--shape-c-start); --g1: var(--shape-c-end); width: clamp(72px, 11%, 124px); right: 11%; top: 62%; color: var(--bento-2-bg); animation-duration: 48s; }
+.shape.is-vector { -webkit-mask: none; mask: none; background: none; }
+.shape svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 18px var(--shape-glow)); }
+.shape .shape-fill { fill: currentColor; fill-opacity: var(--shape-fill-opacity); }
+.shape .g0 { stop-color: var(--g0); }
+.shape .g1 { stop-color: var(--g1); }
+.shape .shape-rim { fill: none; stroke: color-mix(in oklch, var(--g1), var(--rim-mix) var(--rim-amount)); stroke-width: 3; vector-effect: non-scaling-stroke; }
 @keyframes drift {
   from { rotate: 0deg; }
   to   { rotate: 360deg; }
+}
+/* Phones have no free space beside the text, so one small plane peeks out of the top-right corner (clipped by
+   .hero-shapes) and ends above the eyebrow. The tonal wash carries the rest of the colour. */
+@media (max-width: 760px) {
+  .shape-a { --depth: 0; width: 6rem; right: -1.25rem; top: -4rem; }
+  .shape-b, .shape-c { display: none; }
 }
 @media (max-width: 900px) {
   .hero-split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
