@@ -441,14 +441,18 @@
       if (nextEl.readyState >= 2) {
         seekAndReveal();
       } else {
+        // Not buffered yet: show the new theme's poster immediately and don't stall the circular reveal
+        // waiting on a network fetch; the twin video will seek and fade in as soon as loadeddata fires.
+        nextEl.classList.add("is-loading");
+        setVisibleSlot(pair, targetTheme);
         nextEl.addEventListener("loadeddata", seekAndReveal, { once: true });
         nextEl.addEventListener("error", function () {
           if (pair.token === token) {
             nextEl._tmHold = false;
             setVisibleSlot(pair, targetTheme);
           }
-          resolve();
         }, { once: true });
+        resolve();
       }
     });
   }

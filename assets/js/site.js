@@ -172,14 +172,15 @@
     root.classList.add("theme-switching");
 
     // A transition that never starts (hidden tab) must not leave the toggle dead.
-    // The snapshot of the new theme waits (up to 420ms) for its visible posters and videos to be ready.
+    // Cap the pre-snapshot media wait tightly (120ms) so mobile taps start the circular reveal immediately
+    // instead of freezing while unbuffered opposite-theme videos download over the network.
     let applied = false;
     const apply = async () => {
       if (applied || isStale()) return;
       applied = true;
       clearTimeout(fallbackTimer);
       applyTheme(next, true);
-      if (media) await media.prepareSwitch(next, { isStale, timeoutMs: 900 });
+      if (media) await media.prepareSwitch(next, { isStale, timeoutMs: 120 });
     };
     const vt = document.startViewTransition(apply);
     activeVt = vt;
