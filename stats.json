@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-28T07:01:46.139Z",
+ "generated": "2026-12-29T07:27:46.586Z",
  "launched": "2026-12-11",
- "total": 116,
+ "total": 125,
  "days": [
   {
    "d": "2026-12-11",
@@ -73,14 +73,18 @@
   },
   {
    "d": "2026-12-28",
-   "n": 3
+   "n": 6
+  },
+  {
+   "d": "2026-12-29",
+   "n": 6
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
-   "n": 50
+   "n": 53
   },
   {
    "path": "/stats",
@@ -90,7 +94,7 @@
   {
    "path": "/projects/jobfinder",
    "title": "JobFinder: be one of the first to apply · Raghav Satyadev",
-   "n": 8
+   "n": 10
   },
   {
    "path": "/projects/devexai",
@@ -105,7 +109,7 @@
   {
    "path": "/projects/cashbackpicker",
    "title": "CashbackPicker: which card pays you back the most · Raghav Satyadev",
-   "n": 4
+   "n": 5
   },
   {
    "path": "/sample",
@@ -124,24 +128,28 @@
    "n": 3
   }
  ],
- "direct": 48,
+ "direct": 51,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 113
+   "n": 121
+  },
+  {
+   "name": "United States",
+   "n": 3
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 115
+   "n": 124
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 66
+   "n": 74
   },
   {
    "name": "macOS",
@@ -157,7 +165,7 @@
   },
   {
    "name": "Linux",
-   "n": 9
+   "n": 10
   }
  ],
  "devices": null
