@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-29T07:27:51.019Z",
+ "generated": "2026-12-29T20:13:07.139Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 3190,
+ "commitsSinceSep2026": 3191,
  "commitsLabel": "3.1k+",
- "totalStars": 10,
- "totalReleaseDownloads": 1241,
+ "totalStars": 11,
+ "totalReleaseDownloads": 1258,
  "jetbrains": {
   "adb-menu": {
    "downloads": 1876,
@@ -36,18 +36,18 @@
    "pushedAt": "2026-12-29T06:11:53Z"
   },
   "CashbackPicker": {
-   "stars": 0,
+   "stars": 1,
    "latestRelease": "v0.2.13",
    "releaseDate": "2026-12-29T04:46:58Z",
-   "releaseDownloads": 57,
-   "pushedAt": "2026-12-29T05:16:40Z"
+   "releaseDownloads": 73,
+   "pushedAt": "2026-12-29T17:16:26Z"
   },
   "OpenPlayer": {
    "stars": 0,
    "latestRelease": "v0.4.12",
    "releaseDate": "2026-12-28T13:27:02Z",
    "releaseDownloads": 63,
-   "pushedAt": "2026-12-29T05:18:05Z"
+   "pushedAt": "2026-12-29T10:37:16Z"
   },
   "OpenEQ": {
    "stars": 0,
@@ -68,14 +68,14 @@
    "latestRelease": "v0.1.9",
    "releaseDate": "2026-12-28T19:49:57Z",
    "releaseDownloads": 57,
-   "pushedAt": "2026-12-29T05:16:59Z"
+   "pushedAt": "2026-12-29T09:27:31Z"
   },
   "TVFreedom": {
    "stars": 0,
    "latestRelease": "v0.5.11",
    "releaseDate": "2026-12-29T04:42:54Z",
    "releaseDownloads": 109,
-   "pushedAt": "2026-12-29T05:18:09Z"
+   "pushedAt": "2026-12-29T09:00:33Z"
   },
   "GrammarFix": {
    "stars": 1,
@@ -89,28 +89,28 @@
    "latestRelease": "v1.1.12",
    "releaseDate": "2026-12-28T19:54:23Z",
    "releaseDownloads": 43,
-   "pushedAt": "2026-12-29T05:16:38Z"
+   "pushedAt": "2026-12-29T10:27:10Z"
   },
   "BulkYoutubeSearch": {
    "stars": 0,
    "latestRelease": "v0.0.15",
    "releaseDate": "2026-12-28T19:55:07Z",
    "releaseDownloads": 37,
-   "pushedAt": "2026-12-29T05:16:54Z"
+   "pushedAt": "2026-12-29T10:22:59Z"
   },
   "CameraButton": {
    "stars": 0,
    "latestRelease": "v2.0.10",
    "releaseDate": "2026-12-26T04:20:41Z",
    "releaseDownloads": 44,
-   "pushedAt": "2026-12-29T05:16:56Z"
+   "pushedAt": "2026-12-29T10:13:06Z"
   },
   "WardenPlus": {
    "stars": 0,
    "latestRelease": "v1.4.10",
    "releaseDate": "2026-12-28T19:53:58Z",
-   "releaseDownloads": 71,
-   "pushedAt": "2026-12-29T05:18:12Z"
+   "releaseDownloads": 72,
+   "pushedAt": "2026-12-29T09:22:56Z"
   },
   "agent-workflow": {
    "stars": 1,

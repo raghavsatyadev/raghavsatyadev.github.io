@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-29T07:27:46.586Z",
+ "generated": "2026-12-29T20:13:02.737Z",
  "launched": "2026-12-11",
- "total": 125,
+ "total": 156,
  "days": [
   {
    "d": "2026-12-11",
@@ -77,14 +77,19 @@
   },
   {
    "d": "2026-12-29",
-   "n": 6
+   "n": 37
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
-   "n": 53
+   "n": 58
+  },
+  {
+   "path": "/projects/cashbackpicker",
+   "title": "CashbackPicker: which card pays you back the most · Raghav Satyadev",
+   "n": 23
   },
   {
    "path": "/stats",
@@ -92,9 +97,19 @@
    "n": 15
   },
   {
+   "path": "/projects/wardenplus",
+   "title": "WardenPlus: pause Developer options while banking apps are open · Raghav Satyadev",
+   "n": 13
+  },
+  {
    "path": "/projects/jobfinder",
    "title": "JobFinder: be one of the first to apply · Raghav Satyadev",
-   "n": 10
+   "n": 11
+  },
+  {
+   "path": "/projects/agent-workflow",
+   "title": "agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev",
+   "n": 7
   },
   {
    "path": "/projects/devexai",
@@ -102,70 +117,71 @@
    "n": 7
   },
   {
-   "path": "/projects/agent-workflow",
-   "title": "agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev",
-   "n": 6
-  },
-  {
-   "path": "/projects/cashbackpicker",
-   "title": "CashbackPicker: which card pays you back the most · Raghav Satyadev",
-   "n": 5
-  },
-  {
    "path": "/sample",
    "title": "Portfolio design samples · Raghav Satyadev",
-   "n": 4
-  },
-  {
-   "path": "/blog",
-   "title": "Blog · Raghav Satyadev",
    "n": 4
   }
  ],
  "sources": [
   {
+   "name": "com.reddit.frontpage",
+   "n": 11
+  },
+  {
+   "name": "reddit.com",
+   "n": 5
+  },
+  {
    "name": "github.com",
    "n": 3
   }
  ],
- "direct": 51,
+ "direct": 65,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 121
+   "n": 146
   },
   {
    "name": "United States",
+   "n": 4
+  },
+  {
+   "name": "France",
    "n": 3
   }
  ],
  "browsers": [
   {
    "name": "Chrome",
-   "n": 124
+   "n": 155
+  },
+  {
+   "name": "Safari",
+   "n": 4
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 74
+   "n": 99
   },
   {
    "name": "macOS",
-   "n": 17
+   "n": 20
   },
   {
    "name": "Chrome OS",
-   "n": 12
+   "n": 14
   },
   {
    "name": "Windows",
-   "n": 11
+   "n": 13
   },
   {
    "name": "Linux",
-   "n": 10
+   "n": 11
   }
  ],
  "devices": null
