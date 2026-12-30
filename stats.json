@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-29T20:13:02.737Z",
+ "generated": "2026-12-30T22:15:14.524Z",
  "launched": "2026-12-11",
- "total": 156,
+ "total": 191,
  "days": [
   {
    "d": "2026-12-11",
@@ -78,28 +78,32 @@
   {
    "d": "2026-12-29",
    "n": 37
+  },
+  {
+   "d": "2026-12-30",
+   "n": 35
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
-   "n": 58
+   "n": 63
   },
   {
    "path": "/projects/cashbackpicker",
    "title": "CashbackPicker: which card pays you back the most · Raghav Satyadev",
-   "n": 23
+   "n": 46
+  },
+  {
+   "path": "/projects/wardenplus",
+   "title": "WardenPlus: pause Developer options while banking apps are open · Raghav Satyadev",
+   "n": 15
   },
   {
    "path": "/stats",
    "title": "Site stats · Raghav Satyadev",
    "n": 15
-  },
-  {
-   "path": "/projects/wardenplus",
-   "title": "WardenPlus: pause Developer options while banking apps are open · Raghav Satyadev",
-   "n": 13
   },
   {
    "path": "/projects/jobfinder",
@@ -109,7 +113,7 @@
   {
    "path": "/projects/agent-workflow",
    "title": "agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev",
-   "n": 7
+   "n": 8
   },
   {
    "path": "/projects/devexai",
@@ -125,27 +129,27 @@
  "sources": [
   {
    "name": "com.reddit.frontpage",
-   "n": 11
+   "n": 26
   },
   {
    "name": "reddit.com",
-   "n": 5
+   "n": 8
   },
   {
    "name": "github.com",
    "n": 3
   }
  ],
- "direct": 65,
+ "direct": 76,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 146
+   "n": 175
   },
   {
    "name": "United States",
-   "n": 4
+   "n": 5
   },
   {
    "name": "France",
@@ -155,25 +159,25 @@
  "browsers": [
   {
    "name": "Chrome",
-   "n": 155
+   "n": 182
   },
   {
    "name": "Safari",
-   "n": 4
+   "n": 7
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 99
+   "n": 123
   },
   {
    "name": "macOS",
-   "n": 20
+   "n": 23
   },
   {
    "name": "Chrome OS",
-   "n": 14
+   "n": 15
   },
   {
    "name": "Windows",
