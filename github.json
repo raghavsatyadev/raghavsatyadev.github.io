@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-29T20:13:07.139Z",
+ "generated": "2026-12-30T06:53:17.872Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
  "commitsSinceSep2026": 3191,
  "commitsLabel": "3.1k+",
  "totalStars": 11,
- "totalReleaseDownloads": 1258,
+ "totalReleaseDownloads": 1269,
  "jetbrains": {
   "adb-menu": {
-   "downloads": 1876,
+   "downloads": 1886,
    "name": "ADB Menu"
   }
  },
@@ -39,7 +39,7 @@
    "stars": 1,
    "latestRelease": "v0.2.13",
    "releaseDate": "2026-12-29T04:46:58Z",
-   "releaseDownloads": 73,
+   "releaseDownloads": 81,
    "pushedAt": "2026-12-29T17:16:26Z"
   },
   "OpenPlayer": {
@@ -74,7 +74,7 @@
    "stars": 0,
    "latestRelease": "v0.5.11",
    "releaseDate": "2026-12-29T04:42:54Z",
-   "releaseDownloads": 109,
+   "releaseDownloads": 110,
    "pushedAt": "2026-12-29T09:00:33Z"
   },
   "GrammarFix": {
@@ -109,7 +109,7 @@
    "stars": 0,
    "latestRelease": "v1.4.10",
    "releaseDate": "2026-12-28T19:53:58Z",
-   "releaseDownloads": 72,
+   "releaseDownloads": 74,
    "pushedAt": "2026-12-29T09:22:56Z"
   },
   "agent-workflow": {
