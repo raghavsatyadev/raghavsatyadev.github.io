@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-30T22:15:18.515Z",
+ "generated": "2026-12-31T06:55:35.802Z",
  "since": "2026-09-01",
  "androidStart": "2016-08-01",
  "yearsOfAndroid": 10,
- "commitsSinceSep2026": 3196,
- "commitsLabel": "3.1k+",
+ "commitsSinceSep2026": 3248,
+ "commitsLabel": "3.2k+",
  "totalStars": 11,
- "totalReleaseDownloads": 1288,
+ "totalReleaseDownloads": 1297,
  "jetbrains": {
   "adb-menu": {
-   "downloads": 1886,
+   "downloads": 1888,
    "name": "ADB Menu"
   }
  },
@@ -25,7 +25,7 @@
    "stars": 0,
    "latestRelease": "v1.1.12",
    "releaseDate": "2026-12-29T06:19:49Z",
-   "releaseDownloads": 165,
+   "releaseDownloads": 166,
    "pushedAt": "2026-12-30T21:05:02Z"
   },
   "AndroidWorld": {
@@ -40,7 +40,7 @@
    "latestRelease": "v0.2.13",
    "releaseDate": "2026-12-29T04:46:58Z",
    "releaseDownloads": 86,
-   "pushedAt": "2026-12-30T21:30:40Z"
+   "pushedAt": "2026-12-31T05:23:13Z"
   },
   "OpenPlayer": {
    "stars": 0,
@@ -58,9 +58,9 @@
   },
   "ReleaseDeck": {
    "stars": 0,
-   "latestRelease": "v1.0.3",
-   "releaseDate": "2026-12-28T13:16:02Z",
-   "releaseDownloads": 51,
+   "latestRelease": "v1.0.4",
+   "releaseDate": "2026-12-30T22:20:24Z",
+   "releaseDownloads": 58,
    "pushedAt": "2026-12-30T21:05:04Z"
   },
   "DashLink": {
@@ -81,7 +81,7 @@
    "stars": 1,
    "latestRelease": "v0.0.15",
    "releaseDate": "2026-12-29T06:17:14Z",
-   "releaseDownloads": 60,
+   "releaseDownloads": 61,
    "pushedAt": "2026-12-30T20:05:50Z"
   },
   "SimpleCricketUmpireScorer": {
@@ -149,10 +149,10 @@
   },
   "AppKit": {
    "stars": 0,
-   "latestRelease": "0.2.35",
-   "releaseDate": "2026-12-30T09:04:38Z",
+   "latestRelease": "0.2.36",
+   "releaseDate": "2026-12-31T05:22:33Z",
    "releaseDownloads": 0,
-   "pushedAt": "2026-12-30T21:12:41Z"
+   "pushedAt": "2026-12-31T05:22:21Z"
   },
   "media-server-setup-kit": {
    "stars": 0,
