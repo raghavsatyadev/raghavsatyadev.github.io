@@ -54,7 +54,11 @@
 
 .exp-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; width: 100%; }
 .exp-layout > * { min-width: 0; max-width: 100%; }
-.skills-panel { position: sticky; top: 88px; background: var(--md-surface-container-low); border-radius: var(--shape-xxl) var(--shape-lg) var(--shape-xxl) var(--shape-lg); padding: clamp(1.25rem, 4vw, 1.75rem); }
+.skills-panel {
+  position: sticky; top: 88px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-sheen);
+  border-radius: var(--shape-xl); padding: clamp(1.25rem, 4vw, 1.75rem);
+}
 .skills-label { margin: 1.25rem 0 0; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--md-on-surface-variant); }
 .skills-panel .skills-label:first-of-type { margin-top: 0.25rem; }
 .skills-panel p:last-child { color: var(--md-on-surface-variant); margin: 0.5rem 0 0; }
@@ -88,8 +92,14 @@
 .contact-card {
   text-align: center; padding: clamp(2rem, 7vw, 4.5rem) clamp(16px, 4vw, 1.5rem);
   width: 100%; max-width: 100%;
-  background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
-  border-radius: var(--shape-xxl) var(--shape-xxl) var(--shape-xxl) var(--shape-md);
+  background:
+    radial-gradient(52% 85% at 16% 0%, rgba(59, 130, 246, 0.28), transparent 72%),
+    radial-gradient(48% 80% at 86% 100%, rgba(16, 185, 129, 0.22), transparent 72%),
+    var(--md-inverse-surface);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--md-inverse-on-surface);
+  border-radius: var(--shape-xxl);
   position: relative; overflow: hidden;
 }
 .contact-card::after {
@@ -120,6 +130,49 @@
 .contact-card .btn { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .contact-card .btn { padding: 8px 16px; } }
 
+/* Single four-colour AI-era filament search pill for the portfolio */
+.proj-search-wrap {
+  margin: 0 0 0.9rem;
+  max-width: 520px;
+}
+.filament-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 2px 10px 2px 15px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--filament-fill), var(--filament-fill)) padding-box,
+    conic-gradient(from var(--filament-angle), #4285f4 0deg, #34a853 95deg, #fbbc04 190deg, #ea4335 280deg, #4285f4 360deg) border-box;
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  transition: box-shadow 200ms ease;
+}
+.filament-pill:focus-within {
+  box-shadow: inset 0 1px 0 var(--glass-sheen), 0 0 0 3px var(--primary-glow);
+  animation: filamentSweep 4.8s linear infinite;
+}
+@keyframes filamentSweep {
+  from { --filament-angle: 115deg; }
+  to { --filament-angle: 475deg; }
+}
+.filament-spark { flex-shrink: 0; display: block; }
+.proj-search-input {
+  flex: 1; min-width: 0; min-height: 42px;
+  border: 0; background: transparent; color: var(--md-on-surface);
+  font: 500 0.95rem var(--font-plain); outline: none;
+}
+.proj-search-input::placeholder { color: var(--md-on-surface-variant); }
+.proj-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.proj-search-clear {
+  width: 34px; height: 34px; flex-shrink: 0; border: 0; border-radius: 999px;
+  background: var(--glass-bg-hi); color: var(--md-on-surface-variant);
+  display: grid; place-items: center; cursor: pointer;
+}
+.proj-search-clear:hover { color: var(--md-on-surface); }
+
 /* Ecosystem filter bar, stretched interactive project cards, and "Pairs with" sibling chips. */
 .eco-bar {
   display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.25rem;
@@ -127,12 +180,12 @@
 }
 .eco-pill {
   display: inline-flex; align-items: center; gap: 0.45rem;
-  min-height: 40px; padding: 0.42rem 0.95rem; border: 0; cursor: pointer;
-  border-radius: 999px; font: 650 0.88rem/1.2 var(--font-brand);
-  background: var(--md-surface-container-high); color: var(--md-on-surface-variant);
+  min-height: 42px; padding: 0.42rem 0.95rem;
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-sheen);
+  cursor: pointer; border-radius: 999px; font: 640 0.88rem/1.2 var(--font-brand);
+  background: var(--glass-bg); color: var(--md-on-surface-variant);
   font-variation-settings: "wdth" 100, "ROND" 15, "GRAD" var(--font-grad);
-  transition: background-color var(--dur-short), color var(--dur-short),
-    border-radius var(--dur-medium) var(--ease-spatial-fast), transform var(--dur-short) var(--ease-spatial);
+  transition: background-color var(--dur-short), color var(--dur-short), border-color var(--dur-short), transform var(--dur-short) var(--ease-spatial);
 }
 .eco-pill .eco-count {
   display: inline-flex; align-items: center; justify-content: center;
@@ -142,24 +195,24 @@
 }
 @media (hover: hover) {
   .eco-pill:hover {
-    background: var(--md-secondary-container); color: var(--md-on-secondary-container);
-    border-radius: var(--shape-md);
+    background: var(--glass-bg-hi); color: var(--md-on-surface);
+    border-color: var(--glass-border-hi);
   }
 }
 .eco-pill:active { transform: scale(0.96); }
 .eco-pill[aria-pressed="true"] {
-  background: var(--md-primary); color: var(--md-on-primary);
-  box-shadow: var(--elev-1);
+  background: var(--energy-cobalt); color: var(--on-energy); border-color: transparent;
+  box-shadow: var(--elev-1); font-weight: 700;
 }
 .eco-pill[aria-pressed="true"] .eco-count {
-  background: color-mix(in srgb, var(--md-on-primary) 20%, transparent);
-  color: var(--md-on-primary);
+  background: rgba(7, 19, 13, 0.14);
+  color: var(--on-energy);
 }
 .eco-summary {
-  margin: -0.4rem 0 1.25rem; padding: 0.7rem 1rem;
+  margin: -0.4rem 0 1.25rem; padding: 0.75rem 1rem;
   border-radius: var(--shape-md);
-  background: var(--md-surface-container-low); color: var(--md-on-surface-variant);
-  font-size: 0.92rem; line-height: 1.45;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-sheen);
+  color: var(--md-on-surface-variant); font-size: 0.92rem; line-height: 1.45;
 }
 .eco-summary strong { color: var(--md-on-surface); font-weight: 700; }
 .eco-summary a { color: var(--md-primary); font-weight: 650; text-decoration: none; }
@@ -182,17 +235,17 @@
 }
 .pair-chip {
   display: inline-flex; align-items: center; max-width: 100%;
-  padding: 0.22rem 0.58rem; border: 0; border-radius: 999px; cursor: pointer;
+  padding: 0.22rem 0.62rem; border: 1px solid var(--glass-border); border-radius: 999px; cursor: pointer;
   font: 600 0.76rem/1.25 var(--font-brand);
-  background: var(--md-surface-container-high); color: var(--md-on-surface);
-  transition: background-color var(--dur-short), color var(--dur-short), transform var(--dur-short) var(--ease-spatial);
+  background: var(--glass-bg-hi); color: var(--md-on-surface);
+  transition: background-color var(--dur-short), color var(--dur-short), border-color var(--dur-short), transform var(--dur-short) var(--ease-spatial);
 }
 .flagship .pair-chip {
-  background: color-mix(in oklch, var(--md-surface-container-lowest) 75%, var(--md-primary-container));
+  background: var(--glass-bg-hi); border-color: var(--glass-border-hi);
 }
 @media (hover: hover) {
   .pair-chip:hover {
-    background: var(--md-primary-container); color: var(--md-on-primary-container);
+    background: var(--md-primary-container); border-color: var(--primary-rim); color: var(--md-primary);
   }
 }
 .pair-chip:active { transform: scale(0.95); }

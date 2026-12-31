@@ -3,7 +3,8 @@
 .stats-page .stats { margin-top: 0; }
 
 .chart-card {
-  margin: 0; min-width: 0; background: var(--md-surface-container-low); border-radius: var(--shape-xl);
+  margin: 0; min-width: 0; background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-sheen); border-radius: var(--shape-xl);
   padding: clamp(1.15rem, 4vw, 1.5rem);
 }
 .chart-card h3 { margin: 0 0 1rem; font-size: 1.1rem; }
@@ -36,8 +37,8 @@
 /* Insights */
 .insight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .insight-list li {
-  background: var(--md-secondary-container); color: var(--md-on-secondary-container);
-  border-radius: var(--shape-lg); padding: 1rem 1.2rem; font-weight: 600; font-size: 1.02rem;
+  background: var(--glass-bg-hi); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-sheen);
+  color: var(--md-on-surface); border-radius: var(--shape-lg); padding: 1rem 1.2rem; font-weight: 600; font-size: 1.02rem;
 }
 .insight-list a { color: inherit; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
 

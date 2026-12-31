@@ -79,6 +79,8 @@
 
   const bySlug = new Map(projects.map((el) => [el.dataset.project, el]));
   const buttons = [...document.querySelectorAll("[data-eco-filter]")];
+  const searchInput = document.getElementById("proj-search");
+  const searchClear = document.getElementById("proj-search-clear");
   const summaryEl = document.getElementById("eco-summary");
   const spotlightList = document.querySelector("#projects .spotlight-list");
   const primaryGrid = document.querySelector("#projects .project-grid");
@@ -87,6 +89,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   let activeFilter = "all";
+  let searchQuery = "";
   let highlightTimer = 0;
   let lastHighlighted = null;
 
@@ -106,10 +109,16 @@
       btn.setAttribute("aria-pressed", String(btn.dataset.ecoFilter === eco));
     });
 
+    let visibleCount = 0;
     filterables.forEach((el) => {
-      const show = eco === "all" || el.dataset.ecosystem === eco;
+      const ecoMatch = eco === "all" || el.dataset.ecosystem === eco;
+      const textMatch = !searchQuery || (el.textContent || "").toLowerCase().includes(searchQuery) || (el.dataset.project || "").includes(searchQuery);
+      const show = ecoMatch && textMatch;
       el.hidden = !show;
-      if (show) el.classList.add("is-visible");
+      if (show) {
+        el.classList.add("is-visible");
+        visibleCount++;
+      }
     });
 
     const syncContainer = (container) => {
@@ -123,7 +132,14 @@
 
     if (summaryEl) {
       const info = ECOSYSTEMS[eco];
-      if (!info) {
+      if (searchQuery) {
+        summaryEl.hidden = false;
+        const strong = document.createElement("strong");
+        strong.textContent = visibleCount === 0
+          ? `No projects match "${searchQuery}". `
+          : `${visibleCount} ${visibleCount === 1 ? "project" : "projects"} matching "${searchQuery}". `;
+        summaryEl.replaceChildren(strong);
+      } else if (!info) {
         summaryEl.hidden = true;
         summaryEl.replaceChildren();
       } else {
@@ -148,7 +164,10 @@
   const jumpToProject = (slug) => {
     const target = bySlug.get(slug);
     if (!target) return;
-    if (target.hidden && activeFilter !== "all") {
+    if (target.hidden && (activeFilter !== "all" || searchQuery)) {
+      if (searchInput) searchInput.value = "";
+      if (searchClear) searchClear.hidden = true;
+      searchQuery = "";
       applyFilter("all");
     }
     target.classList.add("is-visible");
@@ -220,4 +239,20 @@
       applyFilter(btn.dataset.ecoFilter || "all");
     });
   });
+
+  if (searchInput) {
+    const syncSearch = () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      if (searchClear) searchClear.hidden = searchInput.value.length === 0;
+      applyFilter(activeFilter);
+    };
+    searchInput.addEventListener("input", syncSearch);
+    if (searchClear) {
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        syncSearch();
+        searchInput.focus();
+      });
+    }
+  }
 })();

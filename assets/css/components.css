@@ -30,13 +30,18 @@
 .hero-copy { min-width: 0; max-width: 100%; }
 .hero-split > .stats, .hero-split > .note { grid-column: 1 / -1; }
 :is(.hero, .gallery-head) .eyebrow {
-  position: relative; display: inline-flex; align-items: center; gap: 0.45rem; max-width: 100%;
-  background: color-mix(in oklch, var(--md-primary) 9%, var(--md-surface-container-low));
+  position: relative; display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%;
+  background: var(--glass-bg);
   color: var(--md-primary);
-  border: 1px solid color-mix(in oklch, var(--md-primary) 20%, transparent);
-  padding: 0.28rem 0.8rem; border-radius: 12px;
-  font-weight: 650; font-size: 0.8rem; letter-spacing: 0.015em; margin-bottom: 0.85rem;
+  border: 1px solid var(--primary-rim);
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  padding: 0.34rem 0.9rem; border-radius: 20px;
+  font-weight: 650; font-size: 0.8rem; letter-spacing: 0.015em; margin-bottom: 0.9rem;
   font-variation-settings: "wdth" 100, "ROND" 15, "GRAD" var(--font-grad);
+}
+:is(.hero, .gallery-head) .eyebrow::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  background: var(--energy-emerald); box-shadow: 0 0 8px rgba(30, 227, 168, 0.55);
 }
 @keyframes energy-flow { to { background-position: 200% 0; } }
 .hero h1 { max-width: min(100%, 19ch); margin-bottom: 0.42em; }
@@ -106,11 +111,10 @@
 
 /* Specular sweep on filled hero CTA on hover-in only. */
 .hero .btn-filled {
-  background-image: linear-gradient(105deg, transparent 42%, var(--sheen) 50%, transparent 58%);
-  background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat;
+  background-image: var(--energy-cobalt);
 }
 @media (hover: hover) {
-  .hero .btn-filled:hover { background-position: 0 0; transition: var(--btn-motion), background-position 900ms var(--ease-effects); }
+  .hero .btn-filled:hover { background-image: var(--energy-cobalt-hover); }
 }
 
 /* Cursor-tracked tonal light on interactive surfaces and bento stats (site.js sets --mx/--my; --spot fades it in). */
@@ -146,11 +150,22 @@ a.card::after, .card.interactive::after, .spotlight::after {
 /* Variable-font spring: corners and letterforms round together (ROND + GRAD keep the width stable). */
 @media (hover: hover) { .btn:hover { border-radius: var(--shape-md); text-decoration: none; font-variation-settings: "wdth" 100, "ROND" 100, "GRAD" calc(var(--font-grad) + 60); } }
 .btn:active { transform: scale(0.95); border-radius: var(--shape-sm); }
-.btn-filled { background: var(--md-primary); color: var(--md-on-primary); box-shadow: var(--elev-1); }
-@media (hover: hover) { .btn-filled:hover { box-shadow: var(--elev-2); } }
-.btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-.btn-outlined { background: transparent; color: var(--md-primary); box-shadow: inset 0 0 0 1px var(--md-outline); }
-/* Single-seed tonal CTA elevation (replaces 4-colour RGBY underglow bars and shadows). */
+/* Borealis Energy CTA & Quiet Glass Secondary Controls */
+.btn-filled {
+  background: var(--energy-cobalt); color: var(--on-energy); box-shadow: var(--elev-1);
+}
+@media (hover: hover) { .btn-filled:hover { background: var(--energy-cobalt-hover); box-shadow: var(--elev-2); } }
+.btn-tonal {
+  background: var(--glass-bg-hi); color: var(--md-on-surface);
+  border: 1px solid var(--glass-border-hi); box-shadow: inset 0 1px 0 var(--glass-sheen);
+}
+.btn-outlined {
+  background: var(--glass-bg); color: var(--md-on-surface);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-sheen);
+}
+@media (hover: hover) {
+  .btn-tonal:hover, .btn-outlined:hover { border-color: var(--primary-rim); background: var(--glass-bg-hi); }
+}
 @property --lum { syntax: "<number>"; inherits: false; initial-value: 0; }
 :is(.hero, .flagship, .contact-card, .get-card) .btn-filled {
   position: relative; --lum: 0.45;
@@ -158,15 +173,16 @@ a.card::after, .card.interactive::after, .spotlight::after {
     0 10px calc(18px + var(--lum) * 10px) -10px color-mix(in oklch, var(--md-primary) calc(var(--lum) * 90%), transparent);
 }
 :is(.hero, .flagship, .contact-card, .get-card) .btn-filled:is(:hover, :focus-visible) { --lum: 0.85; }
-/* Inverse panels: the filled CTA takes inverse-primary (the other theme's primary) with a panel-coloured label,
-   so it clears 3:1 against the panel and 4.5:1 for its text; the tonal one becomes a glassy outline. */
 .contact-card, .get-card { position: relative; overflow: clip; isolation: isolate; }
-:is(.contact-card, .get-card) .btn-filled { background-color: var(--md-inverse-primary); color: var(--md-inverse-surface); }
+:is(.contact-card, .get-card) .btn-filled { background: var(--energy-cobalt); color: var(--on-energy); }
 :is(.contact-card, .get-card) .btn-tonal {
-  background: color-mix(in oklch, var(--md-inverse-on-surface) 12%, transparent); color: var(--md-inverse-on-surface);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-inverse-on-surface) 62%, transparent);
+  background: rgba(255, 255, 255, 0.1); color: var(--md-inverse-on-surface);
+  border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
-:is(.contact-card, .get-card) .btn-outlined { color: var(--md-inverse-on-surface); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--md-inverse-on-surface) 62%, transparent); }
+:is(.contact-card, .get-card) .btn-outlined {
+  background: rgba(255, 255, 255, 0.05); color: var(--md-inverse-on-surface);
+  border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: none;
+}
 .code-card code { background: none; color: inherit; padding: 0; font-size: inherit; }
 :is(.contact-card, .get-card) code { background: color-mix(in oklch, var(--md-inverse-on-surface) 14%, transparent); color: inherit; }
 
@@ -176,32 +192,56 @@ a.card, .card.interactive, .spotlight { isolation: isolate; }
 /* Tags: small, flat labels (no outline, no button height) so they don't read as clickable. */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.75rem 0 0; list-style: none; }
 .chip {
-  display: inline-flex; align-items: center; padding: 0.2rem 0.55rem;
-  border-radius: 6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.3;
-  background: color-mix(in srgb, var(--md-on-surface) 7%, transparent); color: var(--md-on-surface-variant);
-  cursor: default;
+  display: inline-flex; align-items: center; padding: 0.22rem 0.62rem;
+  border-radius: 999px; font-size: 0.76rem; font-weight: 620; letter-spacing: 0.02em; line-height: 1.3;
+  background: var(--glass-bg-hi); border: 1px solid var(--glass-border);
+  color: var(--md-on-surface-variant); cursor: default;
 }
-.chip.accent { background: color-mix(in srgb, var(--md-primary) 8%, transparent); color: color-mix(in srgb, var(--md-primary) 85%, var(--md-on-surface)); }
+.chip.accent {
+  background: var(--md-primary-container); border-color: var(--primary-rim);
+  color: var(--md-primary);
+}
 
 /* Sections */
 .section { padding: clamp(2.5rem, 6vw, 5rem) 0 0; width: 100%; max-width: 100%; }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
 .section-head > * { min-width: 0; max-width: 100%; }
 .section-head p { color: var(--md-on-surface-variant); margin: 0; max-width: 60ch; }
-.kicker { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--md-primary); margin-bottom: 0.5rem; display: block; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-weight: 750; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--md-primary); margin-bottom: 0.5rem;
+}
+.kicker::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  background: var(--md-primary); box-shadow: 0 0 8px var(--primary-rim);
+}
 
-/* Stats: 4 harmonized semantic Bento container worlds with tabular numerals */
+/* Stats: 4 Borealis Smoked/Frost Glass Metric Tiles with Per-Hue Rim & Tabular Numerals */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.85rem; margin-top: clamp(1.75rem, 3.5vw, 2.5rem); width: 100%; }
 .stat {
   min-width: 0;
-  background-color: var(--bento-1-bg); color: var(--bento-1-fg); border-radius: var(--shape-lg); padding: 1.3rem 1.45rem;
+  background-color: var(--glass-bg);
+  background-image: radial-gradient(180px 120px at 14% 0%, var(--bento-1-bg), transparent 72%), var(--spot-light);
+  border: 1px solid var(--bento-1-rim);
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  color: var(--md-on-surface); border-radius: var(--shape-lg); padding: 1.3rem 1.45rem;
   --spot-hue: var(--bento-1-accent);
-  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), --spot var(--dur-medium) var(--ease-effects);
+  transition: border-color var(--dur-short), transform var(--dur-medium) var(--ease-spatial), --spot var(--dur-medium) var(--ease-effects);
 }
-.stat:nth-child(2) { --spot-hue: var(--bento-2-accent); background-color: var(--bento-2-bg); color: var(--bento-2-fg); border-radius: var(--shape-lg) var(--shape-xxl) var(--shape-lg) var(--shape-lg); }
-.stat:nth-child(3) { --spot-hue: var(--bento-3-accent); background-color: var(--bento-3-bg); color: var(--bento-3-fg); }
-.stat:nth-child(4) { --spot-hue: var(--bento-4-accent); background-color: var(--bento-4-bg); color: var(--bento-4-fg); border-radius: var(--shape-lg) var(--shape-xxl) var(--shape-lg) var(--shape-lg); }
-@media (hover: hover) { .stat:hover { border-radius: var(--shape-xl); transform: translateY(-2px); } }
+.stat:nth-child(2) {
+  --spot-hue: var(--bento-2-accent); border-color: var(--bento-2-rim);
+  background-image: radial-gradient(180px 120px at 14% 0%, var(--bento-2-bg), transparent 72%), var(--spot-light);
+}
+.stat:nth-child(3) {
+  --spot-hue: var(--bento-3-accent); border-color: var(--bento-3-rim);
+  background-image: radial-gradient(180px 120px at 14% 0%, var(--bento-3-bg), transparent 72%), var(--spot-light);
+}
+.stat:nth-child(4) {
+  --spot-hue: var(--bento-4-accent); border-color: var(--bento-4-rim);
+  background-image: radial-gradient(180px 120px at 14% 0%, var(--bento-4-bg), transparent 72%), var(--spot-light);
+}
+@media (hover: hover) { .stat:hover { transform: translateY(-2px); } }
 .stat b {
   display: block; font: 750 clamp(1.6rem, 6vw, 2.3rem)/1.08 var(--font-brand); color: var(--bento-1-accent);
   font-variant-numeric: lining-nums tabular-nums;
@@ -210,25 +250,23 @@ a.card, .card.interactive, .spotlight { isolation: isolate; }
 .stat:nth-child(2) b { color: var(--bento-2-accent); }
 .stat:nth-child(3) b { color: var(--bento-3-accent); }
 .stat:nth-child(4) b { color: var(--bento-4-accent); }
-.stat span { color: inherit; opacity: 0.86; font-size: 0.92rem; display: block; margin-top: 0.25rem; }
+.stat span { color: var(--md-on-surface-variant); font-size: 0.9rem; display: block; margin-top: 0.25rem; }
 
-/* Cards: pure tonal containment (no inset 1px border + shadow ghost-card combo) */
+/* Cards: Quiet Smoked / Frost Glass with Specular Hairline Rim */
 .grid { display: grid; gap: 1.1rem; width: 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .grid > * { min-width: 0; max-width: 100%; }
 .card {
   position: relative; display: flex; flex-direction: column; min-width: 0; max-width: 100%;
-  background-color: var(--md-surface-container-low); color: inherit; text-decoration: none;
+  background-color: var(--glass-bg); color: inherit; text-decoration: none;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
   border-radius: var(--shape-xl); padding: clamp(1.15rem, 4vw, 1.5rem); overflow: clip;
-  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects), scale var(--dur-short) var(--ease-effects);
+  transition: border-color var(--dur-short), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects), scale var(--dur-short) var(--ease-effects);
 }
 @media (hover: hover) {
 a.card:hover, .card.interactive:hover {
-  transform: translateY(-3px); border-radius: var(--shape-lg) var(--shape-xxl);
-  background-color: var(--md-surface-container); text-decoration: none;
-}
-/* Full-bleed desktop screenshots sit flush to the top edge: keep top corners tighter on hover so UI isn't clipped */
-:is(a.card, .card.interactive):has(.card-media:not(.phone-media, .watch-media)):hover {
-  border-radius: var(--shape-lg) var(--shape-lg) var(--shape-lg) var(--shape-xxl);
+  transform: translateY(-3px); border-color: var(--primary-rim);
+  background-color: var(--glass-bg-hi); text-decoration: none;
 }
 }
 .card h3 { margin-bottom: 0.35rem; }
@@ -244,26 +282,31 @@ a.card:hover, .card.interactive:hover {
 .stat-pill svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.85; }
 .chip.stat-pill { gap: 0.28rem; }
 .kicker .stat-pill { margin-left: 0.45rem; }
-.card.featured { background-color: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: none; }
-.card.featured p, .card.featured .meta, .card.featured .kicker { color: var(--md-on-primary-container); opacity: 0.85; }
-.card-media { margin: calc(clamp(1.15rem, 4vw, 1.5rem) * -1) calc(clamp(1.15rem, 4vw, 1.5rem) * -1) 1.25rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--md-surface-container-highest); }
+.card.featured {
+  background-color: var(--glass-bg);
+  background-image: radial-gradient(360px 220px at 8% 0%, var(--primary-glow), transparent 72%), var(--spot-light);
+  border-color: var(--primary-rim); color: var(--md-on-surface);
+}
+.card.featured p, .card.featured .meta { color: var(--md-on-surface-variant); opacity: 1; }
+.card.featured .kicker { color: var(--md-primary); opacity: 1; }
+.card-media { margin: calc(clamp(1.15rem, 4vw, 1.5rem) * -1) calc(clamp(1.15rem, 4vw, 1.5rem) * -1) 1.25rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--md-surface-container); border-bottom: 1px solid var(--glass-border); }
 .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform var(--dur-long) var(--ease-spatial); }
 @media (hover: hover) { :is(a.card, .card.interactive):hover .card-media.phone-media img,
 :is(a.card, .card.interactive):hover .card-media.watch-media img { transform: scale(1.04); } }
 
-/* Project spotlight (text + media side by side) */
+/* Project spotlight (smoked/frost glass panel) */
 .spotlight {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
   width: 100%; max-width: 100%;
-  background-color: var(--md-surface-container-low); border-radius: var(--shape-xxl); padding: clamp(1.25rem, 4vw, 3rem);
+  background-color: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-sheen);
+  border-radius: var(--shape-xl); padding: clamp(1.25rem, 4vw, 2.75rem);
   margin-bottom: 1.25rem; overflow: clip;
-  transition: border-radius var(--dur-medium) var(--ease-spatial), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects), scale var(--dur-short) var(--ease-effects);
+  transition: border-color var(--dur-short), transform var(--dur-medium) var(--ease-spatial), background-color var(--dur-short), --spot var(--dur-medium) var(--ease-effects), scale var(--dur-short) var(--ease-effects);
 }
 .spotlight > * { min-width: 0; max-width: 100%; }
 .spotlight:nth-of-type(even) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  background-color: var(--md-surface-container);
-  border-radius: var(--shape-lg) var(--shape-xxl) var(--shape-xxl) var(--shape-lg);
+  background-color: var(--glass-bg);
 }
 .spotlight:nth-of-type(even) > .media-row { order: -1; }
 .spotlight .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
@@ -343,15 +386,19 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
 .timeline .org { color: var(--md-on-surface-variant); font-weight: 600; margin-bottom: 0.5rem; }
 .timeline ul { margin: 0.25rem 0 0; padding-left: 1.1rem; color: var(--md-on-surface-variant); }
 
-/* Note / callout */
+/* Note / callout: quiet glass callout with Coral rim */
 .note {
   display: flex; gap: 0.9rem; align-items: flex-start;
-  background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
+  background: var(--glass-bg);
+  background-image: radial-gradient(240px 120px at 8% 0%, var(--md-tertiary-container), transparent 72%);
+  border: 1px solid var(--bento-3-rim);
+  box-shadow: inset 0 1px 0 var(--glass-sheen);
+  color: var(--md-on-surface);
   border-radius: var(--shape-lg); padding: 1rem 1.25rem; margin: 1.5rem 0;
 }
 .note p { margin: 0; min-width: 0; max-width: 100%; }
-.note a { color: inherit; text-decoration: underline; }
-.note .note-icon { font-size: 1.3rem; line-height: 1.4; flex-shrink: 0; }
+.note a { color: var(--md-primary); text-decoration: underline; }
+.note .note-icon { font-size: 1.3rem; line-height: 1.4; flex-shrink: 0; color: var(--md-tertiary); }
 
 /* Whole-block link: the title's link covers its spotlight, like a.card */
 .spotlight { position: relative; }
@@ -359,7 +406,7 @@ figcaption { font-size: 0.85rem; color: var(--md-on-surface-variant); margin-top
 .spotlight h3 a.stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
 .spotlight:has(a.stretched) > .media-row { z-index: 2; pointer-events: none; }
 .spotlight:has(a.stretched) .vid-toggle { pointer-events: auto; }
-@media (hover: hover) { .spotlight:has(a.stretched:hover) { transform: translateY(-3px); background-color: var(--md-surface-container-high); border-radius: var(--shape-xl) var(--shape-xxl); } }
+@media (hover: hover) { .spotlight:has(a.stretched:hover) { transform: translateY(-3px); background-color: var(--glass-bg-hi); border-color: var(--primary-rim); } }
 
 /* Keyboard focus: dark inverse panels need a light ring, and the scrolling phone nav would clip an outer one. */
 .contact-card :focus-visible, .get-card :focus-visible, .code-card:focus-visible { outline-color: var(--md-inverse-on-surface); }
