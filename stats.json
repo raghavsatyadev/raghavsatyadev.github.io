@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-30T22:15:14.524Z",
+ "generated": "2026-12-31T20:00:07.429Z",
  "launched": "2026-12-11",
- "total": 191,
+ "total": 221,
  "days": [
   {
    "d": "2026-12-11",
@@ -82,54 +82,58 @@
   {
    "d": "2026-12-30",
    "n": 35
+  },
+  {
+   "d": "2026-12-31",
+   "n": 30
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
-   "n": 63
+   "n": 65
   },
   {
    "path": "/projects/cashbackpicker",
    "title": "CashbackPicker: which card pays you back the most · Raghav Satyadev",
-   "n": 46
+   "n": 51
   },
   {
    "path": "/projects/wardenplus",
    "title": "WardenPlus: pause Developer options while banking apps are open · Raghav Satyadev",
-   "n": 15
+   "n": 17
   },
   {
    "path": "/stats",
    "title": "Site stats · Raghav Satyadev",
-   "n": 15
+   "n": 16
   },
   {
    "path": "/projects/jobfinder",
    "title": "JobFinder: be one of the first to apply · Raghav Satyadev",
-   "n": 11
+   "n": 12
   },
   {
    "path": "/projects/agent-workflow",
    "title": "agent-workflow: one playbook for all my AI coding assistants · Raghav Satyadev",
-   "n": 8
+   "n": 9
   },
   {
    "path": "/projects/devexai",
    "title": "DevExAI: a company's AI toolsmith · Case study · Raghav Satyadev",
-   "n": 7
+   "n": 8
   },
   {
-   "path": "/sample",
-   "title": "Portfolio design samples · Raghav Satyadev",
-   "n": 4
+   "path": "/projects/deskdeck",
+   "title": "DeskDeck: control your Windows PC from your phone over Wi-Fi · Raghav Satyadev",
+   "n": 5
   }
  ],
  "sources": [
   {
    "name": "com.reddit.frontpage",
-   "n": 26
+   "n": 27
   },
   {
    "name": "reddit.com",
@@ -140,12 +144,12 @@
    "n": 3
   }
  ],
- "direct": 76,
+ "direct": 82,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 175
+   "n": 204
   },
   {
    "name": "United States",
@@ -159,25 +163,25 @@
  "browsers": [
   {
    "name": "Chrome",
-   "n": 182
+   "n": 209
   },
   {
    "name": "Safari",
-   "n": 7
+   "n": 10
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 123
+   "n": 125
+  },
+  {
+   "name": "Chrome OS",
+   "n": 40
   },
   {
    "name": "macOS",
    "n": 23
-  },
-  {
-   "name": "Chrome OS",
-   "n": 15
   },
   {
    "name": "Windows",
