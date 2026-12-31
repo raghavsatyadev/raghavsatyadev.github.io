@@ -25,6 +25,15 @@
     - {action: scroll_to, target: "#jobfinder .flagship-points"}
     - {action: wait, value: "1", note: "reveal-on-scroll animation"}
     - {action: assert_visible, target: "#jobfinder-title", screenshot: false}
+    - {action: scroll_to, target: "#proj-search"}
+    - {action: assert_visible, target: "#proj-search"}
+    - {action: fill, target: "#proj-search", value: "Cashback"}
+    - {action: wait, value: "0.4", screenshot: false}
+    - {action: assert_visible, target: '#proj-cashbackpicker', screenshot: false}
+    - {action: assert_hidden, target: '#proj-tvfreedom', screenshot: false}
+    - {action: click, target: "#proj-search-clear"}
+    - {action: wait, value: "0.4", screenshot: false}
+    - {action: assert_visible, target: '#proj-tvfreedom', screenshot: false}
     - {action: scroll_to, target: '#projects .card[data-project="openplayer"]'}
     - {action: wait, value: "1"}
     - {action: assert_visible, target: '#projects .card[data-project="openplayer"] img.only-dark'}
