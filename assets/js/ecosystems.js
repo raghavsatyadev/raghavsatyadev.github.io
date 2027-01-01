@@ -85,7 +85,12 @@
   const spotlightList = document.querySelector("#projects .spotlight-list");
   const primaryGrid = document.querySelector("#projects .project-grid");
   const ossSection = document.getElementById("open-source");
+  const flagshipEl = projects.find((el) => el.classList.contains("flagship")) || null;
   const filterables = projects.filter((el) => !el.classList.contains("flagship"));
+  // Snapshot each project's own text before appending dynamic "Pairs with" chips so search never false-matches siblings.
+  projects.forEach((el) => {
+    el.dataset.searchText = ((el.textContent || "") + " " + (el.dataset.project || "")).toLowerCase();
+  });
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   let activeFilter = "all";
@@ -112,7 +117,8 @@
     let visibleCount = 0;
     filterables.forEach((el) => {
       const ecoMatch = eco === "all" || el.dataset.ecosystem === eco;
-      const textMatch = !searchQuery || (el.textContent || "").toLowerCase().includes(searchQuery) || (el.dataset.project || "").includes(searchQuery);
+      const hay = el.dataset.searchText || (el.textContent || "").toLowerCase();
+      const textMatch = !searchQuery || hay.includes(searchQuery);
       const show = ecoMatch && textMatch;
       el.hidden = !show;
       if (show) {
@@ -120,6 +126,13 @@
         visibleCount++;
       }
     });
+    const flagshipMatches = Boolean(
+      flagshipEl &&
+      (eco === "all" || flagshipEl.dataset.ecosystem === eco) &&
+      searchQuery &&
+      (flagshipEl.dataset.searchText || "").includes(searchQuery)
+    );
+    const totalMatches = visibleCount + (flagshipMatches ? 1 : 0);
 
     const syncContainer = (container) => {
       if (!container) return;
@@ -135,10 +148,20 @@
       if (searchQuery) {
         summaryEl.hidden = false;
         const strong = document.createElement("strong");
-        strong.textContent = visibleCount === 0
+        strong.textContent = totalMatches === 0
           ? `No projects match "${searchQuery}". `
-          : `${visibleCount} ${visibleCount === 1 ? "project" : "projects"} matching "${searchQuery}". `;
+          : `${totalMatches} ${totalMatches === 1 ? "project" : "projects"} matching "${searchQuery}". `;
         summaryEl.replaceChildren(strong);
+        if (flagshipMatches) {
+          const link = document.createElement("a");
+          link.href = "#proj-jobfinder";
+          link.textContent = "Jump to flagship JobFinder";
+          link.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            jumpToProject("jobfinder");
+          });
+          summaryEl.append(link);
+        }
       } else if (!info) {
         summaryEl.hidden = true;
         summaryEl.replaceChildren();
