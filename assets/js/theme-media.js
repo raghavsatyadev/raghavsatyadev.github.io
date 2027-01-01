@@ -21,8 +21,7 @@
 
   function currentTheme() {
     var t = root.dataset.theme;
-    if (t === "light" || t === "dark") return t;
-    return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    return (t === "light" || t === "dark") ? t : "dark";
   }
 
   function otherTheme(theme) {
@@ -222,22 +221,6 @@
         el.inert = true;
       }
     });
-  }
-
-  function warmStandby(pair) {
-    if (reducedMq.matches) return;
-    var net = slowNet();
-    if (net.skip || net.no3g) return;
-    var other = otherTheme(pair.activeTheme);
-    var s = sources(pair.primary, other);
-    if (!s.src) return;
-    if (s.poster && !warmedPosters[s.poster]) {
-      warmedPosters[s.poster] = true;
-      var im = new Image();
-      im.src = s.poster;
-      if (im.decode) im.decode().catch(noop);
-    }
-    loadSlot(pair, other, "auto");
   }
 
   function keptPreload(v) {
