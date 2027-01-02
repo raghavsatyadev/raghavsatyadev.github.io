@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T20:08:51.647Z",
+ "generated": "2027-01-02T06:50:24.383Z",
  "launched": "2026-12-11",
- "total": 228,
+ "total": 235,
  "days": [
   {
    "d": "2026-12-11",
@@ -90,23 +90,27 @@
   {
    "d": "2027-01-01",
    "n": 7
+  },
+  {
+   "d": "2027-01-02",
+   "n": 7
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "Raghav Satyadev · AI-First Engineer, Android & Cross-Platform",
-   "n": 67
+   "n": 69
   },
   {
    "path": "/projects/cashbackpicker",
    "title": "CashbackPicker: which card pays you back the most · Raghav Satyadev",
-   "n": 54
+   "n": 56
   },
   {
    "path": "/projects/wardenplus",
    "title": "WardenPlus: pause Developer options while banking apps are open · Raghav Satyadev",
-   "n": 19
+   "n": 22
   },
   {
    "path": "/stats",
@@ -137,23 +141,23 @@
  "sources": [
   {
    "name": "com.reddit.frontpage",
-   "n": 28
+   "n": 29
   },
   {
    "name": "reddit.com",
-   "n": 10
+   "n": 11
   },
   {
    "name": "github.com",
    "n": 3
   }
  ],
- "direct": 84,
+ "direct": 89,
  "search": 0,
  "countries": [
   {
    "name": "India",
-   "n": 210
+   "n": 217
   },
   {
    "name": "United States",
@@ -167,17 +171,17 @@
  "browsers": [
   {
    "name": "Chrome",
-   "n": 215
+   "n": 220
   },
   {
    "name": "Safari",
-   "n": 11
+   "n": 13
   }
  ],
  "systems": [
   {
    "name": "Android",
-   "n": 129
+   "n": 133
   },
   {
    "name": "Chrome OS",
@@ -185,15 +189,15 @@
   },
   {
    "name": "macOS",
-   "n": 23
+   "n": 24
   },
   {
    "name": "Windows",
    "n": 15
   },
   {
-   "name": "Linux",
-   "n": 11
+   "name": "iOS",
+   "n": 12
   }
  ],
  "devices": null
