@@ -1,9 +1,9 @@
 # Needs internet: live stats (raw.githubusercontent.com), GoatCounter and, on app pages, api.github.com.
 # A failed request is a console error, and the runner keeps console errors for the whole flow, so
 # every assert_no_console_errors sits before the first app page that calls api.github.com.
-# Each flow starts with empty storage. With no saved theme, site.js and inline <head> scripts follow
-# prefers-color-scheme: light (else dark); Playwright defaults to light, so flows that require dark
-# (or test a dark->light toggle) switch to dark first with click_optional.
+# Each flow starts with empty storage. With no saved theme, site.js and inline <head> scripts default
+# directly to "dark" (b945308, never Follow System); click_optional remains as an idempotent guard before
+# flows that verify dark->light theme reveals.
 
 - id: portfolio_01_desktop_home
   name: "Desktop — Home, Hero, Projects Grid & Footer"
@@ -34,6 +34,18 @@
     - {action: click, target: "#proj-search-clear"}
     - {action: wait, value: "0.4", screenshot: false}
     - {action: assert_visible, target: '#proj-tvfreedom', screenshot: false}
+    - {action: click, target: '[data-eco-filter="ai-dev"]'}
+    - {action: wait, value: "0.4", screenshot: false}
+    - {action: assert_attr, target: '[data-eco-filter="ai-dev"]', value: "aria-pressed=true", screenshot: false}
+    - {action: assert_visible, target: "#eco-summary", screenshot: false}
+    - {action: assert_visible, target: "#proj-agent-workflow", screenshot: false}
+    - {action: assert_hidden, target: "#proj-tvfreedom", screenshot: false}
+    - {action: assert_hidden, target: "#proj-androidworld", screenshot: false}
+    - {action: click, target: '#proj-agent-workflow .pair-chip[data-jump="androidworld"]'}
+    - {action: wait, value: "0.8", screenshot: false, note: "sibling jump resets filter to all and smooth-scrolls"}
+    - {action: assert_attr, target: '[data-eco-filter="all"]', value: "aria-pressed=true", screenshot: false}
+    - {action: assert_visible, target: "#proj-androidworld"}
+    - {action: assert_visible, target: "#proj-tvfreedom", screenshot: false}
     - {action: scroll_to, target: '#projects .card[data-project="openplayer"]'}
     - {action: wait, value: "1"}
     - {action: assert_visible, target: '#projects .card[data-project="openplayer"] img.only-dark'}

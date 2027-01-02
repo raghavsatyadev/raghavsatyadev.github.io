@@ -148,7 +148,6 @@
     linear-gradient(var(--filament-fill), var(--filament-fill)) padding-box,
     conic-gradient(from var(--filament-angle), #4285f4 0deg, #34a853 95deg, #fbbc04 190deg, #ea4335 280deg, #4285f4 360deg) border-box;
   box-shadow: inset 0 1px 0 var(--glass-sheen);
-  transition: box-shadow 200ms ease;
 }
 .filament-pill:focus-within {
   box-shadow: inset 0 1px 0 var(--glass-sheen), 0 0 0 3px var(--primary-glow);
@@ -245,7 +244,7 @@
 }
 @media (hover: hover) {
   .pair-chip:hover {
-    background: var(--md-primary-container); border-color: var(--primary-rim); color: var(--md-primary);
+    background: var(--md-primary-container); border-color: var(--primary-rim); color: var(--md-on-primary-container);
   }
 }
 .pair-chip:active { transform: scale(0.95); }
@@ -254,13 +253,15 @@
   outline: 2px solid var(--md-primary);
   outline-offset: 3px;
   box-shadow: 0 0 0 8px color-mix(in oklch, var(--md-primary) 16%, transparent), var(--elev-2);
-  transition: box-shadow 360ms var(--ease-effects), outline-color 360ms var(--ease-effects);
+  transition: outline-color 360ms var(--ease-effects);
 }
 [hidden] { display: none !important; }
 
 @media (max-width: 640px), (pointer: coarse) {
+  .filament-pill { padding-right: 4px; }
+  .proj-search-clear, #proj-search-clear { width: 44px; height: 44px; }
   .eco-pill { min-height: 44px; }
-  .pair-chip { min-height: 34px; padding: 0.28rem 0.7rem; }
+  .pair-chip { min-height: 44px; min-width: 44px; justify-content: center; padding: 0.4rem 0.82rem; }
 }
 @media (prefers-contrast: more) {
   .eco-pill, .pair-chip { border: 1px solid currentColor; }

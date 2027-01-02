@@ -4,21 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AppKit: 20 shared Compose Multiplatform modules · Raghav Satyadev</title>
-  <meta name="description" content="20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Nav3 motion, desktop shell and encrypted Room.">
+  <meta name="description" content="20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Jetpack Navigation Compose, desktop shell and encrypted Room.">
   <meta name="author" content="Raghav Satyadev">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://raghavsatyadev.github.io/projects/appkit/">
   <link rel="alternate" type="application/atom+xml" title="Raghav Satyadev's blog" href="/blog/feed.xml">
-  <meta name="theme-color" content="#1b5de0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Raghav Satyadev">
   <meta property="og:title" content="AppKit: 20 shared Compose Multiplatform modules">
-  <meta property="og:description" content="20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Nav3 motion, desktop shell and encrypted Room.">
+  <meta property="og:description" content="20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Jetpack Navigation Compose, desktop shell and encrypted Room.">
   <meta property="og:url" content="https://raghavsatyadev.github.io/projects/appkit/">
   <meta property="og:image" content="https://raghavsatyadev.github.io/projects/appkit/media/module-overview-dark.jpg">
-  <meta property="og:image:alt" content="AppKit 0.2.27 module overview diagram">
+  <meta property="og:image:alt" content="AppKit 0.2.49 module overview diagram">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,14 +28,14 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "AppKit",
-  "description": "20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Nav3 motion, desktop shell and encrypted Room.",
+  "description": "20 shared Compose Multiplatform modules and one Gradle catalog: circular theme reveal, onboarding, updater, diagnostics, Jetpack Navigation Compose, desktop shell and encrypted Room.",
   "programmingLanguage": "Kotlin",
   "license": "https://opensource.org/licenses/MIT",
   "author": { "@type": "Person", "name": "Raghav Satyadev", "url": "https://raghavsatyadev.github.io/" },
   "url": "https://raghavsatyadev.github.io/projects/appkit/",
   "codeRepository": "https://github.com/raghavsatyadev/AppKit",
   "image": "https://raghavsatyadev.github.io/projects/appkit/media/module-overview-dark.jpg",
-  "version": "0.2.27"
+  "version": "0.2.49"
 }
   </script>
   <script>(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}if(t!=="light"&&t!=="dark")t="dark";document.documentElement.dataset.theme=t;})();</script>
@@ -80,7 +81,7 @@
       <div class="stat reveal"><b>15</b><span>apps powered today</span></div>
       <div class="stat reveal"><b>0</b><span>install permissions in library manifests</span></div>
     </div>
-    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>MIT licensed · Published on JitPack · JDK 21 · Current release <code>v0.2.27</code>. Each module is published separately so an app only pulls in what it uses.</p></div>
+    <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><p>MIT licensed · Published on JitPack · JDK 21 · Current release <code>v0.2.49</code>. Each module is published separately so an app only pulls in what it uses.</p></div>
   </section>
 
   <section class="case-section film-section" id="film" data-voice="true" aria-labelledby="film-title">
@@ -94,7 +95,7 @@
 
   <section class="case-section" id="in-apps" aria-labelledby="in-apps-title">
     <div class="section-head"><div><span class="kicker">Module map &amp; apps</span><h2 id="in-apps-title">Built once, running across 15 apps</h2></div></div>
-    <figure class="wide-shot"><div class="screen-frame"><img class="only-light" src="/projects/appkit/media/module-overview-light.jpg" alt="AppKit 0.2.27 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog" width="1280" height="800" loading="lazy"><img class="only-dark" src="/projects/appkit/media/module-overview-dark.jpg" alt="AppKit 0.2.27 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog" width="1280" height="800" loading="lazy"></div><figcaption>All 20 AppKit modules and the shared version catalog across Android, JVM, iOS and Linux.</figcaption></figure>
+    <figure class="wide-shot"><div class="screen-frame"><img class="only-light" src="/projects/appkit/media/module-overview-light.jpg" alt="AppKit 0.2.49 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog" width="1280" height="800" loading="lazy"><img class="only-dark" src="/projects/appkit/media/module-overview-dark.jpg" alt="AppKit 0.2.49 module overview diagram showing 6 module groups, platform badges and the central Gradle catalog" width="1280" height="800" loading="lazy"></div><figcaption>All 20 AppKit modules and the shared version catalog across Android, JVM, iOS and Linux.</figcaption></figure>
     <div class="gallery shots" tabindex="0" role="region" aria-label="AppKit components inside apps" style="margin-top:1.5rem">
       <figure><div class="phone"><img class="only-light" src="/projects/appkit/media/theme-home-light.jpg" alt="ReleaseDeck home screen showing the AppKit circular theme toggle button and Google Sans Flex typography" width="420" height="937" loading="lazy"><img class="only-dark" src="/projects/appkit/media/theme-home-dark.jpg" alt="ReleaseDeck home screen showing the AppKit circular theme toggle button and Google Sans Flex typography" width="420" height="937" loading="lazy"></div><figcaption><code>ExpressiveThemeToggleButton</code> and Google Sans Flex inside ReleaseDeck.</figcaption></figure>
       <figure><div class="phone"><img class="only-light" src="/projects/appkit/media/update-screen-light.jpg" alt="ReleaseDeck update detail screen showing installed vs newest version, checksum note and release notes" width="420" height="937" loading="lazy"><img class="only-dark" src="/projects/appkit/media/update-screen-dark.jpg" alt="ReleaseDeck update detail screen showing installed vs newest version, checksum note and release notes" width="420" height="937" loading="lazy"></div><figcaption>Update screen with version comparison, SHA-256 note and release notes inside ReleaseDeck.</figcaption></figure>
@@ -109,7 +110,7 @@
     <div class="section-head"><div><span class="kicker">Modules</span><h2 id="modules-title">Six groups, twenty modules</h2></div></div>
     <div class="grid">
       <div class="card"><h3>Theme &amp; Motion</h3><p><code>theme-reveal</code>, <code>theme-ui</code>, <code>ui-motion</code>. Light and dark modes only (<code>AppThemeMode</code>), with a 36 dp soft-edged circular reveal starting from the tapped toggle. Bundles Google Sans Flex typography, brand palettes, <code>ExpressiveThemeToggleButton</code> and <code>ExpressiveThemeSwitchRow</code>. Targets: Android, JVM, iOS.</p></div>
-      <div class="card"><h3>UI &amp; Navigation</h3><p><code>ui-components</code>, <code>ui-nav3</code>, <code>sample-mode</code>. Shared widgets (<code>FloatingTabBar</code>, <code>OverflowMenu</code>, <code>AboutSection</code>, <code>CelebrationOverlay</code>, <code>StatusPill</code>, <code>DragToSelect</code>, <code>ExpressiveScrollBar</code>, <code>SegmentedItemShape</code>), seekable Navigation 3 predictive back, and a <code>SampleMode</code> switch for screenshots. Targets: Android, JVM, iOS.</p></div>
+      <div class="card"><h3>UI &amp; Navigation</h3><p><code>ui-components</code>, <code>ui-nav</code>, <code>sample-mode</code>. Shared widgets (<code>FloatingTabBar</code>, <code>OverflowMenu</code>, <code>AboutSection</code>, <code>CelebrationOverlay</code>, <code>StatusPill</code>, <code>DragToSelect</code>, <code>ExpressiveScrollBar</code>, <code>SegmentedItemShape</code>), seekable Jetpack Navigation Compose predictive back, and a <code>SampleMode</code> switch for screenshots. Targets: Android, JVM, iOS.</p></div>
       <div class="card"><h3>Onboarding &amp; Diagnostics</h3><p><code>onboarding</code>, <code>diagnostics-core</code>, <code>diagnostics-ui</code>. Adaptive first-run setup flows with 8 step types across phone, desktop and watch screens, keeping typed secrets in memory only. Opt-in local diagnostics redact PII (paths, tokens, IPs, emails), build GitHub issue URLs within 4,800 chars, and delay consent by 1,500 ms. Targets: Android, JVM, iOS.</p></div>
       <div class="card"><h3>Updater &amp; Distribution</h3><p><code>updater-core</code>, <code>updater-ui</code>, <code>updater-android-installer</code>. Zero-HTTP-library GitHub Releases client with HTTPS checks, partial resume, SHA-256 checks, and ABI-aware APK selection. Play builds use <code>appkit-updater-play-clean</code>; only Dev and GitHub Releases builds include the Android installer. No library manifest declares <code>REQUEST_INSTALL_PACKAGES</code>.</p></div>
       <div class="card"><h3>Desktop Shell &amp; Transfer</h3><p><code>desktop-window</code>, <code>desktop-tray</code>, <code>settings-transfer</code>. Custom frameless <code>AppWindowFrame</code> and <code>TitleBar</code> for Compose Desktop, native Windows caption hit-testing, fractional-DPI edge fix, single-instance lock, start-at-sign-in, sleep blocker, and Windows/macOS tray icon with a Compose flyout. JSON import/export with cleanup after agent export.</p></div>
@@ -121,7 +122,7 @@
     <div class="section-head"><div><span class="kicker">Integration</span><h2 id="install-title">How developers use it</h2></div></div>
     <ol class="stage-list">
       <li><b>Add JitPack</b><p>Add <code>maven("https://jitpack.io")</code> inside <code>dependencyResolutionManagement.repositories</code> in <code>settings.gradle.kts</code>.</p></li>
-      <li><b>Attach the shared catalog</b><p>Add <code>create("appkit") { from("com.github.raghavsatyadev.AppKit:catalog:0.2.27") }</code>.</p></li>
+      <li><b>Attach the shared catalog</b><p>Add <code>create("appkit") { from("com.github.raghavsatyadev.AppKit:catalog:0.2.49") }</code>.</p></li>
       <li><b>Pick only what you need</b><p>Depend on individual modules or bundles such as <code>appkit.bundles.appkit.theme</code> and <code>appkit.appkit.ui.components</code>.</p></li>
       <li><b>Separate Play and Git updaters</b><p>Wire <code>appkit-updater-play-clean</code> into Play builds and <code>appkit-updater-git</code> strictly into Dev or GitHub Releases builds.</p></li>
       <li><b>Track library updates</b><p>Temporarily uncomment <code>appkit.bundles.update.libs</code> inside an Android app module to check dependency updates from one place.</p></li>
@@ -133,7 +134,7 @@ dependencyResolutionManagement {
   }
   versionCatalogs {
     create("appkit") {
-      from("com.github.raghavsatyadev.AppKit:catalog:0.2.27")
+      from("com.github.raghavsatyadev.AppKit:catalog:0.2.49")
     }
   }
 }
@@ -148,8 +149,8 @@ commonMain.dependencies {
 
   <section class="case-section" id="stack" aria-labelledby="stack-title">
     <div class="section-head"><div><span class="kicker">Under the hood</span><h2 id="stack-title">Stack and adoption</h2></div></div>
-    <p>Kotlin 2.5.0 · Compose Multiplatform 1.13.0 · Material 3 Expressive · AGP 9.6.0-rc01 · Gradle 9.9.4 · Navigation 3 1.2.0 · Room 3 3.1.0-rc01 · Sealite 1.0.2 · Ktor 3.6.3 · Koin 4.3.0-Beta1 · minSdk 24 · compileSdk/targetSdk 37.</p>
-    <p>Used by 15 repos: BulkYoutubeSearch, CameraButton, CashbackPicker, DashLink, GrammarFix, JobFinder, OpenEQ, PhoneBackup, ReleaseDeck, SCUS, TVFreedom, WardenPlus (<code>0.2.27</code>), plus AndroidWorld, OpenPlayer and adb-menu (<code>0.2.21</code>).</p>
+    <p>Kotlin 2.5.0 · Compose Multiplatform 1.13.0 · Material 3 Expressive · AGP 9.6.0-rc01 · Gradle 9.9.4 · Jetpack Navigation Compose 2.10.2 · Room 3 3.1.0-rc01 · Sealite 1.0.2 · Ktor 3.6.3 · Koin 4.3.0-Beta1 · minSdk 24 · compileSdk/targetSdk 37.</p>
+    <p>Used by 15 repos: BulkYoutubeSearch, CameraButton, CashbackPicker, DashLink, GrammarFix, JobFinder, OpenEQ, PhoneBackup, ReleaseDeck, SCUS, TVFreedom, WardenPlus, AndroidWorld, OpenPlayer (<code>0.2.49</code>), plus adb-menu.</p>
   </section>
 
   <section class="section">
@@ -166,7 +167,7 @@ commonMain.dependencies {
 
 <footer class="site-footer">
   <div class="page">
-    <span>© 2026 Raghav Satyadev</span>
+    <span>© <span data-current-year>2027</span> Raghav Satyadev</span>
     <nav aria-label="Footer">
       <a href="/">Portfolio</a>
       <a href="/blog/">Blog</a>

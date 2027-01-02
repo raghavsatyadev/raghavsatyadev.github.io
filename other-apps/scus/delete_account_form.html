@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#000000">
     <title>Delete Account Request · Simple Cricket Umpire Scorer (SCUS)</title>
     <meta name="description" content="Request deletion of an older Simple Cricket Umpire Scorer (SCUS) sign-in account and its data.">
     <link rel="canonical" href="https://raghavsatyadev.github.io/other-apps/scus/delete_account_form.html">
@@ -22,6 +24,8 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
             max-width: 100%;
             overflow-wrap: anywhere;
         }
@@ -81,6 +85,8 @@
             width: 100%;
             min-height: 44px;
             font: inherit;
+            background-color: #fff;
+            color: #222;
         }
 
         input:focus-visible, textarea:focus-visible {
@@ -116,6 +122,14 @@
 
         .status.ok {
             color: #155724;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
     <script>

@@ -107,8 +107,8 @@
 .film-section:not([data-voice="true"]) .vid-sound { display: none; }
 .screen-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .screen-grid .screen-frame img { aspect-ratio: 16 / 10; object-fit: cover; }
-@media (hover: none) and (pointer: coarse) {
-  .vid-sound { backdrop-filter: none; background: rgb(15 18 25 / 0.9); }
+@media (hover: none) and (pointer: coarse), (prefers-reduced-transparency: reduce) {
+  .vid-sound { backdrop-filter: none; background: rgb(15 18 25 / 0.92); }
   .vid-sound[aria-pressed="true"] { background: var(--md-primary); }
 }
 #film { scroll-margin-top: 6rem; }

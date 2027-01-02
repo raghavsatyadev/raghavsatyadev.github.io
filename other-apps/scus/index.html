@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#000000">
     <title>Simple Cricket Umpire Scorer - Support</title>
     <meta name="description" content="Support, privacy policy, terms and conditions, and account deletion for Simple Cricket Umpire Scorer (SCUS).">
     <link rel="canonical" href="https://raghavsatyadev.github.io/other-apps/scus/">
@@ -21,6 +23,8 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
             text-align: center;
             max-width: 100%;
             overflow-wrap: anywhere;
@@ -77,6 +81,14 @@
         a:hover, a:focus {
             color: #003d80;
             text-decoration: underline;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 <script data-goatcounter="https://raghav.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

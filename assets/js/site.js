@@ -42,9 +42,14 @@
   const syncThemeMeta = () => {
     if (!themeMeta) return;
     const surface = getComputedStyle(root).getPropertyValue("--md-surface").trim();
-    themeMeta.setAttribute("content", surface || (isDark() ? "#0f1219" : "#f8f9fc"));
+    themeMeta.setAttribute("content", surface || (isDark() ? "#000000" : "#ffffff"));
   };
   syncThemeMeta();
+
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll("[data-current-year]").forEach((el) => {
+    el.textContent = currentYear;
+  });
   // Theme videos and posters (theme-media.js, loaded before this file): load the current theme's files.
   const media = window.ThemeMedia;
   if (media) media.init();
